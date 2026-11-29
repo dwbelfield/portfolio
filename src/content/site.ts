@@ -163,17 +163,17 @@ export const chapters: Chapter[] = [
     chaos:
       "One owner, a dozen businesses, two facilities, four kinds of operation, and decisions that arrive on a few days' notice. Nothing between the decision and the floor except whoever picks it up.",
     order:
-      "A chief of staff who owns the follow-through: six production divisions built from an empty floor, a safety program adopted at every site, and four to six launches in flight at any time without the owner watching the date.",
+      "A chief of staff who owns the follow-through: six production divisions stood up in six months, a safety program adopted at every site, and four to six launches in flight at any time without the owner watching the date.",
     summary:
       "Right hand to the owner of PMB Companies for seven months in 2026. I turned his decisions into shipped outcomes across manufacturing, brands, storefronts, and B2B services, from vendor contract to first production run.",
     stats: [
-      { value: 6, label: "Production divisions stood up", from: "from an empty floor" },
-      { value: 350, prefix: "~$", suffix: "K", label: "Production equipment specified and installed" },
+      { value: 6, label: "Production divisions stood up", from: "in six months" },
+      { value: 350, prefix: "~$", suffix: "K", label: "Production equipment brought into service" },
       { value: 6, text: "4–6", label: "Launches in flight at any time", from: "most on days of notice" },
       { value: 5, label: "Parts of the safety program, written from scratch", from: "adopted at every site" },
     ],
     bullets: [
-      "Stood up six new production divisions from a standing start: chemical repackaging, spin-cast metal and metal customization, apparel customization, wide-format print, fragrance blending, and soil amendments. Sourced raw materials, bought and installed equipment, laid out workstations, hired the staff.",
+      "Stood up six new production divisions from a standing start in six months: wide-format print, apparel customization, spin-cast metal and metal customization, chemical repackaging and fragrance blending, soil amendments, and food. Sourced raw materials, bought and installed equipment, laid out workstations, hired the staff.",
       "Ran four to six concurrent launches at a time, most initiated on a few days of notice.",
       "Negotiated and closed vendor contracts across chemicals, feedstock, and equipment, including reopening suppliers who had previously refused to sell to us.",
       "Opened B2B accounts and closed partnerships that added a third revenue channel to the business.",
@@ -198,10 +198,10 @@ export const chapters: Chapter[] = [
     order:
       "One workspace where the prose builds the story bible, confirmed facts keep their authority, and a continuity engine checks the manuscript before a reader ever sees it. Built by AI coding agents from my specification, and live at mythener.com.",
     summary:
-      "Co-founded from my own need as a series author, and the clearest example of how I work with AI. I wrote the product specification, set the design direction, and designed the Delphi Engine myself: a continuity-review system that chains embedding retrieval, LLM analysis, and a decision model, iterated until it ran 12 reviews and 145 checks on every manuscript. AI coding agents wrote the code from the spec: 705 pull requests and 1,754 automated tests, on Cloudflare.",
+      "Co-founded from my own need as a series author, and the clearest example of how I work with AI. I wrote the product specification, set the design direction, and designed the Delphi Engine myself: a continuity-review system that chains embedding retrieval, LLM analysis, and a decision model, iterated until it ran 12 reviews and 145 checks on every manuscript. AI coding agents wrote the code from the spec: 1,087 pull requests and about 3,200 automated tests, on Cloudflare.",
     stats: [
-      { value: 705, label: "Pull requests by AI coding agents", from: "524 in the first four weeks" },
-      { value: 1754, grouped: true, label: "Automated tests in the codebase" },
+      { value: 1087, grouped: true, label: "Pull requests by AI coding agents", from: "524 in the first four weeks" },
+      { value: 3200, prefix: "~", grouped: true, label: "Automated tests in the codebase" },
       { value: 74, label: "Numbered requirements in the product spec" },
       { value: 145, label: "Checks in the Delphi Engine", from: "across 12 reviews" },
     ],
@@ -209,8 +209,8 @@ export const chapters: Chapter[] = [
       "Originated the product and wrote the full specification: 74 numbered requirements, domain contracts, acceptance scenarios, and a dependency-ordered implementation plan.",
       "Set the visual direction, ancient Greece meets the future, and locked it as a platform design system with a drift guard in the build.",
       "Designed the Delphi Engine iteratively: embedding retrieval over the manuscript and story bible, LLM analysis, and a decision model that gates what reaches the author.",
-      "Shipped it with AI coding agents working from the spec, on Cloudflare Workers, D1, and R2: 705 pull requests and 2,049 commits, 524 of those pull requests in the first four weeks.",
-      "Kept the agents honest with 1,754 automated tests and a check suite that every release build has to pass.",
+      "Shipped it with AI coding agents working from the spec, on Cloudflare Workers, D1, and R2: 1,087 pull requests and 3,131 commits, 524 of those pull requests in the first four weeks.",
+      "Kept the agents honest with about 3,200 automated tests and a check suite that every release build has to pass.",
       "Priced and launched it: author, press, house, and enterprise tiers, free for every author until January 1, 2027.",
     ],
     link: { href: "https://mythener.com", label: "mythener.com" },
@@ -266,7 +266,7 @@ export const products = [
     caseStudy: "/work/mythener/",
     image: "/media/screens/mythener-dashboard.jpg",
     alt: "The Mythener author dashboard: the current book, writing stats, a words-written chart, and Delphi Engine recommendations waiting",
-    blurb: "A publishing platform AI agents built from my spec. 705 pull requests, 1,754 tests.",
+    blurb: "A publishing platform AI agents built from my spec. 1,087 pull requests, about 3,200 tests.",
   },
   {
     name: "Zenblis",
@@ -298,7 +298,7 @@ export const transformations: Transformation[] = [
   { from: 90, to: 7, suffix: " days", label: "International purchasing turnaround" },
   { from: 3.4, to: 44, decimals: 1, suffix: "%", label: "Same-day ticket resolution", note: "while inbound volume grew 400%" },
   { fromText: "Under attack", to: 99, prefix: "−", suffix: "%", label: "Card-testing attacks", note: "chargebacks down 32% alongside" },
-  { fromText: "Empty floor", to: 6, label: "Production divisions stood up", note: "in under a year" },
+  { fromText: "Standing start", to: 6, label: "Production divisions stood up", note: "in six months" },
 ];
 
 
@@ -309,7 +309,7 @@ export const facts: Stat[] = [
   { value: 60, label: "Largest team led", from: "five divisions, $1.4M in assets" },
   { value: 295, label: "Lean Six Sigma students trained", from: "across 13 courses" },
   { value: 2, label: "Systems adopted across the Navy and Marine Corps", from: "both outlived my tenure" },
-  { value: 705, label: "Pull requests shipped by AI agents", from: "from a specification I wrote" },
+  { value: 1087, grouped: true, label: "Pull requests shipped by AI agents", from: "from a specification I wrote" },
 ];
 
 export const principles = [

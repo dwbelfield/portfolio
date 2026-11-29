@@ -2,41 +2,26 @@ import Image from "next/image";
 import Link from "next/link";
 import CredentialCarousel from "@/components/CredentialCarousel";
 import RotatingTitle from "@/components/RotatingTitle";
-import OutcomeCard, { type Outcome } from "@/components/OutcomeCard";
-import Doors, { Arrow, outline } from "@/components/Doors";
-import ProductCards from "@/components/ProductCards";
 import { Reveal } from "@/components/primitives";
 import { site, author, career } from "@/content/site";
-import { programs } from "@/content/positions";
+import { caseStudies, studyHref } from "@/content/caseStudies";
+import Schematic from "@/components/Schematic";
+import { essays } from "@/content/blog";
 
-/** The titles that rotate under the portrait: the roles he is after first, then the ones he has held. */
+/** The titles that rotate under the portrait: the roles he is after first, then the ones he has held. His own platforms are left to the nights-and-weekends section. */
 const titles = [
   "Technical Program Manager",
-  "AI Enablement",
   "Chief Operating Officer",
   "Chief of Staff",
-  "Co-founder, Mythener",
-  "Co-founder, Zenblis",
   "Best-selling author",
 ];
 
-/** Employer marks used as card watermarks: white on transparent, drawn as CSS masks. */
-const marks = {
-  usmc: { src: "/media/logos/usmc.png" },
-  rallypay: { src: "/media/logos/rallypay.png" },
-  pmb: { src: "/media/logos/pmb.png", wide: true },
-};
-
-/** Eight outcomes as before-and-after pairs, each with the employer and the role he held there. */
-const outcomes: Outcome[] = [
-  { label: "Parts ready for issue", org: "Marine Corps", role: "Senior Production Manager", logo: marks.usmc, before: "15.1%", beforeWidth: 15.1, afterWidth: 98.3, count: { from: 15.1, to: 98.3, decimals: 1, suffix: "%" }, size: "hero" },
-  { label: "Time to replenish", org: "Marine Corps", role: "Senior Production Manager", logo: marks.usmc, before: "36 months", beforeWidth: 100, afterWidth: 8.3, count: { from: 36, to: 3, suffix: " months" } },
-  { label: "International purchasing turnaround", org: "Marine Corps", role: "Production Manager", logo: marks.usmc, before: "90 days", beforeWidth: 100, afterWidth: 7.8, count: { from: 90, to: 7, suffix: " days" } },
-  { label: "Same-day ticket resolution", org: "RallyPay", role: "Director of Operations", logo: marks.rallypay, before: "3.4%", beforeWidth: 3.4, afterWidth: 44, count: { from: 3, to: 44, suffix: "%" } },
-  { label: "Chargebacks", org: "RallyPay", role: "COO", logo: marks.rallypay, before: "Before", beforeWidth: 100, afterWidth: 68, count: { from: 0, to: 32, prefix: "−", suffix: "%" } },
-  { label: "Card-testing attacks", org: "RallyPay", role: "COO", logo: marks.rallypay, before: "Before", beforeWidth: 100, afterWidth: 1.5, count: { from: 0, to: 99, prefix: "−", suffix: "%" }, size: "wide" },
-  { label: "Projected infrastructure cost", org: "RallyPay", role: "COO", logo: marks.rallypay, before: "Before", beforeWidth: 100, afterWidth: 55, count: { from: 0, to: 45, prefix: "−", suffix: "%" } },
-  { label: "Production divisions stood up", org: "PMB Companies", role: "Chief of Staff", logo: marks.pmb, before: "Empty floor", beforeWidth: 0, afterWidth: 100, count: { from: 0, to: 6 } },
+/** Four figures for the top of the page, each read as a sentence. All are stated in full on a chapter page. */
+const proof = [
+  { from: "15.1%", to: "98.3%", text: "of parts ready for issue, after I cleared a three-year backlog in Marine aviation" },
+  { to: "−99%", text: "card-testing attacks at RallyPay, from a security service I deployed as COO" },
+  { to: "0", text: "failed audits or examinations, across aviation safety and payments" },
+  { to: "1,087", text: "pull requests shipped by AI agents, from a specification I wrote" },
 ];
 
 /** Where to find him elsewhere. Icons are drawn inline; each link is named for screen readers. */
@@ -72,157 +57,316 @@ const profiles = [
   },
 ];
 
+/** The space above every section after the hero. Sections are set apart by this gap alone, with no rules or bands between them. */
+const GAP = "pt-28 md:pt-44";
+
+/** The projects named in the nights-and-weekends sentence. The two platforms open their case study; the series opens the author site. */
+const lab = {
+  mythener: { name: "Mythener", href: "/work/mythener/", logo: "/media/logos/mythener.png" },
+  zenblis: { name: "Zenblis", href: "/work/zenblis/", logo: "/media/logos/zenblis.png" },
+  books: { name: author.series, href: author.site, external: true },
+};
+
+/** A project's name set inside the sentence as a pill, with its mark and any punctuation that follows it. */
+function Chip({ name, href, logo, external, after }: { name: string; href: string; logo?: string; external?: boolean; after?: string }) {
+  const inner = (
+    <>
+      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 md:h-8 md:w-8">
+        {logo ? (
+          <Image src={logo} alt="" width={20} height={20} className="h-[18px] w-[18px] object-contain md:h-5 md:w-5" />
+        ) : (
+          // The eye from dwbelfield.com: the series' own mark, in its own yellow.
+          <svg viewBox="2 2 20 20" className="h-[18px] w-[18px] md:h-5 md:w-5">
+            <path
+              fill="#f7cb2d"
+              fillRule="evenodd"
+              d="M12 2.4a9.6 9.6 0 1 0 0 19.2 9.6 9.6 0 1 0 0-19.2ZM12 4.6c1.9 3.4 1.9 11.4 0 14.8-1.9-3.4-1.9-11.4 0-14.8Z"
+            />
+          </svg>
+        )}
+      </span>
+      {name}
+    </>
+  );
+  const className =
+    "mx-0.5 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#20272d] py-1 pl-1.5 pr-4 align-middle text-[0.8em] font-medium leading-none text-fg transition-colors hover:border-white/30";
+  const pill = external ? (
+    <a href={href} target="_blank" rel="noreferrer" className={className}>
+      {inner}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {inner}
+    </Link>
+  );
+  // Punctuation that follows the name stays on the same line as the pill.
+  return after ? (
+    <span className="whitespace-nowrap">
+      {pill}
+      {after}
+    </span>
+  ) : (
+    pill
+  );
+}
+
+/** The case studies picked for the home page. */
+const selected = caseStudies.filter((s) => s.featured);
+
 export default function Home() {
   return (
     <div className="home-surface">
-      {/* Hero: portrait, one headline, one line, two buttons */}
-      <section className="overflow-hidden">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col px-6 pt-24 md:flex-row md:items-center md:gap-10 md:px-8 md:pb-14 md:pt-28">
-          <div className="flex flex-col gap-6 md:flex-1">
-            <h1 className="home-display text-[13vw] font-bold leading-[0.98] sm:text-7xl lg:text-[5.5rem]">
-              Programs that ship. <span className="text-accent">AI built in</span>.
+      {/* Hero: a belief in his own voice, who he is in three sentences, then four figures. The portrait sits beside it on a wide screen and under the figures on a phone. */}
+      <section>
+        <div className="mx-auto grid w-full max-w-[1280px] gap-x-16 gap-y-14 px-6 pt-32 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)] md:items-center md:gap-y-24 md:px-8 md:pt-44">
+          <div className="flex flex-col gap-8 md:gap-10">
+            <h1 className="home-display text-[2.55rem] font-medium leading-[1.08] sm:text-6xl lg:text-[4.25rem]">
+              I build AI for the people who have to use it, <span className="text-[#7F8B95]">not for the demo.</span>
             </h1>
-            <p className="max-w-xl text-lg text-[#C9D1D8] md:text-[22px]">
-              I lead the people, run the plan, and build the AI that provides real ROI.
+            <p className="max-w-[60ch] text-lg leading-relaxed text-[#9AA6B0] md:text-[21px]">
+              I’m <b className="font-medium text-fg">Derek</b>. I’ve managed <b className="font-medium text-fg">highly regulated programs</b>{" "}
+              for 14 years across a variety of industries—eight in <b className="font-medium text-fg">aviation</b>, six in{" "}
+              <b className="font-medium text-fg">payments</b> and <b className="font-medium text-fg">consumer products</b>. Now, I’m focused on
+              using <b className="font-medium text-fg">AI</b> to improve operational and program management outcomes.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/work/" className="home-button inline-flex min-h-[52px] items-center gap-3 rounded-md px-6 font-semibold">
-                See the work <Arrow />
-              </Link>
-              <a href={`mailto:${site.email}`} className={outline}>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href={`mailto:${site.email}`} className="inline-flex min-h-[48px] items-center rounded-full bg-[#F5F6F7] px-6 font-medium text-[#111315] transition-colors hover:bg-white">
                 Get in touch
               </a>
+              <Link href="/work/" className="inline-flex min-h-[48px] items-center rounded-full border border-white/15 px-6 font-medium text-fg transition-colors hover:border-white/40">
+                See the work
+              </Link>
+              <ul className="flex gap-1 sm:ml-2">
+                {profiles.map((p) => (
+                  <li key={p.label}>
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={p.label}
+                      className="flex h-11 w-11 items-center justify-center rounded-full text-[#9AA6B0] transition-colors hover:text-fg"
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                        {p.icon}
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="flex flex-wrap gap-2.5">
-              {profiles.map((p) => (
-                <li key={p.label}>
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={p.label}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2A3239] text-[#C9D1D8] transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                      {p.icon}
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* The portrait stands off the page: a shadow below it and a thin rim of light, nothing over it. */}
-          <div className="relative mx-auto mb-4 mt-6 aspect-[48/52] w-[84%] max-w-[480px] md:mx-0 md:my-0 md:w-[42%]">
-            <div className="absolute -inset-x-[8%] -top-[4%] bottom-[30%] bg-[radial-gradient(closest-side,rgba(245,246,247,0.07),transparent_72%)] blur-xl" />
+          {/* Four figures, each a plain sentence. */}
+          <ul className="grid gap-4 sm:grid-cols-2 md:order-3 md:col-span-2 md:gap-6 lg:grid-cols-4">
+            {proof.map((p) => (
+              <li key={p.text} className="home-raised flex flex-col gap-3 rounded-[28px] px-7 py-8">
+                <span className="home-display flex flex-wrap items-baseline gap-x-2.5 text-[2rem] font-medium leading-none">
+                  {p.from && (
+                    <>
+                      <span className="text-[#7F8B95]">{p.from}</span>
+                      <span aria-hidden="true" className="text-accent">→</span>
+                      <span className="sr-only">to</span>
+                    </>
+                  )}
+                  {p.to}
+                </span>
+                <span className="text-[15px] leading-snug text-[#9AA6B0]">{p.text}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* The portrait, in a panel of its own, with his name and a rotating title at its foot. */}
+          <div className="home-raised relative mx-auto aspect-[48/50] w-full max-w-[400px] overflow-hidden rounded-[28px] md:order-2">
+            <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(245,246,247,0.08),transparent_60%)]" />
             <Image
               src="/media/derek.png"
               alt="Derek Belfield"
               fill
               priority
-              sizes="(min-width: 768px) 42vw, 84vw"
+              sizes="(min-width: 768px) 400px, 88vw"
               className="object-contain object-bottom"
               style={{
-                WebkitMaskImage: "linear-gradient(to bottom, #000 66%, rgba(0,0,0,0) 97%)",
-                maskImage: "linear-gradient(to bottom, #000 66%, rgba(0,0,0,0) 97%)",
-                filter:
-                  "drop-shadow(0 34px 44px rgba(0,0,0,0.78)) drop-shadow(-5px 0 10px rgba(227,160,8,0.3)) drop-shadow(5px 0 10px rgba(145,200,217,0.22))",
+                WebkitMaskImage: "linear-gradient(to bottom, #000 62%, rgba(0,0,0,0.15) 96%)",
+                maskImage: "linear-gradient(to bottom, #000 62%, rgba(0,0,0,0.15) 96%)",
               }}
             />
-            {/* His name and a rotating title, over the fade at the foot of the portrait. */}
-            <div className="absolute inset-x-0 bottom-0 flex justify-center md:justify-end">
-              <div className="text-center md:text-right">
-                <p className="text-lg font-semibold text-fg">{site.name}</p>
-                <RotatingTitle titles={titles} className="text-accent" />
-              </div>
+            <div className="absolute inset-x-0 bottom-0 px-7 pb-6">
+              <p className="text-lg font-medium text-fg">{site.name}</p>
+              <RotatingTitle titles={titles} className="text-accent" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Credentials: a flat strip between two rules that fade out toward the page edges */}
-      <section className="px-6 md:px-8">
-        <div className="relative mx-auto w-full max-w-[1216px] py-6 md:py-8">
-          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,#3A444D_20%,#3A444D_80%,transparent)]" />
+      {/* Selected case studies: each card opens the story itself. */}
+      {selected.length > 0 && (
+        <section className={`mx-auto w-full max-w-[1280px] px-6 md:px-8 ${GAP}`}>
+          <Reveal>
+            <h2 className="home-display text-4xl font-medium leading-none md:text-5xl">Case studies</h2>
+          </Reveal>
+          <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6">
+            {selected.map((st, i) => {
+              // The first is the lead: the drawing beside the words. The rest are smaller, three to a row, drawing on top.
+              const lead = i === 0;
+              return (
+                <li key={st.slug} className={lead ? "md:col-span-3" : undefined}>
+                  <Reveal delay={i * 0.06} className="h-full">
+                    <Link
+                      href={studyHref(st)}
+                      className={`home-raised home-lift group flex h-full flex-col rounded-[28px] transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
+                        lead ? "md:min-h-[370px] md:flex-row md:items-center" : ""
+                      }`}
+                    >
+                      {st.art && (
+                        <span className={`flex shrink-0 items-center justify-center px-6 pt-6 ${lead ? "md:w-[44%] md:px-8 md:py-6" : ""}`}>
+                          <Schematic id={st.art} className={lead ? "max-w-[300px] md:max-w-[440px]" : "max-w-[260px]"} />
+                        </span>
+                      )}
+                      <span className={`flex flex-1 flex-col gap-3 px-7 pb-8 pt-4 ${lead ? "md:py-10 md:pl-2 md:pr-12" : ""}`}>
+                        <span className="text-[13px] text-[#9AA6B0]">
+                          {st.meta.company.split(" · ")[0]} · {st.meta.role}
+                        </span>
+                        <span className={`home-display font-medium leading-[1.15] ${lead ? "text-2xl md:text-[2rem]" : "text-xl"}`}>{st.title}</span>
+                        {lead && <span className="max-w-[52ch] text-base leading-relaxed text-[#9AA6B0]">{st.teaser}</span>}
+                        <span className="mt-1 inline-flex items-center gap-2 text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
+                          Read the case study <span aria-hidden="true">→</span>
+                        </span>
+                      </span>
+                    </Link>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {/* Career: one line for the fourteen years, cut where he changed employer, and a card for each. Each card opens the role's summary. */}
+      <section className={`mx-auto w-full max-w-[1280px] px-6 md:px-8 ${GAP}`}>
+        <Reveal>
+          <h2 className="home-display text-4xl font-medium leading-[1.05] md:text-5xl">14 years inside highly regulated industries</h2>
+        </Reveal>
+        <ol className="mt-10 grid gap-4 md:mt-14 md:gap-6">
+          <li aria-hidden="true" className="hidden md:block">
+            <div className="flex items-center gap-2">
+              {career.map((c) => (
+                <span key={c.slug} className="flex min-w-16 items-center gap-2" style={{ flex: `${c.span} 1 0%` }}>
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full border-2 border-[#9AA6B0]" />
+                  <span className="h-px flex-1 bg-[#4A555F]" />
+                </span>
+              ))}
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
+            </div>
+            <div className="mt-3 flex gap-2 text-[13px] text-[#9AA6B0]">
+              {career.map((c) => (
+                <span key={c.slug} className="min-w-16" style={{ flex: `${c.span} 1 0%` }}>
+                  {c.years.match(/\d{4}/)?.[0] ?? c.years.split(" – ")[0]}
+                </span>
+              ))}
+              <span className="shrink-0 text-fg">Now</span>
+            </div>
+          </li>
+          <li>
+            <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
+              {career.map((c, i) => (
+                <li key={c.slug}>
+                  <Reveal delay={0.08 + i * 0.06} className="h-full">
+                    <Link
+                      href={`/work/${c.slug}/`}
+                      className="home-raised home-lift group flex h-full flex-col gap-3 rounded-[28px] px-7 py-8 transition-[translate,border-color] duration-300 hover:-translate-y-1"
+                    >
+                      <span className="text-[13px] text-[#9AA6B0]">{c.years}</span>
+                      <span className="home-display text-2xl font-medium md:text-[1.75rem]">{c.name}</span>
+                      <span className="text-[15px] text-[#C9D1D8]">{c.roles}</span>
+                      <span className="text-[15px] leading-relaxed text-[#9AA6B0]">{c.scope}</span>
+                      <span className="mt-auto inline-flex items-center gap-2 pt-3 text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
+                        Role summary <span aria-hidden="true">→</span>
+                      </span>
+                    </Link>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      {/* What he builds outside the day job: one sentence, with each project a chip that opens its case study or site. */}
+      <section>
+        <div className={`mx-auto w-full max-w-[1280px] px-6 md:px-8 ${GAP}`}>
+          <Reveal>
+            <h2 className="home-display text-4xl font-medium leading-none md:text-5xl">Nights and weekends</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-10 max-w-[34ch] text-[26px] leading-[1.55] text-[#9AA6B0] sm:max-w-[40ch] md:text-[34px]">
+              I build with AI on my own time: a publishing platform for series authors called <Chip {...lab.mythener} after="," /> and a
+              senior living marketplace called <Chip {...lab.zenblis} /> with a friend from the Marines. I also write a dark fantasy
+              series, <Chip {...lab.books} after="." />
+            </p>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <Link href="/work/" className="mt-10 inline-flex min-h-11 items-center gap-2 font-medium text-fg transition-colors hover:text-accent">
+              See how they were built <span aria-hidden="true">→</span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* The blog: the newest essay leads, cover beside the words; any others sit three to a row beneath. */}
+      {essays.length > 0 && (
+        <section className={`mx-auto w-full max-w-[1280px] px-6 md:px-8 ${GAP}`}>
+          <Reveal>
+            <h2 className="home-display text-4xl font-medium leading-none md:text-5xl">Blog</h2>
+          </Reveal>
+          <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6">
+            {essays.map((e, i) => {
+              const lead = i === 0;
+              return (
+                <li key={e.slug} className={lead ? "md:col-span-3" : undefined}>
+                  <Reveal delay={i * 0.06} className="h-full">
+                    <Link
+                      href={`/blog/${e.slug}/`}
+                      className={`home-raised home-lift group flex h-full flex-col overflow-hidden rounded-[28px] transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
+                        lead ? "md:min-h-[370px] md:flex-row md:items-stretch" : ""
+                      }`}
+                    >
+                      {e.art ? (
+                        <span className={`flex shrink-0 items-center justify-center px-6 pt-6 ${lead ? "md:w-[44%] md:px-8 md:py-6" : ""}`}>
+                          <Schematic id={e.art} className={lead ? "max-w-[300px] md:max-w-[440px]" : "max-w-[260px]"} />
+                        </span>
+                      ) : (
+                        <span className={`relative block aspect-[5/2] shrink-0 ${lead ? "md:aspect-auto md:w-[56%]" : ""}`}>
+                          <Image src={e.cover.src} alt="" fill sizes="(min-width: 768px) 680px, 92vw" className="object-cover" />
+                        </span>
+                      )}
+                      <span className={`flex flex-1 flex-col justify-center gap-3 px-7 pb-8 pt-4 ${lead ? "md:py-10 md:pl-2 md:pr-12" : ""}`}>
+                        <span className="text-[13px] text-[#9AA6B0]">
+                          {new Date(`${e.published}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                        </span>
+                        <span className={`home-display font-medium leading-[1.15] ${lead ? "text-2xl md:text-[2rem]" : "text-xl"}`}>{e.title}</span>
+                        <span className="text-base leading-relaxed text-[#9AA6B0]">{e.subtitle}</span>
+                        <span className="mt-1 inline-flex items-center gap-2 text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
+                          Read the essay <span aria-hidden="true">→</span>
+                        </span>
+                      </span>
+                    </Link>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+
+      {/* Credentials: the last thing on the page, a strip of badges with nothing around it. */}
+      <section className={`px-6 md:px-8 ${GAP}`}>
+        <div className="mx-auto w-full max-w-[1216px]">
+          <p className="home-display mb-8 text-center text-2xl font-medium md:mb-10 md:text-3xl">AI learns quickly—so do I</p>
           <CredentialCarousel />
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(to_right,transparent,#3A444D_20%,#3A444D_80%,transparent)]" />
         </div>
       </section>
-
-      {/* Outcomes: eight animated before-and-after cards in a bento grid, watermarked with the employer's mark */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pb-2 pt-14 md:px-8 md:pt-20">
-        <Reveal>
-          <h2 className="home-display text-4xl font-bold leading-none md:text-5xl">Successful outcomes</h2>
-        </Reveal>
-        <ul className="mt-7 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
-          {outcomes.map((o, i) => (
-            <li key={o.label} className={o.size === "hero" ? "col-span-2 lg:row-span-2" : o.size === "wide" ? "col-span-2" : undefined}>
-              <OutcomeCard outcome={o} index={i} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Career: one proportional bar for the fourteen years, then the programs owned at each employer */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pb-6 pt-16 md:px-8 md:pt-20">
-        <Reveal>
-          <h2 className="home-display text-4xl font-bold leading-none md:text-5xl">14 years inside highly regulated industries</h2>
-        </Reveal>
-        <Reveal delay={0.1} className="mt-7 flex flex-col gap-2.5">
-          <div className="flex justify-between font-mono text-xs text-[#9AA6B0]" aria-hidden="true">
-            {["2012", "2014", "2016", "2018", "2020", "2022", "2024", "2026"].map((y, i) => (
-              <span key={y} className={i > 0 && i < 7 ? "hidden md:inline" : undefined}>
-                {y}
-              </span>
-            ))}
-          </div>
-          <div className="flex h-1.5 gap-1" aria-hidden="true">
-            {career.map((c) => (
-              <span key={c.slug} className="min-w-2 rounded-full" style={{ flex: `${c.span} 1 0%`, background: c.color }} />
-            ))}
-          </div>
-        </Reveal>
-        <ul className="mt-5 grid gap-4 md:grid-cols-3">
-          {career.map((c, i) => (
-            <li key={c.slug}>
-              <Reveal delay={0.1 + i * 0.06} className="h-full">
-                <Link
-                  href={`/work/${c.slug}/`}
-                  className="home-block flex h-full flex-col gap-1.5 rounded-xl border-t-[3px] px-6 py-6"
-                  style={{ borderTopColor: c.color }}
-                >
-                  <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="home-display text-2xl font-semibold">{c.name}</span>
-                    <span className="font-mono text-xs text-[#9AA6B0]">{c.years}</span>
-                  </span>
-                  <span className="text-sm text-[#9AA6B0]">{c.roles}</span>
-                  <ul className="mt-3 flex flex-col gap-2">
-                    {(programs[c.slug] ?? []).map((program) => (
-                      <li key={program.name} className="flex items-center gap-3 text-[15px]">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-[1px]" style={{ background: c.color }} aria-hidden="true" />
-                        {program.name}
-                      </li>
-                    ))}
-                  </ul>
-                </Link>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* The two products, shown as how he delivers now. The screenshot and the address open the live platform; "Case study" opens the chapter. */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pb-20 pt-14 md:px-8">
-        <Reveal>
-          <h2 className="home-display text-4xl font-bold leading-none md:text-5xl">Now delivered with AI agents</h2>
-        </Reveal>
-        <div className="mt-8">
-          <ProductCards />
-        </div>
-      </section>
-
-      {/* Two doors: one per audience */}
-      <Doors />
     </div>
   );
 }

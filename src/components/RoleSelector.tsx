@@ -108,7 +108,7 @@ export default function RoleSelector({
                 animate={fade(on)}
                 transition={{ duration: 0.28, ease: ease.out }}
               >
-                <h3 className="home-display text-2xl font-semibold md:text-3xl">{p.title}</h3>
+                <h3 className="home-display text-2xl font-medium md:text-3xl">{p.title}</h3>
                 <p className="readout mt-2">
                   {p.period}
                   {p.duration ? ` · ${p.duration}` : ""} · {p.location}

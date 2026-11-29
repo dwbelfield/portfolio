@@ -19,8 +19,8 @@ export default function EntityMap({ data }: { data: EntityMapData }) {
     <div>
       {/* Parent */}
       <Reveal>
-        <div className="home-raised home-door-amber home-after mx-auto max-w-md rounded-xl px-5 py-4 text-center md:px-6 md:py-5">
-          <p className="home-display text-2xl font-semibold">
+        <div className="home-raised home-after mx-auto max-w-md rounded-[28px] px-5 py-4 text-center md:px-6 md:py-5">
+          <p className="home-display text-2xl font-medium">
             {data.parentHref ? (
               <a href={data.parentHref} target="_blank" rel="noreferrer" className="link-draw">
                 {data.parent}
@@ -32,7 +32,7 @@ export default function EntityMap({ data }: { data: EntityMapData }) {
           <p className="mt-2 text-sm text-muted">{data.parentBlurb}</p>
           {data.parentWork && (
             <div className="mt-4 border-t border-line pt-4 text-left">
-              <p className="mb-1 text-sm font-semibold text-accent">My work here</p>
+              <p className="mb-1 text-sm font-medium text-fg">My work here</p>
               <p className="text-sm text-fg">{data.parentWork}</p>
             </div>
           )}
@@ -58,9 +58,9 @@ export default function EntityMap({ data }: { data: EntityMapData }) {
       <div className={`mt-6 grid gap-4 sm:grid-cols-2 md:mt-0 md:gap-8 ${colClass}`}>
         {data.groups.map((g, i) => (
           <Reveal key={g.name} delay={0.1 + i * 0.08}>
-            <div className="home-raised flex h-full flex-col overflow-hidden rounded-xl">
+            <div className="home-raised flex h-full flex-col overflow-hidden rounded-[28px]">
               <div className="border-b border-line px-4 py-3 md:px-5 md:py-4">
-                <h3 className="home-display mb-1 text-xl font-semibold">{g.name}</h3>
+                <h3 className="home-display mb-1 text-xl font-medium">{g.name}</h3>
                 <p className="text-xs text-muted md:text-sm">{g.blurb}</p>
               </div>
               <ul className="flex flex-1 flex-col divide-y divide-line">
@@ -102,8 +102,8 @@ export default function EntityMap({ data }: { data: EntityMapData }) {
                 ))}
               </ul>
               {g.work && (
-                <div className="border-t border-line bg-black/20 px-4 py-3 md:px-5 md:py-4">
-                  <p className="mb-1 text-sm font-semibold text-accent">My work here</p>
+                <div className="border-t border-line bg-[#0c0e10] px-4 py-3 md:px-5 md:py-4">
+                  <p className="mb-1 text-sm font-medium text-fg">My work here</p>
                   <p className="text-xs text-fg md:text-sm">{g.work}</p>
                 </div>
               )}

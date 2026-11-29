@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import CredentialCarousel from "@/components/CredentialCarousel";
-import StatCard from "@/components/StatCard";
-import Doors, { Arrow } from "@/components/Doors";
-import { Reveal } from "@/components/primitives";
-import { site, chapters, career, facts, principles, credentials, tools, author } from "@/content/site";
+import { Arrow } from "@/components/Doors";
+import { site, chapters, career, credentials, author } from "@/content/site";
 
 const description =
   "Derek Belfield: fourteen years of programs in Marine aviation, payments, and manufacturing. No failed audits. Now delivering with AI agents.";
@@ -16,144 +15,220 @@ export const metadata: Metadata = {
   openGraph: { title: `About · ${site.name}`, description, url: `${site.url}/about/` },
 };
 
-const heading = "home-display text-4xl font-bold leading-none md:text-5xl";
+/* The page is his career on one page, set on the same measure as a case study. */
+const WRAP = "mx-auto w-full max-w-[1216px] px-6 md:px-8";
+const H2 = "home-display text-[1.75rem] font-medium leading-[1.15] md:text-4xl";
+const LABEL = "text-[13px] uppercase tracking-[0.06em] text-[#7F8B95]";
+/** A part of the page: ruled off from the one before. */
+const PART = "border-t border-white/[0.08] pt-16 md:pt-20";
+
+/** The career in four figures. Each is stated in full on a role page. */
+const figures = [
+  { to: "14", text: "years inside highly regulated industries" },
+  { to: "60", text: "people in the largest team I led" },
+  { to: "0", text: "failed audits or examinations, in aviation safety and payments" },
+  { to: "295", text: "students I trained in Lean Six Sigma" },
+];
+
+/** Where each book's cover lives (under /public). */
+const cover = (title: string) => `/media/books/${title.toLowerCase()}.jpg`;
 
 export default function AboutPage() {
-  // Employers first, newest to oldest, then the two products: the fourteen years inside teams lead.
+  // Employers newest first, then what he builds on his own time.
   const employers = chapters.filter((c) => c.kind !== "side").reverse();
-  const timeline = [...employers, ...chapters.filter((c) => c.kind === "side")];
+  const own = chapters.filter((c) => c.kind === "side");
+  const facts = [
+    ["Based in", site.location],
+    ["Looking for", "Program management and AI roles, remote or relocation"],
+    ["Service", "United States Marine Corps, 2012 to 2020"],
+  ];
+
   return (
     <div className="home-surface">
-      {/* One headline, one line, then the career in six figures */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pt-28 md:px-8 md:pt-36">
-        <h1 className="home-display max-w-5xl text-[13vw] font-bold leading-[0.98] sm:text-7xl lg:text-[5.5rem]">
-          The person who <span className="text-accent">watches the date</span>.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg text-[#C9D1D8] md:text-[22px]">
-          I find the constraint holding the schedule, remove it, and leave a team that can run the tooling without me.
-        </p>
-        <dl className="mt-10 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
-          {facts.map((f, i) => (
-            <StatCard key={f.label} stat={f} index={i} />
-          ))}
-        </dl>
-      </section>
-
-      {/* Credentials: the four on paper, then the course badges between two fading rules */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pt-16 md:px-8 md:pt-24">
-        <Reveal>
-          <h2 className={heading}>Credentials</h2>
-        </Reveal>
-        <ul className="mt-7 grid gap-3 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
-          {credentials.map((c, i) => (
-            <li key={c} className="flex">
-              <Reveal delay={i * 0.06} className="home-block home-accent-edge w-full rounded-xl px-5 py-5 text-[15px] font-semibold leading-snug md:text-base">
-                {c}
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-        <div className="relative mx-auto mt-8 w-full max-w-[1216px] py-6 md:py-8">
-          <span aria-hidden="true" className="home-rule absolute inset-x-0 top-0" />
-          <CredentialCarousel level="h3" />
-          <span aria-hidden="true" className="home-rule absolute inset-x-0 bottom-0" />
-        </div>
-      </section>
-
-      {/* Experience: the three employers, then the two products, each a link */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pt-16 md:px-8 md:pt-24">
-        <Reveal>
-          <h2 className={heading}>Experience</h2>
-        </Reveal>
-        <ol className="mt-7 grid gap-3">
-          {timeline.map((c, i) => (
-            <li key={c.slug}>
-              <Reveal delay={i * 0.05}>
-                <Link
-                  href={`/work/${c.slug}/`}
-                  className="home-raised home-lift group grid items-center gap-x-6 gap-y-1 rounded-xl px-6 py-5 transition-[translate,border-color] duration-300 hover:-translate-y-1 md:grid-cols-[150px_minmax(0,1fr)_minmax(0,1.4fr)_auto]"
-                >
-                  <span className="font-mono text-xs text-[#9AA6B0]">{c.period}</span>
-                  <span className="home-display text-2xl font-semibold leading-tight">{c.name}</span>
-                  {/* The employers show the progression, oldest role to newest, as on the home page. */}
-                  <span className="text-sm text-[#C9D1D8]">{career.find((e) => e.slug === c.slug)?.roles ?? c.roles.join(" · ")}</span>
-                  <Arrow className="hidden h-5 w-5 text-accent transition-transform group-hover:translate-x-1 md:block" />
-                </Link>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* How I operate: five principles and the method, then the tools */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pt-16 md:px-8 md:pt-24">
-        <Reveal>
-          <h2 className={heading}>How I operate</h2>
-        </Reveal>
-        <ul className="mt-7 grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-          {principles.map((p, i) => (
-            <li key={p.title} className="flex">
-              <Reveal delay={i * 0.05} className="home-raised w-full rounded-xl px-6 py-6">
-                <h3 className="home-display text-2xl font-semibold">{p.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#C9D1D8]">{p.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-        <h3 className="sr-only">Tools</h3>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {tools.map((t) => (
-            <li key={t} className="rounded-full border border-white/10 bg-black/20 px-3.5 py-1.5 font-mono text-[13px] text-[#C9D1D8]">
-              {t}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* The books */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pb-20 pt-16 md:px-8 md:pt-24">
-        <Reveal className="home-raised home-door-icy grid gap-8 rounded-2xl px-6 py-8 md:px-10 md:py-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
-            <h2 className={heading}>{author.series}</h2>
-            <p className="mt-2 font-mono text-[13px] text-[#91C8D9]">
-              {author.penName} · {author.claim}
-            </p>
-            <p className="mt-5 text-base text-[#C9D1D8]">{author.intro}</p>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-              {author.links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-semibold text-fg underline-offset-4 transition-colors hover:text-[#91C8D9] hover:underline">
-                    {l.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <div className={`${WRAP} pb-8`}>
+        {/* Who he is, in his own words, beside his photo. */}
+        <header className="grid gap-x-16 gap-y-12 pt-32 md:pt-40 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center">
+          <div>
+            <p className={LABEL}>About</p>
+            <h1 className="home-display mt-4 text-[2.5rem] font-medium leading-[1.08] md:text-[3.5rem]">{site.name}</h1>
+            <div className="mt-7 flex max-w-[640px] flex-col gap-5 text-lg leading-[1.5] text-[#9AA6B0] md:text-xl">
+              <p>
+                I’ve managed <b className="font-medium text-fg">highly regulated programs</b> for 14 years across a variety of industries: eight in{" "}
+                <b className="font-medium text-fg">aviation</b>, six in <b className="font-medium text-fg">payments</b> and{" "}
+                <b className="font-medium text-fg">consumer products</b>.
+              </p>
+              <p>
+                Now I’m focused on using <b className="font-medium text-fg">AI</b> to improve operational and program management outcomes. On nights and
+                weekends I build software with AI agents and write a dark fantasy series.
+              </p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${site.email}`} className="inline-flex min-h-12 items-center rounded-full bg-[#F5F6F7] px-6 font-medium text-[#111315] transition-colors hover:bg-white">
+                Get in touch
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-12 items-center rounded-full border border-white/15 px-6 font-medium text-fg transition-colors hover:border-white/40"
+              >
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
           </div>
-          <ol className="grid grid-cols-2 gap-3 self-start sm:grid-cols-3 lg:col-span-7">
-            {author.books.map((b) => (
-              <li key={b.title} className="relative flex flex-col rounded-xl border border-white/[0.07] bg-black/25 p-4 transition-colors hover:border-white/20 md:p-5">
-                <span className="font-mono text-xs text-[#9AA6B0]">{b.number}</span>
-                <span className="home-display mt-1 text-2xl font-semibold">
-                  {b.href ? (
-                    // The whole tile opens the book's store page.
-                    <a href={b.href} target="_blank" rel="noreferrer" className="underline decoration-white/25 underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:decoration-[#91C8D9]">
-                      {b.title}
-                      <span className="sr-only"> on Amazon (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    b.title
-                  )}
-                </span>
-                <span className="mt-2 text-[13px] text-[#C9D1D8]">{b.status}</span>
-                {b.blurb && <span className="mt-1 text-xs text-accent">{b.blurb}</span>}
+          <div>
+            <div className="home-raised relative mx-auto aspect-[48/50] w-full max-w-[360px] overflow-hidden rounded-[28px]">
+              <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(245,246,247,0.08),transparent_60%)]" />
+              <Image src="/media/derek.png" alt="Derek Belfield" fill priority sizes="(min-width: 1024px) 360px, 88vw" className="object-contain object-bottom" />
+            </div>
+            <dl className="mx-auto mt-6 max-w-[360px]">
+              {facts.map(([label, value]) => (
+                <div key={label} className="border-b border-white/[0.08] py-3 first:pt-0 last:border-b-0">
+                  <dt className={LABEL}>{label}</dt>
+                  <dd className="mt-0.5 text-sm font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </header>
+
+        {/* The career in four figures, on hairlines. */}
+        <ul className="mt-16 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-24 lg:grid-cols-4">
+          {figures.map((f) => (
+            <li key={f.text} className="border-t border-white/[0.1] pt-4">
+              <span className="home-display text-2xl font-medium leading-none md:text-[1.9rem]">{f.to}</span>
+              <span className="mt-3 block text-[13px] leading-snug text-[#9AA6B0]">{f.text}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* The career, newest first: each row opens the role's summary. */}
+        <section className={`mt-24 md:mt-32 ${PART}`}>
+          <h2 className={H2}>Career</h2>
+          <ol className="mt-8">
+            {employers.map((c) => {
+              const e = career.find((x) => x.slug === c.slug);
+              return (
+                <li key={c.slug} className="border-b border-white/[0.08] last:border-b-0">
+                  <Link href={`/work/${c.slug}/`} className="group grid gap-x-8 gap-y-1.5 py-6 md:grid-cols-[150px_minmax(0,1fr)_auto] md:items-baseline">
+                    <span className="text-sm text-[#9AA6B0]">{c.period}</span>
+                    <span>
+                      <span className="home-display block text-xl font-medium leading-snug md:text-2xl">{c.name}</span>
+                      <span className="mt-1 block text-[15px] text-[#C9D1D8]">{e?.roles ?? c.roles.join(", ")}</span>
+                      {e?.scope && <span className="mt-2 block max-w-[62ch] text-sm leading-[1.55] text-[#9AA6B0]">{e.scope}</span>}
+                    </span>
+                    <span className="hidden items-center gap-2 text-sm font-medium text-fg transition-colors group-hover:text-accent md:inline-flex">
+                      Role summary <Arrow className="h-4 w-4" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        {/* What he builds on his own time. */}
+        <section className={`mt-16 md:mt-20 ${PART}`}>
+          <h2 className={H2}>Nights and weekends</h2>
+          <ol className="mt-8">
+            {own.map((c) => (
+              <li key={c.slug} className="border-b border-white/[0.08] last:border-b-0">
+                <Link href={`/work/${c.slug}/`} className="group grid gap-x-8 gap-y-1.5 py-6 md:grid-cols-[150px_minmax(0,1fr)_auto] md:items-baseline">
+                  <span className="text-sm text-[#9AA6B0]">{c.period}</span>
+                  <span>
+                    <span className="home-display block text-xl font-medium leading-snug md:text-2xl">{c.name}</span>
+                    <span className="mt-1 block text-[15px] text-[#C9D1D8]">{c.descriptor}</span>
+                  </span>
+                  <span className="hidden items-center gap-2 text-sm font-medium text-fg transition-colors group-hover:text-accent md:inline-flex">
+                    Summary <Arrow className="h-4 w-4" />
+                  </span>
+                </Link>
               </li>
             ))}
           </ol>
-        </Reveal>
+        </section>
+
+        {/* Education, service and recognition, as a plain list. */}
+        <section className={`mt-16 md:mt-20 ${PART}`}>
+          <h2 className={H2}>Education and recognition</h2>
+          <ul className="mt-8 grid gap-x-12 md:grid-cols-2">
+            {credentials.map((c) => (
+              <li key={c} className="border-b border-white/[0.08] py-4 text-[15px] leading-snug text-[#C9D1D8]">
+                {c}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      {/* Course badges, the full width of the page. */}
+      <section className="px-6 pt-16 md:px-8 md:pt-20">
+        <div className="mx-auto w-full max-w-[1216px]">
+          <p className="home-display mb-8 text-center text-2xl font-medium md:mb-10 md:text-3xl">AI learns quickly—so do I</p>
+          <CredentialCarousel level="h3" />
+        </div>
       </section>
 
-      <Doors />
+      {/* The books: the covers themselves, each opening its store page. */}
+      <section className={`${WRAP} pb-8 pt-24 md:pt-32`}>
+        <div className={PART}>
+          <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end">
+            <div>
+              <h2 className={H2}>{author.series}</h2>
+              <p className="mt-3 text-sm text-[#9AA6B0]">
+                {author.penName} · {author.claim}
+              </p>
+            </div>
+            <p className="text-base leading-[1.55] text-[#9AA6B0]">{author.seriesBlurb} I write it under the name {author.penName}.</p>
+          </div>
+          <ol className="mt-10 grid grid-cols-3 gap-4 md:gap-5 lg:grid-cols-6">
+            {author.books.map((b) => {
+              const art = (
+                <Image
+                  src={cover(b.title)}
+                  alt={`${b.title}: ${author.series} ${b.number}, cover`}
+                  width={480}
+                  height={720}
+                  sizes="(min-width: 1024px) 180px, 30vw"
+                  className={`h-auto w-full rounded-lg shadow-[0_18px_30px_-16px_rgba(0,0,0,0.9)] transition-transform duration-300 group-hover:-translate-y-1 ${b.href ? "" : "opacity-60"}`}
+                />
+              );
+              return (
+                <li key={b.title}>
+                  {b.href ? (
+                    <a href={b.href} target="_blank" rel="noreferrer" className="group block">
+                      {art}
+                      <span className="mt-3 block text-sm font-medium">{b.title}</span>
+                      <span className="block text-[13px] text-[#9AA6B0]">
+                        {b.number} · {b.status}
+                      </span>
+                      <span className="sr-only"> on Amazon (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <div className="group">
+                      {art}
+                      <span className="mt-3 block text-sm font-medium">{b.title}</span>
+                      <span className="block text-[13px] text-[#9AA6B0]">
+                        {b.number} · {b.status}
+                      </span>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-1">
+            {author.links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-medium text-fg transition-colors hover:text-accent">
+                  {l.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }

@@ -133,11 +133,11 @@ export function Counter({
 
   return (
     <span ref={ref} className={className}>
-      {prefix && <span className="text-accent">{prefix}</span>}
+      {prefix}
       {grouped
         ? shown.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
         : shown.toFixed(decimals)}
-      {suffix && <span className="text-accent">{suffix}</span>}
+      {suffix}
     </span>
   );
 }

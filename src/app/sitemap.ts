@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { caseStudies, studyHref } from "@/content/caseStudies";
 import { site, chapters } from "@/content/site";
 import { essays } from "@/content/blog";
 
@@ -19,11 +20,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
+  const studies = caseStudies
+    .filter((s) => !s.draft)
+    .map((s) => ({
+      url: `${site.url}${studyHref(s)}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
   const blog = essays.map((e) => ({
     url: `${site.url}/blog/${e.slug}/`,
     lastModified: new Date(`${e.published}T12:00:00Z`),
     changeFrequency: "yearly" as const,
     priority: 0.6,
   }));
-  return [...top, ...work, ...blog];
+  return [...top, ...work, ...studies, ...blog];
 }

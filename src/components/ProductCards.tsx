@@ -13,7 +13,7 @@ export default function ProductCards() {
     <ul className="grid gap-5 md:grid-cols-2">
       {products.map((product, i) => (
         <li key={product.name} className="flex">
-          <Reveal delay={i * 0.08} className="home-raised home-lift flex w-full flex-col overflow-hidden rounded-[14px] transition-[translate,border-color] duration-300 hover:-translate-y-1">
+          <Reveal delay={i * 0.08} className="home-raised home-lift flex w-full flex-col overflow-hidden rounded-[28px] transition-[translate,border-color] duration-300 hover:-translate-y-1">
             <a
               href={product.site}
               target="_blank"
@@ -25,12 +25,12 @@ export default function ProductCards() {
             </a>
             <div className="flex flex-1 flex-col gap-2 px-6 pb-5 pt-5">
               <div className="flex flex-wrap items-center justify-between gap-x-4">
-                <h3 className="home-display text-[28px] font-semibold">{product.name}</h3>
+                <h3 className="home-display text-[28px] font-medium">{product.name}</h3>
                 <a
                   href={product.site}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[13px] text-accent underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-[13px] text-fg underline-offset-4 hover:underline"
                 >
                   {product.siteLabel}
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
@@ -40,7 +40,7 @@ export default function ProductCards() {
                 </a>
               </div>
               <span className="text-[#9AA6B0]">{product.blurb}</span>
-              <Link href={product.caseStudy} className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-2 font-semibold text-fg transition-colors hover:text-accent">
+              <Link href={product.caseStudy} className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-2 font-medium text-fg transition-colors hover:text-accent">
                 Case study <Arrow />
               </Link>
             </div>

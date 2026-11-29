@@ -2,18 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { notFound } from "next/navigation";
-import ChapterVideo from "@/components/ChapterVideo";
-import ChapterHero from "@/components/ChapterHero";
 import RoleSelector from "@/components/RoleSelector";
 import Programs from "@/components/Programs";
 import EntityMap from "@/components/EntityMap";
 import Mandate from "@/components/Mandate";
 import Architecture from "@/components/Architecture";
-import StatCard from "@/components/StatCard";
-import Doors, { Arrow } from "@/components/Doors";
-import { Reveal, Words } from "@/components/primitives";
-import { chapters, site } from "@/content/site";
-import { positions, highlights, programs, programLabels, entityMaps, mandates, architectures } from "@/content/positions";
+import Toc, { type TocGroup } from "@/components/Toc";
+import { Arrow } from "@/components/Doors";
+import { chapters, career, site, type Stat } from "@/content/site";
+import { positions, programs, programLabels, entityMaps, mandates, architectures } from "@/content/positions";
+import { studiesFor, studyHref } from "@/content/caseStudies";
 
 export function generateStaticParams() {
   return chapters.map((c) => ({ slug: c.slug }));
@@ -31,191 +29,206 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
   };
 }
 
+/*
+ * The same measure as a case study: 1152px across, the facts of the job in a
+ * 276px column level with the name, figures on hairlines, then the parts of
+ * the page in a 736px column with their contents in a column beside it.
+ */
+const WRAP = "mx-auto w-full max-w-[1216px] px-6 md:px-8";
+const H2 = "home-display text-[1.75rem] font-medium leading-[1.15] md:text-4xl";
+const LABEL = "text-[13px] uppercase tracking-[0.06em] text-[#7F8B95]";
+const CARD = "rounded-2xl bg-[#1b2025] p-6";
+/** A part of the page: ruled off from the one before, and clear of the floating nav when jumped to. */
+const PART = "scroll-mt-28 border-t border-white/[0.08] pt-16 first:border-t-0 first:pt-0 md:pt-20";
+
+/** A figure as it is written: "98.3%", "~$350K", "1,754", or a range given as text. */
+function figure(s: Stat) {
+  if (s.text) return s.text;
+  const digits = s.decimals ?? 0;
+  const n = s.grouped ? s.value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }) : s.value.toFixed(digits);
+  return `${s.prefix ?? ""}${n}${s.suffix ?? ""}`;
+}
+
+/**
+ * A role: the summary of one job, laid out like a case study. The name and
+ * what it was, the facts of the job beside it, the figures, then the parts of
+ * the page with their contents down the left: the case studies from this
+ * role, the positions held, the programs owned, and how it worked.
+ */
 export default async function ChapterPage(props: PageProps<"/work/[slug]">) {
   const { slug } = await props.params;
   const c = chapters.find((x) => x.slug === slug);
   if (!c) notFound();
-  // Previous and next stay within the same list: employers, or the AI-built companies.
-  const siblings = chapters.filter((x) => (x.kind ?? "chapter") === (c.kind ?? "chapter"));
-  const i = siblings.indexOf(c);
-  const prev = siblings[i - 1];
-  const next = siblings[i + 1];
+  // The other roles in the same list: employers, or his own platforms.
+  const siblings = chapters.filter((x) => (x.kind ?? "chapter") === (c.kind ?? "chapter") && x !== c);
   const roles = positions[c.slug];
-  const notes = highlights[c.slug];
-  // Only a real story earns the block; short notes are folded into roles instead.
-  const story = !!notes && notes.some((n) => n.length > 160);
   const progs = programs[c.slug];
   const map = entityMaps[c.slug];
   const mandate = mandates[c.slug];
-  const architecture = architectures[c.slug];
-
+  const studies = studiesFor(c.slug);
+  // The system diagram moves into the case study that tells its story, where there is one.
+  const architecture = studies.some((st) => st.diagram === c.slug) ? undefined : architectures[c.slug];
   const side = c.kind === "side";
-  const heading = "home-display text-4xl font-bold leading-none md:text-5xl";
+
+  const titles = career.find((x) => x.slug === c.slug)?.roles ?? c.roles.join(", ");
+  const facts: [string, React.ReactNode][] = [
+    [side ? "What it is" : "Company", c.descriptor],
+    [roles && roles.length > 1 ? "Roles" : "Role", titles],
+    ["When", c.period],
+    ["Where", c.location],
+  ];
+  const rolesHeading = roles && roles.length > 1 ? "Roles" : side ? "My part" : "The role";
+  const programsHeading = programLabels[c.slug] ?? "Programs owned";
+  const architectureHeading = architecture?.title.split(":")[0];
+
+  const groups: TocGroup[] = [
+    {
+      label: "On this page",
+      items: [
+        ...(studies.length ? [{ id: "case-studies", text: "Case studies" }] : []),
+        ...(roles ? [{ id: "roles", text: rolesHeading }] : []),
+        ...(progs ? [{ id: "programs", text: programsHeading }] : []),
+        ...(map ? [{ id: "pieces", text: "How the pieces fit together" }] : []),
+        ...(architecture && architectureHeading ? [{ id: "architecture", text: architectureHeading }] : []),
+      ],
+    },
+  ];
 
   return (
     <div className="home-surface">
-      {/* Header: the live scene or the footage, the name, one line, and where it happened */}
-      <section className="relative flex flex-col justify-end overflow-hidden md:min-h-[58svh]">
-        {c.hero ? (
-          <ChapterHero scene={c.hero.scene} alt={c.hero.alt} />
-        ) : (
-          c.video && <ChapterVideo src={c.video.src} alt={c.video.alt} rate={c.video.rate} opacity={c.video.opacity} poster={c.video.poster} />
-        )}
-        <div className={`relative mx-auto w-full max-w-[1280px] px-6 pb-10 md:px-8 md:pb-16 md:pt-32 ${c.video?.poster && !c.hero ? "pt-64" : "pt-28"}`}>
-          <div className="flex items-center gap-5 md:gap-8">
-            {c.logo && (
-              <Reveal y={0} delay={0.05} className="shrink-0 text-fg">
-                <Logo src={c.logo.src} alt={c.logo.alt} className="h-14 w-14 md:h-24 md:w-24" />
-              </Reveal>
-            )}
-            <h1 className="home-display max-w-5xl text-[11vw] font-bold leading-[0.98] sm:text-6xl lg:text-[5.5rem]">
-              <Words text={c.name} delay={0.1} stagger={0.08} />
-            </h1>
-          </div>
-          <Reveal delay={0.4}>
-            <p className="mt-4 text-lg text-[#C9D1D8] md:mt-6 md:text-2xl">{c.descriptor}</p>
-            {c.credit && <p className="mt-2 max-w-2xl text-base text-[#C9D1D8] md:text-lg">{c.credit}</p>}
-            <p className="mt-2 font-mono text-[13px] text-[#9AA6B0]">
-              {c.period} · {c.location}
-              {c.link && !side && (
-                <>
-                  {" · "}
-                  <a href={c.link.href} target="_blank" rel="noreferrer" className="text-[#C9D1D8] underline underline-offset-4 transition-colors hover:text-accent">
-                    {c.link.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </>
-              )}
-            </p>
-            {c.link && side && (
-              <div className="mt-6">
+      <article className={`${WRAP} pb-8`}>
+        {/* The way back, then the name and what it was, with the facts of the job level with the name. */}
+        <header className="pt-32 md:pt-40">
+          <Link href="/work/" className="inline-flex min-h-11 items-center gap-2.5 text-sm text-[#9AA6B0] transition-colors hover:text-fg">
+            <Arrow className="h-4 w-4 rotate-180" /> All work
+          </Link>
+          <div className="mt-5 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_276px]">
+            <div>
+              <div className="flex items-center gap-5">
+                {c.logo && <Logo src={c.logo.src} alt={c.logo.alt} className="h-11 w-11 shrink-0 text-fg md:h-14 md:w-14" />}
+                <h1 className="home-display text-[2.25rem] font-medium leading-[1.1] md:text-5xl">{c.name}</h1>
+              </div>
+              <p className="mt-6 max-w-[736px] text-lg leading-[1.4] text-[#9AA6B0] md:text-xl">{c.summary}</p>
+              {c.credit && <p className="mt-4 max-w-[736px] text-base leading-[1.5] text-[#7F8B95]">{c.credit}</p>}
+              {c.link && (
                 <a
                   href={c.link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="home-button inline-flex min-h-[52px] items-center gap-3 rounded-md px-6 font-semibold"
+                  className="mt-7 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/15 px-5 text-sm font-medium text-fg transition-colors hover:border-white/40"
                 >
-                  Open {c.link.label}
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+                  {c.link.label}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 text-[#9AA6B0]">
                     <path d="M7 17L17 7M9 7h8v8" />
                   </svg>
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
-              </div>
-            )}
-          </Reveal>
-        </div>
-      </section>
+              )}
+            </div>
+            <dl>
+              {facts.map(([label, value]) => (
+                <div key={label} className="border-b border-white/[0.08] py-3 first:pt-0 last:border-b-0">
+                  <dt className={LABEL}>{label}</dt>
+                  <dd className="mt-0.5 text-sm font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </header>
 
-      {/* The figures, on raised cards watermarked with the organisation's mark */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pt-10 md:px-8 md:pt-14">
-        <h2 className="sr-only">{side ? "By the numbers" : "Outcomes"}</h2>
-        <dl className={`grid grid-cols-2 gap-3 md:gap-5 ${c.stats.length >= 4 ? "lg:grid-cols-4" : "md:grid-cols-3"}`}>
-          {c.stats.map((s, k) => (
-            <StatCard key={s.label} stat={s} index={k} mark={c.logo?.src} className={c.stats.length === 3 && k === 2 ? "col-span-2 md:col-span-1" : ""} />
+        {/* The figures, on hairlines. */}
+        <dl className={`mt-16 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-24 ${c.stats.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          {c.stats.map((s) => (
+            <div key={s.label} className="flex flex-col border-t border-white/[0.1] pt-4">
+              <dd className="home-display order-first text-2xl font-medium leading-none md:text-[1.9rem]">{figure(s)}</dd>
+              <dt className="mt-3 text-[13px] leading-snug text-[#9AA6B0]">
+                {s.label}
+                {s.from && <span className="mt-1 block text-[#7F8B95]">{s.from}</span>}
+              </dt>
+            </div>
           ))}
         </dl>
-      </section>
 
-      {/* Before and after: what was there, and what was left behind */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pt-5 md:px-8">
-        <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-stretch md:gap-5">
-          <Reveal className="rounded-xl border border-white/[0.07] bg-black/20 px-6 py-6 md:px-8 md:py-8">
-            <h2 className="home-display text-xl font-semibold text-[#9AA6B0]">{side ? "The problem" : "Before"}</h2>
-            <p className="mt-3 text-base leading-relaxed text-[#9AA6B0] md:text-lg">{c.chaos}</p>
-          </Reveal>
-          <span aria-hidden="true" className="hidden items-center text-accent md:flex">
-            <Arrow className="h-7 w-7" />
-          </span>
-          <Reveal delay={0.12} className="home-raised home-door-amber home-after rounded-xl px-6 py-6 md:px-8 md:py-8">
-            <h2 className="home-display text-xl font-semibold text-accent">{side ? "What I built" : "After"}</h2>
-            <p className="mt-3 text-base leading-relaxed text-fg md:text-lg">{c.order}</p>
-          </Reveal>
+        {/* The parts of the page: their contents down the left on a wide screen, the parts on the right. */}
+        <div className="grid gap-x-12 pt-24 md:pt-32 lg:grid-cols-[320px_minmax(0,736px)] lg:justify-between">
+          <Toc groups={groups} />
+          <div className="flex min-w-0 flex-col gap-16 md:gap-20">
+            {/* Case studies: each achievement in this role that has its own story. */}
+            {studies.length > 0 && (
+              <section id="case-studies" className={PART}>
+                <h2 className={H2}>Case studies</h2>
+                <ul className="mt-7 grid gap-4 sm:grid-cols-2">
+                  {studies.map((st) => (
+                    <li key={st.slug}>
+                      <Link href={studyHref(st)} className={`${CARD} group flex h-full flex-col gap-2.5 transition-colors hover:bg-[#232a30]`}>
+                        <span className="text-[17px] font-medium leading-snug">{st.title}</span>
+                        <span className="text-sm leading-[1.55] text-[#9AA6B0]">{st.teaser}</span>
+                        <span className="mt-auto inline-flex items-center gap-2 pt-3 text-sm font-medium text-fg transition-colors group-hover:text-accent">
+                          Read the case study <Arrow className="h-4 w-4" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Roles: what he owned, position by position. */}
+            {roles && (
+              <section id="roles" className={PART}>
+                <h2 className={H2}>{rolesHeading}</h2>
+                <div className={`${CARD} mt-7 md:p-8`}>
+                  {mandate && roles.length === 1 ? <Mandate position={roles[0]} lanes={mandate} /> : <RoleSelector positions={roles} />}
+                </div>
+              </section>
+            )}
+
+            {/* Programs */}
+            {progs && (
+              <section id="programs" className={PART}>
+                <h2 className={H2}>{programsHeading}</h2>
+                <div className="mt-7">
+                  <Programs programs={progs} />
+                </div>
+              </section>
+            )}
+
+            {/* Entity map: how the portfolio fits together */}
+            {map && (
+              <section id="pieces" className={PART}>
+                <h2 className={H2}>How the pieces fit together</h2>
+                <div className="mt-7">
+                  <EntityMap data={map} />
+                </div>
+              </section>
+            )}
+
+            {/* Architecture: how the AI system works, step by step */}
+            {architecture && (
+              <section id="architecture" className={PART}>
+                <Architecture data={architecture} />
+              </section>
+            )}
+          </div>
         </div>
-      </section>
 
-      {/* Roles: what he owned, role by role, with the longer story folded away */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pt-16 md:px-8 md:pt-24">
-        <Reveal>
-          <h2 className={`${heading} mb-7`}>{roles && roles.length > 1 ? "Roles" : side ? "My part" : "The role"}</h2>
-        </Reveal>
-        <Reveal className="home-raised rounded-2xl px-6 py-7 md:px-10 md:py-10">
-          {roles && mandate && roles.length === 1 ? (
-            <Mandate position={roles[0]} lanes={mandate} />
-          ) : (
-            roles && <RoleSelector positions={roles} />
-          )}
-        </Reveal>
-        {story && (
-          <details className="home-details mt-4 rounded-xl border border-white/[0.07] bg-black/20">
-            <summary className="flex min-h-14 items-center justify-between gap-4 px-6 font-semibold text-fg transition-colors hover:text-accent md:px-8">
-              The story, in my words
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="home-details-chevron h-5 w-5 shrink-0 transition-[rotate] duration-200">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </summary>
-            <div className="max-w-3xl space-y-4 px-6 pb-7 text-base leading-relaxed text-[#C9D1D8] md:px-8 md:text-lg">
-              {notes!.map((n) => (
-                <p key={n}>{n}</p>
+        {/* The other roles in the same list. */}
+        {siblings.length > 0 && (
+          <nav aria-label={side ? "More from nights and weekends" : "More roles"} className="pt-24 md:pt-32">
+            <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-16 md:pt-20">
+              {siblings.map((x) => (
+                <Link key={x.slug} href={`/work/${x.slug}/`} className="group flex items-center justify-between gap-6 rounded-2xl bg-[#1b2025] px-6 py-5 transition-colors hover:bg-[#232a30]">
+                  <span>
+                    <span className="block text-[13px] text-[#9AA6B0]">{x.period}</span>
+                    <span className="home-display mt-1.5 block text-lg font-medium leading-snug">{x.name}</span>
+                  </span>
+                  <Arrow className="h-5 w-5 shrink-0 text-[#9AA6B0] transition-colors group-hover:text-accent" />
+                </Link>
               ))}
             </div>
-          </details>
+          </nav>
         )}
-      </section>
-
-      {/* Entity map: how the portfolio fits together */}
-      {map && (
-        <section className="mx-auto w-full max-w-[1280px] px-6 pt-16 md:px-8 md:pt-24">
-          <Reveal>
-            <h2 className={`${heading} mb-8 md:mb-10`}>How the pieces fit together</h2>
-          </Reveal>
-          <EntityMap data={map} />
-        </section>
-      )}
-
-      {/* Architecture: how the AI system works, step by step */}
-      {architecture && (
-        <section className="mx-auto w-full max-w-[1280px] px-6 pt-16 md:px-8 md:pt-24">
-          <Architecture data={architecture} />
-        </section>
-      )}
-
-      {/* Programs */}
-      {progs && (
-        <section className="mx-auto w-full max-w-[1280px] px-6 pt-16 md:px-8 md:pt-24">
-          <Reveal>
-            <h2 className={`${heading} mb-7`}>{programLabels[c.slug] ?? "Programs owned"}</h2>
-          </Reveal>
-          <Programs programs={progs} />
-        </section>
-      )}
-
-      {/* Previous and next, within the same list */}
-      <section className="mx-auto w-full max-w-[1280px] px-6 pb-5 pt-16 md:px-8 md:pt-24">
-        <span aria-hidden="true" className="home-rule mb-10 md:mb-14" />
-        <nav aria-label={side ? "More built with AI" : "More chapters"} className="grid gap-3 md:grid-cols-2 md:gap-5">
-          {[prev, next].map((x, k) =>
-            x ? (
-              <Link
-                key={x.slug}
-                href={`/work/${x.slug}/`}
-                className={`home-block home-lift flex min-h-20 items-center gap-4 rounded-xl border border-transparent px-6 py-5 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
-                  k === 1 ? "justify-between md:col-start-2" : ""
-                }`}
-              >
-                {k === 0 && <Arrow className="h-5 w-5 shrink-0 rotate-180 text-accent" />}
-                <span>
-                  <span className="block text-sm text-[#9AA6B0]">{k === 0 ? "Previous" : "Next"}</span>
-                  <span className="home-display block text-2xl font-semibold">{x.name}</span>
-                </span>
-                {k === 1 && <Arrow className="h-5 w-5 shrink-0 text-accent" />}
-              </Link>
-            ) : null,
-          )}
-        </nav>
-      </section>
-
-      <Doors />
+      </article>
     </div>
   );
 }

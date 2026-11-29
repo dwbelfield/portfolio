@@ -128,7 +128,7 @@ export const positions: Record<string, Position[]> = {
       location: "Salado, Texas · Hybrid",
       bullets: [
         "Right hand to the owner across a portfolio of 16 brands and two facilities. Owned the follow-through on the initiatives he decided, from vendor negotiation to first production run.",
-        "Stood up six new production divisions from an empty floor: chemical repackaging, spin-cast metal and metal customization, apparel customization, wide-format print, fragrance blending, and soil amendments. Sourced raw materials, bought and installed equipment, laid out workstations, hired the staff.",
+        "Stood up six new production divisions from a standing start in six months: wide-format print, apparel customization, spin-cast metal and metal customization, chemical repackaging and fragrance blending, soil amendments, and food. Sourced raw materials, bought and installed equipment, laid out workstations, hired the staff.",
         "Ran four to six concurrent launches at a time, most initiated on a few days of notice.",
         "Negotiated and closed vendor contracts across chemicals, feedstock, and equipment, including reopening suppliers who had previously refused to sell to us.",
         "Opened B2B accounts and closed partnerships that added a third revenue channel to the business.",
@@ -148,8 +148,8 @@ export const positions: Record<string, Position[]> = {
         "Originated the product from my own needs as a series author, and wrote the specification: 74 numbered requirements, domain contracts, acceptance scenarios, and an implementation plan in dependency order.",
         "Designed the Delphi Engine, the continuity-review system, iterating the architecture myself: embedding-based retrieval over the manuscript and story bible, LLM analysis, and a decision model that gates findings. It runs 12 reviews and 145 checks per manuscript.",
         "Set the visual direction and locked it as the platform design system, with a test that guards against styling drift.",
-        "Shipped it with AI coding agents working from the spec, on Cloudflare Workers, D1, and R2: 705 pull requests and 2,049 commits, 524 of those pull requests in the first four weeks.",
-        "Kept the agents honest with 1,754 automated tests and a check suite that every release build has to pass.",
+        "Shipped it with AI coding agents working from the spec, on Cloudflare Workers, D1, and R2: 1,087 pull requests and 3,131 commits, 524 of those pull requests in the first four weeks.",
+        "Kept the agents honest with about 3,200 automated tests and a check suite that every release build has to pass.",
         "Defined the modules authors see: Build, Plan, Write, Review, Test, and Publish, with the Delphi Engine running 12 reviews and 145 checks.",
         "Priced and launched the product: author, press, house, and enterprise tiers, free for every author until January 1, 2027.",
       ],
@@ -495,7 +495,7 @@ export const entityMaps: Record<string, EntityMap> = {
       {
         name: "Manufacturing, fulfillment & trade",
         blurb: "Sourcing, production floors, equipment, and shipping for the whole portfolio.",
-        work: "Six divisions from an empty floor. $350K in equipment specified and installed. Suppliers who had refused us, reopened.",
+        work: "Six divisions from a standing start. About $350K of equipment brought into service. Suppliers who had refused us, reopened.",
         entities: [
           { name: "Wholesale Distributor", note: "Import and export", href: "https://wholesaledistributor.com/" },
           { name: "Spin Up Brands", note: "Manufacturing and fulfillment", href: "https://spinupbrands.com/" },
@@ -584,8 +584,8 @@ export const mandates: Record<string, Mandate[]> = {
     {
       lane: "Built by AI agents",
       lines: [
-        "AI coding agents wrote the code from the spec, on Cloudflare Workers, D1, and R2: 705 pull requests and 2,049 commits, 524 of those pull requests in the first four weeks.",
-        "1,754 automated tests and a check suite that every release build has to pass hold the agents to the specification.",
+        "AI coding agents wrote the code from the spec, on Cloudflare Workers, D1, and R2: 1,087 pull requests and 3,131 commits, 524 of those pull requests in the first four weeks.",
+        "About 3,200 automated tests and a check suite that every release build has to pass hold the agents to the specification.",
         "Six modules live: Build, Plan, Write, Review, Test, and Publish, with the Delphi Engine at the centre.",
       ],
     },
@@ -650,7 +650,7 @@ export const mandates: Record<string, Mandate[]> = {
     {
       lane: "Build",
       lines: [
-        "Stood up six production divisions from an empty floor: chemical repackaging, spin-cast metal and metal customization, apparel customization, wide-format print, fragrance blending, and soil amendments. Sourced raw materials, bought and installed equipment, laid out workstations, hired the staff.",
+        "Stood up six production divisions from a standing start in six months: wide-format print, apparel customization, spin-cast metal and metal customization, chemical repackaging and fragrance blending, soil amendments, and food. Sourced raw materials, bought and installed equipment, laid out workstations, hired the staff.",
         "Specified, sourced, and installed roughly $350K in production equipment across two facilities. Retired an unprofitable line after a repair-versus-replace analysis.",
       ],
     },

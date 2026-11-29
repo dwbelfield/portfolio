@@ -2,8 +2,12 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Reveal, Words } from "@/components/primitives";
 import EssayFigure from "@/components/essay/Figures";
+import Rich from "@/components/Rich";
+import Schematic from "@/components/Schematic";
+import { Arrow } from "@/components/Doors";
+import Toc from "@/components/Toc";
+import { anchor } from "@/lib/anchor";
 import { essays, formatDate } from "@/content/blog";
 import { site } from "@/content/site";
 
@@ -27,35 +31,10 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
       url,
       publishedTime: e.published,
       authors: [site.name],
-      images: [{ url: e.ogImage, width: 1200, height: 630, alt: e.cover.alt }],
+      images: [{ url: e.ogImage, width: 1200, height: 630, alt: e.ogAlt ?? e.cover.alt }],
     },
     twitter: { card: "summary_large_image", images: [e.ogImage] },
   };
-}
-
-/** A paragraph with [text](https://…) links turned into anchors that open in a new tab. */
-function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
-  return (
-    <>
-      {parts.map((p, i) => {
-        const m = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(p);
-        if (!m) return p;
-        return (
-          <a
-            key={i}
-            href={m[2]}
-            target="_blank"
-            rel="noreferrer"
-            className="text-fg underline decoration-[#91C8D9]/50 underline-offset-4 transition-colors hover:decoration-[#91C8D9]"
-          >
-            {m[1]}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        );
-      })}
-    </>
-  );
 }
 
 export default async function EssayPage(props: PageProps<"/blog/[slug]">) {
@@ -75,58 +54,55 @@ export default async function EssayPage(props: PageProps<"/blog/[slug]">) {
     author: { "@id": `${site.url}/#person` },
   };
 
-  const titled = e.cover.titled;
-  const cover = (
-    <Reveal
-      delay={titled ? 0 : 0.4}
-      className={
-        titled
-          ? "-mx-6 overflow-hidden border-y border-white/[0.07] md:mx-0 md:rounded-2xl md:border"
-          : "mt-10 overflow-hidden rounded-2xl border border-white/[0.07] md:mt-14"
-      }
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is */}
-      <img src={e.cover.src} alt={e.cover.alt} width={e.cover.width} height={e.cover.height} className="block h-auto w-full" />
-    </Reveal>
-  );
+  // Reading time at about 230 words a minute, from the text alone.
+  const words = e.sections.flatMap((x) => x.paragraphs).join(" ").split(/\s+/).length;
+  const facts = [
+    ["Published", formatDate(e.published)],
+    ["Read", `${Math.max(1, Math.round(words / 230))} min`],
+    ["By", site.name],
+  ];
 
   return (
     <div className="home-surface">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {/* Without script nothing sets the figures going, so show them finished. */}
-      <noscript>
-        <style>{".essay-fig *{animation:none!important}"}</style>
-      </noscript>
       <div className="essay-progress" aria-hidden="true" />
       <article>
-        {/*
-          Header. A plain cover follows the title. A cover that carries the
-          title leads instead, edge to edge on a phone; the typed title stays
-          below it for phones, where the lettering in the image is too small,
-          and for screen readers at every width.
-        */}
-        <header className={`mx-auto w-full max-w-[1280px] px-6 md:px-8 ${titled ? "pt-[68px] md:pt-28" : "pt-28 md:pt-36"}`}>
-          {titled && cover}
-          <h1 className={`home-display max-w-5xl text-[13vw] font-bold leading-[0.98] sm:text-7xl lg:text-[5.5rem] ${titled ? "mt-8 md:sr-only" : ""}`}>
-            <Words text={e.title} delay={0.05} stagger={0.08} />
-          </h1>
-          <Reveal delay={0.3}>
-            <p className={`mt-5 text-lg text-[#C9D1D8] md:text-2xl ${titled ? "md:sr-only" : ""}`}>{e.subtitle}</p>
-            <p className={`font-mono text-[13px] text-[#9AA6B0] ${titled ? "mt-3 md:mt-6" : "mt-3"}`}>
-              <time dateTime={e.published}>{formatDate(e.published)}</time> · {site.name}
-            </p>
-          </Reveal>
-          {!titled && cover}
+        {/* The way back, then the title and its line, with the facts of the piece level with the title, then the drawing on a wide panel. */}
+        <header className="mx-auto w-full max-w-[1216px] px-6 pt-32 md:px-8 md:pt-40">
+          <Link href="/blog/" className="inline-flex min-h-11 items-center gap-2.5 text-sm text-[#9AA6B0] transition-colors hover:text-fg">
+            <Arrow className="h-4 w-4 rotate-180" /> Blog
+          </Link>
+          <div className="mt-5 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_276px]">
+            <div>
+              <h1 className="home-display max-w-[828px] text-[2.25rem] font-medium leading-[1.1] md:text-5xl">{e.title}</h1>
+              <p className="mt-6 max-w-[736px] text-lg leading-[1.4] text-[#9AA6B0] md:text-xl">{e.subtitle}</p>
+            </div>
+            <dl>
+              {facts.map(([label, value]) => (
+                <div key={label} className="border-b border-white/[0.08] py-3 first:pt-0 last:border-b-0">
+                  <dt className="text-[13px] uppercase tracking-[0.06em] text-[#7F8B95]">{label}</dt>
+                  <dd className="mt-0.5 text-sm font-medium">{label === "Published" ? <time dateTime={e.published}>{value}</time> : value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          {e.art && (
+            <div className="mt-14 flex aspect-[4/3] items-center justify-center rounded-[28px] bg-[#171b1f] sm:aspect-[16/9] md:mt-24">
+              <Schematic id={e.art} className="w-[88%] max-w-[760px] sm:w-[66%]" />
+            </div>
+          )}
         </header>
 
-        {/* Body: one readable column */}
-        <div className="mx-auto w-full max-w-[720px] px-6 pb-20 pt-12 md:px-8 md:pt-16">
+        {/* Body: one readable column, with the essay's contents beside it on a wide screen. */}
+        <div className="mx-auto grid w-full max-w-[1216px] gap-x-12 px-6 pb-8 pt-24 md:px-8 md:pt-32 lg:grid-cols-[320px_minmax(0,736px)] lg:justify-between">
+          <Toc groups={[{ label: "In this essay", items: e.sections.map((s) => ({ id: anchor(s.heading), text: s.heading })) }]} />
+          <div className="mx-auto w-full min-w-0 max-w-[736px] lg:mx-0">
           {e.sections.map((s) => (
-            <section key={s.heading} className="mt-12 first:mt-0 md:mt-16">
-              <h2 className="home-display text-3xl font-bold leading-tight md:text-4xl">{s.heading}</h2>
+            <section key={s.heading} id={anchor(s.heading)} className="mt-16 scroll-mt-28 border-t border-white/[0.08] pt-16 first:mt-0 first:border-t-0 first:pt-0 md:mt-20 md:pt-20">
+              <h2 className="home-display text-[1.75rem] font-medium leading-[1.15] md:text-4xl">{s.heading}</h2>
               {s.paragraphs.map((p, i) => (
                 <Fragment key={i}>
-                  <p className="mt-5 text-[17px] leading-[1.75] text-[#D5DCE2] md:text-lg">
+                  <p className="mt-5 text-base leading-[1.65] text-[#A9B4BD] md:text-[17px]">
                     <Rich text={p} />
                   </p>
                   {s.figures?.filter((f) => f.after === i).map((f) => <EssayFigure key={f.id} id={f.id} />)}
@@ -135,10 +111,11 @@ export default async function EssayPage(props: PageProps<"/blog/[slug]">) {
             </section>
           ))}
           <p className="mt-16">
-            <Link href="/blog/" className="label link-draw text-fg">
+            <Link href="/blog/" className="inline-flex min-h-11 items-center gap-2 font-medium text-fg transition-colors hover:text-accent">
               ← All posts
             </Link>
           </p>
+          </div>
         </div>
       </article>
     </div>

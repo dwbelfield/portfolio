@@ -22,13 +22,13 @@ export default function StatCard({
   return (
     <Reveal
       delay={index * 0.06}
-      className={`home-raised home-lift group relative flex flex-col-reverse justify-end gap-3 overflow-hidden rounded-xl p-4 transition-[translate,border-color] duration-300 hover:-translate-y-1 md:p-6 ${className}`}
+      className={`home-raised home-lift group relative flex flex-col-reverse justify-end gap-3 overflow-hidden rounded-[28px] p-4 transition-[translate,border-color] duration-300 hover:-translate-y-1 md:p-6 ${className}`}
     >
-      <dt className="relative text-[15px] font-semibold leading-snug md:text-lg">
+      <dt className="relative text-[15px] font-medium leading-snug md:text-lg">
         {s.label}
-        {s.from && <span className="mt-1 block font-mono text-[12px] font-normal text-[#9AA6B0] md:text-[13px]">{s.from}</span>}
+        {s.from && <span className="mt-1 block text-[12px] font-normal text-[#9AA6B0] md:text-[13px]">{s.from}</span>}
       </dt>
-      <dd className="home-display relative text-[34px] font-bold leading-none text-accent md:text-6xl">
+      <dd className="home-display relative text-[34px] font-medium leading-none text-fg md:text-6xl">
         {s.text ?? <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} grouped={s.grouped} />}
       </dd>
       {mark && (
