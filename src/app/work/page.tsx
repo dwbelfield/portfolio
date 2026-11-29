@@ -5,8 +5,8 @@ import ChapterHero from "@/components/ChapterHero";
 import Logo from "@/components/Logo";
 import ProductCards from "@/components/ProductCards";
 import { Arrow } from "@/components/Doors";
-import { Counter, Reveal } from "@/components/primitives";
-import { career, chapters, site } from "@/content/site";
+import { Reveal } from "@/components/primitives";
+import { career, chapters, site, type Stat } from "@/content/site";
 
 const description =
   "Three employers over fourteen years: the Marine Corps, RallyPay, and PMB Companies. Two products delivered with AI agents: Mythener and Zenblis.";
@@ -17,6 +17,15 @@ export const metadata: Metadata = {
   description,
   openGraph: { title: `Work · ${site.name}`, description, url: `${site.url}/work/` },
 };
+
+/** A figure as plain text. It is not counted up, so a crawler that renders the page never reads a number part-way. */
+function figure(s: Stat) {
+  const places = s.decimals ?? 0;
+  const body = s.grouped
+    ? s.value.toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places })
+    : s.value.toFixed(places);
+  return `${s.prefix ?? ""}${body}${s.suffix ?? ""}`;
+}
 
 export default function WorkPage() {
   const employers = career.map((e) => ({ ...e, chapter: chapters.find((c) => c.slug === e.slug)! }));
@@ -66,13 +75,13 @@ export default function WorkPage() {
                           {s.from && <span className="mt-0.5 block text-[12px] text-[#9AA6B0]">{s.from}</span>}
                         </dt>
                         <dd className="home-display text-3xl font-medium leading-none text-fg">
-                          {s.text ?? <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} grouped={s.grouped} />}
+                          {s.text ?? figure(s)}
                         </dd>
                       </div>
                     ))}
                   </dl>
                   <span aria-hidden="true" className="mt-auto inline-flex min-h-11 items-center gap-2 pt-3 font-medium text-fg transition-colors group-hover:text-accent">
-                    Read the chapter <Arrow />
+                    Role summary <Arrow />
                   </span>
                 </div>
               </Reveal>

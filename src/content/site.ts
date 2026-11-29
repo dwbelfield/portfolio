@@ -7,7 +7,8 @@
 export const site = {
   name: "Derek Belfield",
   role: "AI enablement · Technical Program Manager · Marine Corps veteran",
-  motif: "Bringing order to chaos.",
+  /** What follows his name in the home page title and on the social card. */
+  title: "Technical Program Manager and AI enablement",
   location: "Dallas–Fort Worth, TX",
   email: "dwbelfield@gmail.com",
   linkedin: "https://linkedin.com/in/dwbelfield",

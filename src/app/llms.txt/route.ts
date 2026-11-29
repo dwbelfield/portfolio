@@ -1,6 +1,7 @@
 import { site, chapters, services, author, training, transformations, type Stat } from "@/content/site";
 import { positions, architectures, type StepKind } from "@/content/positions";
 import { essays } from "@/content/blog";
+import { caseStudies, studyHref } from "@/content/caseStudies";
 
 export const dynamic = "force-static";
 
@@ -41,7 +42,7 @@ export function GET() {
   lines.push(`# ${site.name}`);
   lines.push("");
   lines.push(
-    `> ${site.name} is an operator based in ${site.location}: most recently Chief of Staff at PMB Companies (April to October 2026), a portfolio of manufacturing, brand, and storefront companies; former Chief Operating Officer of RallyPay; co-founder of Mythener (mythener.com), a publishing platform for fiction authors that AI coding agents built from his specification; co-founder of Zenblis; and a United States Marine Corps veteran (aviation logistics, 2012–2020). He is looking for an AI enablement or Technical Program Manager role, remote or by relocation anywhere, and consults for founders and owners in Dallas–Fort Worth and remotely on AI enablement: readiness walkthroughs, team training, workflow and agent builds, and AI guardrails. Motif: ${site.motif}`,
+    `> ${site.name} is an operator based in ${site.location}: most recently Chief of Staff at PMB Companies (April to October 2026), a portfolio of manufacturing, brand, and storefront companies; former Chief Operating Officer of RallyPay; co-founder of Mythener (mythener.com), a publishing platform for fiction authors that AI coding agents built from his specification; co-founder of Zenblis; and a United States Marine Corps veteran (aviation logistics, 2012–2020). He is looking for an AI enablement or Technical Program Manager role, remote or by relocation anywhere, and consults for founders and owners in Dallas–Fort Worth and remotely on AI enablement: readiness walkthroughs, team training, workflow and agent builds, and AI guardrails.`,
   );
   lines.push("");
   lines.push("## About");
@@ -66,6 +67,13 @@ export function GET() {
   for (const c of chapters.filter((x) => x.kind === "side")) {
     lines.push(`- [${c.name}](${site.url}/work/${c.slug}/): ${c.descriptor}, ${c.period}. ${c.order}`);
     lines.push(...statLines(c.stats));
+  }
+  lines.push("");
+  lines.push("## Case studies");
+  lines.push("One achievement each, told as the problem, the decisions he made and the result.");
+  for (const s of caseStudies.filter((x) => !x.draft)) {
+    lines.push(`- [${s.title}](${site.url}${studyHref(s)}): ${s.meta.company}, ${s.meta.when}. ${s.summary.replace(/\*\*/g, "")}`);
+    for (const st of s.stats) lines.push(`  - ${st.from ? `${st.from} to ${st.to}` : st.to}: ${st.text}`);
   }
   lines.push("");
   lines.push("## How the AI systems work");
@@ -99,7 +107,7 @@ export function GET() {
   lines.push("## Pages");
   lines.push(`- [Home](${site.url}/)`);
   lines.push(`- [Work](${site.url}/work/)`);
-  lines.push(`- [About](${site.url}/about/): the career in six figures, credentials, experience, and how he operates.`);
+  lines.push(`- [About](${site.url}/about/): his career on one page: employers and roles, education and recognition, course badges, and his books.`);
   lines.push(`- [Blog](${site.url}/blog/): essays.`);
   lines.push(`- [Consulting](${site.url}/consulting/): what he takes on and how an engagement works.`);
   lines.push("");
