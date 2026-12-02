@@ -443,7 +443,29 @@ html.lenis body {
     stroke-dashoffset: 1;
   }
 }
+/* Turns away from its place by --r degrees (and shrinks to --s), comes back, holds and turns away again, on the
+   same loop as schem-drop. Set transform-box and transform-origin on the element: the point it turns about. */
+.schem-turn {
+  animation: schem-turn 10s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--n, 0) * 0.22s) infinite both;
+}
+@keyframes schem-turn {
+  0%,
+  12% {
+    rotate: calc(var(--r, 0) * 1deg);
+    scale: var(--s, 1);
+  }
+  34%,
+  82% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  100% {
+    rotate: calc(var(--r, 0) * 1deg);
+    scale: var(--s, 1);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .schem-turn,
   .schem-drop,
   .schem-move,
   .schem-pulse,
@@ -473,4 +495,32 @@ html.lenis body {
 @keyframes essay-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+/* Jargon in an essay (components/Term): a dotted underline that opens a definition. */
+.term {
+  text-decoration: underline dotted;
+  text-decoration-color: rgba(201, 209, 216, 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms var(--ease-out, ease-out), color 150ms var(--ease-out, ease-out);
+}
+.term:hover,
+.term[aria-expanded="true"] {
+  color: var(--fg, #f5f6f7);
+  text-decoration-color: var(--accent);
+}
+.term-card {
+  animation: term-in 160ms var(--ease-out, ease-out) both;
+}
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-card {
+    animation: none;
+  }
 }

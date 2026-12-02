@@ -180,6 +180,38 @@ const FIGURES: Record<FigureId, () => React.ReactElement> = {
       note="About 142 times as far."
     />
   ),
+  verify: () => (
+    <Compare
+      left={{ label: "July 2026", items: ["A researcher coaxes the model", "Humans check the result", "Several hundred hours"], foot: "People found the answer and people verified it." }}
+      right={{ label: "November 2026", items: ["Models credited with the find", "AI writes the proofs", "A machine checks 500+ pages"], foot: "The question left for people: did it check the right thing?" }}
+    />
+  ),
+  principles: () => (
+    <Numbered
+      title="Five principles for frontier AI law"
+      items={["Risk assessments", "Mandatory testing that can block releases", "Embedded evaluators", "A 60–90 day wait before a model builds its successor", "An agency to block models past thresholds"]}
+    />
+  ),
+  poison: () => (
+    <Bars
+      title="Poisoned documents needed to plant a backdoor"
+      rows={[
+        { label: "600M-parameter model", value: "250", width: 100 },
+        { label: "13B-parameter model", value: "250", width: 100, result: true },
+      ]}
+      note="The larger model trained on more than 20 times as much data and needed the same 250. Anthropic, UK AI Security Institute and Alan Turing Institute, October 2025."
+    />
+  ),
+  coup: () => (
+    <Flow
+      title="A silent coup"
+      steps={[
+        { text: "Nothing happens", sub: "Cheap models everywhere" },
+        { text: "Small glitches", sub: "Where many eyes could still catch it.", key: true },
+        { text: "One morning", sub: "Nothing can be trusted" },
+      ]}
+    />
+  ),
   wall: () => (
     <Numbered
       title="The walls we build at home"

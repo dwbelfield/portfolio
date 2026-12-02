@@ -55,7 +55,11 @@ export default async function EssayPage(props: PageProps<"/blog/[slug]">) {
   };
 
   // Reading time at about 230 words a minute, from the text alone.
-  const words = e.sections.flatMap((x) => x.paragraphs).join(" ").split(/\s+/).length;
+  const words = e.sections
+    .flatMap((x) => x.paragraphs)
+    .join(" ")
+    .replace(/\{\{([^}|]+)(\|[^}]+)?\}\}/g, "$1")
+    .split(/\s+/).length;
   const facts = [
     ["Published", formatDate(e.published)],
     ["Read", `${Math.max(1, Math.round(words / 230))} min`],
@@ -95,16 +99,21 @@ export default async function EssayPage(props: PageProps<"/blog/[slug]">) {
 
         {/* Body: one readable column, with the essay's contents beside it on a wide screen. */}
         <div className="mx-auto grid w-full max-w-[1216px] gap-x-12 px-6 pb-8 pt-24 md:px-8 md:pt-32 lg:grid-cols-[320px_minmax(0,736px)] lg:justify-between">
-          <Toc groups={[{ label: "In this essay", items: e.sections.map((s) => ({ id: anchor(s.heading), text: s.heading })) }]} />
+          <Toc groups={[{ label: "In this essay", items: e.sections.filter((s) => s.heading).map((s) => ({ id: anchor(s.heading), text: s.heading })) }]} />
           <div className="mx-auto w-full min-w-0 max-w-[736px] lg:mx-0">
-          {e.sections.map((s) => (
-            <section key={s.heading} id={anchor(s.heading)} className="mt-16 scroll-mt-28 border-t border-white/[0.08] pt-16 first:mt-0 first:border-t-0 first:pt-0 md:mt-20 md:pt-20">
-              <h2 className="home-display text-[1.75rem] font-medium leading-[1.15] md:text-4xl">{s.heading}</h2>
+          {e.sections.map((s, n) => (
+            <section key={s.heading || n} id={s.heading ? anchor(s.heading) : undefined} className="mt-16 scroll-mt-28 border-t border-white/[0.08] pt-16 first:mt-0 first:border-t-0 first:pt-0 md:mt-20 md:pt-20">
+              {s.heading && <h2 className="home-display text-[1.75rem] font-medium leading-[1.15] md:text-4xl">{s.heading}</h2>}
               {s.paragraphs.map((p, i) => (
                 <Fragment key={i}>
-                  <p className="mt-5 text-base leading-[1.65] text-[#A9B4BD] md:text-[17px]">
-                    <Rich text={p} />
-                  </p>
+                  {/* A paragraph that starts with "### " is a subheading inside the section. */}
+                  {p.startsWith("### ") ? (
+                    <h3 className="home-display mt-10 text-xl font-medium leading-snug text-fg md:text-2xl">{p.slice(4)}</h3>
+                  ) : (
+                    <p className={`${i === 0 && !s.heading ? "" : "mt-5"} text-base leading-[1.65] text-[#A9B4BD] md:text-[17px]`}>
+                      <Rich text={p} />
+                    </p>
+                  )}
                   {s.figures?.filter((f) => f.after === i).map((f) => <EssayFigure key={f.id} id={f.id} />)}
                 </Fragment>
               ))}

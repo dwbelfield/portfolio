@@ -1,10 +1,15 @@
+import Term from "@/components/Term";
+import { define } from "@/content/glossary";
+
 /**
- * A paragraph of body text. Two marks are understood:
+ * A paragraph of body text. Three marks are understood:
  * **words** are brightened, so the point of a paragraph can be read at a
- * glance, and [text](https://…) becomes a link that opens in a new tab.
+ * glance, [text](https://…) becomes a link that opens in a new tab, and
+ * {{term}} or {{words|term}} underlines jargon and shows its definition from
+ * content/glossary. A term with no definition is left as plain words.
  */
 export default function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\)|\{\{[^}]+\}\})/g);
   return (
     <>
       {parts.map((p, i) => {
@@ -12,7 +17,7 @@ export default function Rich({ text }: { text: string }) {
         if (bold) {
           return (
             <strong key={i} className="font-medium text-fg">
-              {bold[1]}
+              <Rich text={bold[1]} />
             </strong>
           );
         }
@@ -24,6 +29,11 @@ export default function Rich({ text }: { text: string }) {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           );
+        }
+        const term = /^\{\{([^}|]+)(?:\|([^}]+))?\}\}$/.exec(p);
+        if (term) {
+          const definition = define(term[2] ?? term[1]);
+          return definition ? <Term key={i} text={term[1]} definition={definition} /> : term[1];
         }
         return p;
       })}

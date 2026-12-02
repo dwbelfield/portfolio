@@ -6,6 +6,7 @@ import AiPlatform, { label as aiPlatform } from "./schematics/AiPlatform";
 import LastFrontier, { label as lastFrontier } from "./schematics/LastFrontier";
 import SupportAtScale, { label as supportAtScale } from "./schematics/SupportAtScale";
 import PurchasingTurnaround, { label as purchasingTurnaround } from "./schematics/PurchasingTurnaround";
+import WhoHoldsTheRope, { label as whoHoldsTheRope } from "./schematics/WhoHoldsTheRope";
 
 /**
  * Line schematics for case studies and essays: one drawing per story, in
@@ -22,6 +23,7 @@ const DRAWINGS = {
   "last-frontier": { label: lastFrontier, draw: LastFrontier },
   "support-at-scale": { label: supportAtScale, draw: SupportAtScale },
   "purchasing-turnaround": { label: purchasingTurnaround, draw: PurchasingTurnaround },
+  "who-holds-the-rope": { label: whoHoldsTheRope, draw: WhoHoldsTheRope },
 } satisfies Record<string, { label: string; draw: () => React.ReactElement }>;
 
 export type SchematicId = keyof typeof DRAWINGS;
