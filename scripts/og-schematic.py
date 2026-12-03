@@ -7,7 +7,7 @@ what he does beside his portrait. Run from the repo root:
 
     python scripts/og-schematic.py
 
-Writes public/media/blog/the-last-frontier-card.png and public/og.png.
+Writes one card per essay under public/media/blog/, and public/og.png.
 """
 import os
 import subprocess
@@ -20,14 +20,22 @@ BG_TOP, BG_BOTTOM = (19, 22, 25), (10, 12, 14)
 GRID = (24, 27, 30)
 WHITE, MUTED, STEEL = (245, 246, 247), (154, 166, 176), (91, 103, 114)
 
-CARD = {
-    "schematic": "last-frontier",
-    "title": "The Last Frontier",
-    "subtitle": "A parent\u2019s grief in the age of AI",
-    "byline": "Derek Belfield  \u00b7  derekbelfield.com",
-    "out": "public/media/blog/the-last-frontier-card.png",
-}
-
+# One card per essay. A long title is given as the lines it breaks into.
+CARDS = [
+    {
+        "schematic": "last-frontier",
+        "title": ["The Last Frontier"],
+        "subtitle": "A parent’s grief in the age of AI",
+        "out": "public/media/blog/the-last-frontier-card.png",
+    },
+    {
+        "schematic": "who-holds-the-rope",
+        "title": ["Who Holds", "the Rope"],
+        "subtitle": "The Meno problem and AI governance",
+        "out": "public/media/blog/who-holds-the-rope-card.png",
+    },
+]
+BYLINE = "Derek Belfield  ·  derekbelfield.com"
 
 # The card for the site itself: every page that has no card of its own.
 SITE = {
@@ -79,36 +87,34 @@ def site_card():
     print("wrote", SITE["out"], im.size)
 
 
-def main():
-    site_card()
-    im = Image.new("RGB", (W, H))
-    d = ImageDraw.Draw(im)
-    for y in range(H):
-        t = y / (H - 1)
-        d.line([(0, y), (W, y)], fill=tuple(round(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOTTOM)))
-    # The site's faint grid.
-    for gx in range(0, W, 48):
-        d.line([(gx, 0), (gx, H)], fill=GRID)
-    for gy in range(0, H, 48):
-        d.line([(0, gy), (W, gy)], fill=GRID)
-
+def essay_card(card):
+    im = ground()
     # The schematic, rendered by the site's component and set on the left.
     tmp = os.path.join(tempfile.mkdtemp(), "schematic.png")
-    subprocess.run(["node", "scripts/render-schematic.mjs", CARD["schematic"], tmp, "740"], check=True, shell=os.name == "nt")
+    subprocess.run(["node", "scripts/render-schematic.mjs", card["schematic"], tmp, "740"], check=True, shell=os.name == "nt")
     art = Image.open(tmp).convert("RGBA")
     im.paste(art, (-40, (H - art.height) // 2), art)
 
     d = ImageDraw.Draw(im)
-    fonts = "C:/Windows/Fonts/"
-    title = ImageFont.truetype(fonts + "seguisb.ttf", 66)
-    sub = ImageFont.truetype(fonts + "segoeui.ttf", 31)
-    small = ImageFont.truetype(fonts + "segoeui.ttf", 24)
+    title = ImageFont.truetype(FONTS + "seguisb.ttf", 66)
+    sub = ImageFont.truetype(FONTS + "segoeui.ttf", 31)
+    small = ImageFont.truetype(FONTS + "segoeui.ttf", 24)
     x = 648
-    d.text((x, 214), CARD["title"], font=title, fill=WHITE)
-    d.text((x + 2, 306), CARD["subtitle"], font=sub, fill=MUTED)
-    d.text((x + 2, 392), CARD["byline"], font=small, fill=STEEL)
-    im.save(CARD["out"], optimize=True)
-    print("wrote", CARD["out"], im.size)
+    # A one-line title starts at 214; each further line lifts the block so it stays centred.
+    y = 214 - 40 * (len(card["title"]) - 1)
+    for line in card["title"]:
+        d.text((x, y), line, font=title, fill=WHITE)
+        y += 80
+    d.text((x + 2, y + 12), card["subtitle"], font=sub, fill=MUTED)
+    d.text((x + 2, y + 98), BYLINE, font=small, fill=STEEL)
+    im.save(card["out"], optimize=True)
+    print("wrote", card["out"], im.size)
+
+
+def main():
+    site_card()
+    for card in CARDS:
+        essay_card(card)
 
 
 if __name__ == "__main__":

@@ -443,7 +443,7 @@ html.lenis body {
     stroke-dashoffset: 1;
   }
 }
-/* Turns away from its place by --r degrees (and shrinks to --s), comes back, holds and turns away again, on the
+/* Turns away from its place by --r degrees and squeezes to --sx by --sy, comes back, holds and goes again, on the
    same loop as schem-drop. Set transform-box and transform-origin on the element: the point it turns about. */
 .schem-turn {
   animation: schem-turn 10s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--n, 0) * 0.22s) infinite both;
@@ -452,16 +452,16 @@ html.lenis body {
   0%,
   12% {
     rotate: calc(var(--r, 0) * 1deg);
-    scale: var(--s, 1);
+    scale: var(--sx, 1) var(--sy, 1);
   }
-  34%,
+  36%,
   82% {
     rotate: 0deg;
-    scale: 1;
+    scale: 1 1;
   }
   100% {
     rotate: calc(var(--r, 0) * 1deg);
-    scale: var(--s, 1);
+    scale: var(--sx, 1) var(--sy, 1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -522,5 +522,88 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .term-card {
     animation: none;
+  }
+}
+
+/* ---- Essay figures (components/essay/Figures.tsx) ----
+   A figure with the class `fig` is a timeline of its own way into view. Its bars, columns and cells draw in
+   along that timeline, each a little later than the last (--d, a percentage). Browsers without scroll-driven
+   animation, and readers who ask for less motion, get every figure drawn finished. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fig {
+      view-timeline: --fig block;
+    }
+    .fig-bar,
+    .fig-col,
+    .fig-pop,
+    .fig-fade,
+    .fig-wipe {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --fig;
+      animation-range: entry calc(15% + var(--d, 0%)) entry calc(60% + var(--d, 0%));
+    }
+    .fig-bar {
+      transform-origin: left center;
+      animation-name: fig-bar;
+    }
+    .fig-col {
+      transform-origin: center bottom;
+      animation-name: fig-col;
+    }
+    .fig-pop {
+      animation-name: fig-pop;
+    }
+    .fig-wipe {
+      animation-name: fig-wipe;
+    }
+    .fig-fade {
+      animation-name: fig-fade;
+    }
+  }
+}
+@keyframes fig-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes fig-col {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes fig-pop {
+  from {
+    opacity: 0.15;
+    transform: scale(0.4);
+  }
+}
+@keyframes fig-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fig-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* An amber mark that blinks slowly; --i staggers a group of them so they do not blink together. */
+@media (prefers-reduced-motion: no-preference) {
+  .fig-pulse {
+    animation: fig-pulse 2.6s ease-in-out calc(var(--i, 0) * -0.37s) infinite;
+  }
+}
+@keyframes fig-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
   }
 }

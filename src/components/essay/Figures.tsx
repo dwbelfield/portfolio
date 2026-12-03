@@ -3,32 +3,45 @@ import type { FigureId } from "@/content/blog";
 /**
  * The graphics an essay can place between its paragraphs, by id
  * (content/blog). Each is a plain card that sets out what the paragraph
- * beside it says: bars to compare sizes, two cards side by side to compare
- * choices, numbered steps, a short flow. White and steel, with amber only on
- * the bar that carries the point. The wording comes from the essay.
+ * beside it says: bars and columns to compare sizes, two cards side by side
+ * to compare choices, numbered steps, a short flow, a grid of days, a share
+ * out of a hundred, areas to scale, and a status board. White and steel, with
+ * amber only on the mark that carries the point. The wording comes from the
+ * essay; where a figure shows numbers, its note names the source.
+ *
+ * Motion is in globals.css: a figure with the class `fig` draws its bars,
+ * columns and cells in as it scrolls into view (`fig-bar`, `fig-col`,
+ * `fig-pop`, `fig-fade`, `fig-wipe`, each delayed by `--d`), and `fig-pulse` marks blink
+ * slowly. Without scroll-driven animation, or with reduced motion, every
+ * figure is simply drawn finished.
  */
 
 const CARD = "my-8 rounded-2xl bg-[#1b2025] p-6 md:my-10";
 const TITLE = "text-lg font-medium text-fg";
 const LABEL = "text-[13px] uppercase tracking-[0.08em]";
+const NOTE = "mt-5 text-[13px] leading-[1.5] text-[#7F8B95]";
+
+type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
+/** How late a mark draws in, as a share of the figure's way into view. */
+const late = (percent: number): Vars => ({ "--d": `${percent}%` });
 
 /** Bars to compare sizes: steel for the rest, amber for the one that matters. */
 function Bars({ title, rows, note }: { title: string; rows: { label: string; value: string; width: number; result?: boolean }[]; note?: string }) {
   return (
-    <figure className={CARD}>
+    <figure className={`${CARD} fig`}>
       <figcaption className={TITLE}>{title}</figcaption>
       <dl className="mt-5 flex flex-col gap-3.5">
-        {rows.map((r) => (
+        {rows.map((r, i) => (
           <div key={r.label} className="grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_auto] items-center gap-4 text-sm md:grid-cols-[minmax(0,9rem)_minmax(0,1fr)_7.5rem]">
             <dt className="text-[#9AA6B0]">{r.label}</dt>
-            <span aria-hidden="true" className="block h-6 overflow-hidden rounded-md">
-              <span className={`block h-full min-w-2 rounded-md ${r.result ? "bg-accent" : "bg-[#3A444D]"}`} style={{ width: `${r.width}%` }} />
+            <span aria-hidden="true" className="block h-6">
+              <span className={`fig-bar block h-full min-w-2 rounded-md ${r.result ? "bg-accent" : "bg-[#3A444D]"}`} style={{ width: `${r.width}%`, ...late(i * 12) }} />
             </span>
             <dd className="text-right text-sm tabular-nums text-[#9AA6B0]">{r.value}</dd>
           </div>
         ))}
       </dl>
-      {note && <p className="mt-5 text-[13px] leading-[1.5] text-[#7F8B95]">{note}</p>}
+      {note && <p className={NOTE}>{note}</p>}
     </figure>
   );
 }
@@ -123,6 +136,336 @@ function Numbered({ title, items }: { title: string; items: string[] }) {
   );
 }
 
+/**
+ * Two amounts as squares whose areas are to scale, each holding the same small amber mark: the thing that
+ * stays the same size however large the square grows. `ratio` is how many times larger the second area is.
+ */
+function Areas({ title, small, large, ratio, mark, note }: { title: string; small: string; large: string; ratio: number; mark: string; note?: string }) {
+  const side = Math.sqrt(ratio);
+  const square = (k: number, label: string, scale: string) => (
+    <div className="flex flex-col gap-3">
+      <span
+        aria-hidden="true"
+        className="relative block rounded-[3px] border border-[#5B6772] bg-[#12161a] bg-[radial-gradient(#3A444D_1px,transparent_1.3px)] [background-size:7px_7px]"
+        style={{ width: `calc(var(--u) * ${k})`, height: `calc(var(--u) * ${k})` }}
+      >
+        <span className="fig-pulse absolute bottom-[5px] left-[5px] block h-[7px] w-[7px] rounded-[1px] bg-accent" />
+      </span>
+      <span className="text-sm leading-snug text-[#9AA6B0]">
+        <span className="block font-medium text-fg">{label}</span>
+        {scale}
+      </span>
+    </div>
+  );
+  return (
+    <figure className={CARD}>
+      <figcaption className={TITLE}>{title}</figcaption>
+      <div className="mt-6 flex items-end gap-5 [--u:32px] sm:gap-10 sm:[--u:46px]">
+        {square(1, small, "Training data")}
+        {square(side, large, `More than ${ratio} times the training data`)}
+        <p className="mb-1 hidden max-w-[11rem] self-center text-sm leading-[1.5] text-[#9AA6B0] md:block">
+          <span className="home-display block text-[2rem] font-medium leading-none text-fg">{mark}</span>
+          <span className="mt-2 flex items-center gap-2">
+            <span aria-hidden="true" className="block h-[7px] w-[7px] shrink-0 rounded-[1px] bg-accent" />
+            poisoned documents, in both
+          </span>
+        </p>
+      </div>
+      <p className="mt-5 text-sm text-[#9AA6B0] md:hidden">
+        <span aria-hidden="true" className="mr-2 inline-block h-[7px] w-[7px] rounded-[1px] bg-accent" />
+        <span className="font-medium text-fg">{mark}</span> poisoned documents, in both
+      </p>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
+/**
+ * A long stretch of days as a grid of squares, one square a day, with the first few in amber: a short time
+ * set inside a long one, to scale. The two times are also written out above the grid.
+ */
+function Days({ title, long, short, days, lit, note }: { title: string; long: { value: string; text: string }; short: { value: string; text: string }; days: number; lit: number; note?: string }) {
+  const pitch = 8;
+  const size = 6;
+  const whole = Math.floor(lit);
+  const part = lit - whole;
+  const stat = (s: { value: string; text: string }, amber: boolean) => (
+    <p className="max-w-[17rem] text-sm leading-[1.5] text-[#9AA6B0]">
+      <span className="home-display flex items-center gap-2.5 text-[2rem] font-medium leading-none text-fg">
+        <span aria-hidden="true" className={`block h-2.5 w-2.5 shrink-0 rounded-[2px] ${amber ? "fig-pulse bg-accent" : "bg-[#4A555F]"}`} />
+        {s.value}
+      </span>
+      <span className="mt-2 block">{s.text}</span>
+    </p>
+  );
+  /** The grid at a given width in squares: full rows, then whatever days are left over on a last short row. */
+  const grid = (cols: number, show: string) => {
+    const full = Math.floor(days / cols);
+    const rest = days % cols;
+    const id = `fig-day-${cols}`;
+    return (
+      <svg viewBox={`-3 -3 ${cols * pitch + 4} ${(full + (rest ? 1 : 0)) * pitch + 4}`} aria-hidden="true" className={`mt-6 h-auto w-full ${show}`} fill="none">
+        <defs>
+          <pattern id={id} width={pitch} height={pitch} patternUnits="userSpaceOnUse">
+            <rect width={size} height={size} rx="1" fill="#3A444D" />
+          </pattern>
+        </defs>
+        <g className="fig-wipe">
+          <rect width={cols * pitch} height={full * pitch} fill={`url(#${id})`} />
+          {rest > 0 && <rect y={full * pitch} width={rest * pitch} height={pitch} fill={`url(#${id})`} />}
+        </g>
+        {Array.from({ length: whole }, (_, i) => (
+          <rect key={i} x={i * pitch} width={size} height={size} rx="1" className="fill-accent" />
+        ))}
+        {part > 0 && <rect x={whole * pitch} width={size * part} height={size} rx="1" className="fill-accent" />}
+        {/* A ring round the amber days, so they can be found. */}
+        <rect className="fig-pulse stroke-accent" x={-2} y={-2} width={Math.ceil(lit) * pitch + 2} height={size + 4} rx="2.5" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      </svg>
+    );
+  };
+  return (
+    <figure className={`${CARD} fig`}>
+      <figcaption className={TITLE}>{title}</figcaption>
+      <div className="mt-6 flex flex-wrap gap-x-12 gap-y-5">
+        {stat(long, false)}
+        {stat(short, true)}
+      </div>
+      {/* Wide on a wide screen, narrower and taller on a phone, so the squares stay large enough to see. */}
+      {grid(73, "hidden sm:block")}
+      {grid(37, "block sm:hidden")}
+      <p className="mt-3 text-[13px] text-[#9AA6B0]">Each square is one day.</p>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
+/** A share out of a hundred, as a ten by ten grid with that many squares in amber, beside the number itself. */
+function Share({ title, percent, text, aside, note }: { title: string; percent: number; text: string; aside?: { value: string; text: string }; note?: string }) {
+  return (
+    <figure className={`${CARD} fig`}>
+      <figcaption className={TITLE}>{title}</figcaption>
+      <div className="mt-6 flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-10">
+        <span aria-hidden="true" className="grid w-[170px] shrink-0 grid-cols-10 gap-[3px]">
+          {Array.from({ length: 100 }, (_, i) => (
+            <span key={i} className={`aspect-square rounded-[2px] ${i < percent ? "fig-pop bg-accent" : "bg-[#3A444D]"}`} style={i < percent ? late(i) : undefined} />
+          ))}
+        </span>
+        <div className="text-[15px] leading-[1.5] text-[#9AA6B0]">
+          <p>
+            <span className="home-display block text-[3.25rem] font-medium leading-none text-fg">{percent}%</span>
+            <span className="mt-3 block max-w-[24rem]">{text}</span>
+          </p>
+          {aside && (
+            <p className="mt-5 max-w-[24rem] border-t border-white/[0.08] pt-4">
+              <span className="font-medium text-fg">{aside.value}</span> {aside.text}
+            </p>
+          )}
+        </div>
+      </div>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
+/**
+ * Counts over time as columns: steel, with the last one in amber. `groups` names the stretches along the
+ * bottom, `marker` draws a dashed line before one column with a note beside it, and each column shows its own
+ * figure when pointed at. The same numbers are in a table for screen readers.
+ */
+function Columns({
+  title,
+  unit,
+  data,
+  groups,
+  ceiling,
+  ticks,
+  marker,
+  note,
+}: {
+  title: string;
+  unit: string;
+  data: { label: string; value: number }[];
+  groups: { label: string; span: number }[];
+  ceiling: number;
+  ticks: number[];
+  marker?: { before: number; date: string; text: string };
+  note?: string;
+}) {
+  const n = data.length;
+  const share = (v: number) => `${(v / ceiling) * 100}%`;
+  const number = (v: number) => v.toLocaleString("en-US");
+  const direct = "pointer-events-none absolute mb-1.5 text-[12px] tabular-nums leading-none text-fg";
+  return (
+    <figure className={`${CARD} fig`}>
+      <figcaption className={TITLE}>{title}</figcaption>
+      <div aria-hidden="true" className="mt-10 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
+        <div className="relative h-[190px] w-9 md:h-[230px]">
+          {ticks.map((t) => (
+            <span key={t} className="absolute right-0 translate-y-1/2 text-[11px] tabular-nums leading-none text-[#7F8B95]" style={{ bottom: share(t) }}>
+              {t === 0 ? "0" : `${t / 1000}k`}
+            </span>
+          ))}
+        </div>
+        <div className="relative h-[190px] md:h-[230px]">
+          {ticks.map((t) => (
+            <span key={t} className={`absolute inset-x-0 border-t ${t === 0 ? "border-white/20" : "border-white/[0.07]"}`} style={{ bottom: share(t) }} />
+          ))}
+          {marker && (
+            <span className="absolute inset-y-0 border-l border-dashed border-[#8E9AA4]" style={{ left: `calc(${(marker.before / n) * 100}% - 1px)` }}>
+              <span className="absolute right-full top-0 mr-1 block w-max max-w-[8.5rem] bg-[#1b2025] px-1.5 pb-1 text-right text-[12px] leading-[1.35] text-[#9AA6B0] sm:max-w-[13rem]">
+                <span className="block font-medium text-fg">{marker.date}</span>
+                {marker.text}
+              </span>
+            </span>
+          )}
+          <div className="absolute inset-0 flex items-end gap-[2px]">
+            {data.map((d, i) => {
+              const last = i === n - 1;
+              return (
+                <span key={d.label} className="group relative flex h-full flex-1 items-end">
+                  <span
+                    className={`fig-col block w-full rounded-t-[3px] ${last ? "bg-accent" : "bg-[#4A555F] group-hover:bg-[#8E9AA4]"}`}
+                    style={{ height: share(d.value), ...late(i * 2) }}
+                  />
+                  {i === 0 && (
+                    <span className={`${direct} fig-fade left-0`} style={{ bottom: share(d.value), ...late(10) }}>
+                      {number(d.value)}
+                    </span>
+                  )}
+                  {last && (
+                    <span className={`${direct} fig-fade right-0`} style={{ bottom: share(d.value), ...late(i * 2) }}>
+                      {number(d.value)}
+                    </span>
+                  )}
+                  <span
+                    className={`pointer-events-none absolute z-10 mb-1.5 hidden whitespace-nowrap rounded-md bg-[#0f1215] px-2 py-1.5 text-[12px] leading-none text-[#9AA6B0] shadow-lg ring-1 ring-white/10 group-hover:block ${i < n / 2 ? "left-0" : "right-0"}`}
+                    style={{ bottom: share(d.value) }}
+                  >
+                    {d.label} <span className="ml-1 font-medium tabular-nums text-fg">{number(d.value)}</span>
+                  </span>
+                </span>
+              );
+            })}
+          </div>
+        </div>
+        <span />
+        <div className="mt-2 flex gap-[2px] text-[12px] text-[#7F8B95]">
+          {groups.map((g) => (
+            <span key={g.label} className="border-t border-white/[0.12] pt-1.5" style={{ flexGrow: g.span, flexBasis: 0 }}>
+              {g.label}
+            </span>
+          ))}
+        </div>
+      </div>
+      <table className="sr-only">
+        <caption>{title}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">{unit}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((d) => (
+            <tr key={d.label}>
+              <th scope="row">{d.label}</th>
+              <td>{number(d.value)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
+/**
+ * A status board: systems down the side, stages across the top, and a dot in each cell. A grey dot is a system
+ * working; an amber one, with a word for what went wrong, is a system that is not. Read left to right, the
+ * amber spreads. It is a picture of a scenario, not a chart of data.
+ */
+function Board({ title, lede, stages, rows, note }: { title: string; lede: string; stages: { text: string; sub: string }[]; rows: { system: string; wrong: (string | null)[] }[]; note?: string }) {
+  return (
+    <figure className={CARD}>
+      <figcaption>
+        <span className={`block ${TITLE}`}>{title}</span>
+        <span className="mt-1.5 block text-sm leading-[1.5] text-[#9AA6B0]">{lede}</span>
+      </figcaption>
+      <table className="mt-6 w-full table-fixed border-collapse text-left text-[13px] sm:text-sm">
+        <colgroup>
+          <col className="w-[34%] sm:w-[28%]" />
+          {stages.map((s) => (
+            <col key={s.text} />
+          ))}
+        </colgroup>
+        <thead>
+          <tr className="align-top">
+            <td />
+            {stages.map((s, i) => (
+              <th key={s.text} scope="col" className="pb-3 pl-2 font-normal sm:pl-4">
+                <span className="block text-[12px] tabular-nums text-[#7F8B95]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="home-display mt-1 block text-[14px] font-medium leading-snug text-fg sm:text-base">{s.text}</span>
+                <span className="mt-1 hidden text-[13px] leading-snug text-[#9AA6B0] sm:block">{s.sub}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, j) => (
+            <tr key={r.system} className="border-t border-white/[0.07]">
+              <th scope="row" className="py-2.5 pr-2 font-normal leading-snug text-[#C9D0D6]">
+                {r.system}
+              </th>
+              {r.wrong.map((w, i) => (
+                <td key={i} className="py-2.5 pl-2 sm:pl-4">
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className={`block h-2.5 w-2.5 shrink-0 rounded-full ${w ? "fig-pulse bg-accent" : "bg-[#4A555F]"}`}
+                      style={w ? ({ "--i": (j * 3 + i * 5) % 7 } as Vars) : undefined}
+                    />
+                    <span className={w ? "leading-snug text-fg max-sm:sr-only" : "sr-only"}>{w ?? "Working"}</span>
+                  </span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr className="border-t border-white/20">
+            <th scope="row" className="pt-3 font-normal text-[#7F8B95]">
+              Going wrong
+            </th>
+            {stages.map((s, i) => (
+              <td key={s.text} className="pl-2 pt-3 font-medium tabular-nums text-fg sm:pl-4">
+                {rows.filter((r) => r.wrong[i]).length} of {rows.length}
+              </td>
+            ))}
+          </tr>
+        </tfoot>
+      </table>
+      <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 text-[13px] text-[#9AA6B0]">
+        <span className="flex items-center gap-2">
+          <span aria-hidden="true" className="block h-2.5 w-2.5 rounded-full bg-[#4A555F]" />
+          Working
+        </span>
+        <span className="flex items-center gap-2">
+          <span aria-hidden="true" className="block h-2.5 w-2.5 rounded-full bg-accent" />
+          Going wrong
+        </span>
+      </p>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
+/** New CVE records published each month, January 2025 to November 2026 (Epoch AI, from the CVE Program's list). */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const CVES = [4249, 3671, 3993, 4028, 3977, 3672, 3725, 3498, 4312, 4235, 3009, 5432, 4275, 4417, 5923, 5650, 6824, 7815, 9757, 12252, 14923, 17001, 17224].map((value, i) => ({
+  label: `${MONTHS[i % 12]} ${2025 + Math.floor(i / 12)}`,
+  value,
+}));
+
 const FIGURES: Record<FigureId, () => React.ReactElement> = {
   door: () => (
     <Compare
@@ -193,23 +536,79 @@ const FIGURES: Record<FigureId, () => React.ReactElement> = {
     />
   ),
   poison: () => (
-    <Bars
+    <Areas
       title="Poisoned documents needed to plant a backdoor"
-      rows={[
-        { label: "600M-parameter model", value: "250", width: 100 },
-        { label: "13B-parameter model", value: "250", width: 100, result: true },
-      ]}
-      note="The larger model trained on more than 20 times as much data and needed the same 250. Anthropic, UK AI Security Institute and Alan Turing Institute, October 2025."
+      small="600M-parameter model"
+      large="13B-parameter model"
+      ratio={20}
+      mark="250"
+      note="The squares are drawn to scale; the amber mark is drawn far larger than 250 documents would be, so it can be seen. Anthropic, UK AI Security Institute and Alan Turing Institute, October 2025."
     />
   ),
   coup: () => (
-    <Flow
-      title="A silent coup"
-      steps={[
-        { text: "Nothing happens", sub: "Cheap models everywhere" },
-        { text: "Small glitches", sub: "Where many eyes could still catch it.", key: true },
-        { text: "One morning", sub: "Nothing can be trusted" },
+    <Board
+      title="How a silent coup would look from the outside"
+      lede="Eight everyday systems, all quietly running on the same cheap, poisoned models."
+      stages={[
+        { text: "Nothing happens", sub: "Cheap models spread." },
+        { text: "Small glitches", sub: "Written off as software bugs." },
+        { text: "One morning", sub: "Nothing can be trusted." },
       ]}
+      rows={[
+        { system: "Banking app", wrong: [null, null, "Untrusted"] },
+        { system: "School AI tutors", wrong: [null, null, "Untrusted"] },
+        { system: "Utility billing", wrong: [null, null, "Untrusted"] },
+        { system: "Power grid", wrong: [null, "Odd outages", "Flickers"] },
+        { system: "Hospital systems", wrong: [null, "Glitches", "Untrusted"] },
+        { system: "Stock exchange", wrong: [null, "Unexplained halt", "Untrusted"] },
+        { system: "Card payments", wrong: [null, null, "Declines"] },
+        { system: "Newsrooms", wrong: [null, null, "Can’t agree"] },
+      ]}
+      note="A picture of the scenario in this essay, not a measurement."
+    />
+  ),
+  checking: () => (
+    <Bars
+      title="AES: checking the answer took longer than finding it"
+      rows={[
+        { label: "Model conceives the idea", value: "1 week", width: 25 },
+        { label: "Two researchers confirm it", value: "Nearly a month", width: 100, result: true },
+      ]}
+      note="Before that, researchers spent several hundred hours learning enough cryptography to check the claim at all. Anthropic, July 2026."
+    />
+  ),
+  hawk: () => (
+    <Days
+      title="HAWK: two years of review, then 60 hours"
+      long={{ value: "2 years", text: "HAWK survived two rounds of expert human review." }}
+      short={{ value: "60 hours", text: "A model improved the best-known attack on it." }}
+      days={730}
+      lit={2.5}
+      note="Calendar time beside working time: the reviewers were not on HAWK every day of those two years. Anthropic, July 2026."
+    />
+  ),
+  openshare: () => (
+    <Share
+      title="Whose open models the world downloads"
+      percent={41}
+      text="of model downloads on Hugging Face in the past year went to models built in China, the largest share of any country."
+      aside={{ value: "180,000+", text: "models have been derived from Alibaba’s Qwen alone." }}
+      note="Hugging Face, State of Open Source: Spring 2026 for downloads, Fall 2026 for Qwen."
+    />
+  ),
+  cves: () => (
+    <Columns
+      title="New software vulnerabilities published each month"
+      unit="New CVE records"
+      data={CVES}
+      groups={[
+        { label: "2025", span: 12 },
+        { label: "2026", span: 11 },
+      ]}
+      ceiling={18000}
+      ticks={[0, 5000, 10000, 15000]}
+      marker={{ before: 15, date: "7 April 2026", text: "Claude Mythos Preview announced" }}
+      note="New CVE records by month of publication, January 2025 to November 2026. Epoch AI, from the CVE Program’s list, read 2 December 2026. Epoch notes that the jump coincided with the announcement; the chart cannot show cause."
     />
   ),
   wall: () => (

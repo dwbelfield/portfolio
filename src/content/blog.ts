@@ -33,7 +33,7 @@ export type Essay = {
 };
 
 /** The graphics an essay can place between paragraphs (components/essay/Figures). */
-export type FigureId = "door" | "playbook" | "cheats" | "growth" | "filter" | "distance" | "wall" | "verify" | "principles" | "poison" | "coup";
+export type FigureId = "door" | "playbook" | "cheats" | "growth" | "filter" | "distance" | "wall" | "verify" | "principles" | "poison" | "coup" | "checking" | "hawk" | "openshare" | "cves";
 
 export const essays: Essay[] = [
   {
@@ -46,15 +46,16 @@ export const essays: Essay[] = [
       "AI now finds the answers and checks its own proofs. Plato’s Meno, a silent coup, and four ways to put many hands on the rope.",
     cover: {
       src: "/media/blog/who-holds-the-rope-card.png",
-      alt: "A line drawing of a winged figure on a plinth, arms raised and wings spread, one ankle tied to the stone, beside the title: Who Holds the Rope.",
+      alt: "A line drawing after Leonardo’s Vitruvian Man, a standing figure in a circle and a square with a ribbed wing strapped along each outstretched arm, beside the title: Who Holds the Rope.",
       width: 1200,
       height: 630,
     },
     ogImage: "/media/blog/who-holds-the-rope-card.png",
-    ogAlt: "A line drawing of a winged figure on a plinth, arms raised and wings spread, one ankle tied to the stone, beside the title: Who Holds the Rope, the Meno problem and AI governance.",
+    ogAlt: "A line drawing after Leonardo’s Vitruvian Man, a standing figure in a circle and a square with a ribbed wing strapped along each outstretched arm, beside the title: Who Holds the Rope, the Meno problem and AI governance.",
     sections: [
       {
         heading: "",
+        figures: [{ id: "checking", after: 4 }],
         paragraphs: [
           "On November 30, after a bevy of rumors on X, Anthropic dropped [four papers](https://www.usnews.com/news/technology/articles/2026-11-30/anthropic-says-it-found-a-theoretical-way-to-crack-encryption-that-protects-the-internet) describing **a new theoretical attack** on the math behind two of the US government’s {{post-quantum}} encryption standards—the very systems that feel like they were just released to survive the quantum computers that [Google warned everyone about in March](https://www.theblock.co/news/regulation/2026-03-31-google-quantum-computing-earlier-395814). It’s only the latest in a rapid release of AI-driven cryptography results this year.",
           "Anthropic’s internal Claude models found the attack, and the proofs—all 500-plus pages of them—were written by AI. Notably, **the proofs weren’t checked line by line by a human researcher**. They were checked by [Lean](https://lean-lang.org), a {{proof assistant}} that verifies each step.",
@@ -71,7 +72,7 @@ export const essays: Essay[] = [
       },
       {
         heading: "What actually happened",
-        figures: [{ id: "verify", after: 10 }],
+        figures: [{ id: "hawk", after: 8 }, { id: "verify", after: 10 }],
         paragraphs: [
           "Anthropic released the proof for a theoretical quantum algorithm—which I will never pretend I understand—against the math behind {{ML-KEM and ML-DSA}}. The encryption standards were created by {{NIST}} to provide security in a post-quantum future.",
           "As the crypto bros were relieved to learn, the method is far slower than existing methods at key sizes commonly used and there’s **no practical threat to deployed systems.**",
@@ -89,7 +90,7 @@ export const essays: Essay[] = [
       },
       {
         heading: "Pacing the Frontier: A Warning",
-        figures: [{ id: "principles", after: 0 }, { id: "poison", after: 8 }, { id: "coup", after: 11 }],
+        figures: [{ id: "principles", after: 0 }, { id: "openshare", after: 3 }, { id: "poison", after: 8 }, { id: "coup", after: 10 }],
         paragraphs: [
           "Anthropic and OpenAI have tried to put forth their version of the future. In Amodei’s [We Must Pace the Frontier, Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) he proposes five principles (one more than Plato’s four cardinal virtues):",
           "Amodei states the rules only apply at or near the {{frontier}}, but doesn’t define them. In fairness, it would be difficult to do so when the frontier is as spiky as its models. He admits “no one should trust self-regulation by large tech companies as a complete solution” and delayed Anthropic’s own next {{pretraining}} by at least six weeks. He has also [argued against a ban of open-weight models](https://axios.com/2026/07/27/anthropic-open-weight-ban-china-dario-amodei) and that models without dangerous capabilities are a “public good.”",
@@ -110,6 +111,7 @@ export const essays: Essay[] = [
       },
       {
         heading: "So what should we do?",
+        figures: [{ id: "cves", after: 3 }],
         paragraphs: [
           "The country and the frontier labs need to take AI governance seriously and not in the performative way that asks government to pick the winners. **Government has a role to play, but its job should be keeping the field open, not gating it.** We need to turn openness from a slogan into operational guidelines. We don’t need to pace the frontier, we need to harness it with the wisdom of the market. To that end, I suggest four approaches:",
           "### A public vulnerability database for AI models",
