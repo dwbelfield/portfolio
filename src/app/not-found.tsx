@@ -3,7 +3,7 @@ import { Arrow } from "@/components/Doors";
 
 export default function NotFound() {
   return (
-    <section className="home-surface flex flex-1 items-center">
+    <section data-notfound className="home-surface flex flex-1 items-center">
       <div className="mx-auto w-full max-w-[1280px] px-6 py-32 md:px-8">
         <p className="text-[13px] text-[#9AA6B0]">404</p>
         <h1 className="home-display mt-4 text-5xl font-medium leading-[1.05]">

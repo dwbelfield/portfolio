@@ -6,114 +6,391 @@
 <meta name="robots" content="noindex">
 <title>Visitors · derekbelfield.com</title>
 <style>
-  :root { --bg:#0b0d10; --panel:#12161b; --line:#1f262e; --text:#e6e9ec; --muted:#8a949e; --accent:#f5a524; --accent2:#5aa9e6; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width:1120px; margin:0 auto; padding:28px 20px 60px; }
-  header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
-  h1 { font-size:18px; margin:0; font-weight:600; letter-spacing:.01em; }
-  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px; font-weight:600; }
-  .range button { background:none; border:1px solid var(--line); color:var(--muted); padding:5px 10px; border-radius:6px; cursor:pointer; font:inherit; }
-  .range button.on { color:var(--text); border-color:var(--muted); }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:12px; }
-  .kpi, .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
-  .kpi b { display:block; font-size:24px; font-weight:600; font-variant-numeric:tabular-nums; }
+  :root {
+    color-scheme: light;
+    --plane:#f4f6f8; --surface:#ffffff; --text:#15181c; --muted:#5d6975; --line:#e3e7eb; --axis:#c2c8ce; --wash:#f0f3f6;
+    --series-1:#257de0; --series-2:#f47230; --up:#006c10; --down:#b3261e; --flag:#b26a00; --flag-bg:#fff4dd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --plane:#0b0b0b; --surface:#191919; --text:#efefef; --muted:#9c9c9c; --line:#303030; --axis:#474747; --wash:#222222;
+      --series-1:#338ced; --series-2:#e76624; --up:#53c556; --down:#eb6263; --flag:#fbb315; --flag-bg:#33290f;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--plane); color:var(--text); font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:28px 20px 72px; transition:opacity .15s; }
+  main.loading { opacity:.55; }
+  header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+  h1 { font-size:18px; margin:0 auto 0 0; font-weight:600; }
+  h2 { font-size:15px; margin:34px 0 4px; font-weight:600; }
+  h2 + p { margin:0 0 12px; color:var(--muted); font-size:13px; max-width:80ch; }
+  h3 { font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 10px; font-weight:600; }
+  button, input { font:inherit; color:inherit; }
+  .range { display:flex; gap:4px; }
+  .range button, .btn { background:var(--surface); border:1px solid var(--line); color:var(--muted); padding:5px 11px; border-radius:7px; cursor:pointer; }
+  .range button:hover, .btn:hover { background:var(--wash); }
+  .range button[aria-pressed="true"] { color:var(--text); border-color:var(--text); font-weight:600; }
+  .btn.small { padding:2px 8px; font-size:12px; }
+  .kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+  @media (max-width:1000px) { .kpis { grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:560px) { .kpis { grid-template-columns:repeat(2,1fr); } }
+  .kpi, .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; min-width:0; }
+  .kpi b { display:block; font-size:26px; font-weight:600; line-height:1.2; margin-top:2px; }
   .kpi span { color:var(--muted); font-size:12px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; margin-top:12px; }
-  table { width:100%; border-collapse:collapse; }
-  td { padding:5px 0; border-top:1px solid var(--line); vertical-align:top; }
-  tr:first-child td { border-top:0; }
-  td.n { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:12px; }
-  td .bar { height:3px; background:var(--accent2); opacity:.55; border-radius:2px; margin-top:4px; }
-  .tag { display:inline-block; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 5px; margin-left:6px; }
-  .muted { color:var(--muted); }
-  .note { color:var(--muted); font-size:12px; margin-top:8px; }
-  svg text { fill:var(--muted); font-size:11px; }
-  .legend { display:flex; gap:14px; font-size:12px; color:var(--muted); margin-bottom:6px; }
-  .legend i { display:inline-block; width:10px; height:2px; vertical-align:middle; margin-right:5px; }
+  .kpi small { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .up { color:var(--up); } .down { color:var(--down); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
   .wide { grid-column:1/-1; }
-  .pages { color:var(--muted); font-size:12px; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:12px; font-weight:600; color:var(--muted); padding:0 10px 6px 0; white-space:nowrap; }
+  td { padding:7px 10px 7px 0; border-top:1px solid var(--line); vertical-align:top; }
+  th.n, td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:0; padding-left:12px; }
+  td.n { color:var(--muted); }
+  tr.go { cursor:pointer; } tr.go:hover td { background:var(--wash); }
+  .rows .row { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:6px 0; border-top:1px solid var(--line); }
+  .rows .row:first-child { border-top:0; }
+  .rows .label { min-width:0; overflow-wrap:anywhere; }
+  .rows .value { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .rows .track { grid-column:1/-1; height:4px; }
+  .rows .track i { display:block; height:4px; background:var(--series-1); border-radius:0 4px 4px 0; min-width:2px; }
+  .tag { display:inline-block; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:5px; padding:0 6px; margin-left:6px; white-space:nowrap; }
+  .tag.flag { color:var(--flag); background:var(--flag-bg); border-color:transparent; font-weight:600; }
+  .sub { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+  .muted { color:var(--muted); }
+  .note { color:var(--muted); font-size:12px; margin:10px 0 0; max-width:95ch; }
+  a { color:inherit; }
+  .legend { display:flex; gap:16px; font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .legend i { display:inline-block; width:14px; height:2px; vertical-align:middle; margin-right:6px; border-radius:1px; }
+  .chart { position:relative; }
+  .chart svg { display:block; width:100%; height:auto; overflow:visible; }
+  .chart text { fill:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
+  .tip { position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:12px; box-shadow:0 4px 14px rgba(0,0,0,.12); white-space:nowrap; display:none; z-index:2; }
+  .tip b { font-weight:600; font-size:13px; }
+  .tip div { display:flex; align-items:center; gap:6px; }
+  .tip i { display:inline-block; width:12px; height:2px; border-radius:1px; }
+  form.inline { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  form.inline input { flex:1 1 150px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:6px 9px; }
+  form.inline button { background:var(--text); color:var(--surface); border:0; border-radius:7px; padding:6px 14px; cursor:pointer; font-weight:600; }
+  .made { margin-top:10px; padding:10px 12px; background:var(--wash); border-radius:8px; display:none; overflow-wrap:anywhere; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; background:var(--wash); border-radius:999px; padding:2px 4px 2px 10px; font-size:13px; }
+  .chip button { border:0; background:none; cursor:pointer; color:var(--muted); padding:0 6px; font-size:15px; line-height:1; }
+  dialog { border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--text); width:min(760px, calc(100vw - 24px)); max-height:86vh; padding:0; }
+  dialog::backdrop { background:rgba(0,0,0,.45); }
+  .sheet { padding:20px 22px 24px; }
+  .sheet header { margin-bottom:10px; }
+  .sheet h4 { margin:0 auto 0 0; font-size:16px; font-weight:600; }
+  .facts { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:10px 0 14px; font-size:13px; }
+  .facts dt { color:var(--muted); } .facts dd { margin:0; overflow-wrap:anywhere; }
+  .session { border-top:1px solid var(--line); padding:12px 0; }
+  .timeline { list-style:none; margin:8px 0 0; padding:0; font-size:13px; }
+  .timeline li { display:grid; grid-template-columns:76px 1fr; gap:10px; padding:2px 0; }
+  .timeline time { color:var(--muted); font-variant-numeric:tabular-nums; }
 </style>
 </head>
 <body>
-<main>
+<main id="main">
   <header>
     <h1>derekbelfield.com · visitors</h1>
-    <div class="range" id="range">
-      <button data-d="7">7d</button><button data-d="30" class="on">30d</button><button data-d="90">90d</button><button data-d="180">180d</button>
+    <div class="range" id="range" role="group" aria-label="Period">
+      <button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90">90 days</button><button data-d="180">180 days</button>
     </div>
   </header>
+
   <div class="kpis" id="kpis"></div>
-  <div class="card">
-    <div class="legend"><span><i style="background:var(--accent)"></i>Visitors</span><span><i style="background:var(--accent2)"></i>Page views</span></div>
-    <div id="chart"></div>
+  <div class="card" style="margin-top:12px">
+    <div class="legend"><span><i style="background:var(--series-1)"></i>Visitors</span><span><i style="background:var(--series-2)"></i>Page views</span></div>
+    <div class="chart" id="chart"></div>
+    <p class="note" id="sessionNote"></p>
   </div>
+
+  <h2>Who</h2>
+  <p>Companies are named from the network a visit came from. A person is named only when they opened a link you made for them.</p>
   <div class="grid">
-    <div class="card"><h2>Pages</h2><div id="pages"></div></div>
-    <div class="card"><h2>Referrers</h2><div id="referrers"></div></div>
-    <div class="card"><h2>Countries (visitors)</h2><div id="countries"></div></div>
-    <div class="card"><h2>Campaigns (utm_source)</h2><div id="utm"></div></div>
-    <div class="card wide"><h2>Companies</h2><div id="companies"></div>
-      <p class="note">Named from the visitor's network (the organisation that owns the IP block), never the person. Home internet, mobile, VPN and cloud traffic can't be tied to a company and is counted under Networks. EU/UK visits and browsers sending Global Privacy Control are counted above but never resolved here.</p></div>
-    <div class="card"><h2>Networks</h2><div id="networks"></div></div>
-    <div class="card"><h2>Recent sessions</h2><div id="recent"></div></div>
+    <div class="card wide"><h3>Companies</h3><div class="scroll" id="companies"></div>
+      <form class="inline" id="watchForm"><input name="term" placeholder="Flag a company when it visits (a name or domain)" maxlength="60" required><button>Watch</button></form>
+      <div class="chips" id="watch" style="margin-top:10px"></div>
+    </div>
+    <div class="card wide"><h3>People, by personal link</h3><div class="scroll" id="people"></div>
+      <form class="inline" id="linkForm">
+        <input name="name" placeholder="Who it's for" maxlength="80" required>
+        <input name="company" placeholder="Their company" maxlength="80">
+        <input name="path" placeholder="Page, e.g. /work/" list="paths" maxlength="300">
+        <input name="note" placeholder="Note, e.g. the role" maxlength="200">
+        <button>Make link</button>
+      </form>
+      <datalist id="paths"></datalist>
+      <div class="made" id="made"></div>
+      <p class="note">Send each link to one person. Whoever opens it is recorded under that name, so a forwarded link shows as them too. The tag is removed from the address bar once the page loads.</p>
+    </div>
+    <div class="card wide"><h3>Recent sessions</h3><div class="scroll" id="recent"></div></div>
   </div>
+
+  <h2>What they read</h2>
+  <p>Time is the time a page was actually in view. Read means scrolled to the end.</p>
+  <div class="grid">
+    <div class="card wide"><h3>Pages</h3><div class="scroll" id="pages"></div></div>
+    <div class="card"><h3>First page of a visit</h3><div class="rows" id="entries"></div></div>
+    <div class="card"><h3>Clicks out: email, profiles, downloads</h3><div class="rows" id="clicks"></div></div>
+    <div class="card"><h3>Missing pages people landed on</h3><div class="rows" id="missing"></div></div>
+  </div>
+
+  <h2>Where they came from</h2>
+  <p>One count per visitor per day.</p>
+  <div class="grid">
+    <div class="card"><h3>Channels</h3><div class="rows" id="channels"></div></div>
+    <div class="card"><h3>Sites that linked here</h3><div class="rows" id="referrers"></div></div>
+    <div class="card"><h3>Tagged links (utm_source or ref)</h3><div class="rows" id="sources"></div></div>
+    <div class="card"><h3>Countries</h3><div class="rows" id="countries"></div></div>
+    <div class="card"><h3>Towns</h3><div class="rows" id="cities"></div></div>
+    <div class="card"><h3>Kind of network</h3><div class="rows" id="networks"></div></div>
+  </div>
+
+  <h2>What they used</h2>
+  <div class="grid">
+    <div class="card"><h3>Device</h3><div class="rows" id="devices"></div></div>
+    <div class="card"><h3>Browser</h3><div class="rows" id="browsers"></div></div>
+    <div class="card"><h3>System</h3><div class="rows" id="systems"></div></div>
+  </div>
+
+  <p class="note" id="limits"></p>
 </main>
+<dialog id="sheet"><div class="sheet" id="sheetBody"></div></dialog>
+
 <script>
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fmt = (n) => Number(n || 0).toLocaleString();
-const ago = (iso) => { const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 60 ? m + "m ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
-const flag = (cc) => cc && cc !== "XX" ? cc.toUpperCase().replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0))) + " " + cc : "Unknown";
+const span = (secs) => { const s = Math.round(secs || 0); return s < 60 ? s + "s" : s < 3600 ? Math.floor(s / 60) + "m " + String(s % 60).padStart(2, "0") + "s" : Math.floor(s / 3600) + "h " + Math.round((s % 3600) / 60) + "m"; };
+const ago = (iso) => { if (!iso) return "never"; const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 1 ? "just now" : m < 60 ? m + "m ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
+const when = (iso) => new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+const regions = new Intl.DisplayNames([], { type: "region" });
+const flag = (cc) => { try { return cc && cc !== "XX" ? regions.of(cc) : "Unknown"; } catch { return cc; } };
+const NETWORK = { business: "company network", education: "school network", isp: "home or office internet", mobile: "phone carrier", hosting: "cloud or data centre", vpn: "VPN", unknown: "unknown network" };
+const VIA = { registry: "address block registered to it", network: "its own network", rdns: "reverse DNS, probable", link: "from your link" };
+const empty = '<p class="muted" style="margin:0">Nothing yet.</p>';
 try { localStorage.setItem("nostat", "1"); } catch {}
 
-function list(rows, label = (r) => esc(r.key)) {
-  if (!rows.length) return '<p class="muted">Nothing yet.</p>';
-  const max = Math.max(...rows.map((r) => r.count));
-  return "<table>" + rows.map((r) => `<tr><td>${label(r)}<div class="bar" style="width:${(100 * r.count / max).toFixed(1)}%"></div></td><td class="n">${fmt(r.count)}</td></tr>`).join("") + "</table>";
+let data = null, days = 30;
+
+function rows(el, list, label = (r) => esc(r.key)) {
+  if (!list?.length) { $(el).innerHTML = empty; return; }
+  const max = Math.max(...list.map((r) => r.count));
+  $(el).innerHTML = list.map((r) => `<div class="row"><span class="label">${label(r)}</span><span class="value">${fmt(r.count)}</span><span class="track"><i style="width:${(100 * r.count / max).toFixed(1)}%"></i></span></div>`).join("");
 }
 
-function chart(data) {
-  const days = [], start = Date.parse(data.since + "T00:00:00Z");
-  for (let i = 0; i < data.days; i++) days.push(new Date(start + i * 86400000).toISOString().slice(0, 10));
-  const get = (key) => days.map((d) => data.series.find((s) => s.day === d && s.key === key)?.count ?? 0);
+// The top of the scale: a round number whose quarters are round too (4, 8, 12, 20, 40, 80, 100, 200, …).
+function niceMax(v) { for (const top of [4, 8, 12]) if (top >= v) return top; for (let p = 10; ; p *= 10) for (const m of [2, 4, 8, 10]) if (m * p >= v) return m * p; }
+
+function chart(d) {
+  const dates = [], start = Date.parse(d.since + "T00:00:00Z");
+  for (let i = 0; i < d.days; i++) dates.push(new Date(start + i * 86400000).toISOString().slice(0, 10));
+  const get = (key) => dates.map((x) => d.series.find((s) => s.day === x && s.key === key)?.count ?? 0);
   const views = get("views"), visitors = get("visitors");
-  const W = 1080, H = 180, P = 24, max = Math.max(4, ...views);
-  const x = (i) => P + (i * (W - 2 * P)) / Math.max(1, days.length - 1), y = (v) => H - P - (v * (H - 2 * P)) / max;
+  const W = 1100, H = 220, L = 40, R = 16, T = 12, B = 26, max = niceMax(Math.max(...views, ...visitors));
+  const x = (i) => (dates.length === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (dates.length - 1)), y = (v) => H - B - (v * (H - T - B)) / max;
   const path = (vals) => vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
-  const labels = [0, Math.floor(days.length / 2), days.length - 1].map((i) => `<text x="${x(i)}" y="${H - 4}" text-anchor="middle">${days[i].slice(5)}</text>`).join("");
-  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily visitors and page views">
-    <line x1="${P}" x2="${W - P}" y1="${H - P}" y2="${H - P}" stroke="#1f262e"/>
-    <text x="${P}" y="${P - 8}">${fmt(max)}</text>
-    <path d="${path(views)}" fill="none" stroke="var(--accent2)" stroke-width="1.5"/>
-    <path d="${path(visitors)}" fill="none" stroke="var(--accent)" stroke-width="2"/>${labels}</svg>`;
+  const short = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString([], { month: "short", day: "numeric" });
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => `<line x1="${L}" x2="${W - R}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="var(--${f ? "line" : "axis"})"/><text x="${L - 8}" y="${y(max * f) + 4}" text-anchor="end">${fmt(max * f)}</text>`).join("");
+  const marks = [...new Set([0, Math.floor((dates.length - 1) / 2), dates.length - 1])].map((i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 && dates.length > 1 ? "start" : i === dates.length - 1 && dates.length > 1 ? "end" : "middle"}">${short(dates[i])}</text>`).join("");
+  const last = dates.length - 1;
+  const dot = (vals, color, i) => `<circle cx="${x(i)}" cy="${y(vals[i])}" r="4" fill="var(--${color})" stroke="var(--surface)" stroke-width="2"/>`;
+  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitors and page views per day">${ticks}
+    <path d="${path(views)}" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${path(visitors)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${dot(views, "series-2", last)}${dot(visitors, "series-1", last)}
+    <g id="cross" style="display:none"><line id="crossLine" y1="${T}" y2="${H - B}" stroke="var(--axis)"/><circle id="crossA" r="4" fill="var(--series-2)" stroke="var(--surface)" stroke-width="2"/><circle id="crossB" r="4" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2"/></g>
+    ${marks}<rect id="hit" x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/></svg><div class="tip" id="tip"></div>`;
+  const svg = $("chart").querySelector("svg"), tip = $("tip"), cross = svg.querySelector("#cross");
+  const move = (ev) => {
+    const box = svg.getBoundingClientRect(), px = ((ev.clientX - box.left) / box.width) * W;
+    const i = dates.length === 1 ? 0 : Math.max(0, Math.min(last, Math.round(((px - L) / (W - L - R)) * last)));
+    cross.style.display = "";
+    svg.querySelector("#crossLine").setAttribute("x1", x(i)); svg.querySelector("#crossLine").setAttribute("x2", x(i));
+    svg.querySelector("#crossA").setAttribute("cx", x(i)); svg.querySelector("#crossA").setAttribute("cy", y(views[i]));
+    svg.querySelector("#crossB").setAttribute("cx", x(i)); svg.querySelector("#crossB").setAttribute("cy", y(visitors[i]));
+    tip.textContent = "";
+    const head = document.createElement("span"); head.className = "muted"; head.textContent = new Date(dates[i] + "T12:00:00Z").toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }); tip.append(head);
+    for (const [name, value, color] of [["visitors", visitors[i], "series-1"], ["page views", views[i], "series-2"]]) {
+      const row = document.createElement("div"), key = document.createElement("i"), b = document.createElement("b");
+      key.style.background = `var(--${color})`; b.textContent = fmt(value); row.append(key, b, " " + name); tip.append(row);
+    }
+    tip.style.display = "block";
+    const left = (x(i) / W) * box.width;
+    tip.style.left = Math.max(4, left + 12 + tip.offsetWidth > box.width ? left - 12 - tip.offsetWidth : left + 12) + "px"; tip.style.top = "8px";
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerleave", () => { cross.style.display = "none"; tip.style.display = "none"; });
   return { views: views.reduce((a, b) => a + b, 0), visitors: visitors.reduce((a, b) => a + b, 0) };
 }
 
-async function load(days) {
-  const res = await fetch("/admin/api/summary?days=" + days, { credentials: "same-origin" });
-  if (!res.ok) { document.querySelector("main").innerHTML = "<p>Could not load (" + res.status + ").</p>"; return; }
-  const d = await res.json();
-  const t = chart(d);
-  const named = d.companies.length;
-  $("kpis").innerHTML = [["Visitors", t.visitors], ["Page views", t.views], ["Pages / visitor", t.visitors ? (t.views / t.visitors).toFixed(1) : "–"], ["Companies identified", named]]
-    .map(([k, v]) => `<div class="kpi"><b>${typeof v === "number" ? fmt(v) : v}</b><span>${k}</span></div>`).join("");
-  $("pages").innerHTML = list(d.pages);
-  $("referrers").innerHTML = list(d.referrers);
-  $("countries").innerHTML = list(d.countries, (r) => esc(flag(r.key)));
-  $("utm").innerHTML = list(d.utm);
-  $("networks").innerHTML = list(d.networks.map((n) => ({ key: n.kind, count: n.sessions })));
-  $("companies").innerHTML = d.companies.length
-    ? "<table>" + d.companies.map((c) => `<tr><td>${esc(c.name)}${c.kind === "education" ? '<span class="tag">education</span>' : ""}<div class="pages">${esc(c.countries || "")} · last ${ago(c.last)}</div></td><td class="n">${fmt(c.sessions)} sessions · ${fmt(c.views)} views</td></tr>`).join("") + "</table>"
-    : '<p class="muted">No company networks yet.</p>';
-  $("recent").innerHTML = d.recent.length
-    ? "<table>" + d.recent.map((r) => `<tr><td>${esc(r.org || "Unnamed")} <span class="tag">${esc(r.kind || "unknown")}</span><div class="pages">${esc(r.pages.join(" → "))}</div></td><td class="n">${esc(r.country || "")} · ${ago(r.at)}</td></tr>`).join("") + "</table>"
-    : '<p class="muted">Nothing yet.</p>';
+function delta(now, before) {
+  if (!before) return days > 1 ? `<small>no visits in the ${days} days before</small>` : "<small>&nbsp;</small>";
+  const pct = Math.round((100 * (now - before)) / before);
+  return `<small><span class="${pct >= 0 ? "up" : "down"}">${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct)}%</span> vs the ${days === 1 ? "day" : days + " days"} before (${fmt(before)})</small>`;
 }
 
+const place = (s) => [s.city, s.region].filter(Boolean).join(", ") || "";
+function who(s) {
+  const hiring = s.channel === "Hiring tool" ? '<span class="tag flag">from a hiring tool</span>' : "";
+  if (s.person) return `<b>${esc(s.person)}</b>${s.personCompany || s.company ? " · " + esc(s.personCompany || s.company) : ""}<span class="tag flag">your link</span>${hiring}`;
+  if (s.company) return `<b>${esc(s.company)}</b><span class="tag">${esc(VIA[s.via] || "network")}</span>${hiring}`;
+  return `${esc(s.org || "Unnamed")}<span class="tag">${esc(NETWORK[s.net] || NETWORK.unknown)}</span>${s.line === "business" ? '<span class="tag">business line</span>' : ""}${hiring}`;
+}
+const source = (s) => esc(s.source ? "tag: " + s.source : s.referrer || "direct");
+
+function render(d) {
+  data = d;
+  const t = chart(d), time = d.totals.timed ? d.totals.secs / d.totals.timed : 0;
+  const tiles = [
+    ["Visitors", fmt(t.visitors), delta(t.visitors, d.previous.visitors)],
+    ["Page views", fmt(t.views), delta(t.views, d.previous.views)],
+    ["Time on a page, average", d.totals.timed ? span(time) : "–", `<small>${fmt(d.totals.timed)} page views timed</small>`],
+    ["Read to the end", d.totals.timed ? Math.round((100 * (d.totals.read || 0)) / d.totals.timed) + "%" : "–", `<small>${fmt(d.totals.read)} page views</small>`],
+    ["Companies named", fmt(d.companies.length), `<small>${fmt(d.companies.filter((c) => c.watched).length)} on your watch list</small>`],
+    ["Clicks out", fmt(d.totals.click), "<small>email, profiles, downloads</small>"],
+  ];
+  $("kpis").innerHTML = tiles.map(([k, v, extra]) => `<div class="kpi"><span>${k}</span><b>${v}</b>${extra}</div>`).join("");
+  const st = d.sessionTotals;
+  $("sessionNote").textContent = st?.sessions ? `${fmt(st.sessions)} visits could be followed page to page: ${(st.views / st.sessions).toFixed(1)} pages each, ${Math.round((100 * st.single) / st.sessions)}% left after one page, ${span(st.seconds)} from first page to last on average. Days are UTC.` : "Days are UTC.";
+
+  $("companies").innerHTML = d.companies.length
+    ? `<table><tr><th>Company</th><th>How it was named</th><th>Where</th><th class="n">Visits</th><th class="n">Pages</th><th class="n">Days</th><th class="n">Time in view</th><th class="n">Last seen</th></tr>` +
+      d.companies.map((c, i) => `<tr class="go" data-company="${i}" tabindex="0"><td>${c.watched ? '<span title="On your watch list">★ </span>' : ""}<b>${esc(c.name)}</b>${c.kind === "education" ? '<span class="tag">school</span>' : ""}${c.domain && c.domain !== c.name ? `<div class="sub">${esc(c.domain)}</div>` : ""}</td>
+        <td class="sub">${esc(VIA[c.via] || "")}${c.linked ? " · link opened" : ""}</td><td class="sub">${esc((c.cities || "").split(",").filter(Boolean).slice(0, 3).join(", "))}</td>
+        <td class="n">${fmt(c.sessions)}</td><td class="n">${fmt(c.views)}</td><td class="n">${fmt(c.days)}</td><td class="n">${c.secs ? span(c.secs) : "–"}</td><td class="n">${ago(c.last)}</td></tr>`).join("") + "</table>"
+    : '<p class="muted" style="margin:0">No company networks yet. Most visits come over home internet or a phone, which can\'t be tied to a company.</p>';
+  $("watch").innerHTML = d.watch.map((term) => `<span class="chip">${esc(term)}<button data-unwatch="${esc(term)}" aria-label="Stop watching ${esc(term)}">×</button></span>`).join("");
+
+  $("people").innerHTML = d.people.length
+    ? `<table><tr><th>For</th><th>Link</th><th class="n">Opened</th><th class="n">Pages</th><th class="n">Last opened</th><th></th></tr>` +
+      d.people.map((p, i) => `<tr class="go" data-person="${i}" tabindex="0"><td><b>${esc(p.name)}</b>${p.company ? " · " + esc(p.company) : ""}${p.note ? `<div class="sub">${esc(p.note)}</div>` : ""}</td>
+        <td class="sub">${esc(p.path)}?ref=${esc(p.id)}<div>made ${ago(p.created)}</div></td><td class="n">${p.opens ? fmt(p.opens) + (p.opens === 1 ? " time" : " times") : "not yet"}</td><td class="n">${fmt(p.views)}</td><td class="n">${p.opens ? ago(p.last) : "–"}</td>
+        <td class="n"><button class="btn small" data-copy="${i}">Copy</button> <button class="btn small" data-remove="${i}">Delete</button></td></tr>`).join("") + "</table>"
+    : '<p class="muted" style="margin:0">No links yet. Make one below before you send your site to a recruiter or a client.</p>';
+  $("paths").innerHTML = d.pages.map((p) => `<option value="${esc(p.key)}">`).join("");
+
+  $("recent").innerHTML = d.recent.length
+    ? `<table><tr><th>When</th><th>Who</th><th>Where</th><th>Came from</th><th>On</th><th class="n">Pages</th><th class="n">Time in view</th></tr>` +
+      d.recent.map((s, i) => `<tr class="go" data-session="${i}" tabindex="0"><td class="sub" style="white-space:nowrap">${esc(when(s.at))}</td><td>${who(s)}<div class="sub">${esc(s.pages.map((p) => p.path).slice(0, 6).join(" · "))}</div></td>
+        <td class="sub">${esc([place(s), s.country].filter(Boolean).join(", "))}</td><td class="sub">${source(s)}</td><td class="sub">${esc([s.device, s.browser].filter(Boolean).join(", "))}</td>
+        <td class="n">${fmt(s.views)}</td><td class="n">${s.secs ? span(s.secs) : "–"}</td></tr>`).join("") + "</table>"
+    : empty;
+
+  $("pages").innerHTML = d.pages.length
+    ? `<table><tr><th>Page</th><th class="n">Views</th><th class="n">Time in view, average</th><th class="n">Read to the end</th></tr>` +
+      d.pages.map((p) => `<tr><td>${esc(p.key)}</td><td class="n">${fmt(p.count)}</td><td class="n">${p.timed ? span(p.secs / p.timed) : "–"}</td><td class="n">${p.timed ? Math.round((100 * p.read) / p.timed) + "%" : "–"}</td></tr>`).join("") + "</table>"
+    : empty;
+  rows("entries", d.entries); rows("clicks", d.clicks); rows("missing", d.missing);
+  rows("channels", d.channels); rows("referrers", d.referrers); rows("sources", d.sources);
+  rows("countries", d.countries, (r) => esc(flag(r.key)));
+  rows("cities", d.cities.map((c) => ({ key: [c.city, c.region].filter(Boolean).join(", ") + " · " + c.country, count: c.count })));
+  rows("networks", d.networks.map((n) => ({ key: NETWORK[n.key] || n.key, count: n.count })));
+  rows("devices", d.devices); rows("browsers", d.browsers); rows("systems", d.systems);
+
+  const held = d.dropped.consent || 0;
+  $("limits").textContent = `Visits from the EU, EEA, UK and Switzerland, and browsers that send Global Privacy Control or Do Not Track, are in the counts but never in Who, Towns or Recent sessions${held ? ` (${fmt(held)} page views in this period)` : ""}. Home internet and phone traffic shows its kind of network, not a name. Your own visits stop counting on any browser that has opened this page.`;
+}
+
+async function load(n = days) {
+  days = n;
+  $("main").classList.add("loading");
+  try {
+    const res = await fetch("/admin/api/summary?days=" + n, { credentials: "same-origin" });
+    if (!res.ok) throw new Error(res.status);
+    render(await res.json());
+  } catch (e) {
+    $("kpis").innerHTML = `<div class="kpi"><span>Could not load</span><b>${esc(e.message)}</b></div>`;
+  }
+  $("main").classList.remove("loading");
+}
+const api = (method, path, body) => fetch("/admin/api/" + path, { method, credentials: "same-origin", headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j; });
+
+// ── The detail sheet ──
+function sessionBlock(s, visits) {
+  const facts = [
+    ["Who", who(s)],
+    ["Where", esc([place(s), s.country].filter(Boolean).join(", "))],
+    ["Came from", `${source(s)}${s.channel ? ` <span class="tag">${esc(s.channel)}</span>` : ""}${s.campaign ? ` <span class="tag">campaign: ${esc(s.campaign)}</span>` : ""}`],
+    ["On", esc([s.device, s.browser, s.os].filter(Boolean).join(", "))],
+    ["Network", `${esc(s.org || "unknown")} <span class="tag">${esc(NETWORK[s.net] || NETWORK.unknown)}</span>${s.line ? ` <span class="tag">${esc(s.line)} line</span>` : ""}`],
+    s.netOrg || s.netName ? ["Address block", esc([s.netOrg, s.netName, (s.netType || "").toLowerCase(), s.netPlace].filter(Boolean).join(" · "))] : null,
+    s.domain ? ["Domain", `<a href="https://${esc(s.domain)}" target="_blank" rel="noreferrer noopener">${esc(s.domain)}</a>`] : null,
+    ["Time in view", s.secs ? span(s.secs) : "–"],
+  ].filter(Boolean);
+  const steps = visits?.length
+    ? visits.map((v) => ({ at: v.at, text: v.path })).concat(s.events.map((e) => ({ at: e.at, text: `clicked ${e.label}`, mark: true }))).sort((a, b) => a.at.localeCompare(b.at))
+    : null;
+  const trail = steps
+    ? `<ol class="timeline">${steps.map((x) => `<li><time>${esc(clock(x.at))}</time><span>${x.mark ? "↗ " : ""}${esc(x.text)}</span></li>`).join("")}</ol>`
+    : `<div class="sub" style="margin-top:6px">${esc(s.pages.map((p) => p.path + (p.hits > 1 ? " ×" + p.hits : "")).join(" · "))}${s.events.length ? " · clicked " + esc(s.events.map((e) => e.label).join(", ")) : ""}</div>`;
+  return `<div class="session"><b>${esc(when(s.at))}</b> <span class="muted">· ${fmt(s.views)} page${s.views === 1 ? "" : "s"}</span><dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v || "–"}</dd>`).join("")}</dl>${trail}</div>`;
+}
+function sheet(title, body) {
+  $("sheetBody").innerHTML = `<header><h4>${title}</h4><button class="btn" id="closeSheet">Close</button></header>${body}`;
+  $("closeSheet").onclick = () => $("sheet").close();
+  if (!$("sheet").open) $("sheet").showModal();
+}
+async function openSession(s) {
+  sheet("Visit", '<p class="muted">Loading…</p>');
+  const d = await api("GET", "session?id=" + encodeURIComponent(s.id)).catch(() => null);
+  sheet("Visit", d ? sessionBlock(d.session, d.visits) : sessionBlock(s));
+}
+async function openGroup(title, query, lead = "") {
+  sheet(title, '<p class="muted">Loading…</p>');
+  const d = await api("GET", "sessions?" + query).catch(() => ({ sessions: [] }));
+  sheet(title, lead + (d.sessions.length ? d.sessions.map((s) => sessionBlock(s)).join("") : '<p class="muted">No visits on record.</p>'));
+}
+const search = (name) => `<p class="sub">Look up: <a href="https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent(name)}" target="_blank" rel="noreferrer noopener">LinkedIn</a> · <a href="https://www.google.com/search?q=${encodeURIComponent(name)}" target="_blank" rel="noreferrer noopener">Google</a></p>`;
+
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-copy],[data-remove],[data-unwatch],[data-company],[data-person],[data-session]");
+  if (!el || !data) return;
+  if (el.dataset.copy !== undefined) {
+    const p = data.people[el.dataset.copy];
+    await navigator.clipboard.writeText(`${location.origin}${p.path}?ref=${p.id}`).catch(() => {});
+    el.textContent = "Copied"; setTimeout(() => (el.textContent = "Copy"), 1500);
+  } else if (el.dataset.remove !== undefined) {
+    const p = data.people[el.dataset.remove];
+    if (confirm(`Delete the link for ${p.name}? Visits already recorded stay, but stop being tied to them.`)) { await api("DELETE", "links?id=" + encodeURIComponent(p.id)); load(); }
+  } else if (el.dataset.unwatch !== undefined) {
+    await api("DELETE", "watch?term=" + encodeURIComponent(el.dataset.unwatch)); load();
+  } else if (el.dataset.company !== undefined) {
+    const c = data.companies[el.dataset.company];
+    openGroup(esc(c.name), "company=" + encodeURIComponent(c.name), search(c.name));
+  } else if (el.dataset.person !== undefined) {
+    const p = data.people[el.dataset.person];
+    openGroup(esc(p.name), "link=" + encodeURIComponent(p.id));
+  } else if (el.dataset.session !== undefined) openSession(data.recent[el.dataset.session]);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("tr.go")) e.target.click(); });
+$("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").close(); });
+
+$("linkForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target), made = $("made");
+  try {
+    const out = await api("POST", "links", Object.fromEntries(f));
+    made.textContent = ""; made.style.display = "block";
+    const b = document.createElement("b"); b.textContent = out.url;
+    const copy = document.createElement("button"); copy.className = "btn small"; copy.type = "button"; copy.textContent = "Copy"; copy.style.marginLeft = "10px";
+    copy.onclick = () => navigator.clipboard.writeText(out.url).then(() => (copy.textContent = "Copied"));
+    made.append("Link for " + f.get("name") + ": ", b, copy);
+    e.target.reset(); load();
+  } catch (err) { made.style.display = "block"; made.textContent = "Could not make the link: " + err.message; }
+});
+$("watchForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  await api("POST", "watch", { term: new FormData(e.target).get("term") }).catch(() => {});
+  e.target.reset(); load();
+});
 $("range").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  document.querySelectorAll("#range button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll("#range button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   load(Number(b.dataset.d));
 });
 load(30);

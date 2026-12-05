@@ -1,0 +1,160 @@
+/**
+ * What the dashboard reads and the few things it can change. Everything here is behind the owner check in analytics.mjs.
+ *
+ *   summary(db, days)              counts, sources, pages, companies, people, recent sessions for the last `days` days
+ *   sessions(db, {company | link}) the sessions of one company, or opened through one personal link
+ *   sessionDetail(db, id)          one session: its pages in order with times, and what was clicked
+ *   createLink / deleteLink        a link made for one person (?ref=<code>); deleting it forgets who opened it
+ *   addWatch / removeWatch         names to flag when they show up among companies
+ */
+import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
+
+const bad = (message) => Object.assign(new Error(message), { status: 400 });
+const all = async (statement) => (await statement.all()).results;
+
+const SESSION_COLUMNS = `s.id, s.started_at AS at, s.last_at AS last, s.page_views AS views, s.pages, s.country, s.network_class AS net, s.organisation AS org,
+  m.city, m.region, m.device, m.browser, m.os, m.referrer, m.channel, m.utm_source AS source, m.utm_campaign AS campaign, m.entry, m.company, m.company_domain AS domain,
+  m.company_source AS via, m.company_kind AS kind, m.net_org AS netOrg, m.net_name AS netName, m.net_type AS netType, m.net_place AS netPlace, m.line, m.link_id AS link,
+  m.engaged_seconds AS secs, m.events, l.name AS person, l.company AS personCompany`;
+const SESSION_FROM = `FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id LEFT JOIN site_links l ON l.id = m.link_id`;
+
+function shape(row) {
+  const parse = (text) => {
+    try {
+      return JSON.parse(text) ?? [];
+    } catch {
+      return [];
+    }
+  };
+  const pages = parse(row.pages).map((p) => (typeof p === "string" ? { path: p, hits: 1 } : { path: p.path ?? p.url ?? "", hits: p.hits ?? 1 })).filter((p) => p.path);
+  return { ...row, pages: pages.slice(0, 20), events: parse(row.events ?? "[]").slice(0, 40) };
+}
+
+export async function summary(db, days) {
+  const now = Date.now();
+  const since = day(new Date(now - (days - 1) * 86400_000));
+  const before = day(new Date(now - (2 * days - 1) * 86400_000));
+  const sinceIso = `${since}T00:00:00.000Z`;
+
+  const series = await all(db.prepare("SELECT day, key, count FROM site_daily WHERE kind = 'total' AND day >= ? ORDER BY day").bind(since));
+  const previous = Object.fromEntries((await all(db.prepare("SELECT key, SUM(count) AS count FROM site_daily WHERE kind = 'total' AND day >= ? AND day < ? GROUP BY key").bind(before, since))).map((r) => [r.key, r.count]));
+  const totals = Object.fromEntries((await all(db.prepare("SELECT kind, SUM(count) AS count FROM site_daily WHERE kind IN ('secs', 'timed', 'read', 'click', 'notfound') AND day >= ? GROUP BY kind").bind(since))).map((r) => [r.kind, r.count]));
+  const top = (kind, limit = 15) => all(db.prepare("SELECT key, SUM(count) AS count FROM site_daily WHERE kind = ? AND day >= ? GROUP BY key ORDER BY count DESC, key LIMIT ?").bind(kind, since, limit));
+
+  // Pages, with the time spent on each and how often it was read to the end.
+  const perPage = async (kind) => new Map((await top(kind, 400)).map((r) => [r.key, r.count]));
+  const [secs, timed, read] = [await perPage("secs"), await perPage("timed"), await perPage("read")];
+  const pages = (await top("page", 30)).map((p) => ({ ...p, secs: secs.get(p.key) ?? 0, timed: timed.get(p.key) ?? 0, read: read.get(p.key) ?? 0 }));
+
+  const watch = (await all(db.prepare("SELECT term FROM site_watch ORDER BY term"))).map((r) => r.term);
+  const companies = (
+    await all(
+      db.prepare(
+        `SELECT m.company AS name, MAX(m.company_domain) AS domain, MAX(m.company_source) AS via, MAX(m.company_kind) AS kind, COUNT(*) AS sessions, SUM(s.page_views) AS views,
+                COUNT(DISTINCT substr(s.started_at, 1, 10)) AS days, MIN(s.started_at) AS first, MAX(s.last_at) AS last, GROUP_CONCAT(DISTINCT m.city) AS cities,
+                SUM(m.engaged_seconds) AS secs, SUM(CASE WHEN m.link_id IS NOT NULL THEN 1 ELSE 0 END) AS linked
+         FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
+         WHERE s.workspace_id = ? AND s.started_at >= ? AND m.company IS NOT NULL GROUP BY m.company ORDER BY last DESC LIMIT 100`,
+      ).bind(WORKSPACE, sinceIso),
+    )
+  ).map((c) => ({ ...c, watched: watch.some((term) => `${c.name} ${c.domain ?? ""}`.toLowerCase().includes(term)) }));
+
+  const people = await all(
+    db.prepare(
+      `SELECT l.id, l.name, l.company, l.note, l.path, l.created_at AS created, COUNT(s.id) AS opens, MAX(s.last_at) AS last, COALESCE(SUM(s.page_views), 0) AS views
+       FROM site_links l LEFT JOIN site_sessions m ON m.link_id = l.id LEFT JOIN gtm_visitors_sessions s ON s.id = m.session_id AND s.workspace_id = ?
+       GROUP BY l.id ORDER BY COALESCE(MAX(s.last_at), l.created_at) DESC LIMIT 200`,
+    ).bind(WORKSPACE),
+  );
+
+  const recent = (await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? ORDER BY s.started_at DESC LIMIT 60`).bind(WORKSPACE, sinceIso))).map(shape);
+
+  const sessionTotals = await db
+    .prepare(
+      `SELECT COUNT(*) AS sessions, SUM(CASE WHEN page_views = 1 THEN 1 ELSE 0 END) AS single, COALESCE(SUM(page_views), 0) AS views,
+              COALESCE(AVG((julianday(last_at) - julianday(started_at)) * 86400), 0) AS seconds
+       FROM gtm_visitors_sessions WHERE workspace_id = ? AND started_at >= ?`,
+    )
+    .bind(WORKSPACE, sinceIso)
+    .first();
+  const cities = await all(
+    db.prepare(
+      `SELECT m.city, m.region, s.country, COUNT(*) AS count FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
+       WHERE s.workspace_id = ? AND s.started_at >= ? AND m.city IS NOT NULL GROUP BY m.city, m.region, s.country ORDER BY count DESC LIMIT 15`,
+    ).bind(WORKSPACE, sinceIso),
+  );
+  const networks = await all(
+    db.prepare(`SELECT COALESCE(network_class, 'unknown') AS key, COUNT(*) AS count FROM gtm_visitors_sessions WHERE workspace_id = ? AND started_at >= ? GROUP BY key ORDER BY count DESC`).bind(WORKSPACE, sinceIso),
+  );
+  const dropped = Object.fromEntries((await all(db.prepare("SELECT reason, SUM(count) AS count FROM gtm_visitors_drops WHERE workspace_id = ? AND day >= ? GROUP BY reason").bind(WORKSPACE, since))).map((r) => [r.reason, r.count]));
+
+  return {
+    days, since, series, previous, totals, pages,
+    entries: await top("entry"),
+    referrers: await top("visitor_referrer"),
+    channels: await top("channel"),
+    sources: await top("utm"),
+    campaigns: await top("campaign"),
+    countries: await top("visitor_country", 20),
+    devices: await top("device"),
+    browsers: await top("browser"),
+    systems: await top("os"),
+    clicks: await top("click"),
+    missing: await top("notfound"),
+    cities, networks, companies, people, recent, watch, dropped,
+    sessionTotals,
+  };
+}
+
+export async function sessions(db, { company, link }) {
+  const where = company ? "m.company = ?" : link ? "m.link_id = ?" : null;
+  if (!where) throw bad("company or link is required");
+  const rows = await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND ${where} ORDER BY s.started_at DESC LIMIT 100`).bind(WORKSPACE, clip(company || link, 200)));
+  return { sessions: rows.map(shape) };
+}
+
+export async function sessionDetail(db, id) {
+  const row = await db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.id = ?`).bind(WORKSPACE, clip(id, 100)).first();
+  if (!row) return null;
+  // The page views in order (kept 30 days; older sessions keep only their list of pages).
+  const visits = await all(db.prepare("SELECT occurred_at AS at, url FROM gtm_visitors_visits WHERE workspace_id = ? AND session_id = ? ORDER BY occurred_at, id LIMIT 200").bind(WORKSPACE, row.id));
+  return { session: shape(row), visits: visits.map((v) => ({ at: v.at, path: cleanPath(v.url) ?? v.url })) };
+}
+
+// ── Personal links ──
+const ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
+const code = () => [...crypto.getRandomValues(new Uint8Array(7))].map((b) => ALPHABET[b % ALPHABET.length]).join("");
+const line = (value, max) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+
+export async function createLink(db, body, origin) {
+  const name = line(body?.name, 80);
+  if (!name) throw bad("A name is required");
+  const path = cleanPath(line(body?.path, 300) || "/");
+  if (!path || !path.startsWith("/") || path.startsWith("/admin") || path.startsWith("/api")) throw bad("The page must be a path on this site");
+  const id = code();
+  await db.prepare("INSERT INTO site_links (id, name, company, note, path, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, name, line(body?.company, 80) || null, line(body?.note, 200) || null, path, new Date().toISOString()).run();
+  return { id, url: `${origin}${path}?ref=${id}` };
+}
+
+export async function deleteLink(db, id) {
+  const key = clip(id, 40);
+  await db.batch([
+    db.prepare("UPDATE site_sessions SET company = NULL, company_source = NULL, company_kind = NULL WHERE link_id = ? AND company_source = 'link'").bind(key),
+    db.prepare("UPDATE site_sessions SET link_id = NULL WHERE link_id = ?").bind(key),
+    db.prepare("DELETE FROM site_links WHERE id = ?").bind(key),
+  ]);
+  return { ok: true };
+}
+
+// ── Watch list ──
+export async function addWatch(db, body) {
+  const term = line(body?.term, 60).toLowerCase();
+  if (term.length < 2) throw bad("At least two characters");
+  await db.prepare("INSERT OR IGNORE INTO site_watch (term, created_at) VALUES (?, ?)").bind(term, new Date().toISOString()).run();
+  return { ok: true };
+}
+export async function removeWatch(db, term) {
+  await db.prepare("DELETE FROM site_watch WHERE term = ?").bind(line(term, 60).toLowerCase()).run();
+  return { ok: true };
+}

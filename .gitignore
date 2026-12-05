@@ -46,3 +46,6 @@ next-env.d.ts
 
 # personal documents, not published
 docs/resume/
+
+# local Worker variables (wrangler dev)
+.dev.vars

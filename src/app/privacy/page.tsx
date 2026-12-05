@@ -13,15 +13,19 @@ const points: [string, string][] = [
   ],
   [
     "Counts, not people.",
-    "Each page view adds one to that day's count for the page, the site that linked to it, the campaign tag in the link, and the country. A daily visitor count uses a one-way code made from your connection and browser with a key that's thrown away after two days, so a visit can't be followed from one day to the next. Your IP address isn't stored.",
+    "Each page view adds one to that day's count for the page, the site that linked to it, the campaign tag in the link, and the country. The same goes for the kind of device and browser, how long a page was on screen, whether it was read to the end, and clicks on links that leave the site. A daily visitor count uses a one-way code made from your connection and browser with a key that's thrown away after two days, so a visit can't be followed from one day to the next. Your IP address isn't stored.",
   ],
   [
     "Companies, not individuals.",
-    "If a visit comes from a company's own network, the site may record that company's name, the pages viewed and when. It never tries to identify the person. Visits over home internet, mobile, VPN or cloud networks stay unnamed. Session records are deleted after 180 days, individual page views after 30.",
+    "If a visit comes from a company's own network, the site may record that company's name, the town, the pages viewed and when. To find the name it asks two public directories who an address belongs to: the internet registry that hands out address blocks, and the domain name system. It never tries to work out who the person is from their connection. Visits over a phone, a VPN or a cloud network stay unnamed, and so does home internet. Session records are deleted after 180 days, individual page views after 30.",
+  ],
+  [
+    "Links I send you myself.",
+    "When I send someone a link to this site, it may carry a short tag that's unique to them. If that link is opened, I can see that it was, and which pages were read. The tag is removed from the address once the page loads. A link you found anywhere else carries no tag.",
   ],
   [
     "Opting out.",
-    "Visits from the EU, EEA, UK and Switzerland are only counted, never tied to a company. The same goes for any browser that sends Global Privacy Control or Do Not Track.",
+    "Visits from the EU, EEA, UK and Switzerland are only counted, never tied to a company, a town or a personal link. The same goes for any browser that sends Global Privacy Control or Do Not Track.",
   ],
 ];
 
