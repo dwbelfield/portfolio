@@ -31,65 +31,82 @@ function send(data: Record<string, unknown>) {
 
 const LIMIT = 30 * 60 * 1000; // a tab left open counts for half an hour at most
 
+/** Sends the page view, then reports the time the page was in view. Returns what stops the watching. */
+function watch() {
+  const path = location.pathname;
+  send({ u: path + location.search, r: document.referrer, nf: document.querySelector("[data-notfound]") ? 1 : undefined });
+
+  const params = new URLSearchParams(location.search);
+  if (params.has("ref")) {
+    params.delete("ref");
+    const rest = params.toString();
+    window.history.replaceState(null, "", path + (rest ? `?${rest}` : "") + location.hash);
+  }
+
+  let since = document.visibilityState === "visible" ? performance.now() : 0;
+  let inView = 0;
+  let reported = 0;
+  let first = true;
+  let deepest = 0;
+  let readSent = false;
+
+  const measure = () => {
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    if (room > 200) deepest = Math.max(deepest, window.scrollY / room);
+  };
+  const report = () => {
+    if (since) {
+      const now = performance.now();
+      inView = Math.min(LIMIT, inView + now - since);
+      since = now;
+    }
+    const seconds = Math.round((inView - reported) / 1000);
+    const read = !readSent && deepest >= 0.9;
+    if (seconds < 1 && !read) return;
+    reported += seconds * 1000;
+    send({ e: "t", u: path, s: seconds, f: first ? 1 : undefined, c: read ? 1 : undefined });
+    first = false;
+    if (read) readSent = true;
+  };
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") {
+      report();
+      since = 0;
+    } else {
+      since = performance.now();
+    }
+  };
+
+  window.addEventListener("scroll", measure, { passive: true });
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", report);
+  return () => {
+    report();
+    window.removeEventListener("scroll", measure);
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", report);
+  };
+}
+
 export default function Beacon() {
   const pathname = usePathname();
 
   // The page view, then the time spent on it.
   useEffect(() => {
     if (quiet(pathname)) return;
-    const path = location.pathname;
-    send({ u: path + location.search, r: document.referrer, nf: document.querySelector("[data-notfound]") ? 1 : undefined });
-
-    const params = new URLSearchParams(location.search);
-    if (params.has("ref")) {
-      params.delete("ref");
-      const rest = params.toString();
-      window.history.replaceState(null, "", path + (rest ? `?${rest}` : "") + location.hash);
+    // A page the browser loaded ahead of time (prerender) isn't a view until it is shown.
+    if ((document as Document & { prerendering?: boolean }).prerendering) {
+      let stop = () => {};
+      const shown = () => {
+        stop = watch();
+      };
+      document.addEventListener("prerenderingchange", shown, { once: true });
+      return () => {
+        document.removeEventListener("prerenderingchange", shown);
+        stop();
+      };
     }
-
-    let since = document.visibilityState === "visible" ? performance.now() : 0;
-    let inView = 0;
-    let reported = 0;
-    let first = true;
-    let deepest = 0;
-    let readSent = false;
-
-    const measure = () => {
-      const room = document.documentElement.scrollHeight - window.innerHeight;
-      if (room > 200) deepest = Math.max(deepest, window.scrollY / room);
-    };
-    const report = () => {
-      if (since) {
-        const now = performance.now();
-        inView = Math.min(LIMIT, inView + now - since);
-        since = now;
-      }
-      const seconds = Math.round((inView - reported) / 1000);
-      const read = !readSent && deepest >= 0.9;
-      if (seconds < 1 && !read) return;
-      reported += seconds * 1000;
-      send({ e: "t", u: path, s: seconds, f: first ? 1 : undefined, c: read ? 1 : undefined });
-      first = false;
-      if (read) readSent = true;
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") {
-        report();
-        since = 0;
-      } else {
-        since = performance.now();
-      }
-    };
-
-    window.addEventListener("scroll", measure, { passive: true });
-    document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("pagehide", report);
-    return () => {
-      report();
-      window.removeEventListener("scroll", measure);
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("pagehide", report);
-    };
+    return watch();
   }, [pathname]);
 
   // Clicks that leave the site or start a conversation.
