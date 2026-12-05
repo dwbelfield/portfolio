@@ -1,9 +1,5 @@
 <header class="head">
-  <div>
-    <p class="eyebrow">Bookings</p>
-    <h1>Calls on the calendar, <span class="dim">booked from the site</span></h1>
-    <p class="lede">Meetings people booked on /book. Each one is on your Google calendar too. Cancelling here has Google email the guest.</p>
-  </div>
+  <h1>Bookings<button class="info" type="button" data-tip="Calls booked on /book. Each one is on your Google calendar too, and cancelling here has Google email the guest. Times are in your own time zone. Bookings are never matched to a visit."></button></h1>
 </header>
 
 <!-- Shown only when booking is off or running against the local stand-in. -->
@@ -11,25 +7,19 @@
 <div class="grid cols-3" id="upcoming"></div>
 
 <section>
-  <div class="sec">
-    <div>
-      <h2>Past and cancelled</h2>
-      <p id="kept"></p>
-    </div>
-  </div>
+  <div class="sec"><h2>Past and cancelled<button class="info" type="button" id="kept"></button></h2></div>
   <div class="grid cols-3" id="earlier"></div>
 </section>
-
-<p class="note">Times are in your own time zone. Bookings are kept apart from the visitor numbers and are never matched to a visit. If you delete a meeting in Google Calendar instead, cancel it here as well so the time opens up again.</p>
 
 <script>
 /* This page does its own work: it reads /admin/api/bookings (worker/booking.mjs), not the visitor summary, so it has no
    period switch and does not call start(). */
+// What the notice says, then what its "i" adds.
 const GOOGLE = {
-  stub: "Local stand-in: no Google account is in use, and no invitation is sent.",
-  not_configured: "Booking is off, and /book is offering email instead: the Google secrets are not set. See docs/booking-setup.md.",
-  invalid_grant: "Booking is off, and /book is offering email instead: Google no longer accepts the refresh token. Approve access again and replace GOOGLE_REFRESH_TOKEN (docs/booking-setup.md, “If booking stops working”).",
-  error: "Google could not be reached just now. /book offers email until it can.",
+  stub: ["Local stand-in.", "No Google account is in use, and no invitation is sent."],
+  not_configured: ["Booking is off: the Google secrets are not set.", "/book offers email instead. The steps are in docs/booking-setup.md."],
+  invalid_grant: ["Booking is off: Google no longer accepts the refresh token.", "/book offers email instead. Approve access again and replace GOOGLE_REFRESH_TOKEN: docs/booking-setup.md, “If booking stops working”."],
+  error: ["Google could not be reached just now.", "/book offers email until it can."],
 };
 let booked = [];
 const meeting = (iso) => new Date(iso).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -68,13 +58,15 @@ async function loadBookings() {
   try {
     const d = await api("GET", "bookings");
     const state = $("bookingState"), now = Date.now();
-    state.textContent = GOOGLE[d.google] || ""; state.hidden = !GOOGLE[d.google];
+    const [says, more] = GOOGLE[d.google] || [];
+    state.innerHTML = says ? `${esc(says)}<button class="info" type="button" data-tip="${esc(more)}"></button>` : ""; state.hidden = !says;
     const upcoming = d.bookings.filter((b) => b.status === "confirmed" && Date.parse(b.end) > now).sort((a, b) => a.start.localeCompare(b.start));
     const earlier = d.bookings.filter((b) => !upcoming.includes(b));
     booked = upcoming.concat(earlier);
-    $("upcoming").innerHTML = upcoming.length ? upcoming.map((b, i) => bookingCard(b, i, true)).join("") : '<p class="empty">Nothing coming up. A call booked on /book appears here, and on your Google calendar, the moment it is made.</p>';
+    $("upcoming").innerHTML = upcoming.length ? upcoming.map((b, i) => bookingCard(b, i, true)).join("") : '<p class="empty">Nothing coming up.</p>';
     $("earlier").innerHTML = earlier.length ? earlier.map((b, i) => bookingCard(b, upcoming.length + i, false)).join("") : '<p class="empty">None yet.</p>';
-    $("kept").textContent = `Each is deleted from the site ${d.retentionDays ?? 180} days after the meeting.`;
+    $("kept").dataset.tip = `Deleted from the site ${d.retentionDays ?? 180} days after the meeting. If you delete a meeting in Google Calendar instead, cancel it here too so the time opens up again.`;
+    document.querySelectorAll(".info").forEach((el) => el.setAttribute("aria-label", el.dataset.tip || "More")); // as the shared load() does for the other pages
   } catch (e) {
     $("upcoming").innerHTML = `<p class="empty">Could not load bookings: ${esc(e.message)}</p>`;
   }

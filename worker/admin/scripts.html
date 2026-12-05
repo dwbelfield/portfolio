@@ -1,6 +1,7 @@
 <script>
 /* Shared by every admin page: formatting, the period switch, the summary fetch, the drawings (line chart, sparkline,
-   ring, ranked bars, page trail, flow), the people-and-company card, and the detail sheet. A page calls start(render). */
+   ring, ranked bars, page trail, flow), the people-and-company card, the detail sheet, and the tips behind each "i".
+   A page calls start(render). */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fmt = (n) => Number(n || 0).toLocaleString();
@@ -23,17 +24,16 @@ const api = (method, path, body) => fetch("/admin/api/" + path, { method, creden
 const PERIODS = [[1, "Today"], [7, "7 days"], [30, "30 days"], [90, "90 days"], [180, "180 days"]];
 let days = 30, data = null, draw = null;
 try { const kept = Number(localStorage.getItem("admin.days")); if (PERIODS.some(([n]) => n === kept)) days = kept; } catch {}
-const periodText = () => (days === 1 ? "today" : `the last ${days} days`);
 
 async function load() {
   const main = document.querySelector("main");
-  document.querySelectorAll("[data-period]").forEach((el) => (el.textContent = periodText()));
   document.querySelectorAll("#period button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.d) === days ? "true" : "false"));
   main.classList.add("loading");
   try {
     data = await api("GET", "summary?days=" + days);
     opens.length = 0;
     draw(data);
+    document.querySelectorAll(".info").forEach((el) => el.setAttribute("aria-label", el.dataset.tip || "More")); // read out what the tip says
   } catch (e) {
     const box = $("failed") || main.appendChild(Object.assign(document.createElement("p"), { id: "failed", className: "note" }));
     box.textContent = "Could not load the numbers: " + e.message;
@@ -156,7 +156,7 @@ function trail(s, most = 5) {
 }
 
 /** Where visitors came from, drawn as bands that run into the site: a band's thickness is its share. */
-function flow(id, list, caption) {
+function flow(id, list) {
   const el = $(id);
   const top = list.slice(0, 7), rest = list.slice(7).reduce((a, r) => a + r.count, 0);
   if (rest) top.push({ key: "Everything else", count: rest });
@@ -169,18 +169,12 @@ function flow(id, list, caption) {
   const mid = (lx + rx) / 2, rTop = ry;
   const parts = top.map((r, i) => {
     const h = hs[i], a = ly, b = ly + h, c = ry, e = ry + h; ly += h + gap; ry += h;
-    return `<g data-i="${i}"><path class="band" d="M${lx + node} ${a} C${mid} ${a} ${mid} ${c} ${rx} ${c} L${rx} ${e} C${mid} ${e} ${mid} ${b} ${lx + node} ${b} Z"/><rect class="node" x="${lx}" y="${a}" width="${node}" height="${h}" rx="2"/>
+    return `<g data-tip="${esc(`${r.key}: ${plural(r.count, "visitor")}, ${Math.round((100 * r.count) / total)}% of the total`)}"><path class="band" d="M${lx + node} ${a} C${mid} ${a} ${mid} ${c} ${rx} ${c} L${rx} ${e} C${mid} ${e} ${mid} ${b} ${lx + node} ${b} Z"/><rect class="node" x="${lx}" y="${a}" width="${node}" height="${h}" rx="2"/>
       <text x="${lx - 54}" y="${(a + b) / 2 + 5}" text-anchor="end">${esc(r.key)}</text><text class="n" x="${lx - 18}" y="${(a + b) / 2 + 5}" text-anchor="end">${fmt(r.count)}</text></g>`;
   }).join("");
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of visitors by where they came from">${parts}
     <rect class="node" x="${rx}" y="${rTop}" width="${node}" height="${tall}" rx="2"/>
-    <text class="big" x="${rx + 30}" y="${H / 2 + 2}">${fmt(total)}</text><text class="small" x="${rx + 30}" y="${H / 2 + 26}">visitors to derekbelfield.com</text></svg>`;
-  const note = caption && $(caption), rest0 = note?.textContent;
-  el.querySelectorAll("g").forEach((g) => {
-    const r = top[g.dataset.i];
-    g.addEventListener("pointerenter", () => { if (note) note.textContent = `${r.key}: ${plural(r.count, "visitor")}, ${Math.round((100 * r.count) / total)}% of the total.`; });
-    g.addEventListener("pointerleave", () => { if (note) note.textContent = rest0; });
-  });
+    <text class="big" x="${rx + 30}" y="${H / 2 + 2}">${fmt(total)}</text><text class="small" x="${rx + 30}" y="${H / 2 + 26}">visitors</text></svg>`;
 }
 
 // ── Who a visit was ──
@@ -194,6 +188,23 @@ function who(s) {
   return `<span class="unnamed">${esc(s.org || "Unnamed")}</span><span class="tag">${esc(NETWORK[s.net] || NETWORK.unknown)}</span>${hiring}`;
 }
 
+/** A visitor (one or more visits rolled up, newest first) as one face: the latest visit, with any name an earlier one earned. */
+function face(g) {
+  const all = g.sessions, latest = all[0], linked = all.find((s) => s.person), company = all.find((s) => s.company);
+  return { ...latest, person: linked?.person, personCompany: linked?.personCompany, company: company?.company, via: company?.via,
+    channel: all.some((s) => s.channel === "Hiring tool") ? "Hiring tool" : latest.channel, at: g.last };
+}
+/** Every page a visitor read, oldest visit first, each page once, with what they clicked. */
+function journey(g) {
+  const seen = new Set(), pages = [], events = [];
+  for (const s of [...g.sessions].reverse()) {
+    for (const p of s.pages) if (!seen.has(p.path)) { seen.add(p.path); pages.push(p); }
+    events.push(...(s.events || []));
+  }
+  return { pages, events };
+}
+const visitsTag = (g) => (g.visits > 1 ? `<span class="tag">${g.visits} visits${g.days > 1 ? ` over ${g.days} days` : ""}</span>` : "");
+
 // What a card or a row opens when clicked: kept here, and pointed to by its place in the list.
 const opens = [];
 const opener = (what) => `data-open="${opens.push(what) - 1}" tabindex="0" role="button"`;
@@ -201,16 +212,23 @@ const opener = (what) => `data-open="${opens.push(what) - 1}" tabindex="0" role=
 /** The named and the notable in a period: people who opened a link, companies, and visits from hiring tools. */
 function notable(d) {
   const out = [], since = Date.parse(d.since);
-  for (const p of d.people) if (p.opens && Date.parse(p.last) >= since)
-    out.push({ name: p.name, how: [p.company, "opened the link you sent"].filter(Boolean).join(" · "), flag: true, visits: p.opens, pages: p.views, last: p.last, open: { title: p.name, query: "link=" + encodeURIComponent(p.id) } });
+  for (const p of d.people) if (p.opens && Date.parse(p.last) >= since) {
+    // Their visits through the link, plus any others rolled up with them as the same visitor.
+    const g = d.visitors.find((v) => v.sessions.some((x) => x.link === p.id));
+    out.push({ name: p.name, how: [p.company, "opened the link you sent"].filter(Boolean).join(" · "), flag: true, visits: g?.visits ?? p.opens, pages: g?.views ?? p.views, secs: g?.secs, last: g?.last ?? p.last,
+      open: g ? { visitor: g } : { title: p.name, query: "link=" + encodeURIComponent(p.id) } });
+  }
   for (const c of d.companies) if (c.via !== "link")
-    out.push({ name: c.name, how: c.watched ? "on your watch list" : VIA[c.via] || "named from its network", flag: c.watched, visits: c.sessions, pages: c.views, secs: c.secs, where: (c.cities || "").split(",").filter(Boolean).slice(0, 2).join(", "), last: c.last, open: { title: c.name, query: "company=" + encodeURIComponent(c.name), lookup: c.name } });
-  for (const s of d.recent) if (s.channel === "Hiring tool" && !named(s))
-    out.push({ name: "Someone at a hiring tool", how: s.referrer || "hiring tool", flag: true, visits: 1, pages: s.views, secs: s.secs, where: place(s), last: s.last || s.at, open: { session: s } });
+    out.push({ name: c.name, how: c.watched ? "on your watch list" : VIA[c.via] || "named from its network", flag: c.watched, people: c.visitors, visits: c.sessions, pages: c.views, secs: c.secs, where: (c.cities || "").split(",").filter(Boolean).slice(0, 2).join(", "), last: c.last, open: { title: c.name, query: "company=" + encodeURIComponent(c.name), lookup: c.name } });
+  for (const g of d.visitors) {
+    const f = face(g);
+    if (f.channel === "Hiring tool" && !named(f))
+      out.push({ name: "Someone at a hiring tool", how: g.sessions.find((s) => s.channel === "Hiring tool").referrer || "hiring tool", flag: true, visits: g.visits, pages: g.views, secs: g.secs, where: place(f), last: g.last, open: { visitor: g } });
+  }
   return out.sort((a, b) => Number(b.flag) - Number(a.flag) || String(b.last).localeCompare(String(a.last)));
 }
 function whoCard(n) {
-  const stats = [["Visits", fmt(n.visits)], ["Pages", fmt(n.pages)], n.secs ? ["In view", span(n.secs)] : null].filter(Boolean);
+  const stats = [n.people > 1 ? ["Visitors", fmt(n.people)] : null, ["Visits", fmt(n.visits)], ["Pages", fmt(n.pages)], n.secs ? ["In view", span(n.secs)] : null].filter(Boolean);
   return `<article class="who" ${opener(n.open)}><div><b><span class="mark${n.flag ? " flag" : ""}"></span>${esc(n.name)}</b><p class="how">${esc(n.how)}</p></div>
     <dl>${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     <p class="foot">${esc([n.where, "last seen " + ago(n.last)].filter(Boolean).join(" · "))}</p></article>`;
@@ -239,17 +257,47 @@ function sheet(title, body) {
   $("closeSheet").onclick = () => $("sheet").close();
   if (!$("sheet").open) $("sheet").showModal();
 }
+/** One visitor's visits, newest first, under a line that adds them up. */
+function visitorBlock(g, label) {
+  const more = g.visits - g.sessions.length;
+  const head = g.visits > 1 || label ? `<p class="sub who-head">${label ? `<b>${esc(label)}</b> · ` : ""}${plural(g.visits, "visit")}${g.days > 1 ? ` over ${g.days} days` : ""} · ${plural(g.views, "page")}${g.secs ? " · " + span(g.secs) + " in view" : ""}</p>` : "";
+  return head + g.sessions.map((s) => sessionBlock(s)).join("") + (more > 0 ? `<p class="sub">and ${plural(more, "earlier visit")}</p>` : "");
+}
 async function openUp(what) {
+  if (what.visitor) {
+    const g = what.visitor, f = face(g);
+    if (g.visits === 1) return openUp({ session: g.sessions[0] });
+    return sheet(f.person || f.company || "Returning visitor", visitorBlock(g));
+  }
   if (what.session) {
     sheet("Visit", '<p class="muted">Loading…</p>');
     const d = await api("GET", "session?id=" + encodeURIComponent(what.session.id)).catch(() => null);
     return sheet("Visit", d ? sessionBlock(d.session, d.visits) : sessionBlock(what.session));
   }
   sheet(what.title, '<p class="muted">Loading…</p>');
-  const d = await api("GET", "sessions?" + what.query).catch(() => ({ sessions: [] }));
+  const d = await api("GET", "sessions?" + what.query).catch(() => ({ visitors: [] }));
   const lookup = what.lookup ? `<p class="sub">Look up: <a href="https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent(what.lookup)}" target="_blank" rel="noreferrer noopener">LinkedIn</a> · <a href="https://www.google.com/search?q=${encodeURIComponent(what.lookup)}" target="_blank" rel="noreferrer noopener">Google</a></p>` : "";
-  sheet(what.title, lookup + (d.sessions.length ? d.sessions.map((s) => sessionBlock(s)).join("") : '<p class="muted">No visits on record.</p>'));
+  const several = d.visitors.length > 1;
+  sheet(what.title, lookup + (d.visitors.length ? d.visitors.map((g, i) => visitorBlock(g, several ? "Visitor " + (i + 1) : "")).join("") : '<p class="muted">No visits on record.</p>'));
 }
+
+// ── Tips: anything with data-tip shows it on hover, focus or tap. An "i" gets its tip beneath it; a drawing, at the pointer. ──
+const hint = document.body.appendChild(Object.assign(document.createElement("div"), { id: "hint" }));
+hint.setAttribute("role", "tooltip");
+function showHint(el, ev) {
+  hint.textContent = el.getAttribute("data-tip") || "";
+  if (!hint.textContent) return hideHint();
+  hint.style.display = "block";
+  const box = el.getBoundingClientRect(), w = hint.offsetWidth, h = hint.offsetHeight, at = ev && !el.matches(".info");
+  const x = at ? ev.clientX + 14 : box.left + box.width / 2 - w / 2, y = at ? ev.clientY + 16 : box.bottom + 8;
+  hint.style.left = Math.max(12, Math.min(innerWidth - w - 12, x)) + "px";
+  hint.style.top = (y + h > innerHeight - 8 ? (at ? ev.clientY : box.top) - h - 8 : y) + "px";
+}
+const hideHint = () => (hint.style.display = "none");
+document.addEventListener("pointerover", (e) => { const el = e.target.closest?.("[data-tip]"); el ? showHint(el, e) : hideHint(); });
+document.addEventListener("focusin", (e) => e.target.matches?.("[data-tip]") && showHint(e.target));
+document.addEventListener("focusout", hideHint);
+addEventListener("scroll", hideHint, { passive: true });
 
 document.addEventListener("click", (e) => {
   if (e.target.closest("[data-act]")) return; // a button inside a card does its own job

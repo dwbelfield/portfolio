@@ -19,6 +19,9 @@
  *    Town and state, device, source, and the best company name the free public sources support (identify.mjs): the
  *    internet registry's record of who the address block is assigned to, and the address's reverse DNS domain. And
  *    the person, only when the visit arrived through a link Derek made for them (site_links, `?ref=<code>`).
+ *    Each of these sessions also carries a returning-visitor key (`v`): a one-way code of the address and the kind of
+ *    device, browser, system and language, so the admin can show a visitor who comes back as one visitor. Unlike the
+ *    daily hash of layer 1 it does not change from day to day; it lives and dies with the session row (180 days).
  *
  * Routes (run_worker_first in wrangler.jsonc sends them here):
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
@@ -29,7 +32,7 @@
  */
 import { createEngine, migrate, safeLogger } from "./gtm/index.mjs";
 import visitors from "./gtm/visitors/module.mjs";
-import { parseIp, isPublicIp, canonicalIp } from "./gtm/visitors/net.mjs";
+import { parseIp, isPublicIp, canonicalIp, prefixOf } from "./gtm/visitors/net.mjs";
 import { browserOf, channelOf, ipHex, cacheRange, registryLookup, reverseDns, nameCompany } from "./identify.mjs";
 import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch } from "./report.mjs";
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
@@ -43,8 +46,9 @@ const SITE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS site_seen (day TEXT NOT NULL, h TEXT NOT NULL, PRIMARY KEY (day, h))`,
   `CREATE TABLE IF NOT EXISTS site_salt (day TEXT PRIMARY KEY, salt TEXT NOT NULL)`,
   // One row per engine session. `k` is the day's visitor hash, kept two days so a later time or click beacon finds its session.
+  // `v` is the returning-visitor key (returningKey below), kept as long as the row.
   `CREATE TABLE IF NOT EXISTS site_sessions (
-     session_id TEXT PRIMARY KEY, started_at TEXT NOT NULL, k TEXT, city TEXT, region TEXT, timezone TEXT, device TEXT, browser TEXT, os TEXT,
+     session_id TEXT PRIMARY KEY, started_at TEXT NOT NULL, k TEXT, v TEXT, city TEXT, region TEXT, timezone TEXT, device TEXT, browser TEXT, os TEXT,
      referrer TEXT, channel TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, entry TEXT, asn INTEGER, as_org TEXT, net_class TEXT,
      net_name TEXT, net_org TEXT, net_type TEXT, net_place TEXT, rdns_domain TEXT, line TEXT,
      company TEXT, company_domain TEXT, company_source TEXT, company_kind TEXT, link_id TEXT,
@@ -57,7 +61,13 @@ const SITE_SCHEMA = [
   // Links Derek made for one person each: /some/page?ref=<id>.
   `CREATE TABLE IF NOT EXISTS site_links (id TEXT PRIMARY KEY, name TEXT NOT NULL, company TEXT, note TEXT, path TEXT NOT NULL DEFAULT '/', created_at TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS site_watch (term TEXT PRIMARY KEY, created_at TEXT NOT NULL)`,
+  // Secrets the Worker makes for itself and keeps: the key the returning-visitor code is hashed under.
+  `CREATE TABLE IF NOT EXISTS site_keys (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
+// Columns added after a table first shipped. CREATE IF NOT EXISTS leaves an existing table as it is, so each is added
+// here, once per isolate; on a database that already has it the statement fails and is ignored.
+const SITE_COLUMNS = [["site_sessions", "v TEXT"]];
+const SITE_INDEXES = [`CREATE INDEX IF NOT EXISTS site_sessions_v ON site_sessions (v)`];
 
 const notFound = () => new Response("Not found", { status: 404 });
 const json = (data, status = 200) =>
@@ -73,6 +83,8 @@ function engineFor(env) {
   if (!ready) {
     ready = (async () => {
       await env.ANALYTICS_DB.batch(SITE_SCHEMA.map((sql) => env.ANALYTICS_DB.prepare(sql)));
+      for (const [table, column] of SITE_COLUMNS) await env.ANALYTICS_DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${column}`).run().catch(() => {});
+      await env.ANALYTICS_DB.batch(SITE_INDEXES.map((sql) => env.ANALYTICS_DB.prepare(sql)));
       await migrate(env.ANALYTICS_DB, [visitors]);
       const engine = createEngine({ db: env.ANALYTICS_DB, ports: { logger: safeLogger(console) }, modules: [visitors], settings: {} });
       await engine.kernel.workspaces.ensure(WORKSPACE, { name: "derekbelfield.com" });
@@ -123,6 +135,23 @@ async function saltFor(env, today) {
 // Today's visitor hash: can't be reversed, and can't be linked to another day's.
 async function visitorHash(request, env, ua, today) {
   return sha256(`${await saltFor(env, today)}|${request.headers.get("cf-connecting-ip") || ""}|${ua}`);
+}
+// The key that stays the same when a visitor comes back, on any day: a one-way code of their address, the kind of
+// device, browser and system, and the browser's first language, hashed under a secret this Worker made (site_keys).
+// An IPv6 address counts by its /64, since the rest of it changes by the hour. Two people behind one office address
+// with the same kind of browser share a key; one person who changes network gets a new one. It is written only on a
+// session the visitors module kept, so the consent rules hold for it: never for the EU, EEA, UK or Switzerland, GPC or DNT.
+let returnSecret = null;
+async function returningKey(request, env, address, seenWith) {
+  if (!address) return null;
+  if (!returnSecret) {
+    const db = env.ANALYTICS_DB;
+    await db.prepare("INSERT OR IGNORE INTO site_keys (name, value) VALUES ('returning', ?)").bind(crypto.randomUUID() + crypto.randomUUID()).run();
+    returnSecret = (await db.prepare("SELECT value FROM site_keys WHERE name = 'returning'").first()).value;
+  }
+  const language = (request.headers.get("accept-language") || "").split(",")[0].trim().toLowerCase().slice(0, 16);
+  const where = prefixOf(address, { v4Bits: 32, v6Bits: 64 });
+  return (await sha256([returnSecret, where, seenWith.device, seenWith.browser, seenWith.os, language].join("|"))).slice(0, 32);
 }
 const bumper = (db, today) => (kind, key, by = 1) =>
   db.prepare("INSERT INTO site_daily (day, kind, key, count) VALUES (?, ?, ?, ?) ON CONFLICT (day, kind, key) DO UPDATE SET count = count + excluded.count").bind(today, kind, key, by);
@@ -216,11 +245,11 @@ async function recordView(request, env, { body, ua, path, host }) {
     const named = nameCompany({ asn: cf.asn, asOrganization: asOrg, registry, rdns });
     await db
       .prepare(
-        `INSERT OR IGNORE INTO site_sessions (session_id, started_at, k, city, region, timezone, device, browser, os, referrer, channel, utm_source, utm_medium, utm_campaign, entry,
+        `INSERT OR IGNORE INTO site_sessions (session_id, started_at, k, v, city, region, timezone, device, browser, os, referrer, channel, utm_source, utm_medium, utm_campaign, entry,
            asn, as_org, net_class, net_name, net_org, net_type, net_place, rdns_domain, line, company, company_domain, company_source, company_kind)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
-      .bind(result.sessionId, new Date().toISOString(), h, text(cf.city), text(cf.regionCode ?? cf.region), text(cf.timezone), seenWith.device, seenWith.browser, seenWith.os,
+      .bind(result.sessionId, new Date().toISOString(), h, await returningKey(request, env, address, seenWith), text(cf.city), text(cf.regionCode ?? cf.region), text(cf.timezone), seenWith.device, seenWith.browser, seenWith.os,
         ref ?? (seenWith.app ? `(${seenWith.app})` : null), channel, source, medium, campaign, path, Number.isInteger(cf.asn) ? cf.asn : null, asOrg || null, named.netClass,
         registry?.name ?? null, registry?.org ?? null, registry?.type ?? null, registry?.place ?? null, rdns?.domain ?? null, rdns?.line ?? null,
         named.company, named.domain, named.source, named.kind)

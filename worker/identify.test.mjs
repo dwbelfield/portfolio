@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { browserOf, channelOf, parseRdap, hostHint, nameCompany, cacheRange, ipHex } from "./identify.mjs";
 import { parseIp } from "./gtm/visitors/net.mjs";
+import { rollUp } from "./report.mjs";
 
 const card = (fn, kind = "org", label = "1 Main St\nDallas\nTX\n75201\nUnited States") => ["vcard", [["version", {}, "text", "4.0"], ["fn", {}, "text", fn], ["adr", { label }, "text", []], ["kind", {}, "text", kind]]];
 const rdap = (over = {}) => ({ name: "ACME-NET", type: "REASSIGNMENT", startAddress: "50.200.10.8", endAddress: "50.200.10.15", cidr0_cidrs: [{ v4prefix: "50.200.10.8", length: 29 }],
@@ -76,4 +77,35 @@ test("what a registry answer is remembered for", () => {
   const ip = parseIp("50.200.10.9");
   assert.deepEqual(cacheRange(ip, parseRdap(rdap())), [ipHex(parseIp("50.200.10.8")), ipHex(parseIp("50.200.10.15"))]);
   assert.deepEqual(cacheRange(ip, parseRdap(rdap({ startAddress: "50.128.0.0", endAddress: "50.255.255.255" }))), ["32c80a00", "32c80aff"]);
+});
+
+// ── Rolling sessions up into visitors (report.mjs) ──
+
+test("rollUp groups sessions that share a returning-visitor key, newest visitor first", () => {
+  const out = rollUp([
+    { id: "a", at: "2026-12-01T10:00:00Z", last: "2026-12-01T10:05:00Z", views: 2, secs: 30, vkey: "k1" },
+    { id: "b", at: "2026-12-03T09:00:00Z", last: "2026-12-03T09:01:00Z", views: 1, secs: 5, vkey: "k2" },
+    { id: "c", at: "2026-12-04T08:00:00Z", last: "2026-12-04T08:20:00Z", views: 3, secs: 60, vkey: "k1" },
+  ]);
+  assert.equal(out.length, 2);
+  assert.deepEqual(out[0].sessions.map((s) => s.id), ["c", "a"]);
+  assert.deepEqual({ visits: out[0].visits, days: out[0].days, views: out[0].views, secs: out[0].secs, first: out[0].first, last: out[0].last, key: out[0].key },
+    { visits: 2, days: 2, views: 5, secs: 90, first: "2026-12-01T10:00:00Z", last: "2026-12-04T08:20:00Z", key: "a" });
+  assert.equal(out[1].visits, 1);
+});
+
+test("rollUp joins different devices that opened the same personal link, and whatever else those devices did", () => {
+  const out = rollUp([
+    { id: "laptop-link", at: "2026-12-01T10:00:00Z", vkey: "laptop", link: "jane" },
+    { id: "phone-link", at: "2026-12-02T10:00:00Z", vkey: "phone", link: "jane" },
+    { id: "phone-later", at: "2026-12-03T10:00:00Z", vkey: "phone" },
+    { id: "stranger", at: "2026-12-03T11:00:00Z", vkey: "other" },
+  ]);
+  assert.equal(out.length, 2);
+  assert.deepEqual(out.find((g) => g.visits === 3).sessions.map((s) => s.id), ["phone-later", "phone-link", "laptop-link"]);
+});
+
+test("rollUp leaves a session with no key on its own", () => {
+  const out = rollUp([{ id: "x", at: "2026-12-01T10:00:00Z" }, { id: "y", at: "2026-12-01T11:00:00Z" }]);
+  assert.deepEqual(out.map((g) => g.visits), [1, 1]);
 });
