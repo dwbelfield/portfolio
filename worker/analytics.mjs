@@ -22,7 +22,7 @@
  *
  * Routes (run_worker_first in wrangler.jsonc sends them here):
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
- *   GET  /admin, /admin/visitors   the dashboard       ─┐ only for OWNER_EMAIL, verified from the Cloudflare
+ *   GET  /admin, /admin/<page>      the admin pages     ─┐ only for OWNER_EMAIL, verified from the Cloudflare
  *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD)
  * Without ANALYTICS_DB every one of these answers 404 or 204 and nothing is recorded.
  */
@@ -32,7 +32,7 @@ import { parseIp, isPublicIp, canonicalIp } from "./gtm/visitors/net.mjs";
 import { browserOf, channelOf, ipHex, cacheRange, registryLookup, reverseDns, nameCompany } from "./identify.mjs";
 import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch } from "./report.mjs";
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
-import dashboardHtml from "./dashboard.html";
+import { adminPage } from "./admin/index.mjs";
 
 const MAX_BODY = 4096;
 const SESSION_DAYS = 180;
@@ -318,6 +318,21 @@ async function ownerEmail(request, env) {
   }
 }
 
+// ── The admin pages ──
+// They wear the site's own fonts. The built home page names the stylesheet that defines them and carries the font
+// classes on <html>; both are read from it once per Worker instance. If that fails the pages fall back to system fonts.
+let siteLook = null;
+async function look(request, env) {
+  if (siteLook) return siteLook;
+  try {
+    const home = await (await env.ASSETS.fetch(new Request(new URL("/", request.url)))).text();
+    const classes = (home.match(/<html[^>]*\sclass="([^"]*)"/)?.[1] ?? "").replace(/[^\w\s-]/g, "");
+    const sheets = [...home.matchAll(/<link rel="stylesheet" href="(\/_next\/static\/[\w./-]+\.css)"/g)].map((m) => m[1]);
+    if (sheets.length) siteLook = { classes, links: sheets.map((href) => `<link rel="stylesheet" href="${href}">`).join("") };
+  } catch {}
+  return siteLook;
+}
+
 // ── Entry points ──
 export async function handleAnalytics(request, env, ctx) {
   const url = new URL(request.url);
@@ -328,8 +343,10 @@ export async function handleAnalytics(request, env, ctx) {
   // Everything under /admin is the owner's alone; anyone else sees the site's 404.
   if (!(await ownerEmail(request, env))) return env.ASSETS.fetch(new Request(new URL("/__not_found__", request.url)));
   const method = request.method;
-  if (method === "GET" && ["/admin", "/admin/", "/admin/visitors", "/admin/visitors/"].includes(pathname)) {
-    return new Response(dashboardHtml, {
+  if (method === "GET" && !pathname.startsWith("/admin/api/")) {
+    const page = adminPage(pathname, await look(request, env));
+    if (!page) return notFound();
+    return new Response(page, {
       headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" },
     });
   }
