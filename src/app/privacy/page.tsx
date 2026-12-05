@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What this site records about visits, and what it doesn't.",
+  description: "What this site records about visits and bookings, and what it doesn't.",
   alternates: { canonical: "/privacy/" },
 };
 
@@ -22,6 +22,10 @@ const points: [string, string][] = [
   [
     "Links I send you myself.",
     "When I send someone a link to this site, it may carry a short tag that's unique to them. If that link is opened, I can see that it was, and which pages were read. The tag is removed from the address once the page loads. A link you found anywhere else carries no tag.",
+  ],
+  [
+    "Booking a call.",
+    "If you book a call, the site stores what you typed (your name, your email address and your note) with the time you picked, and puts the meeting on my Google calendar, which sends you the invitation. The site's copy is deleted 180 days after the meeting; cancelling takes the meeting off my calendar. A booking is kept apart from the visit counts above and is never matched to them. To stop one connection or address booking over and over, a one-way code of each is kept for two days.",
   ],
   [
     "Opting out.",

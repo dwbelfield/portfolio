@@ -1,19 +1,23 @@
 /**
- * Range support for /media/*, and the visitor analytics routes (analytics.mjs).
+ * Range support for /media/*, the visitor analytics routes (analytics.mjs) and the booking routes (booking.mjs).
  *
  * Workers static assets answer a Range request with the whole file and a 200.
  * Safari will not play a <video> unless the server can hand back part of the
  * file with a 206, so the Marine Corps hero was blank there. This Worker sits
- * in front of /media/*, /api/v and /admin/* only (run_worker_first in
+ * in front of /media/*, /api/v, /api/book* and /admin/* only (run_worker_first in
  * wrangler.jsonc). Every other path is served by the asset handler directly
  * and never reaches this code.
  */
 import { handleAnalytics, isAnalyticsPath, analyticsScheduled } from "./analytics.mjs";
+import { handleBooking, isBookingPath, bookingScheduled } from "./booking.mjs";
 
 export default {
   async fetch(request, env, ctx) {
     // Visitor analytics: the beacon and the owner's dashboard (worker/analytics.mjs).
-    if (isAnalyticsPath(new URL(request.url).pathname)) return handleAnalytics(request, env, ctx);
+    const { pathname } = new URL(request.url);
+    if (isAnalyticsPath(pathname)) return handleAnalytics(request, env, ctx);
+    // Booking: open times, making a booking, cancelling one (worker/booking.mjs).
+    if (isBookingPath(pathname)) return handleBooking(request, env, ctx);
 
     const range = request.headers.get("range");
     const readable = request.method === "GET" || request.method === "HEAD";
@@ -66,5 +70,6 @@ export default {
 
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(analyticsScheduled(env).catch((e) => console.error("analytics tick", e?.name || "error")));
+    ctx.waitUntil(bookingScheduled(env).catch((e) => console.error("booking tick", e?.name || "error")));
   },
 };

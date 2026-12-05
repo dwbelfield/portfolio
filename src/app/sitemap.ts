@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 /** Built from the route list and the content model so it cannot drift from the site. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const top = ["/", "/work/", "/about/", "/blog/", "/consulting/"].map((path, i) => ({
+  const top = ["/", "/work/", "/about/", "/blog/", "/consulting/", "/book/"].map((path, i) => ({
     url: `${site.url}${path}`,
     lastModified,
     changeFrequency: "monthly" as const,

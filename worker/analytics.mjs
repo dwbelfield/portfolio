@@ -24,6 +24,7 @@
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
  *   GET  /admin, /admin/visitors   the dashboard       ─┐ only for OWNER_EMAIL, verified from the Cloudflare
  *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD)
+ * /admin/api/bookings is here too, for the owner check, but its data is booking.mjs's and is never joined to a session.
  * Without ANALYTICS_DB every one of these answers 404 or 204 and nothing is recorded.
  */
 import { createEngine, migrate, safeLogger } from "./gtm/index.mjs";
@@ -32,6 +33,7 @@ import { parseIp, isPublicIp, canonicalIp } from "./gtm/visitors/net.mjs";
 import { browserOf, channelOf, ipHex, cacheRange, registryLookup, reverseDns, nameCompany } from "./identify.mjs";
 import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch } from "./report.mjs";
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
+import { bookingReport, ownerCancel } from "./booking.mjs";
 import dashboardHtml from "./dashboard.html";
 
 const MAX_BODY = 4096;
@@ -359,6 +361,11 @@ export async function handleAnalytics(request, env, ctx) {
         return json(await addWatch(db, body));
       case "DELETE watch":
         return json(await removeWatch(db, searchParams.get("term") || ""));
+      // Bookings made on /book (booking.mjs): the list, and the owner cancelling one.
+      case "GET bookings":
+        return json(await bookingReport(env, url));
+      case "POST bookings/cancel":
+        return json(await ownerCancel(env, url, body?.id));
       default:
         return notFound();
     }

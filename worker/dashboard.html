@@ -107,6 +107,14 @@
     <p class="note" id="sessionNote"></p>
   </div>
 
+  <h2>Bookings</h2>
+  <p>Meetings booked on /book. Each is on your Google calendar too. Cancelling one here has Google email the guest.</p>
+  <div class="card">
+    <p class="made" id="bookingState" role="status" style="margin:0 0 12px"></p>
+    <div class="scroll" id="bookings"></div>
+    <p class="note" id="bookingNote"></p>
+  </div>
+
   <h2>Who</h2>
   <p>Companies are named from the network a visit came from. A person is named only when they opened a link you made for them.</p>
   <div class="grid">
@@ -370,6 +378,42 @@ document.addEventListener("click", async (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("tr.go")) e.target.click(); });
 $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").close(); });
 
+// ── Bookings: kept apart from the visitor data above, and never matched to a visit. ──
+const GOOGLE = {
+  stub: "Local stub: no Google account is in use, and no invitation is sent.",
+  not_configured: "Booking is off, and /book is offering email instead: the Google secrets are not set. See docs/booking-setup.md.",
+  invalid_grant: "Booking is off, and /book is offering email instead: Google no longer accepts the refresh token. Approve access again and replace GOOGLE_REFRESH_TOKEN (docs/booking-setup.md, \"If booking stops working\").",
+  error: "Google could not be reached just now. /book offers email until it can.",
+};
+let booked = [];
+const meeting = (iso) => new Date(iso).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+async function loadBookings() {
+  let d;
+  try { d = await api("GET", "bookings"); } catch (e) { $("bookings").innerHTML = `<p class="muted" style="margin:0">Could not load bookings: ${esc(e.message)}</p>`; return; }
+  const state = $("bookingState"), now = Date.now();
+  state.textContent = GOOGLE[d.google] || ""; state.style.display = GOOGLE[d.google] ? "block" : "none";
+  const upcoming = d.bookings.filter((b) => b.status === "confirmed" && Date.parse(b.end) > now).sort((a, b) => a.start.localeCompare(b.start));
+  booked = upcoming.concat(d.bookings.filter((b) => !upcoming.includes(b)));
+  $("bookings").innerHTML = booked.length
+    ? `<table><tr><th>When</th><th>What</th><th>Who</th><th>Their note</th><th>Came from</th><th>Status</th><th></th></tr>` +
+      booked.map((b, i) => { const next = upcoming.includes(b); return `<tr><td style="white-space:nowrap">${next ? "<b>" + esc(meeting(b.start)) + "</b>" : esc(meeting(b.start))}<div class="sub">booked ${ago(b.created)}</div></td>
+        <td>${esc(b.label)}</td><td><b>${esc(b.name)}</b><div class="sub"><a href="mailto:${esc(b.email)}">${esc(b.email)}</a></div>${b.timezone ? `<div class="sub">${esc(b.timezone)}</div>` : ""}</td>
+        <td class="sub" style="white-space:pre-wrap;max-width:44ch">${esc(b.note || "")}</td><td class="sub">${esc([b.channel, b.referrer].filter(Boolean).join(" · "))}</td>
+        <td>${b.status === "cancelled" ? `<span class="tag" style="margin:0">cancelled</span>${b.cancelled ? `<div class="sub">${ago(b.cancelled)}</div>` : ""}` : next ? '<span class="tag flag" style="margin:0">upcoming</span>' : '<span class="muted">past</span>'}</td>
+        <td class="n">${next && b.meet ? `<a class="btn small" style="text-decoration:none" href="${esc(b.meet)}" target="_blank" rel="noreferrer noopener">Meet</a> ` : ""}${next ? `<button class="btn small" data-cancel-booking="${i}">Cancel</button>` : ""}</td></tr>`; }).join("") + "</table>"
+    : '<p class="muted" style="margin:0">No bookings yet.</p>';
+  $("bookingNote").textContent = `Times are in your own time zone. A booking is deleted ${d.retentionDays ?? 180} days after the meeting. If you delete a meeting in Google Calendar instead, cancel it here as well so the time opens up again.`;
+}
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-cancel-booking]");
+  if (!el) return;
+  const b = booked[el.dataset.cancelBooking];
+  if (!b || !confirm(`Cancel the ${b.label.toLowerCase()} with ${b.name} on ${meeting(b.start)}? Google will email them the cancellation.`)) return;
+  el.disabled = true;
+  try { await api("POST", "bookings/cancel", { id: b.id }); } catch (err) { alert("Could not cancel: " + err.message); }
+  loadBookings();
+});
+
 $("linkForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = new FormData(e.target), made = $("made");
@@ -394,6 +438,7 @@ $("range").addEventListener("click", (e) => {
   load(Number(b.dataset.d));
 });
 load(30);
+loadBookings();
 </script>
 </body>
 </html>

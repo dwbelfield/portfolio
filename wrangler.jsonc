@@ -5,8 +5,9 @@
   // Serve only on the custom domain; the workers.dev copy would be a duplicate origin for search engines.
   "workers_dev": false,
   "preview_urls": false,
-  // A small Worker: HTTP range support for /media/* (Safari needs it to play video), and visitor analytics
-  // (worker/analytics.mjs: the /api/v beacon and the owner-only /admin dashboard).
+  // A small Worker: HTTP range support for /media/* (Safari needs it to play video), visitor analytics
+  // (worker/analytics.mjs: the /api/v beacon and the owner-only /admin dashboard), and booking (worker/booking.mjs:
+  // /api/book*, which needs the three Google secrets in docs/booking-setup.md and answers 503 without them).
   "main": "worker/index.js",
   // Static export from `next build` lands in ./out; serve it as Worker assets.
   "assets": {
@@ -14,8 +15,8 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    // Only media, the beacon and /admin run the Worker; every other path is served straight from assets.
-    "run_worker_first": ["/media/*", "/api/v", "/admin", "/admin/*"]
+    // Only media, the beacon, booking and /admin run the Worker; every other path is served straight from assets.
+    "run_worker_first": ["/media/*", "/api/v", "/api/book", "/api/book/*", "/admin", "/admin/*"]
   },
   // Visitor analytics. Without this binding the beacon is a no-op and /admin is a 404.
   "d1_databases": [{ "binding": "ANALYTICS_DB", "database_name": "portfolio-analytics", "database_id": "01d18fdf-1d8c-4c84-852c-1295dbd7a72d" }],
@@ -26,6 +27,6 @@
     "ACCESS_TEAM_DOMAIN": "silent-truth-4e9a.cloudflareaccess.com",
     "ACCESS_AUD": "4d0054330a255ad6887010552b30ca39091d7ee5174b713c2b14b8ff9c02a3c3"
   },
-  // Daily retention: visits 30 days, sessions 180, unique-visitor salts 2 days.
+  // Daily retention: visits 30 days, sessions 180, unique-visitor salts 2 days, bookings 180 days after the meeting.
   "triggers": { "crons": ["17 9 * * *"] }
 }
