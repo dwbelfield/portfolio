@@ -538,7 +538,7 @@ export async function handleBooking(request, env, ctx) {
   }
 }
 
-/** For the owner's dashboard: the bookings on record, and whether Google can be reached. */
+/** For the admin's Bookings page (worker/admin/pages/bookings.html): the bookings on record, and whether Google can be reached. */
 export async function bookingReport(env, url) {
   const mode = modeOf(env, url);
   let google = mode === "stub" ? "stub" : "not_configured";
@@ -554,7 +554,7 @@ export async function bookingReport(env, url) {
   return { google, missing, timezone: RULES.timezone, retentionDays: RULES.retentionDays, bookings: (results ?? []).map((b) => ({ ...b, label: RULES.types[b.type]?.label ?? b.type })) };
 }
 
-/** The owner cancelling from the dashboard: the same as the visitor's link, without the token. */
+/** The owner cancelling from that page: the same as the visitor's link, without the token. */
 export async function ownerCancel(env, url, id) {
   const mode = modeOf(env, url);
   if (!mode) throw Object.assign(new Error("Booking is not set up"), { status: 400 });
