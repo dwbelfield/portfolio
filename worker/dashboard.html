@@ -107,13 +107,16 @@
     <p class="note" id="sessionNote"></p>
   </div>
 
-  <h2>Bookings</h2>
-  <p>Meetings booked on /book. Each is on your Google calendar too. Cancelling one here has Google email the guest.</p>
-  <div class="card">
-    <p class="made" id="bookingState" role="status" style="margin:0 0 12px"></p>
-    <div class="scroll" id="bookings"></div>
-    <p class="note" id="bookingNote"></p>
-  </div>
+  <!-- Bookings: this one section and the one script block marked "Bookings" below are all of it. No shared CSS, nothing in the other sections. -->
+  <section id="bookingsSection">
+    <h2>Bookings</h2>
+    <p>Meetings booked on /book. Each is on your Google calendar too. Cancelling one here has Google email the guest.</p>
+    <div class="card">
+      <p class="made" id="bookingState" role="status" style="margin:0 0 12px"></p>
+      <div class="scroll" id="bookings"></div>
+      <p class="note" id="bookingNote"></p>
+    </div>
+  </section>
 
   <h2>Who</h2>
   <p>Companies are named from the network a visit came from. A person is named only when they opened a link you made for them.</p>
@@ -413,6 +416,8 @@ document.addEventListener("click", async (e) => {
   try { await api("POST", "bookings/cancel", { id: b.id }); } catch (err) { alert("Could not cancel: " + err.message); }
   loadBookings();
 });
+loadBookings();
+// ── End of bookings ──
 
 $("linkForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -438,7 +443,6 @@ $("range").addEventListener("click", (e) => {
   load(Number(b.dataset.d));
 });
 load(30);
-loadBookings();
 </script>
 </body>
 </html>
