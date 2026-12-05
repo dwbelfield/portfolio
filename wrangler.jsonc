@@ -20,11 +20,11 @@
   // Visitor analytics. Without this binding the beacon is a no-op and /admin is a 404.
   "d1_databases": [{ "binding": "ANALYTICS_DB", "database_name": "portfolio-analytics", "database_id": "01d18fdf-1d8c-4c84-852c-1295dbd7a72d" }],
   // Who may open /admin: the Cloudflare Access application's team domain and AUD tag, and the one email allowed.
-  // Fill ACCESS_AUD after creating the Access application (Zero Trust → Access → Applications).
+  // Both come from the Access application "derekbelfield.com admin" (Zero Trust → Access → Applications). Neither is a secret.
   "vars": {
     "OWNER_EMAIL": "dwbelfield@gmail.com",
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "ACCESS_TEAM_DOMAIN": "silent-truth-4e9a.cloudflareaccess.com",
+    "ACCESS_AUD": "4d0054330a255ad6887010552b30ca39091d7ee5174b713c2b14b8ff9c02a3c3"
   },
   // Daily retention: visits 30 days, sessions 180, unique-visitor salts 2 days.
   "triggers": { "crons": ["17 9 * * *"] }
