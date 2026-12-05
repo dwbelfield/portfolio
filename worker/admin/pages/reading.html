@@ -1,0 +1,51 @@
+<header class="head">
+  <div>
+    <p class="eyebrow">Reading</p>
+    <h1>What they read, <span class="dim" data-period></span></h1>
+    <p class="lede">Time is the time a page was actually on screen. Read means scrolled to the end.</p>
+    <div class="period" id="period"></div>
+  </div>
+</header>
+
+<div class="card">
+  <div class="phead">
+    <span class="label">Page</span><span class="label">Views</span><span class="label r">In view</span><span class="label r">Read</span>
+  </div>
+  <div class="plist" id="pages"></div>
+</div>
+
+<section>
+  <div class="sec">
+    <div>
+      <h2>Coming and going</h2>
+      <p>Where a visit starts, what it clicks on the way out, and addresses that led nowhere.</p>
+    </div>
+  </div>
+  <div class="grid cols-3">
+    <div class="card"><h3>First page</h3><p class="cap">The page a visit landed on.</p><div class="rows" id="entries"></div></div>
+    <div class="card"><h3>Clicked</h3><p class="cap">Email, profiles and downloads.</p><div class="rows" id="clicks"></div></div>
+    <div class="card"><h3>Missing pages</h3><p class="cap">Addresses people tried that don’t exist.</p><div class="rows" id="missing"></div></div>
+  </div>
+</section>
+
+<script>
+const FIRST = 8; // pages shown before "Show all"
+start((d) => {
+  const el = $("pages"), max = Math.max(1, ...d.pages.map((p) => p.count));
+  el.classList.remove("open");
+  el.innerHTML = d.pages.length
+    ? d.pages.map((p, i) => {
+        const read = p.timed ? Math.round((100 * p.read) / p.timed) : null;
+        return `<div class="prow${i >= FIRST ? " extra" : ""}">
+          <span class="path">${esc(p.key)}</span>
+          <span class="views" title="${plural(p.count, "view")}"><span><i style="width:${(100 * p.count / max).toFixed(1)}%"></i></span><em>${fmt(p.count)}</em></span>
+          <span class="time r">${p.timed ? span(p.secs / p.timed) : "–"}</span>
+          <span class="read">${read === null ? "–" : read + "%" + ring(read, 26, 4)}</span>
+        </div>`;
+      }).join("") + (d.pages.length > FIRST ? `<button class="btn small showall" type="button" data-open-list>Show all ${d.pages.length}</button>` : "")
+    : '<p class="empty">No page views in this period.</p>';
+  bars("entries", d.entries);
+  bars("clicks", d.clicks, { none: "No clicks on an email link, a profile or a download yet." });
+  bars("missing", d.missing, { none: "None. Every address people tried led somewhere." });
+});
+</script>

@@ -1,0 +1,46 @@
+<header class="head">
+  <div>
+    <p class="eyebrow">Sources</p>
+    <h1>Where they came from, <span class="dim" data-period></span></h1>
+    <div class="period" id="period"></div>
+  </div>
+</header>
+
+<div class="card">
+  <div class="cardhead"><h3>How visitors arrived</h3></div>
+  <div class="flow" id="flow"></div>
+  <div class="rows flowbars" id="flowBars"></div>
+  <p class="delta" id="flowNote">One count per visitor per day. A band’s thickness is its share.</p>
+</div>
+
+<section>
+  <div class="sec">
+    <div>
+      <h2>The detail</h2>
+      <p>The sites behind those channels, and the links you tagged yourself.</p>
+    </div>
+  </div>
+  <div class="grid cols-2">
+    <div class="card"><h3>Sites that linked here</h3><div class="rows" id="referrers"></div></div>
+    <div class="card"><h3>Tagged links</h3><p class="cap">A link with utm_source or ref on the end.</p><div class="rows" id="tagged"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec"><h2>What they used</h2></div>
+  <div class="grid cols-3">
+    <div class="card"><h3>Device</h3><div class="rows" id="devices"></div></div>
+    <div class="card"><h3>Browser</h3><div class="rows" id="browsers"></div></div>
+    <div class="card"><h3>System</h3><div class="rows" id="systems"></div></div>
+  </div>
+</section>
+
+<script>
+start((d) => {
+  flow("flow", d.channels, "flowNote");
+  bars("flowBars", d.channels, { limit: 8, none: "No visitors in this period." });
+  bars("referrers", d.referrers.filter((r) => r.key !== "(direct)"), { none: "Nobody followed a link from another site in this period." });
+  bars("tagged", d.sources, { none: "No tagged links opened in this period." });
+  bars("devices", d.devices); bars("browsers", d.browsers); bars("systems", d.systems);
+});
+</script>
