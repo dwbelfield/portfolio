@@ -1,8 +1,9 @@
 /**
  * What the dashboard reads and the few things it can change. Everything here is behind the owner check in analytics.mjs.
  *
- *   summary(db, days)              counts, sources, pages, companies, people, recent sessions for the last `days` days
- *   sessions(db, {company | link}) the sessions of one company, or opened through one personal link
+ *   summary(db, days)              counts, sources, pages, companies, people and recent visitors for the last `days` days
+ *   sessions(db, {company | link}) the visitors of one company, or the one who opened a personal link, with their sessions
+ *   rollUp(sessions)               sessions grouped into visitors: the same returning-visitor key, or the same personal link
  *   sessionDetail(db, id)          one session: its pages in order with times, and what was clicked
  *   createLink / deleteLink        a link made for one person (?ref=<code>); deleting it forgets who opened it
  *   addWatch / removeWatch         names to flag when they show up among companies
@@ -12,10 +13,13 @@ import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
 const bad = (message) => Object.assign(new Error(message), { status: 400 });
 const all = async (statement) => (await statement.all()).results;
 
+// Who a session belongs to: its returning-visitor key; for a session from before that key existed, the day's hash while
+// it lasts; failing both, itself.
+const VISITOR = "COALESCE(m.v, m.k, s.id)";
 const SESSION_COLUMNS = `s.id, s.started_at AS at, s.last_at AS last, s.page_views AS views, s.pages, s.country, s.network_class AS net, s.organisation AS org,
   m.city, m.region, m.device, m.browser, m.os, m.referrer, m.channel, m.utm_source AS source, m.utm_campaign AS campaign, m.entry, m.company, m.company_domain AS domain,
   m.company_source AS via, m.company_kind AS kind, m.net_org AS netOrg, m.net_name AS netName, m.net_type AS netType, m.net_place AS netPlace, m.line, m.link_id AS link,
-  m.engaged_seconds AS secs, m.events, l.name AS person, l.company AS personCompany`;
+  m.engaged_seconds AS secs, m.events, l.name AS person, l.company AS personCompany, ${VISITOR} AS vkey`;
 const SESSION_FROM = `FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id LEFT JOIN site_links l ON l.id = m.link_id`;
 
 function shape(row) {
@@ -29,6 +33,45 @@ function shape(row) {
   const pages = parse(row.pages).map((p) => (typeof p === "string" ? { path: p, hits: 1 } : { path: p.path ?? p.url ?? "", hits: p.hits ?? 1 })).filter((p) => p.path);
   return { ...row, pages: pages.slice(0, 20), events: parse(row.events ?? "[]").slice(0, 40) };
 }
+
+/**
+ * Sessions rolled up into visitors. Two sessions are the same visitor when they share a returning-visitor key or were
+ * opened through the same personal link (so one person on a laptop and a phone is one visitor once they use their link
+ * on both). Newest visitor first; each visitor's sessions newest first.
+ */
+export function rollUp(sessions) {
+  const parent = new Map();
+  const find = (x) => { while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); } return x; };
+  const join = (a, b) => { for (const x of [a, b]) if (!parent.has(x)) parent.set(x, x); parent.set(find(a), find(b)); };
+  for (const s of sessions) {
+    join("s:" + s.id, "v:" + (s.vkey ?? s.id));
+    if (s.link) join("s:" + s.id, "l:" + s.link);
+  }
+  const groups = new Map();
+  for (const s of sessions) {
+    const root = find("s:" + s.id);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(s);
+  }
+  const end = (s) => s.last || s.at;
+  return [...groups.values()]
+    .map((list) => {
+      list.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+      return {
+        key: list[list.length - 1].id, // the first session's id: steady as later visits arrive
+        visits: list.length,
+        days: new Set(list.map((s) => String(s.at).slice(0, 10))).size,
+        views: list.reduce((n, s) => n + (s.views || 0), 0),
+        secs: list.reduce((n, s) => n + (s.secs || 0), 0),
+        first: list[list.length - 1].at,
+        last: list.map(end).sort().pop(),
+        sessions: list,
+      };
+    })
+    .sort((a, b) => String(b.last).localeCompare(String(a.last)));
+}
+const KEPT = 12; // sessions sent with each visitor; `visits` still counts them all
+const trim = (visitors) => visitors.map((v) => ({ ...v, sessions: v.sessions.slice(0, KEPT).map((s) => ({ ...s, vkey: undefined })) })); // the key itself stays on the server
 
 export async function summary(db, days) {
   const now = Date.now();
@@ -50,7 +93,7 @@ export async function summary(db, days) {
   const companies = (
     await all(
       db.prepare(
-        `SELECT m.company AS name, MAX(m.company_domain) AS domain, MAX(m.company_source) AS via, MAX(m.company_kind) AS kind, COUNT(*) AS sessions, SUM(s.page_views) AS views,
+        `SELECT m.company AS name, MAX(m.company_domain) AS domain, MAX(m.company_source) AS via, MAX(m.company_kind) AS kind, COUNT(*) AS sessions, COUNT(DISTINCT ${VISITOR}) AS visitors, SUM(s.page_views) AS views,
                 COUNT(DISTINCT substr(s.started_at, 1, 10)) AS days, MIN(s.started_at) AS first, MAX(s.last_at) AS last, GROUP_CONCAT(DISTINCT m.city) AS cities,
                 SUM(m.engaged_seconds) AS secs, SUM(CASE WHEN m.link_id IS NOT NULL THEN 1 ELSE 0 END) AS linked
          FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
@@ -67,7 +110,9 @@ export async function summary(db, days) {
     ).bind(WORKSPACE),
   );
 
-  const recent = (await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? ORDER BY s.started_at DESC LIMIT 60`).bind(WORKSPACE, sinceIso))).map(shape);
+  // The latest sessions of the period, rolled up into the visitors they belong to.
+  const latest = (await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? ORDER BY s.started_at DESC LIMIT 400`).bind(WORKSPACE, sinceIso))).map(shape);
+  const visitors = trim(rollUp(latest).slice(0, 60));
 
   const sessionTotals = await db
     .prepare(
@@ -79,12 +124,13 @@ export async function summary(db, days) {
     .first();
   const cities = await all(
     db.prepare(
-      `SELECT m.city, m.region, s.country, COUNT(*) AS count FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
+      `SELECT m.city, m.region, s.country, COUNT(DISTINCT ${VISITOR}) AS count FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
        WHERE s.workspace_id = ? AND s.started_at >= ? AND m.city IS NOT NULL GROUP BY m.city, m.region, s.country ORDER BY count DESC LIMIT 15`,
     ).bind(WORKSPACE, sinceIso),
   );
   const networks = await all(
-    db.prepare(`SELECT COALESCE(network_class, 'unknown') AS key, COUNT(*) AS count FROM gtm_visitors_sessions WHERE workspace_id = ? AND started_at >= ? GROUP BY key ORDER BY count DESC`).bind(WORKSPACE, sinceIso),
+    db.prepare(`SELECT COALESCE(s.network_class, 'unknown') AS key, COUNT(DISTINCT ${VISITOR}) AS count FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id
+                WHERE s.workspace_id = ? AND s.started_at >= ? GROUP BY key ORDER BY count DESC`).bind(WORKSPACE, sinceIso),
   );
   const dropped = Object.fromEntries((await all(db.prepare("SELECT reason, SUM(count) AS count FROM gtm_visitors_drops WHERE workspace_id = ? AND day >= ? GROUP BY reason").bind(WORKSPACE, since))).map((r) => [r.reason, r.count]));
 
@@ -101,7 +147,7 @@ export async function summary(db, days) {
     systems: await top("os"),
     clicks: await top("click"),
     missing: await top("notfound"),
-    cities, networks, companies, people, recent, watch, dropped,
+    cities, networks, companies, people, visitors, watch, dropped,
     sessionTotals,
   };
 }
@@ -110,7 +156,7 @@ export async function sessions(db, { company, link }) {
   const where = company ? "m.company = ?" : link ? "m.link_id = ?" : null;
   if (!where) throw bad("company or link is required");
   const rows = await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND ${where} ORDER BY s.started_at DESC LIMIT 100`).bind(WORKSPACE, clip(company || link, 200)));
-  return { sessions: rows.map(shape) };
+  return { visitors: trim(rollUp(rows.map(shape))) };
 }
 
 export async function sessionDetail(db, id) {

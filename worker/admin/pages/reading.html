@@ -1,30 +1,20 @@
 <header class="head">
-  <div>
-    <p class="eyebrow">Reading</p>
-    <h1>What they read, <span class="dim" data-period></span></h1>
-    <p class="lede">Time is the time a page was actually on screen. Read means scrolled to the end.</p>
-    <div class="period" id="period"></div>
-  </div>
+  <h1>Reading</h1>
+  <div class="period" id="period"></div>
 </header>
 
 <div class="card">
   <div class="phead">
-    <span class="label">Page</span><span class="label">Views</span><span class="label r">In view</span><span class="label r">Read</span>
+    <span class="label">Page</span><span class="label">Views</span><span class="label r">In view<button class="info" type="button" data-tip="The average time the page was actually on screen."></button></span><span class="label r">Read<button class="info" type="button" data-tip="The share of views scrolled to the end."></button></span>
   </div>
   <div class="plist" id="pages"></div>
 </div>
 
 <section>
-  <div class="sec">
-    <div>
-      <h2>Coming and going</h2>
-      <p>Where a visit starts, what it clicks on the way out, and addresses that led nowhere.</p>
-    </div>
-  </div>
   <div class="grid cols-3">
-    <div class="card"><h3>First page</h3><p class="cap">The page a visit landed on.</p><div class="rows" id="entries"></div></div>
-    <div class="card"><h3>Clicked</h3><p class="cap">Email, profiles and downloads.</p><div class="rows" id="clicks"></div></div>
-    <div class="card"><h3>Missing pages</h3><p class="cap">Addresses people tried that don’t exist.</p><div class="rows" id="missing"></div></div>
+    <div class="card"><h3>Landing pages<button class="info" type="button" data-tip="The first page of each visit."></button></h3><div class="rows" id="entries"></div></div>
+    <div class="card"><h3>Clicks<button class="info" type="button" data-tip="Clicks on an email link, a profile or a download."></button></h3><div class="rows" id="clicks"></div></div>
+    <div class="card"><h3>Missing pages<button class="info" type="button" data-tip="Addresses people tried that don’t exist."></button></h3><div class="rows" id="missing"></div></div>
   </div>
 </section>
 
@@ -45,7 +35,7 @@ start((d) => {
       }).join("") + (d.pages.length > FIRST ? `<button class="btn small showall" type="button" data-open-list>Show all ${d.pages.length}</button>` : "")
     : '<p class="empty">No page views in this period.</p>';
   bars("entries", d.entries);
-  bars("clicks", d.clicks, { none: "No clicks on an email link, a profile or a download yet." });
-  bars("missing", d.missing, { none: "None. Every address people tried led somewhere." });
+  bars("clicks", d.clicks, { none: "None yet." });
+  bars("missing", d.missing, { none: "None." });
 });
 </script>
