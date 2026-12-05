@@ -1,0 +1,387 @@
+/**
+ * Visitor analytics for derekbelfield.com.
+ *
+ * Three layers, all in the ANALYTICS_DB D1 database:
+ *
+ * 1. Anonymous counts (site_daily). Every page view adds one to its day's total, its path, its referrer host, its
+ *    campaign tags and its country; each day's first view from a visitor also counts their channel, device, browser
+ *    and system. Time on page, pages read to the end, clicks on outside links and missing pages are counted the same
+ *    way. A daily unique visitor is counted with a hash of IP + user agent + a salt that is thrown away after two
+ *    days, so no visitor can be followed from one day to the next. No cookie, no IP stored. These count everyone,
+ *    including EU visitors and people who send Global Privacy Control.
+ *
+ * 2. Company-level sessions, from the GTM engine's `visitors` module (worker/gtm, vendored from Mythener). It reads
+ *    the network a visit comes from (Cloudflare's ASN and organisation for the IP) and groups a visitor's page views
+ *    into a session. The module drops EU/EEA/UK/CH and unknown-country visits (no consent banner here), and visits
+ *    that send GPC or DNT are never passed to it. Visits are kept 30 days, sessions 180 (the module's retention).
+ *
+ * 3. Session detail (site_sessions), written only for a session the module kept, so the same consent rules hold.
+ *    Town and state, device, source, and the best company name the free public sources support (identify.mjs): the
+ *    internet registry's record of who the address block is assigned to, and the address's reverse DNS domain. And
+ *    the person, only when the visit arrived through a link Derek made for them (site_links, `?ref=<code>`).
+ *
+ * Routes (run_worker_first in wrangler.jsonc sends them here):
+ *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
+ *   GET  /admin, /admin/visitors   the dashboard       ─┐ only for OWNER_EMAIL, verified from the Cloudflare
+ *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD)
+ * Without ANALYTICS_DB every one of these answers 404 or 204 and nothing is recorded.
+ */
+import { createEngine, migrate, safeLogger } from "./gtm/index.mjs";
+import visitors from "./gtm/visitors/module.mjs";
+import { parseIp, isPublicIp, canonicalIp } from "./gtm/visitors/net.mjs";
+import { browserOf, channelOf, ipHex, cacheRange, registryLookup, reverseDns, nameCompany } from "./identify.mjs";
+import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch } from "./report.mjs";
+import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
+import dashboardHtml from "./dashboard.html";
+
+const MAX_BODY = 4096;
+const SESSION_DAYS = 180;
+const SITE_SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS site_daily (day TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind, key))`,
+  `CREATE TABLE IF NOT EXISTS site_seen (day TEXT NOT NULL, h TEXT NOT NULL, PRIMARY KEY (day, h))`,
+  `CREATE TABLE IF NOT EXISTS site_salt (day TEXT PRIMARY KEY, salt TEXT NOT NULL)`,
+  // One row per engine session. `k` is the day's visitor hash, kept two days so a later time or click beacon finds its session.
+  `CREATE TABLE IF NOT EXISTS site_sessions (
+     session_id TEXT PRIMARY KEY, started_at TEXT NOT NULL, k TEXT, city TEXT, region TEXT, timezone TEXT, device TEXT, browser TEXT, os TEXT,
+     referrer TEXT, channel TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, entry TEXT, asn INTEGER, as_org TEXT, net_class TEXT,
+     net_name TEXT, net_org TEXT, net_type TEXT, net_place TEXT, rdns_domain TEXT, line TEXT,
+     company TEXT, company_domain TEXT, company_source TEXT, company_kind TEXT, link_id TEXT,
+     engaged_seconds INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL DEFAULT '[]')`,
+  `CREATE INDEX IF NOT EXISTS site_sessions_k ON site_sessions (k)`,
+  `CREATE INDEX IF NOT EXISTS site_sessions_company ON site_sessions (company, started_at)`,
+  `CREATE INDEX IF NOT EXISTS site_sessions_link ON site_sessions (link_id)`,
+  // Registry answers, remembered by address range (public data about networks, no visitor in it).
+  `CREATE TABLE IF NOT EXISTS site_netcache (v INTEGER NOT NULL, lo TEXT NOT NULL, hi TEXT NOT NULL, data TEXT NOT NULL, expires_at TEXT NOT NULL, PRIMARY KEY (v, lo, hi))`,
+  // Links Derek made for one person each: /some/page?ref=<id>.
+  `CREATE TABLE IF NOT EXISTS site_links (id TEXT PRIMARY KEY, name TEXT NOT NULL, company TEXT, note TEXT, path TEXT NOT NULL DEFAULT '/', created_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS site_watch (term TEXT PRIMARY KEY, created_at TEXT NOT NULL)`,
+];
+
+const notFound = () => new Response("Not found", { status: 404 });
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+const enabled = (env) => typeof env?.ANALYTICS_DB?.prepare === "function";
+
+export const isAnalyticsPath = (pathname) =>
+  pathname === "/api/v" || pathname === "/admin" || pathname.startsWith("/admin/");
+
+// ── The engine: one per isolate, schema applied once per isolate (idempotent CREATE IF NOT EXISTS). ──
+let ready = null;
+function engineFor(env) {
+  if (!ready) {
+    ready = (async () => {
+      await env.ANALYTICS_DB.batch(SITE_SCHEMA.map((sql) => env.ANALYTICS_DB.prepare(sql)));
+      await migrate(env.ANALYTICS_DB, [visitors]);
+      const engine = createEngine({ db: env.ANALYTICS_DB, ports: { logger: safeLogger(console) }, modules: [visitors], settings: {} });
+      await engine.kernel.workspaces.ensure(WORKSPACE, { name: "derekbelfield.com" });
+      return engine;
+    })().catch((error) => {
+      ready = null;
+      throw error;
+    });
+  }
+  return ready;
+}
+
+// ── Helpers ──
+async function sha256(text) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function queryOf(value) {
+  try {
+    return new URL(clip(value, 2000), "https://x").searchParams;
+  } catch {
+    return new URLSearchParams();
+  }
+}
+// A campaign tag or link code: short, lowercase, nothing that could carry a sentence.
+const tag = (value) => {
+  const t = String(value ?? "").trim().toLowerCase().slice(0, 60);
+  return /^[a-z0-9][a-z0-9._-]*$/.test(t) ? t : null;
+};
+function referrerHost(value, ownHost) {
+  try {
+    const host = new URL(clip(value, 2000)).hostname.replace(/^www\./, "").toLowerCase();
+    if (!host || host === ownHost.replace(/^www\./, "")) return null;
+    return host.slice(0, 120);
+  } catch {
+    return null;
+  }
+}
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|monitor|curl\/|wget\/|python-|go-http-client/i;
+const optedOut = (request) => request.headers.get("sec-gpc") === "1" || request.headers.get("dnt") === "1";
+
+async function saltFor(env, today) {
+  const db = env.ANALYTICS_DB;
+  await db.prepare("INSERT OR IGNORE INTO site_salt (day, salt) VALUES (?, ?)").bind(today, crypto.randomUUID()).run();
+  const row = await db.prepare("SELECT salt FROM site_salt WHERE day = ?").bind(today).first();
+  return row.salt;
+}
+// Today's visitor hash: can't be reversed, and can't be linked to another day's.
+async function visitorHash(request, env, ua, today) {
+  return sha256(`${await saltFor(env, today)}|${request.headers.get("cf-connecting-ip") || ""}|${ua}`);
+}
+const bumper = (db, today) => (kind, key, by = 1) =>
+  db.prepare("INSERT INTO site_daily (day, kind, key, count) VALUES (?, ?, ?, ?) ON CONFLICT (day, kind, key) DO UPDATE SET count = count + excluded.count").bind(today, kind, key, by);
+
+// ── The beacon ──
+async function beacon(request, env, ctx) {
+  if (request.method !== "POST") return notFound();
+  const url = new URL(request.url);
+  // Same-origin only: a page on this site, not a script elsewhere.
+  const origin = request.headers.get("origin");
+  if (origin !== url.origin || request.headers.get("sec-fetch-site") === "cross-site") return new Response(null, { status: 403 });
+  const declared = Number(request.headers.get("content-length") || 0);
+  if (declared > MAX_BODY) return new Response(null, { status: 413 });
+  const raw = await request.text();
+  if (raw.length > MAX_BODY) return new Response(null, { status: 413 });
+
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return new Response(null, { status: 400 });
+  }
+  const ua = request.headers.get("user-agent") || "";
+  const path = cleanPath(body?.u);
+  if (!path || path.startsWith("/admin") || BOT.test(ua) || !ua) return new Response(null, { status: 204 });
+
+  const work = body?.e === "t" ? recordTime : body?.e === "c" ? recordClick : recordView;
+  ctx.waitUntil(work(request, env, { body, ua, path, host: url.hostname }).catch((e) => console.error("analytics", e?.name || "error")));
+  return new Response(null, { status: 204 });
+}
+
+async function recordView(request, env, { body, ua, path, host }) {
+  const db = env.ANALYTICS_DB;
+  const engine = await engineFor(env);
+  const cf = request.cf ?? {};
+  const today = day();
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  const country = typeof cf.country === "string" && /^[A-Z]{2}$/.test(cf.country) ? cf.country : "XX";
+  const bump = bumper(db, today);
+  const h = await visitorHash(request, env, ua, today);
+
+  // A page that doesn't exist: counted on its own so broken links show up, and nothing else.
+  if (body?.nf) return void (await bump("notfound", path).run());
+
+  const query = queryOf(body?.u);
+  const ref = referrerHost(body?.r, host);
+  const seenWith = browserOf(ua);
+  let source = tag(query.get("utm_source"));
+  const medium = tag(query.get("utm_medium")), campaign = tag(query.get("utm_campaign"));
+  // ?ref=<code>: a link made for one person (site_links), else an ordinary source tag.
+  const code = tag(query.get("ref"));
+  const link = code ? await db.prepare("SELECT id, company FROM site_links WHERE id = ?").bind(code).first() : null;
+  if (code && !link && !source) source = code;
+  const channel = channelOf({ referrer: ref, source, medium, app: seenWith.app });
+  const refKey = ref ?? (seenWith.app ? `(${seenWith.app})` : "(direct)");
+
+  const seen = await db.prepare("INSERT OR IGNORE INTO site_seen (day, h) VALUES (?, ?)").bind(today, h).run();
+  const firstToday = (seen.meta?.changes ?? 0) > 0;
+  const statements = [bump("total", "views"), bump("page", path), bump("country", country), bump("referrer", refKey)];
+  if (source) statements.push(bump("utm", source));
+  if (campaign) statements.push(bump("campaign", campaign));
+  if (firstToday) {
+    statements.push(bump("total", "visitors"), bump("entry", path), bump("visitor_country", country), bump("visitor_referrer", refKey), bump("channel", channel),
+      bump("device", seenWith.device), bump("browser", seenWith.browser), bump("os", seenWith.os));
+  }
+  await db.batch(statements);
+
+  // Company-level session through the GTM engine, unless the browser asked not to be tracked.
+  if (optedOut(request)) return;
+  const kept = [["utm_source", source], ["utm_medium", medium], ["utm_campaign", campaign]].filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
+  const result = await engine.service("visitors").recordVisit(WORKSPACE, {
+    ip: ip || undefined,
+    asn: cf.asn,
+    asOrganization: typeof cf.asOrganization === "string" ? cf.asOrganization : undefined,
+    country: country === "XX" ? undefined : country,
+    region: typeof cf.region === "string" ? cf.region : undefined,
+    userAgent: ua,
+    url: `https://${host}${path}${kept ? `?${kept}` : ""}`,
+    referrer: clip(body?.r, 2000) || undefined,
+  });
+  // Not recorded: an EU/EEA/UK/CH or unknown-country visit (no consent), a bot, or a page the module leaves out. Counted above, and that is all.
+  if (!result?.recorded || !result.sessionId) return;
+
+  const text = (value, max = 80) => (typeof value === "string" && value ? value.slice(0, max) : null);
+  const exists = await db.prepare("SELECT 1 AS x FROM site_sessions WHERE session_id = ?").bind(result.sessionId).first();
+  if (!exists) {
+    const parsed = ip ? parseIp(ip) : null;
+    const address = parsed && isPublicIp(parsed) ? parsed : null;
+    const asOrg = text(cf.asOrganization, 200) ?? "";
+    const [registry, rdns] = address ? await Promise.all([networkOwner(env, address), reverseDns(address, asOrg).catch(() => null)]) : [null, null];
+    const named = nameCompany({ asn: cf.asn, asOrganization: asOrg, registry, rdns });
+    await db
+      .prepare(
+        `INSERT OR IGNORE INTO site_sessions (session_id, started_at, k, city, region, timezone, device, browser, os, referrer, channel, utm_source, utm_medium, utm_campaign, entry,
+           asn, as_org, net_class, net_name, net_org, net_type, net_place, rdns_domain, line, company, company_domain, company_source, company_kind)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(result.sessionId, new Date().toISOString(), h, text(cf.city), text(cf.regionCode ?? cf.region), text(cf.timezone), seenWith.device, seenWith.browser, seenWith.os,
+        ref ?? (seenWith.app ? `(${seenWith.app})` : null), channel, source, medium, campaign, path, Number.isInteger(cf.asn) ? cf.asn : null, asOrg || null, named.netClass,
+        registry?.name ?? null, registry?.org ?? null, registry?.type ?? null, registry?.place ?? null, rdns?.domain ?? null, rdns?.line ?? null,
+        named.company, named.domain, named.source, named.kind)
+      .run();
+  }
+  if (link) {
+    await db
+      .prepare(`UPDATE site_sessions SET link_id = ?1, company_source = CASE WHEN company IS NULL AND ?2 IS NOT NULL THEN 'link' ELSE company_source END,
+                  company_kind = CASE WHEN company IS NULL AND ?2 IS NOT NULL THEN 'business' ELSE company_kind END, company = COALESCE(company, ?2) WHERE session_id = ?3`)
+      .bind(link.id, link.company || null, result.sessionId)
+      .run();
+  }
+}
+
+// Who the address block is registered to, asked of the registry once per network and then remembered.
+async function networkOwner(env, address) {
+  const db = env.ANALYTICS_DB, hex = ipHex(address), now = new Date().toISOString();
+  try {
+    const hit = await db.prepare("SELECT data FROM site_netcache WHERE v = ? AND lo <= ? AND hi >= ? AND expires_at > ? ORDER BY lo DESC LIMIT 1").bind(address.version, hex, hex, now).first();
+    if (hit) return JSON.parse(hit.data);
+    const found = await registryLookup(canonicalIp(address));
+    if (!found) return null;
+    const [lo, hi] = cacheRange(address, found);
+    const specific = lo === found.lo && hi === found.hi;
+    await db.prepare("INSERT OR REPLACE INTO site_netcache (v, lo, hi, data, expires_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(address.version, lo, hi, JSON.stringify(found), new Date(Date.now() + (specific ? 30 : 7) * 86400_000).toISOString()).run();
+    return found;
+  } catch {
+    return null;
+  }
+}
+
+// The session a later beacon belongs to: the visitor's newest one today. None for a visit that was only counted.
+const sessionOf = "(SELECT session_id FROM site_sessions WHERE k = ? ORDER BY started_at DESC LIMIT 1)";
+
+// Time on a page (seconds the tab was in view) and whether it was read to the end.
+async function recordTime(request, env, { body, ua, path }) {
+  const db = env.ANALYTICS_DB;
+  await engineFor(env);
+  const today = day(), bump = bumper(db, today);
+  const seconds = Math.max(0, Math.min(1800, Math.round(Number(body?.s) || 0)));
+  const statements = [];
+  if (seconds) statements.push(bump("secs", path, seconds));
+  if (body?.f) statements.push(bump("timed", path));
+  if (body?.c) statements.push(bump("read", path));
+  if (!statements.length) return;
+  await db.batch(statements);
+  if (!seconds || optedOut(request)) return;
+  await db.prepare(`UPDATE site_sessions SET engaged_seconds = MIN(engaged_seconds + ?, 14400) WHERE session_id = ${sessionOf}`).bind(seconds, await visitorHash(request, env, ua, today)).run();
+}
+
+// A click on an email link, a download, or a link to another site. The target is a short label, never an address.
+async function recordClick(request, env, { body, ua, path }) {
+  const db = env.ANALYTICS_DB;
+  await engineFor(env);
+  const target = clip(body?.t, 80).toLowerCase();
+  if (!/^[a-z0-9][a-z0-9._:\- ]*$/.test(target)) return;
+  const today = day();
+  await bumper(db, today)("click", target).run();
+  if (optedOut(request)) return;
+  const event = JSON.stringify({ at: new Date().toISOString(), kind: "click", label: target, path });
+  await db.prepare(`UPDATE site_sessions SET events = json_insert(events, '$[#]', json(?)) WHERE json_array_length(events) < 40 AND session_id = ${sessionOf}`)
+    .bind(event, await visitorHash(request, env, ua, today)).run();
+}
+
+// ── Owner check: the Cloudflare Access JWT, verified here (a header alone could be forged if Access were ever off). ──
+let certs = { at: 0, keys: null };
+const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+async function ownerEmail(request, env) {
+  const team = env.ACCESS_TEAM_DOMAIN, aud = env.ACCESS_AUD, owner = String(env.OWNER_EMAIL || "").toLowerCase();
+  // Local development only: `DEV_ADMIN=1` in .dev.vars (never deployed) opens /admin on this machine's own address.
+  const { hostname } = new URL(request.url);
+  if (env.DEV_ADMIN === "1" && (hostname === "localhost" || hostname === "127.0.0.1")) return owner || "dev";
+  if (!team || !aud || !owner) return null;
+  const token = request.headers.get("cf-access-jwt-assertion") || /(?:^|;\s*)CF_Authorization=([^;]+)/.exec(request.headers.get("cookie") || "")?.[1];
+  if (!token) return null;
+  const [h, p, s] = token.split(".");
+  if (!h || !p || !s) return null;
+  try {
+    const header = JSON.parse(new TextDecoder().decode(b64url(h)));
+    const payload = JSON.parse(new TextDecoder().decode(b64url(p)));
+    if (header.alg !== "RS256") return null;
+    if (Date.now() - certs.at > 3600_000 || !certs.keys) {
+      const res = await fetch(`https://${team}/cdn-cgi/access/certs`);
+      certs = { at: Date.now(), keys: (await res.json()).keys };
+    }
+    const jwk = certs.keys.find((k) => k.kid === header.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(s), new TextEncoder().encode(`${h}.${p}`));
+    const audOk = Array.isArray(payload.aud) ? payload.aud.includes(aud) : payload.aud === aud;
+    const now = Date.now() / 1000;
+    if (!ok || !audOk || payload.iss !== `https://${team}` || !(payload.exp > now)) return null;
+    return String(payload.email || "").toLowerCase() === owner ? owner : null;
+  } catch {
+    return null;
+  }
+}
+
+// ── Entry points ──
+export async function handleAnalytics(request, env, ctx) {
+  const url = new URL(request.url);
+  const { pathname, searchParams } = url;
+  if (!enabled(env)) return pathname === "/api/v" ? new Response(null, { status: 204 }) : notFound();
+  if (pathname === "/api/v") return beacon(request, env, ctx);
+
+  // Everything under /admin is the owner's alone; anyone else sees the site's 404.
+  if (!(await ownerEmail(request, env))) return env.ASSETS.fetch(new Request(new URL("/__not_found__", request.url)));
+  const method = request.method;
+  if (method === "GET" && ["/admin", "/admin/", "/admin/visitors", "/admin/visitors/"].includes(pathname)) {
+    return new Response(dashboardHtml, {
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" },
+    });
+  }
+  if (!pathname.startsWith("/admin/api/")) return notFound();
+  // A change must come from the dashboard itself, not from a form on another site riding the owner's sign-in.
+  if (method !== "GET" && request.headers.get("origin") !== url.origin) return json({ error: "forbidden" }, 403);
+
+  const db = env.ANALYTICS_DB;
+  await engineFor(env);
+  const route = `${method} ${pathname.slice("/admin/api/".length)}`;
+  try {
+    const body = method === "POST" ? await request.json().catch(() => ({})) : {};
+    switch (route) {
+      case "GET summary":
+        return json(await summary(db, Math.max(1, Math.min(SESSION_DAYS, Number(searchParams.get("days")) || 30))));
+      case "GET sessions":
+        return json(await sessions(db, { company: searchParams.get("company"), link: searchParams.get("link") }));
+      case "GET session": {
+        const found = await sessionDetail(db, searchParams.get("id") || "");
+        return found ? json(found) : json({ error: "not_found" }, 404);
+      }
+      case "POST links":
+        return json(await createLink(db, body, url.origin));
+      case "DELETE links":
+        return json(await deleteLink(db, searchParams.get("id") || ""));
+      case "POST watch":
+        return json(await addWatch(db, body));
+      case "DELETE watch":
+        return json(await removeWatch(db, searchParams.get("term") || ""));
+      default:
+        return notFound();
+    }
+  } catch (error) {
+    if (error?.status === 400) return json({ error: error.message }, 400);
+    console.error("admin", error?.name || "error");
+    return json({ error: "failed" }, 500);
+  }
+}
+
+// Daily: the visitors module's retention (visits 30 days, sessions 180), the session detail that goes with it, and the
+// anonymous layer's old salts and hashes.
+export async function analyticsScheduled(env) {
+  if (!enabled(env)) return;
+  const engine = await engineFor(env);
+  await engine.tick();
+  const db = env.ANALYTICS_DB, now = Date.now();
+  const cutoff = day(new Date(now - 2 * 86400_000));
+  await db.batch([
+    db.prepare("DELETE FROM site_seen WHERE day < ?").bind(cutoff),
+    db.prepare("DELETE FROM site_salt WHERE day < ?").bind(cutoff),
+    db.prepare("UPDATE site_sessions SET k = NULL WHERE k IS NOT NULL AND started_at < ?").bind(new Date(now - 2 * 86400_000).toISOString()),
+    db.prepare("DELETE FROM site_sessions WHERE started_at < ?").bind(new Date(now - SESSION_DAYS * 86400_000).toISOString()),
+    db.prepare("DELETE FROM site_netcache WHERE expires_at < ?").bind(new Date(now).toISOString()),
+  ]);
+}

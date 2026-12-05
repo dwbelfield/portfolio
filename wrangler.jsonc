@@ -5,7 +5,8 @@
   // Serve only on the custom domain; the workers.dev copy would be a duplicate origin for search engines.
   "workers_dev": false,
   "preview_urls": false,
-  // A small Worker that adds HTTP range support for /media/* (Safari needs it to play video).
+  // A small Worker: HTTP range support for /media/* (Safari needs it to play video), and visitor analytics
+  // (worker/analytics.mjs: the /api/v beacon and the owner-only /admin dashboard).
   "main": "worker/index.js",
   // Static export from `next build` lands in ./out; serve it as Worker assets.
   "assets": {
@@ -13,7 +14,18 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    // Only media requests run the Worker; every other path is served straight from assets.
-    "run_worker_first": ["/media/*"]
-  }
+    // Only media, the beacon and /admin run the Worker; every other path is served straight from assets.
+    "run_worker_first": ["/media/*", "/api/v", "/admin", "/admin/*"]
+  },
+  // Visitor analytics. Without this binding the beacon is a no-op and /admin is a 404.
+  "d1_databases": [{ "binding": "ANALYTICS_DB", "database_name": "portfolio-analytics", "database_id": "01d18fdf-1d8c-4c84-852c-1295dbd7a72d" }],
+  // Who may open /admin: the Cloudflare Access application's team domain and AUD tag, and the one email allowed.
+  // Both come from the Access application "derekbelfield.com admin" (Zero Trust → Access → Applications). Neither is a secret.
+  "vars": {
+    "OWNER_EMAIL": "dwbelfield@gmail.com",
+    "ACCESS_TEAM_DOMAIN": "silent-truth-4e9a.cloudflareaccess.com",
+    "ACCESS_AUD": "4d0054330a255ad6887010552b30ca39091d7ee5174b713c2b14b8ff9c02a3c3"
+  },
+  // Daily retention: visits 30 days, sessions 180, unique-visitor salts 2 days.
+  "triggers": { "crons": ["17 9 * * *"] }
 }

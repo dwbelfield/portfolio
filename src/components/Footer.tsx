@@ -73,7 +73,10 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/[0.08] pt-6 text-[14px] text-[#9AA6B0]">
           <p>
-            © {new Date().getFullYear()} {site.name}.
+            © {new Date().getFullYear()} {site.name}.{" "}
+            <Link href="/privacy/" className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-fg">
+              Privacy
+            </Link>
           </p>
           <p>
             <LocalTime place="Dallas–Fort Worth" zone="America/Chicago" />

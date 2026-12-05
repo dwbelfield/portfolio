@@ -1,15 +1,20 @@
 /**
- * Range support for /media/*.
+ * Range support for /media/*, and the visitor analytics routes (analytics.mjs).
  *
  * Workers static assets answer a Range request with the whole file and a 200.
  * Safari will not play a <video> unless the server can hand back part of the
  * file with a 206, so the Marine Corps hero was blank there. This Worker sits
- * in front of /media/* only (see run_worker_first in wrangler.jsonc): it reads
- * the asset and returns just the bytes asked for. Every other path is served
- * by the asset handler directly and never reaches this code.
+ * in front of /media/*, /api/v and /admin/* only (run_worker_first in
+ * wrangler.jsonc). Every other path is served by the asset handler directly
+ * and never reaches this code.
  */
+import { handleAnalytics, isAnalyticsPath, analyticsScheduled } from "./analytics.mjs";
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    // Visitor analytics: the beacon and the owner's dashboard (worker/analytics.mjs).
+    if (isAnalyticsPath(new URL(request.url).pathname)) return handleAnalytics(request, env, ctx);
+
     const range = request.headers.get("range");
     const readable = request.method === "GET" || request.method === "HEAD";
 
@@ -57,5 +62,9 @@ export default {
     headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
     headers.set("Content-Length", String(end - start + 1));
     return new Response(request.method === "HEAD" ? null : bytes.slice(start, end + 1), { status: 206, headers });
+  },
+
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(analyticsScheduled(env).catch((e) => console.error("analytics tick", e?.name || "error")));
   },
 };
