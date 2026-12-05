@@ -1,16 +1,13 @@
 <header class="head">
-  <div>
-    <p class="eyebrow">Overview</p>
-    <h1>Who’s been reading, <span class="dim" data-period></span></h1>
-    <div class="period" id="period"></div>
-  </div>
+  <h1>Overview</h1>
+  <div class="period" id="period"></div>
 </header>
 
 <div class="lead">
   <div class="card trend">
     <div class="trendtop">
       <div>
-        <p class="label">Visitors</p>
+        <p class="label">Visitors<button class="info" type="button" id="visitorsInfo"></button></p>
         <p class="figure" id="visitors">–</p>
         <p class="delta" id="visitorsDelta"></p>
       </div>
@@ -25,37 +22,30 @@
       <p class="delta" id="viewsDelta"></p>
     </div>
     <div class="card stat">
-      <p class="label">Time on a page</p>
+      <p class="label">Time on a page<button class="info" type="button" id="timeInfo"></button></p>
       <b id="time">–</b>
-      <p class="delta" id="timeNote"></p>
     </div>
     <div class="card stat">
-      <p class="label">Read to the end</p>
+      <p class="label">Read to the end<button class="info" type="button" id="readInfo"></button></p>
       <div class="statrow"><b id="read">–</b><span id="readRing"></span></div>
-      <p class="delta" id="readNote"></p>
     </div>
   </div>
 </div>
 
 <section>
   <div class="sec">
-    <div>
-      <h2>Worth a look</h2>
-      <p>Companies that could be named, people who opened a link you sent, and visits that came from a hiring tool.</p>
-    </div>
-    <a class="more" href="/admin/visitors">All visitors →</a>
+    <h2>Named visitors<button class="info" type="button" data-tip="Companies named from their network, people who opened a link you sent, and visits that came from a hiring tool."></button></h2>
+    <a class="more" href="/admin/visitors">All →</a>
   </div>
   <div class="grid cols-3" id="notable"></div>
 </section>
 
 <section>
-  <div class="sec"><h2>At a glance</h2></div>
   <div class="grid cols-3">
-    <div class="card"><div class="cardhead"><h3>Most read</h3><a class="more" href="/admin/reading">Reading →</a></div><div class="rows" id="topPages"></div></div>
-    <div class="card"><div class="cardhead"><h3>Where from</h3><a class="more" href="/admin/sources">Sources →</a></div><div class="rows" id="topChannels"></div></div>
-    <div class="card"><div class="cardhead"><h3>What they clicked</h3><a class="more" href="/admin/reading">Reading →</a></div><div class="rows" id="topClicks"></div></div>
+    <div class="card"><div class="cardhead"><h3>Pages</h3><a class="more" href="/admin/reading">All →</a></div><div class="rows" id="topPages"></div></div>
+    <div class="card"><div class="cardhead"><h3>Channels</h3><a class="more" href="/admin/sources">All →</a></div><div class="rows" id="topChannels"></div></div>
+    <div class="card"><div class="cardhead"><h3>Clicks</h3><a class="more" href="/admin/reading">All →</a></div><div class="rows" id="topClicks"></div></div>
   </div>
-  <p class="note" id="limits"></p>
 </section>
 
 <script>
@@ -64,25 +54,23 @@ start((d) => {
   lineChart("chart", t);
   $("visitors").textContent = fmt(t.totalVisitors);
   $("visitorsDelta").innerHTML = delta(t.totalVisitors, d.previous.visitors);
+  $("visitorsInfo").dataset.tip = "A visitor is counted once a day. " + limits(d);
   $("views").textContent = fmt(t.totalViews);
   $("viewsSpark").innerHTML = t.dates.length > 1 ? spark(t.views) : "";
   $("viewsDelta").innerHTML = delta(t.totalViews, d.previous.views);
 
   const timed = d.totals.timed || 0, read = timed ? Math.round((100 * (d.totals.read || 0)) / timed) : 0;
   $("time").innerHTML = timed ? units(span(d.totals.secs / timed)) : "–";
-  $("timeNote").textContent = timed ? `in view, on average, over ${plural(timed, "page view")}` : "no page views timed yet";
+  $("timeInfo").dataset.tip = `The average time a page was actually on screen${timed ? `, over ${plural(timed, "page view")}` : ""}.`;
   $("read").innerHTML = timed ? units(read + "%") : "–";
   $("readRing").innerHTML = timed ? ring(read) : "";
-  $("readNote").textContent = timed ? `${plural(d.totals.read || 0, "page view")} scrolled to the end` : "";
+  $("readInfo").dataset.tip = `The share of page views scrolled to the end${timed ? `: ${fmt(d.totals.read || 0)} of ${fmt(timed)}` : ""}.`;
 
   const worth = notable(d);
-  $("notable").innerHTML = worth.length
-    ? worth.slice(0, 6).map(whoCard).join("")
-    : '<p class="empty">Nobody that can be named yet. Most visits come over home internet or a phone, which can’t be tied to a company. To know when one person reads the site, <a href="/admin/links">send them a personal link</a>.</p>';
+  $("notable").innerHTML = worth.length ? worth.slice(0, 6).map(whoCard).join("") : '<p class="empty">Nobody named in this period.</p>';
 
   bars("topPages", d.pages.slice(0, 5).map((p) => ({ key: p.key, count: p.count })));
   bars("topChannels", d.channels.slice(0, 5));
-  bars("topClicks", d.clicks.slice(0, 5), { none: "No clicks on an email link, a profile or a download yet." });
-  $("limits").textContent = limits(d);
+  bars("topClicks", d.clicks.slice(0, 5), { none: "None yet." });
 });
 </script>

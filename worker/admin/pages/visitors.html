@@ -1,23 +1,14 @@
 <header class="head">
-  <div>
-    <p class="eyebrow">Visitors</p>
-    <h1>Who came, <span class="dim" data-period></span></h1>
-    <p class="lede">A company is named from the network a visit came from. A person is named only when they open a link you made for them.</p>
-    <div class="period" id="period"></div>
-  </div>
+  <h1>Visitors<button class="info" type="button" id="limits"></button></h1>
+  <div class="period" id="period"></div>
 </header>
 
 <div class="grid cols-3" id="named"></div>
 
 <section>
-  <div class="sec">
-    <div>
-      <h2>Watch list</h2>
-      <p>Names you want flagged the moment they show up: a company you applied to, a client you pitched.</p>
-    </div>
-  </div>
+  <div class="sec"><h2>Watch list<button class="info" type="button" data-tip="Names flagged the moment they show up, such as a company you applied to or a client you pitched."></button></h2></div>
   <form class="inline" id="watchForm" style="max-width:560px">
-    <input class="field" name="term" placeholder="A company name or domain" aria-label="Company to watch for" maxlength="60" required>
+    <input class="field" name="term" placeholder="Company or domain" aria-label="Company to watch for" maxlength="60" required>
     <button class="btn primary">Watch</button>
   </form>
   <div class="chips" id="watch"></div>
@@ -25,10 +16,7 @@
 
 <section>
   <div class="sec">
-    <div>
-      <h2>Recent visits</h2>
-      <p>Each visit with the pages it read, in order. Open one for the full detail.</p>
-    </div>
+    <h2>Recent visits</h2>
     <div class="switch" id="filter" role="group" aria-label="Which visits">
       <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button>
     </div>
@@ -37,13 +25,11 @@
 </section>
 
 <section>
-  <div class="sec"><h2>Where they were</h2></div>
   <div class="grid cols-3">
-    <div class="card"><h3>Countries</h3><p class="cap">Every visitor, once a day.</p><div class="rows" id="countries"></div></div>
-    <div class="card"><h3>Towns</h3><p class="cap">Visits that could be placed.</p><div class="rows" id="cities"></div></div>
-    <div class="card"><h3>Kind of network</h3><p class="cap">Visits that could be followed.</p><div class="rows" id="networks"></div></div>
+    <div class="card"><h3>Countries<button class="info" type="button" data-tip="Every visitor, counted once a day."></button></h3><div class="rows" id="countries"></div></div>
+    <div class="card"><h3>Towns<button class="info" type="button" data-tip="Only visits that could be placed."></button></h3><div class="rows" id="cities"></div></div>
+    <div class="card"><h3>Networks<button class="info" type="button" data-tip="The kind of network each visit came over, for visits that could be followed."></button></h3><div class="rows" id="networks"></div></div>
   </div>
-  <p class="note" id="limits"></p>
 </section>
 
 <script>
@@ -62,7 +48,7 @@ function feed(d) {
   const el = $("feed");
   el.classList.remove("open");
   if (!list.length) {
-    el.innerHTML = `<p class="empty">${only === "all" ? "No visits that could be followed in this period." : "No named visits in this period."}</p>`;
+    el.innerHTML = `<p class="empty">${only === "all" ? "No visits in this period." : "No named visits in this period."}</p>`;
     return;
   }
   let day = "";
@@ -81,13 +67,13 @@ start((d) => {
   const people = notable(d);
   $("named").innerHTML = people.length
     ? people.map(whoCard).join("")
-    : '<p class="empty">Nobody that can be named yet. Most visits come over home internet or a phone, which can’t be tied to a company. To know when one person reads the site, <a href="/admin/links">send them a personal link</a>.</p>';
+    : '<p class="empty">Nobody named in this period.</p>';
   $("watch").innerHTML = d.watch.map((term) => `<span class="chip">${esc(term)}<button type="button" data-unwatch="${esc(term)}" aria-label="Stop watching ${esc(term)}">×</button></span>`).join("");
   feed(d);
   bars("countries", d.countries, { label: (r) => esc(country(r.key)) });
-  bars("cities", d.cities.map((c) => ({ key: [c.city, c.region].filter(Boolean).join(", ") + " · " + c.country, count: c.count })), { none: "No towns yet. A visit is only placed when it can be followed." });
+  bars("cities", d.cities.map((c) => ({ key: [c.city, c.region].filter(Boolean).join(", ") + " · " + c.country, count: c.count })), { none: "None yet." });
   bars("networks", d.networks.map((n) => ({ key: NETWORK[n.key] || n.key, count: n.count })));
-  $("limits").textContent = limits(d);
+  $("limits").dataset.tip = "A company is named from the network a visit came from. A person is named only when they open a link you made for them. " + limits(d);
 });
 
 $("filter").addEventListener("click", (e) => {
