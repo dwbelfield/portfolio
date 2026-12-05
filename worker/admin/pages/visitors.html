@@ -1,0 +1,109 @@
+<header class="head">
+  <div>
+    <p class="eyebrow">Visitors</p>
+    <h1>Who came, <span class="dim" data-period></span></h1>
+    <p class="lede">A company is named from the network a visit came from. A person is named only when they open a link you made for them.</p>
+    <div class="period" id="period"></div>
+  </div>
+</header>
+
+<div class="grid cols-3" id="named"></div>
+
+<section>
+  <div class="sec">
+    <div>
+      <h2>Watch list</h2>
+      <p>Names you want flagged the moment they show up: a company you applied to, a client you pitched.</p>
+    </div>
+  </div>
+  <form class="inline" id="watchForm" style="max-width:560px">
+    <input class="field" name="term" placeholder="A company name or domain" aria-label="Company to watch for" maxlength="60" required>
+    <button class="btn primary">Watch</button>
+  </form>
+  <div class="chips" id="watch"></div>
+</section>
+
+<section>
+  <div class="sec">
+    <div>
+      <h2>Recent visits</h2>
+      <p>Each visit with the pages it read, in order. Open one for the full detail.</p>
+    </div>
+    <div class="switch" id="filter" role="group" aria-label="Which visits">
+      <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button>
+    </div>
+  </div>
+  <div class="feed" id="feed"></div>
+</section>
+
+<section>
+  <div class="sec"><h2>Where they were</h2></div>
+  <div class="grid cols-3">
+    <div class="card"><h3>Countries</h3><p class="cap">Every visitor, once a day.</p><div class="rows" id="countries"></div></div>
+    <div class="card"><h3>Towns</h3><p class="cap">Visits that could be placed.</p><div class="rows" id="cities"></div></div>
+    <div class="card"><h3>Kind of network</h3><p class="cap">Visits that could be followed.</p><div class="rows" id="networks"></div></div>
+  </div>
+  <p class="note" id="limits"></p>
+</section>
+
+<script>
+const FIRST = 10; // visits shown before "Show more"
+let only = "all";
+
+function dayName(iso) {
+  const d = new Date(iso), today = new Date(), y = new Date(Date.now() - 86400000);
+  if (d.toDateString() === today.toDateString()) return "Today";
+  if (d.toDateString() === y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" });
+}
+
+function feed(d) {
+  const list = d.recent.filter((s) => only === "all" || named(s) || s.channel === "Hiring tool");
+  const el = $("feed");
+  el.classList.remove("open");
+  if (!list.length) {
+    el.innerHTML = `<p class="empty">${only === "all" ? "No visits that could be followed in this period." : "No named visits in this period."}</p>`;
+    return;
+  }
+  let day = "";
+  el.innerHTML = list.map((s, i) => {
+    const name = dayName(s.at), head = name === day ? "" : `<p class="label day${i >= FIRST ? " extra" : ""}">${esc(name)}</p>`;
+    day = name;
+    return `${head}<article class="visit${i >= FIRST ? " extra" : ""}" ${opener({ session: s })}>
+      <time>${esc(hour(s.at))}</time>
+      <div><div>${who(s)}</div><p class="meta">${esc([place(s), source(s), [s.device, s.browser].filter(Boolean).join(", ")].filter(Boolean).join(" · "))}</p>${trail(s)}</div>
+      <p class="nums">${plural(s.views, "page")}${s.secs ? "<br>" + span(s.secs) : ""}</p>
+    </article>`;
+  }).join("") + (list.length > FIRST ? `<button class="btn small showall" type="button" data-open-list>Show all ${list.length}</button>` : "");
+}
+
+start((d) => {
+  const people = notable(d);
+  $("named").innerHTML = people.length
+    ? people.map(whoCard).join("")
+    : '<p class="empty">Nobody that can be named yet. Most visits come over home internet or a phone, which can’t be tied to a company. To know when one person reads the site, <a href="/admin/links">send them a personal link</a>.</p>';
+  $("watch").innerHTML = d.watch.map((term) => `<span class="chip">${esc(term)}<button type="button" data-unwatch="${esc(term)}" aria-label="Stop watching ${esc(term)}">×</button></span>`).join("");
+  feed(d);
+  bars("countries", d.countries, { label: (r) => esc(country(r.key)) });
+  bars("cities", d.cities.map((c) => ({ key: [c.city, c.region].filter(Boolean).join(", ") + " · " + c.country, count: c.count })), { none: "No towns yet. A visit is only placed when it can be followed." });
+  bars("networks", d.networks.map((n) => ({ key: NETWORK[n.key] || n.key, count: n.count })));
+  $("limits").textContent = limits(d);
+});
+
+$("filter").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || !data) return;
+  only = b.dataset.f;
+  document.querySelectorAll("#filter button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  feed(data);
+});
+$("watchForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  await api("POST", "watch", { term: new FormData(e.target).get("term") }).catch(() => {});
+  e.target.reset(); load();
+});
+$("watch").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-unwatch]"); if (!b) return;
+  await api("DELETE", "watch?term=" + encodeURIComponent(b.dataset.unwatch)).catch(() => {});
+  load();
+});
+</script>
