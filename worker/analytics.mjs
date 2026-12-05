@@ -318,6 +318,23 @@ async function ownerEmail(request, env) {
   }
 }
 
+// ── The dashboard page ──
+// It wears the site's own fonts. The built home page names the stylesheet that defines them and carries the font
+// classes on <html>; both are read from it once per Worker instance. If that fails the page falls back to system fonts.
+let siteLook = null;
+async function dashboardPage(request, env) {
+  if (!siteLook) {
+    try {
+      const home = await (await env.ASSETS.fetch(new Request(new URL("/", request.url)))).text();
+      const classes = (home.match(/<html[^>]*\sclass="([^"]*)"/)?.[1] ?? "").replace(/[^\w\s-]/g, "");
+      const sheets = [...home.matchAll(/<link rel="stylesheet" href="(\/_next\/static\/[\w./-]+\.css)"/g)].map((m) => m[1]);
+      if (sheets.length) siteLook = { classes, links: sheets.map((href) => `<link rel="stylesheet" href="${href}">`).join("") };
+    } catch {}
+  }
+  if (!siteLook) return dashboardHtml;
+  return dashboardHtml.replace('<html lang="en">', `<html lang="en" class="${siteLook.classes}">`).replace("<!--site-css-->", siteLook.links);
+}
+
 // ── Entry points ──
 export async function handleAnalytics(request, env, ctx) {
   const url = new URL(request.url);
@@ -329,7 +346,7 @@ export async function handleAnalytics(request, env, ctx) {
   if (!(await ownerEmail(request, env))) return env.ASSETS.fetch(new Request(new URL("/__not_found__", request.url)));
   const method = request.method;
   if (method === "GET" && ["/admin", "/admin/", "/admin/visitors", "/admin/visitors/"].includes(pathname)) {
-    return new Response(dashboardHtml, {
+    return new Response(await dashboardPage(request, env), {
       headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" },
     });
   }
