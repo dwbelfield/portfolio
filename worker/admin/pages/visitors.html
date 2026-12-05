@@ -16,8 +16,8 @@
 
 <section>
   <div class="sec">
-    <h2>Recent visits</h2>
-    <div class="switch" id="filter" role="group" aria-label="Which visits">
+    <h2>Recent visitors<button class="info" type="button" data-tip="Visits that look like the same person are rolled up into one row: the same connection and the same kind of device, browser and language, or the same personal link. Open a row for each visit."></button></h2>
+    <div class="switch" id="filter" role="group" aria-label="Which visitors">
       <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button>
     </div>
   </div>
@@ -27,13 +27,13 @@
 <section>
   <div class="grid cols-3">
     <div class="card"><h3>Countries<button class="info" type="button" data-tip="Every visitor, counted once a day."></button></h3><div class="rows" id="countries"></div></div>
-    <div class="card"><h3>Towns<button class="info" type="button" data-tip="Only visits that could be placed."></button></h3><div class="rows" id="cities"></div></div>
-    <div class="card"><h3>Networks<button class="info" type="button" data-tip="The kind of network each visit came over, for visits that could be followed."></button></h3><div class="rows" id="networks"></div></div>
+    <div class="card"><h3>Towns<button class="info" type="button" data-tip="Visitors that could be placed."></button></h3><div class="rows" id="cities"></div></div>
+    <div class="card"><h3>Networks<button class="info" type="button" data-tip="The kind of network each visitor came over, for those that could be followed."></button></h3><div class="rows" id="networks"></div></div>
   </div>
 </section>
 
 <script>
-const FIRST = 10; // visits shown before "Show more"
+const FIRST = 10; // visitors shown before "Show all"
 let only = "all";
 
 function dayName(iso) {
@@ -44,21 +44,21 @@ function dayName(iso) {
 }
 
 function feed(d) {
-  const list = d.recent.filter((s) => only === "all" || named(s) || s.channel === "Hiring tool");
+  const list = d.visitors.map((g) => ({ g, f: face(g) })).filter(({ f }) => only === "all" || named(f) || f.channel === "Hiring tool");
   const el = $("feed");
   el.classList.remove("open");
   if (!list.length) {
-    el.innerHTML = `<p class="empty">${only === "all" ? "No visits in this period." : "No named visits in this period."}</p>`;
+    el.innerHTML = `<p class="empty">${only === "all" ? "No visitors in this period." : "No named visitors in this period."}</p>`;
     return;
   }
   let day = "";
-  el.innerHTML = list.map((s, i) => {
-    const name = dayName(s.at), head = name === day ? "" : `<p class="label day${i >= FIRST ? " extra" : ""}">${esc(name)}</p>`;
+  el.innerHTML = list.map(({ g, f }, i) => {
+    const name = dayName(g.last), head = name === day ? "" : `<p class="label day${i >= FIRST ? " extra" : ""}">${esc(name)}</p>`;
     day = name;
-    return `${head}<article class="visit${i >= FIRST ? " extra" : ""}" ${opener({ session: s })}>
-      <time>${esc(hour(s.at))}</time>
-      <div><div>${who(s)}</div><p class="meta">${esc([place(s), source(s), [s.device, s.browser].filter(Boolean).join(", ")].filter(Boolean).join(" · "))}</p>${trail(s)}</div>
-      <p class="nums">${plural(s.views, "page")}${s.secs ? "<br>" + span(s.secs) : ""}</p>
+    return `${head}<article class="visit${i >= FIRST ? " extra" : ""}" ${opener({ visitor: g })}>
+      <time>${esc(hour(g.last))}</time>
+      <div><div>${who(f)}${visitsTag(g)}</div><p class="meta">${esc([place(f), source(f), [f.device, f.browser].filter(Boolean).join(", ")].filter(Boolean).join(" · "))}</p>${trail(journey(g))}</div>
+      <p class="nums">${plural(g.views, "page")}${g.secs ? "<br>" + span(g.secs) : ""}</p>
     </article>`;
   }).join("") + (list.length > FIRST ? `<button class="btn small showall" type="button" data-open-list>Show all ${list.length}</button>` : "");
 }

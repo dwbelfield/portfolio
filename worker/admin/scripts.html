@@ -188,6 +188,23 @@ function who(s) {
   return `<span class="unnamed">${esc(s.org || "Unnamed")}</span><span class="tag">${esc(NETWORK[s.net] || NETWORK.unknown)}</span>${hiring}`;
 }
 
+/** A visitor (one or more visits rolled up, newest first) as one face: the latest visit, with any name an earlier one earned. */
+function face(g) {
+  const all = g.sessions, latest = all[0], linked = all.find((s) => s.person), company = all.find((s) => s.company);
+  return { ...latest, person: linked?.person, personCompany: linked?.personCompany, company: company?.company, via: company?.via,
+    channel: all.some((s) => s.channel === "Hiring tool") ? "Hiring tool" : latest.channel, at: g.last };
+}
+/** Every page a visitor read, oldest visit first, each page once, with what they clicked. */
+function journey(g) {
+  const seen = new Set(), pages = [], events = [];
+  for (const s of [...g.sessions].reverse()) {
+    for (const p of s.pages) if (!seen.has(p.path)) { seen.add(p.path); pages.push(p); }
+    events.push(...(s.events || []));
+  }
+  return { pages, events };
+}
+const visitsTag = (g) => (g.visits > 1 ? `<span class="tag">${g.visits} visits${g.days > 1 ? ` over ${g.days} days` : ""}</span>` : "");
+
 // What a card or a row opens when clicked: kept here, and pointed to by its place in the list.
 const opens = [];
 const opener = (what) => `data-open="${opens.push(what) - 1}" tabindex="0" role="button"`;
@@ -195,16 +212,23 @@ const opener = (what) => `data-open="${opens.push(what) - 1}" tabindex="0" role=
 /** The named and the notable in a period: people who opened a link, companies, and visits from hiring tools. */
 function notable(d) {
   const out = [], since = Date.parse(d.since);
-  for (const p of d.people) if (p.opens && Date.parse(p.last) >= since)
-    out.push({ name: p.name, how: [p.company, "opened the link you sent"].filter(Boolean).join(" · "), flag: true, visits: p.opens, pages: p.views, last: p.last, open: { title: p.name, query: "link=" + encodeURIComponent(p.id) } });
+  for (const p of d.people) if (p.opens && Date.parse(p.last) >= since) {
+    // Their visits through the link, plus any others rolled up with them as the same visitor.
+    const g = d.visitors.find((v) => v.sessions.some((x) => x.link === p.id));
+    out.push({ name: p.name, how: [p.company, "opened the link you sent"].filter(Boolean).join(" · "), flag: true, visits: g?.visits ?? p.opens, pages: g?.views ?? p.views, secs: g?.secs, last: g?.last ?? p.last,
+      open: g ? { visitor: g } : { title: p.name, query: "link=" + encodeURIComponent(p.id) } });
+  }
   for (const c of d.companies) if (c.via !== "link")
-    out.push({ name: c.name, how: c.watched ? "on your watch list" : VIA[c.via] || "named from its network", flag: c.watched, visits: c.sessions, pages: c.views, secs: c.secs, where: (c.cities || "").split(",").filter(Boolean).slice(0, 2).join(", "), last: c.last, open: { title: c.name, query: "company=" + encodeURIComponent(c.name), lookup: c.name } });
-  for (const s of d.recent) if (s.channel === "Hiring tool" && !named(s))
-    out.push({ name: "Someone at a hiring tool", how: s.referrer || "hiring tool", flag: true, visits: 1, pages: s.views, secs: s.secs, where: place(s), last: s.last || s.at, open: { session: s } });
+    out.push({ name: c.name, how: c.watched ? "on your watch list" : VIA[c.via] || "named from its network", flag: c.watched, people: c.visitors, visits: c.sessions, pages: c.views, secs: c.secs, where: (c.cities || "").split(",").filter(Boolean).slice(0, 2).join(", "), last: c.last, open: { title: c.name, query: "company=" + encodeURIComponent(c.name), lookup: c.name } });
+  for (const g of d.visitors) {
+    const f = face(g);
+    if (f.channel === "Hiring tool" && !named(f))
+      out.push({ name: "Someone at a hiring tool", how: g.sessions.find((s) => s.channel === "Hiring tool").referrer || "hiring tool", flag: true, visits: g.visits, pages: g.views, secs: g.secs, where: place(f), last: g.last, open: { visitor: g } });
+  }
   return out.sort((a, b) => Number(b.flag) - Number(a.flag) || String(b.last).localeCompare(String(a.last)));
 }
 function whoCard(n) {
-  const stats = [["Visits", fmt(n.visits)], ["Pages", fmt(n.pages)], n.secs ? ["In view", span(n.secs)] : null].filter(Boolean);
+  const stats = [n.people > 1 ? ["Visitors", fmt(n.people)] : null, ["Visits", fmt(n.visits)], ["Pages", fmt(n.pages)], n.secs ? ["In view", span(n.secs)] : null].filter(Boolean);
   return `<article class="who" ${opener(n.open)}><div><b><span class="mark${n.flag ? " flag" : ""}"></span>${esc(n.name)}</b><p class="how">${esc(n.how)}</p></div>
     <dl>${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     <p class="foot">${esc([n.where, "last seen " + ago(n.last)].filter(Boolean).join(" · "))}</p></article>`;
@@ -233,16 +257,28 @@ function sheet(title, body) {
   $("closeSheet").onclick = () => $("sheet").close();
   if (!$("sheet").open) $("sheet").showModal();
 }
+/** One visitor's visits, newest first, under a line that adds them up. */
+function visitorBlock(g, label) {
+  const more = g.visits - g.sessions.length;
+  const head = g.visits > 1 || label ? `<p class="sub who-head">${label ? `<b>${esc(label)}</b> · ` : ""}${plural(g.visits, "visit")}${g.days > 1 ? ` over ${g.days} days` : ""} · ${plural(g.views, "page")}${g.secs ? " · " + span(g.secs) + " in view" : ""}</p>` : "";
+  return head + g.sessions.map((s) => sessionBlock(s)).join("") + (more > 0 ? `<p class="sub">and ${plural(more, "earlier visit")}</p>` : "");
+}
 async function openUp(what) {
+  if (what.visitor) {
+    const g = what.visitor, f = face(g);
+    if (g.visits === 1) return openUp({ session: g.sessions[0] });
+    return sheet(f.person || f.company || "Returning visitor", visitorBlock(g));
+  }
   if (what.session) {
     sheet("Visit", '<p class="muted">Loading…</p>');
     const d = await api("GET", "session?id=" + encodeURIComponent(what.session.id)).catch(() => null);
     return sheet("Visit", d ? sessionBlock(d.session, d.visits) : sessionBlock(what.session));
   }
   sheet(what.title, '<p class="muted">Loading…</p>');
-  const d = await api("GET", "sessions?" + what.query).catch(() => ({ sessions: [] }));
+  const d = await api("GET", "sessions?" + what.query).catch(() => ({ visitors: [] }));
   const lookup = what.lookup ? `<p class="sub">Look up: <a href="https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent(what.lookup)}" target="_blank" rel="noreferrer noopener">LinkedIn</a> · <a href="https://www.google.com/search?q=${encodeURIComponent(what.lookup)}" target="_blank" rel="noreferrer noopener">Google</a></p>` : "";
-  sheet(what.title, lookup + (d.sessions.length ? d.sessions.map((s) => sessionBlock(s)).join("") : '<p class="muted">No visits on record.</p>'));
+  const several = d.visitors.length > 1;
+  sheet(what.title, lookup + (d.visitors.length ? d.visitors.map((g, i) => visitorBlock(g, several ? "Visitor " + (i + 1) : "")).join("") : '<p class="muted">No visits on record.</p>'));
 }
 
 // ── Tips: anything with data-tip shows it on hover, focus or tap. An "i" gets its tip beneath it; a drawing, at the pointer. ──

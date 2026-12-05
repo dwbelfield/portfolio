@@ -13,7 +13,11 @@ const points: [string, string][] = [
   ],
   [
     "Counts, not people.",
-    "Each page view adds one to that day's count for the page, the site that linked to it, the campaign tag in the link, and the country. The same goes for the kind of device and browser, how long a page was on screen, whether it was read to the end, and clicks on links that leave the site. A daily visitor count uses a one-way code made from your connection and browser with a key that's thrown away after two days, so a visit can't be followed from one day to the next. Your IP address isn't stored.",
+    "Each page view adds one to that day's count for the page, the site that linked to it, the campaign tag in the link, and the country. The same goes for the kind of device and browser, how long a page was on screen, whether it was read to the end, and clicks on links that leave the site. A daily visitor count uses a one-way code made from your connection and browser with a key that's thrown away after two days, so these counts can't follow a visit from one day to the next. Your IP address isn't stored.",
+  ],
+  [
+    "Return visits.",
+    "Unless a visit is opted out (see the last point), its session record also carries a second one-way code, made from your connection and the kind of device, browser and language you use. It lets a return visit show up as the same visitor instead of a new one. It can't be turned back into an address, it isn't used to work out who you are, and it is deleted with the session record after 180 days.",
   ],
   [
     "Companies, not individuals.",
@@ -25,7 +29,7 @@ const points: [string, string][] = [
   ],
   [
     "Opting out.",
-    "Visits from the EU, EEA, UK and Switzerland are only counted, never tied to a company, a town or a personal link. The same goes for any browser that sends Global Privacy Control or Do Not Track.",
+    "Visits from the EU, EEA, UK and Switzerland are only counted, never tied to a company, a town, a personal link or an earlier visit. The same goes for any browser that sends Global Privacy Control or Do Not Track.",
   ],
 ];
 
