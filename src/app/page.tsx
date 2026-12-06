@@ -57,6 +57,9 @@ const profiles = [
   },
 ];
 
+/** The outlined buttons beside the filled one in the hero. */
+const OUTLINE = "inline-flex min-h-[48px] items-center rounded-full border border-white/15 px-6 font-medium text-fg transition-colors hover:border-white/40";
+
 /** The space above every section after the hero. Sections are set apart by this gap alone, with no rules or bands between them. */
 const GAP = "pt-28 md:pt-44";
 
@@ -131,12 +134,18 @@ export default function Home() {
               using <b className="font-medium text-fg">AI</b> to improve operational and program management outcomes.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <a href={`mailto:${site.email}`} className="inline-flex min-h-[48px] items-center rounded-full bg-[#F5F6F7] px-6 font-medium text-[#111315] transition-colors hover:bg-white">
-                Get in touch
-              </a>
-              <Link href="/work/" className="inline-flex min-h-[48px] items-center rounded-full border border-white/15 px-6 font-medium text-fg transition-colors hover:border-white/40">
-                See the work
+              <Link href="/book/" className="inline-flex min-h-[48px] items-center rounded-full bg-[#F5F6F7] px-6 font-medium text-[#111315] transition-colors hover:bg-white">
+                Book a call
               </Link>
+              <a href={`mailto:${site.email}`} className={OUTLINE}>
+                Email me
+              </a>
+              <a href={site.resume} download className={`${OUTLINE} gap-2.5`}>
+                Download resume
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+                  <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+                </svg>
+              </a>
               <ul className="flex gap-1 sm:ml-2">
                 {profiles.map((p) => (
                   <li key={p.label}>

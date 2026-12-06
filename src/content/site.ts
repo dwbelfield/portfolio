@@ -11,6 +11,8 @@ export const site = {
   title: "Technical Program Manager and AI enablement",
   location: "Dallas–Fort Worth, TX",
   email: "dwbelfield@gmail.com",
+  /** The resume offered for download on the home page: a file in `public/`. */
+  resume: "/Derek-Belfield-Resume.pdf",
   linkedin: "https://linkedin.com/in/dwbelfield",
   linkedinLabel: "linkedin.com/in/dwbelfield",
   url: "https://derekbelfield.com",
