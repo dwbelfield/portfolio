@@ -37,7 +37,7 @@ export const resumes = [
   { label: "Technical Program Manager", focus: "Safety-critical and infrastructure programs", href: "/resume/Derek-Belfield-Technical-Program-Manager.pdf" },
   { label: "Chief of Staff", focus: "Portfolio operations and projects for an owner", href: "/resume/Derek-Belfield-Chief-of-Staff.pdf" },
   { label: "Program Manager", focus: "Payments compliance and card network rules", href: "/resume/Derek-Belfield-Program-Manager-Payments.pdf" },
-  { label: "Senior TPM, AI governance", focus: "Audit remediation and regulated programs", href: "/resume/Derek-Belfield-Senior-TPM-AI-Governance.pdf" },
+  { label: "AI Governance", focus: "Audit remediation and regulated programs", href: "/resume/Derek-Belfield-AI-Governance.pdf" },
   { label: "Product Manager", focus: "Internal platforms, operations tooling and AI systems", href: "/resume/Derek-Belfield-Product-Manager.pdf" },
 ];
 

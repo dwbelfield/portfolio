@@ -43,7 +43,7 @@ PUBLISHED = {
     "Technical_Program_Manager": "Derek-Belfield-Technical-Program-Manager",
     "Chief_of_Staff_Girdley": "Derek-Belfield-Chief-of-Staff",
     "PM_Card_Networks_Stripe": "Derek-Belfield-Program-Manager-Payments",
-    "Senior_TPM_LockedIn_Labs": "Derek-Belfield-Senior-TPM-AI-Governance",
+    "Senior_TPM_LockedIn_Labs": "Derek-Belfield-AI-Governance",
     "Product_Manager_Equinix": "Derek-Belfield-Product-Manager",
 }
 
