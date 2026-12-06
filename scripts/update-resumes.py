@@ -15,14 +15,22 @@ the site prints its figures from, and for every original:
 
 Then, for the resumes listed in PUBLISHED, it makes a copy with the phone
 number taken out and exports that to public/resume/, which is what the site's
-Download resume list serves.
+Download resume list serves. It does that only for a resume that is not what
+was last published (scripts/published-resumes.json remembers), so a run in
+which nothing moved leaves no changed file behind.
+
+The originals are looked for in docs/resume/ of this checkout, or in the folder
+named by RESUME_ORIGINALS, which is how the weekly run (scripts/weekly-refresh.ps1)
+works in a spare copy of the repository and still finds them.
 
 Milestones are left alone: "524 merged pull requests in the first four weeks"
 is history. Only Word can lay these files out, so this runs on a Windows
 machine with Word installed (scripts/export-resume-pdfs.ps1 does the export).
 """
 
+import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -33,9 +41,11 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ORIGINALS = ROOT / "docs" / "resume"
+ORIGINALS = Path(os.environ.get("RESUME_ORIGINALS") or ROOT / "docs" / "resume")
 PUBLIC = ROOT / "public" / "resume"
 EXPORT = ROOT / "scripts" / "export-resume-pdfs.ps1"
+# What each published resume was made from, last time: file name -> fingerprint.
+MANIFEST = ROOT / "scripts" / "published-resumes.json"
 
 # The resumes the site offers: original (without "Derek_Belfield_" and ".docx") -> the file name it is published under.
 # Keep this in step with `resumes` in src/content/site.ts.
@@ -111,6 +121,24 @@ def body(path):
         return z.read("word/document.xml").decode("utf8")
 
 
+def fingerprint(source, xml):
+    """What a published resume is made of: its text with the phone number out, and every other part of the Word file."""
+    mark = hashlib.sha256(xml.encode("utf8"))
+    with zipfile.ZipFile(source) as z:
+        for item in sorted(z.infolist(), key=lambda i: i.filename):
+            # docProps holds the last-saved time, which changes when nothing a reader sees has.
+            if item.filename != "word/document.xml" and not item.filename.startswith("docProps/"):
+                mark.update(f"{item.filename}:{item.CRC}".encode("utf8"))
+    return mark.hexdigest()
+
+
+def shown(path):
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def export(pairs):
     """Have Word turn each (docx, pdf) pair into a PDF. Returns the page count for each PDF."""
     if not pairs:
@@ -141,7 +169,9 @@ def main():
     subs = rules(facts)
     backup = ORIGINALS / "backup" / date.today().isoformat()
     work = Path(tempfile.mkdtemp(prefix="resumes-"))
-    jobs, touched = [], []
+    jobs, touched, republished = [], [], []
+    published = json.loads(MANIFEST.read_text("utf8")) if MANIFEST.exists() else {}
+    marks = {}
 
     for original in sorted(ORIGINALS.glob("Derek_Belfield_*.docx")):
         key = original.stem.removeprefix("Derek_Belfield_")
@@ -167,26 +197,35 @@ def main():
                 save_docx(original, fresh, xml)
                 shutil.copy2(fresh, original)
                 jobs.append((original, original.with_suffix(".pdf")))
-        if key in PUBLISHED and not dry:
+        if key in PUBLISHED:
             public, count = PHONE.subn("", xml)
             if count != 1:
                 sys.exit(f"{key}: expected one phone number to remove, found {count}. Nothing published.")
-            copy = work / f"{PUBLISHED[key]}.docx"
-            save_docx(original, copy, public)
-            jobs.append((copy, PUBLIC / f"{PUBLISHED[key]}.pdf"))
+            name = PUBLISHED[key]
+            marks[name] = fingerprint(original, public)
+            target = PUBLIC / f"{name}.pdf"
+            # Word never writes the same PDF twice, so export only what is not already published.
+            if published.get(name) != marks[name] or not target.exists():
+                republished.append(name)
+                if not dry:
+                    copy = work / f"{name}.docx"
+                    save_docx(original, copy, public)
+                    jobs.append((copy, target))
 
     missing = [k for k in PUBLISHED if not (ORIGINALS / f"Derek_Belfield_{k}.docx").exists()]
     if missing:
         sys.exit(f"Published resumes with no original: {', '.join(missing)}")
 
     if dry:
-        print(f"\n{len(touched)} of the originals would change. Nothing written.")
+        print(f"\n{len(touched)} of the originals would change; {len(republished)} would be republished. Nothing written.")
         return
 
     PUBLIC.mkdir(parents=True, exist_ok=True)
     pages = export(jobs)
     shutil.rmtree(work, ignore_errors=True)
-    print(f"\n{len(touched)} originals updated" + (f" (old copies in {backup.relative_to(ROOT)})" if touched else "") + f"; {len(PUBLISHED)} published to public/resume/.")
+    print(f"\n{len(touched)} originals updated" + (f" (old copies in {shown(backup)})" if touched else "") + f"; {len(republished)} republished to public/resume/" + (f": {', '.join(republished)}." if republished else "."))
+    if marks != published:
+        MANIFEST.write_text(json.dumps(marks, indent=2, sort_keys=True) + "\n", "utf8")
     long = {name: n for name, n in pages.items() if n > 2}
     if long:
         print("Longer than two pages, so trim by hand: " + ", ".join(f"{name} ({n})" for name, n in long.items()))
