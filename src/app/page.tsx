@@ -5,6 +5,7 @@ import CredentialCarousel from "@/components/CredentialCarousel";
 import RotatingTitle from "@/components/RotatingTitle";
 import { Reveal } from "@/components/primitives";
 import { site, author, career } from "@/content/site";
+import { facts } from "@/content/facts";
 import { caseStudies, studyHref } from "@/content/caseStudies";
 import Schematic from "@/components/Schematic";
 import { essays } from "@/content/blog";
@@ -22,7 +23,7 @@ const proof = [
   { from: "15.1%", to: "98.3%", text: "of parts ready for issue, after I cleared a three-year backlog in Marine aviation" },
   { to: "−99%", text: "card-testing attacks at RallyPay, from a security service I deployed as COO" },
   { to: "0", text: "failed audits or examinations, across aviation safety and payments" },
-  { to: "1,087", text: "pull requests shipped by AI agents, from a specification I wrote" },
+  { to: facts.mythener.prs, text: "pull requests shipped by AI agents, from a specification I wrote" },
 ];
 
 /** Where to find him elsewhere. Icons are drawn inline; each link is named for screen readers. */

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "refresh": "node scripts/refresh-facts.mjs && python scripts/update-resumes.py"
   },
   "dependencies": {
     "gsap": "^3.15.0",

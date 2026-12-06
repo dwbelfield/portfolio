@@ -10,6 +10,7 @@
  */
 
 import type { SchematicId } from "@/components/Schematic";
+import { facts } from "./facts";
 
 /** A figure for the top of a study: "15.1%" to "98.3%", or a single value. */
 export type StudyStat = { from?: string; to: string; text: string };
@@ -481,7 +482,7 @@ export const caseStudies: CaseStudy[] = [
       { from: "6", to: "1", text: "separate writing tools replaced by one platform" },
       { to: "10 weeks", text: "from the first commit to a live product with authors on it" },
       { to: "1,087", text: "pull requests merged, written by AI coding agents" },
-      { to: "~3,200", text: "automated tests every release has to pass" },
+      { to: `~${facts.mythener.tests}`, text: "automated tests every release has to pass" },
     ],
     short: {
       context:
@@ -587,7 +588,7 @@ export const caseStudies: CaseStudy[] = [
         principle: "I can’t read a thousand pull requests. The checks can.",
         paragraphs: [
           "The first check on every change fails the build if it finds secrets, databases, manuscripts or rows of data in the source. **An author’s writing cannot ride along with a code change.**",
-          "Every release then runs the whole suite, about 3,200 tests. A changed test is run five times, under load, in time zones far apart, and then broken on purpose to prove it can fail. The release script refuses to run if the live version is not the one it expects.",
+          `Every release then runs the whole suite, about ${facts.mythener.tests} tests. A changed test is run five times, under load, in time zones far apart, and then broken on purpose to prove it can fail. The release script refuses to run if the live version is not the one it expects.`,
         ],
         temptation: {
           title: "Review it all myself",
@@ -621,6 +622,7 @@ export const caseStudies: CaseStudy[] = [
         paragraphs: [
           "Ten weeks after the first commit, Mythener was live at mythener.com with **seven authors onboarded**. It covers eight stages of a book in one place: bringing a manuscript in, building the world, planning the series, writing, review, editing, beta and advance readers, and publishing a bookstore-ready ebook and a print-ready paperback.",
           "Behind it are **1,087 merged pull requests** and 3,131 commits, 524 of those pull requests in the first four weeks, with about 3,200 tests in 515 files and 151 public release notes. My co-founder, who I also build Zenblis with, contributed a small part of it; the rest came from the agents.",
+          `The work has gone on since. As of ${facts.asOf} the count is **${facts.mythener.prs} merged pull requests**, about ${facts.mythener.tests} tests and ${facts.mythener.releaseNotes} release notes.`,
         ],
       },
       {

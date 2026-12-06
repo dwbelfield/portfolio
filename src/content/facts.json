@@ -1,0 +1,15 @@
+{
+  "asOf": "2026-12-06",
+  "mythener": {
+    "mergedPullRequests": 1116,
+    "commits": 3161,
+    "tests": 3314,
+    "testFiles": 524,
+    "releaseNotes": 156,
+    "backendModules": 170,
+    "schemas": 73
+  },
+  "training": {
+    "courses": 14
+  }
+}
