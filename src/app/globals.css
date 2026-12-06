@@ -374,6 +374,11 @@ html.lenis body {
     opacity: 0.38;
   }
 }
+/* A second copy of a drawing beside the first: half a loop behind, so the two do not move as one. */
+.schem-offset .schem-drop,
+.schem-offset .schem-move {
+  animation-delay: -5s;
+}
 /* Slides in from an offset (--x, --y), settles, holds and returns, on the same loop as schem-drop. */
 .schem-move {
   animation: schem-move 10s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--n, 0) * 0.22s) infinite both;

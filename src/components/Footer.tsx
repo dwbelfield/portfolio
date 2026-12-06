@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ContactActions from "./ContactActions";
 import { ExceptOn, LocalTime, ToTop } from "./FooterBits";
 import { author, site } from "@/content/site";
 
@@ -19,7 +20,8 @@ const elsewhere = [
 const link = "inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-fg transition-colors hover:text-accent";
 
 /**
- * The foot of every page: one panel that asks for the conversation, the
+ * The foot of every page: one panel that asks for the conversation (book a
+ * call, email, or a resume), the
  * site's pages and Derek's profiles in a row, where he is and what time it is
  * there, and the copyright line.
  */
@@ -29,19 +31,16 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1216px]">
         {/* The consulting page ends with its own, more specific, ask. */}
         <ExceptOn path="/consulting">
-          <div className="home-raised flex flex-col gap-8 rounded-[28px] px-7 py-10 md:flex-row md:items-center md:justify-between md:px-12 md:py-14">
+          <div className="home-raised flex flex-col gap-8 rounded-[28px] px-7 py-10 md:px-12 md:py-14 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="home-display text-4xl font-medium leading-none">Let’s talk.</h2>
               <p className="mt-4 max-w-[38ch] text-base leading-relaxed text-[#9AA6B0]">
                 About program management and AI roles, or a business in DFW that needs untangling.
               </p>
             </div>
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex min-h-12 w-fit shrink-0 items-center gap-2.5 rounded-full bg-[#F5F6F7] px-6 font-medium text-[#111315] transition-colors hover:bg-white"
-            >
-              Get in touch <span aria-hidden="true">→</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
+              <ContactActions up menuClassName="left-0 lg:left-auto lg:right-0" />
+            </div>
           </div>
         </ExceptOn>
 

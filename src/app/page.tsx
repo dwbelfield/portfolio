@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ContactActions from "@/components/ContactActions";
 import CredentialCarousel from "@/components/CredentialCarousel";
 import RotatingTitle from "@/components/RotatingTitle";
 import { Reveal } from "@/components/primitives";
@@ -57,9 +58,6 @@ const profiles = [
   },
 ];
 
-/** The outlined buttons beside the filled one in the hero. */
-const OUTLINE = "inline-flex min-h-[48px] items-center rounded-full border border-white/15 px-6 font-medium text-fg transition-colors hover:border-white/40";
-
 /** The space above every section after the hero. Sections are set apart by this gap alone, with no rules or bands between them. */
 const GAP = "pt-28 md:pt-44";
 
@@ -114,6 +112,11 @@ function Chip({ name, href, logo, external, after }: { name: string; href: strin
   );
 }
 
+/** What the dashed tiles say, in order, when the row under the newest essay is short. */
+const pending = ["I’m writing the next one", "And the one after it"];
+/** How many of them it takes to fill that row of three. */
+const unwritten = (3 - ((essays.length - 1) % 3)) % 3;
+
 /** The case studies picked for the home page. */
 const selected = caseStudies.filter((s) => s.featured);
 
@@ -134,18 +137,7 @@ export default function Home() {
               using <b className="font-medium text-fg">AI</b> to improve operational and program management outcomes.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <Link href="/book/" className="inline-flex min-h-[48px] items-center rounded-full bg-[#F5F6F7] px-6 font-medium text-[#111315] transition-colors hover:bg-white">
-                Book a call
-              </Link>
-              <a href={`mailto:${site.email}`} className={OUTLINE}>
-                Email me
-              </a>
-              <a href={site.resume} download className={`${OUTLINE} gap-2.5`}>
-                Download resume
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
-                  <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
-                </svg>
-              </a>
+              <ContactActions />
               <ul className="flex gap-1 sm:ml-2">
                 {profiles.map((p) => (
                   <li key={p.label}>
@@ -364,10 +356,25 @@ export default function Home() {
                 </li>
               );
             })}
+            {/* Fewer than three under the lead: dashed tiles stand in for the essays not yet written, so the row is whole. Wide screens only; on a phone the list simply ends. */}
+            {pending.slice(0, unwritten).map((line, i) => (
+              <li key={line} aria-hidden="true" className="hidden md:block">
+                <Reveal delay={(essays.length + i) * 0.06} className="h-full">
+                  <div className="flex h-full flex-col rounded-[28px] border border-dashed border-white/15">
+                    <span className="flex shrink-0 items-center justify-center px-6 pt-6">
+                      <Schematic id="in-progress" className={`max-w-[260px] ${i % 2 ? "schem-offset" : ""}`} />
+                    </span>
+                    <span className="flex flex-1 flex-col justify-center gap-3 px-7 pb-8 pt-4">
+                      <span className="text-[13px] text-[#9AA6B0]">In progress</span>
+                      <span className="home-display text-xl font-medium leading-[1.15] text-[#7F8B95]">{line}</span>
+                    </span>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
           </ul>
         </section>
       )}
-
 
       {/* Credentials: the last thing on the page, a strip of badges with nothing around it. */}
       <section className={`px-6 md:px-8 ${GAP}`}>
