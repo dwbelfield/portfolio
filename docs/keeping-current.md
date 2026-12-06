@@ -17,11 +17,34 @@ That does two things, in order.
    needs the GitHub CLI signed in to an account that can read `dwbelfield/mythener`. It only reads. Add `--check` to see
    what would change without writing.
 2. **`python scripts/update-resumes.py`** puts those figures into every Word original in `docs/resume/`, exports each
-   changed one to PDF beside it, and republishes the resumes the site offers to `public/resume/` with the phone number
-   taken out. Add `--dry-run` to see the changes without writing.
+   changed one to PDF beside it, and republishes to `public/resume/`, with the phone number taken out, any resume the
+   site offers that is no longer what was last published. Add `--dry-run` to see the changes without writing.
 
 Then look at `git diff`, commit on a branch, and open a pull request. Nothing reaches the live site until that pull
 request is merged.
+
+## Every week, on its own
+
+A Windows task named **Portfolio weekly refresh** runs `scripts/weekly-refresh.ps1` on Mondays at 9:00, or when the
+machine is next on if it was off. A run:
+
+1. makes a spare working copy of `master` outside this folder, so whatever is open here is left alone;
+2. measures the figures and updates the resumes there (the Word originals stay in `docs/resume/` of this folder);
+3. if any file changed, pushes it to the branch `refresh/figures` and opens a pull request, or updates the one already
+   open. If nothing changed there is no pull request.
+
+It never merges. The live site changes only when you approve the pull request. Until then the next run simply
+brings the same pull request up to date.
+
+- **Where it is set up.** On this machine only, for this Windows account, and it runs only while that account is
+  signed in (Word needs the desktop). The task runs the script in this folder, so the folder has to be on a branch that
+  has the script, which is any branch cut from `master` after it was added.
+- **Its log** is `%USERPROFILE%\.portfolio-refresh\refresh.log`. A failed run says why there, and changes nothing.
+- **Run it now:** `powershell -File scripts/weekly-refresh.ps1`. Add `-NoPush` to see what changed without pushing.
+- **Add or remove the task:** `powershell -File scripts/weekly-refresh.ps1 -Install`, or `-Uninstall`.
+
+A resume you reword in Word is picked up the same way: the next run sees that it is no longer what was published
+(`scripts/published-resumes.json` remembers) and puts the new PDF in the pull request.
 
 ## What is measured, and how
 
