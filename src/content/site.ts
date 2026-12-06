@@ -4,6 +4,11 @@
  * Edit this file to change what the site says; components only render it.
  */
 
+import { facts as measured } from "./facts";
+
+/** Mythener's to-date figures, measured by scripts/refresh-facts.mjs (see ./facts). */
+const f = measured.mythener;
+
 export const site = {
   name: "Derek Belfield",
   role: "AI enablement · Technical Program Manager · Marine Corps veteran",
@@ -32,7 +37,7 @@ export const resumes = [
   { label: "Technical Program Manager", focus: "Safety-critical and infrastructure programs", href: "/resume/Derek-Belfield-Technical-Program-Manager.pdf" },
   { label: "Chief of Staff", focus: "Portfolio operations and projects for an owner", href: "/resume/Derek-Belfield-Chief-of-Staff.pdf" },
   { label: "Program Manager", focus: "Payments compliance and card network rules", href: "/resume/Derek-Belfield-Program-Manager-Payments.pdf" },
-  { label: "Senior TPM, AI governance", focus: "Audit remediation and regulated programs", href: "/resume/Derek-Belfield-Senior-TPM-AI-Governance.pdf" },
+  { label: "AI Governance", focus: "Audit remediation and regulated programs", href: "/resume/Derek-Belfield-AI-Governance.pdf" },
   { label: "Product Manager", focus: "Internal platforms, operations tooling and AI systems", href: "/resume/Derek-Belfield-Product-Manager.pdf" },
 ];
 
@@ -212,10 +217,10 @@ export const chapters: Chapter[] = [
     order:
       "One workspace where the prose builds the story bible, confirmed facts keep their authority, and a continuity engine checks the manuscript before a reader ever sees it. Built by AI coding agents from my specification, and live at mythener.com.",
     summary:
-      "Co-founded from my own need as a series author, and the clearest example of how I work with AI. I wrote the product specification, set the design direction, and designed the Delphi Engine myself: a continuity-review system that chains embedding retrieval, LLM analysis, and a decision model, iterated until it ran 12 reviews and 145 checks on every manuscript. AI coding agents wrote the code from the spec: 1,087 pull requests and about 3,200 automated tests, on Cloudflare.",
+      `Co-founded from my own need as a series author, and the clearest example of how I work with AI. I wrote the product specification, set the design direction, and designed the Delphi Engine myself: a continuity-review system that chains embedding retrieval, LLM analysis, and a decision model, iterated until it ran 12 reviews and 145 checks on every manuscript. AI coding agents wrote the code from the spec: ${f.prs} pull requests and about ${f.tests} automated tests, on Cloudflare.`,
     stats: [
-      { value: 1087, grouped: true, label: "Pull requests by AI coding agents", from: "524 in the first four weeks" },
-      { value: 3200, prefix: "~", grouped: true, label: "Automated tests in the codebase" },
+      { value: f.prsValue, grouped: true, label: "Pull requests by AI coding agents", from: "524 in the first four weeks" },
+      { value: f.testsValue, prefix: "~", grouped: true, label: "Automated tests in the codebase" },
       { value: 74, label: "Numbered requirements in the product spec" },
       { value: 145, label: "Checks in the Delphi Engine", from: "across 12 reviews" },
     ],
@@ -223,8 +228,8 @@ export const chapters: Chapter[] = [
       "Originated the product and wrote the full specification: 74 numbered requirements, domain contracts, acceptance scenarios, and a dependency-ordered implementation plan.",
       "Set the visual direction, ancient Greece meets the future, and locked it as a platform design system with a drift guard in the build.",
       "Designed the Delphi Engine iteratively: embedding retrieval over the manuscript and story bible, LLM analysis, and a decision model that gates what reaches the author.",
-      "Shipped it with AI coding agents working from the spec, on Cloudflare Workers, D1, and R2: 1,087 pull requests and 3,131 commits, 524 of those pull requests in the first four weeks.",
-      "Kept the agents honest with about 3,200 automated tests and a check suite that every release build has to pass.",
+      `Shipped it with AI coding agents working from the spec, on Cloudflare Workers, D1, and R2: ${f.prs} pull requests and ${f.commits} commits, 524 of those pull requests in the first four weeks.`,
+      `Kept the agents honest with about ${f.tests} automated tests and a check suite that every release build has to pass.`,
       "Priced and launched it: author, press, house, and enterprise tiers, free for every author until January 1, 2027.",
     ],
     link: { href: "https://mythener.com", label: "mythener.com" },
@@ -280,7 +285,7 @@ export const products = [
     caseStudy: "/work/mythener/",
     image: "/media/screens/mythener-dashboard.jpg",
     alt: "The Mythener author dashboard: the current book, writing stats, a words-written chart, and Delphi Engine recommendations waiting",
-    blurb: "A publishing platform AI agents built from my spec. 1,087 pull requests, about 3,200 tests.",
+    blurb: `A publishing platform AI agents built from my spec. ${f.prs} pull requests, about ${f.tests} tests.`,
   },
   {
     name: "Zenblis",
@@ -323,7 +328,7 @@ export const facts: Stat[] = [
   { value: 60, label: "Largest team led", from: "five divisions, $1.4M in assets" },
   { value: 295, label: "Lean Six Sigma students trained", from: "across 13 courses" },
   { value: 2, label: "Systems adopted across the Navy and Marine Corps", from: "both outlived my tenure" },
-  { value: 1087, grouped: true, label: "Pull requests shipped by AI agents", from: "from a specification I wrote" },
+  { value: f.prsValue, grouped: true, label: "Pull requests shipped by AI agents", from: "from a specification I wrote" },
 ];
 
 export const principles = [

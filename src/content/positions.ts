@@ -4,6 +4,11 @@
  * the rest is split out of the resumes by role.
  */
 
+import { facts } from "./facts";
+
+/** Mythener's to-date figures, measured by scripts/refresh-facts.mjs (see ./facts). */
+const f = facts.mythener;
+
 export type Position = {
   title: string;
   period: string;
@@ -148,8 +153,8 @@ export const positions: Record<string, Position[]> = {
         "Originated the product from my own needs as a series author, and wrote the specification: 74 numbered requirements, domain contracts, acceptance scenarios, and an implementation plan in dependency order.",
         "Designed the Delphi Engine, the continuity-review system, iterating the architecture myself: embedding-based retrieval over the manuscript and story bible, LLM analysis, and a decision model that gates findings. It runs 12 reviews and 145 checks per manuscript.",
         "Set the visual direction and locked it as the platform design system, with a test that guards against styling drift.",
-        "Shipped it with AI coding agents working from the spec, on Cloudflare Workers, D1, and R2: 1,087 pull requests and 3,131 commits, 524 of those pull requests in the first four weeks.",
-        "Kept the agents honest with about 3,200 automated tests and a check suite that every release build has to pass.",
+        `Shipped it with AI coding agents working from the spec, on Cloudflare Workers, D1, and R2: ${f.prs} pull requests and ${f.commits} commits, 524 of those pull requests in the first four weeks.`,
+        `Kept the agents honest with about ${f.tests} automated tests and a check suite that every release build has to pass.`,
         "Defined the modules authors see: Build, Plan, Write, Review, Test, and Publish, with the Delphi Engine running 12 reviews and 145 checks.",
         "Priced and launched the product: author, press, house, and enterprise tiers, free for every author until January 1, 2027.",
       ],
@@ -584,8 +589,8 @@ export const mandates: Record<string, Mandate[]> = {
     {
       lane: "Built by AI agents",
       lines: [
-        "AI coding agents wrote the code from the spec, on Cloudflare Workers, D1, and R2: 1,087 pull requests and 3,131 commits, 524 of those pull requests in the first four weeks.",
-        "About 3,200 automated tests and a check suite that every release build has to pass hold the agents to the specification.",
+        `AI coding agents wrote the code from the spec, on Cloudflare Workers, D1, and R2: ${f.prs} pull requests and ${f.commits} commits, 524 of those pull requests in the first four weeks.`,
+        `About ${f.tests} automated tests and a check suite that every release build has to pass hold the agents to the specification.`,
         "Six modules live: Build, Plan, Write, Review, Test, and Publish, with the Delphi Engine at the centre.",
       ],
     },
