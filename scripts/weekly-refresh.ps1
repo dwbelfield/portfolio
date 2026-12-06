@@ -26,7 +26,8 @@ $ErrorActionPreference = 'Stop'
 $task = 'Portfolio weekly refresh'
 $repo = Split-Path $PSScriptRoot -Parent
 $branch = 'refresh/figures'
-$state = Join-Path $env:LOCALAPPDATA 'portfolio-refresh'
+# Not under AppData: Python from the Microsoft Store cannot see folders other programs make there.
+$state = Join-Path $env:USERPROFILE '.portfolio-refresh'
 $tree = Join-Path $state 'worktree'
 $log = Join-Path $state 'refresh.log'
 
