@@ -39,7 +39,7 @@ brings the same pull request up to date.
 - **Where it is set up.** On this machine only, for this Windows account, and it runs only while that account is
   signed in (Word needs the desktop). The task runs the script in this folder, so the folder has to be on a branch that
   has the script, which is any branch cut from `master` after it was added.
-- **Its log** is `%LOCALAPPDATA%\portfolio-refresh\refresh.log`. A failed run says why there, and changes nothing.
+- **Its log** is `%USERPROFILE%\.portfolio-refresh\refresh.log`. A failed run says why there, and changes nothing.
 - **Run it now:** `powershell -File scripts/weekly-refresh.ps1`. Add `-NoPush` to see what changed without pushing.
 - **Add or remove the task:** `powershell -File scripts/weekly-refresh.ps1 -Install`, or `-Uninstall`.
 

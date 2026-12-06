@@ -13,7 +13,7 @@
 #      or updates the one already open. If nothing changed it stops, and there is nothing to approve.
 #
 # It needs what `npm run refresh` needs: git, node, python, Word, and the GitHub CLI signed in.
-# Each run is written to %LOCALAPPDATA%\portfolio-refresh\refresh.log.
+# Each run is written to %USERPROFILE%\.portfolio-refresh\refresh.log.
 param(
   [switch]$Install,
   [switch]$Uninstall,
