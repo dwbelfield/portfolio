@@ -124,6 +124,9 @@ export default function ConsultingPage() {
               <a href={mailto} className={WHITE}>
                 Email me <Arrow />
               </a>
+              <Link href="/book/" className={OUTLINE}>
+                Book a call
+              </Link>
               <a href={site.linkedin} target="_blank" rel="noreferrer" className={OUTLINE}>
                 LinkedIn<span className="sr-only"> (opens in a new tab)</span>
               </a>
@@ -257,6 +260,9 @@ export default function ConsultingPage() {
             <a href={mailto} className={WHITE}>
               Email me <Arrow />
             </a>
+            <Link href="/book/" className={OUTLINE}>
+              Book a call
+            </Link>
             <a href={site.linkedin} target="_blank" rel="noreferrer" className={OUTLINE}>
               LinkedIn<span className="sr-only"> (opens in a new tab)</span>
             </a>

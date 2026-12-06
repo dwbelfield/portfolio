@@ -18,6 +18,7 @@ import visitors from "./pages/visitors.html";
 import reading from "./pages/reading.html";
 import sources from "./pages/sources.html";
 import links from "./pages/links.html";
+import bookings from "./pages/bookings.html";
 
 export const PAGES = [
   { path: "/admin", label: "Overview", body: overview },
@@ -25,6 +26,7 @@ export const PAGES = [
   { path: "/admin/reading", label: "Reading", body: reading },
   { path: "/admin/sources", label: "Sources", body: sources },
   { path: "/admin/links", label: "Links", body: links },
+  { path: "/admin/bookings", label: "Bookings", body: bookings },
 ];
 
 /**
