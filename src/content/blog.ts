@@ -46,12 +46,12 @@ export const essays: Essay[] = [
       "AI may soon unseal every digital secret, past and present. Plato’s Ring of Gyges, reversed: what happens to power when everyone can see.",
     cover: {
       src: "/media/blog/ring-of-gyges-reversed-card.png",
-      alt: "A line drawing of a shepherd with a crook standing on a plinth inside a room of glass panes, a gold ring at his feet, beside the title: The Ring of Gyges, Reversed.",
+      alt: "A line drawing of a shepherd with a crook standing on a plinth inside a room of glass panes, watched by a single open eye that hangs above him, beside the title: The Ring of Gyges, Reversed.",
       width: 1200,
       height: 630,
     },
     ogImage: "/media/blog/ring-of-gyges-reversed-card.png",
-    ogAlt: "A line drawing of a shepherd with a crook standing on a plinth inside a room of glass panes, a gold ring at his feet, beside the title: The Ring of Gyges, Reversed, life after privacy.",
+    ogAlt: "A line drawing of a shepherd with a crook standing on a plinth inside a room of glass panes, watched by a single open eye that hangs above him, beside the title: The Ring of Gyges, Reversed, life after privacy.",
     sections: [
       {
         heading: "",

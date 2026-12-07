@@ -1,12 +1,13 @@
-import { AMBER, Box, FACE, FAINT, Flat, LIGHT, STEEL, WHITE, Drop, Move, Seg, type P } from "./kit";
+import { AMBER, Box, FACE, FAINT, Flat, LIGHT, STEEL, WHITE, Move, Seg, type P } from "./kit";
 
 export const label =
-  "A schematic of the Ring of Gyges: a shepherd with a crook stands on a plinth inside a room of glass panes, and a gold ring rests at his feet.";
+  "A schematic of the Ring of Gyges reversed: a shepherd with a crook stands on a plinth inside a room of glass panes, watched by a single open eye that hangs above him, the ring become a panopticon.";
 
 /*
- * Plato's shepherd, Gyges, in a room of glass. The loop starts with the ring raised to his hand and the shepherd
- * nearly invisible. The ring comes down and settles on the plinth, and he comes into full view: the ring taken off,
- * and everyone seen. The resting drawing is that second picture.
+ * Plato's shepherd, Gyges, in a room of glass. The loop starts with the ring at his hand and the shepherd nearly
+ * invisible. The ring rises and fades, and where it goes an eye opens: Bentham's watchman, looking down at him along
+ * faint lines of sight. As the eye opens he comes into full view. The ring that hid him has become the thing that
+ * sees him. The resting drawing is that second picture: no ring, the eye open, the shepherd seen.
  */
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -73,8 +74,29 @@ function Ring({ cx, cy }: { cx: number; cy: number }) {
       <ellipse cx={cx} cy={cy} rx={10} ry={12.5} stroke={WHITE} strokeWidth="1.5" />
       <ellipse cx={cx + 0.6} cy={cy + 0.6} rx={8} ry={10.4} stroke={LIGHT} strokeWidth="1" />
       <path d={`M ${cx - 5} ${cy - 11} L ${cx - 3.5} ${cy - 17} L ${cx + 3.5} ${cy - 17} L ${cx + 5} ${cy - 11}`} fill={FACE.top} stroke={WHITE} strokeWidth="1.25" />
-      {/* The stone in the setting: the one amber mark. */}
-      <circle cx={cx} cy={cy - 18} r={2.6} fill={AMBER} />
+      <circle cx={cx} cy={cy - 18} r={2.6} fill={LIGHT} />
+    </g>
+  );
+}
+
+/** Where the eye hangs: above and to the right of him, looking down. */
+const EYE: P = [296, 58];
+/** Where the ring is held at the start of the loop: at his open hand. */
+const HAND: P = [258, 132];
+
+type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
+
+/** The watchman's eye: an almond, the iris in rings, and the pupil, the one amber mark. */
+function Eye() {
+  const [x, y] = EYE;
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <path d={`M ${x - 30} ${y} Q ${x} ${y - 24} ${x + 30} ${y} Q ${x} ${y + 24} ${x - 30} ${y} Z`} fill={FACE.top} stroke={LIGHT} strokeWidth="1.5" />
+      <circle cx={x} cy={y} r={10} stroke={STEEL} strokeWidth="1.25" fill={FACE.right} />
+      <circle cx={x} cy={y} r={6.5} stroke={FAINT} strokeWidth="1" />
+      <circle cx={x} cy={y} r={3.4} fill={AMBER} />
+      {/* The lids' creases. */}
+      <path d={`M ${x - 24} ${y - 9} Q ${x} ${y - 27} ${x + 24} ${y - 9}`} stroke={FAINT} strokeWidth="1" fill="none" />
     </g>
   );
 }
@@ -124,10 +146,21 @@ export default function RingOfGyges() {
         </g>
       </Move>
 
-      {/* The ring: up at his hand to begin with, then down on the plinth at his feet. */}
-      <Drop h={62}>
-        <Ring cx={244} cy={197} />
-      </Drop>
+      {/* The eye, opening above him, with its lines of sight to his head and his feet. */}
+      <Move o={0}>
+        <g strokeDasharray="2 5">
+          <line x1={EYE[0] - 8} y1={EYE[1] + 10} x2={head[0] + 10} y2={head[1]} stroke={FAINT} strokeWidth="1" strokeLinecap="round" />
+          <line x1={EYE[0]} y1={EYE[1] + 12} x2={FEET[0] + 12} y2={FEET[1] - 4} stroke={FAINT} strokeWidth="1" strokeLinecap="round" />
+        </g>
+        <g className="schem-turn" style={{ "--r": 0, "--sx": 1, "--sy": 0.06, transformBox: "view-box", transformOrigin: `${EYE[0]}px ${EYE[1]}px` } as Vars}>
+          <Eye />
+        </g>
+      </Move>
+
+      {/* The ring: at his hand to begin with, then up to where the eye opens, fading as it goes. Hidden at rest. */}
+      <g className="schem-out" style={{ opacity: 0, "--x": EYE[0] - HAND[0], "--y": EYE[1] - HAND[1] } as Vars}>
+        <Ring cx={HAND[0]} cy={HAND[1]} />
+      </g>
     </>
   );
 }
