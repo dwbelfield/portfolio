@@ -375,7 +375,7 @@ test("live: a refresh token Google refuses turns booking off, and the dashboard 
   } finally {
     globalThis.fetch = real;
   }
-  assert.deepEqual(await bookingReport({ ANALYTICS_DB: d1(), GOOGLE_CLIENT_ID: "a" }, new URL("https://derekbelfield.com")), { google: "not_configured", missing: ["GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"], timezone: "America/Chicago", retentionDays: 180, bookings: [] });
+  assert.deepEqual(await bookingReport({ ANALYTICS_DB: d1(), GOOGLE_CLIENT_ID: "a" }, new URL("https://derekbelfield.com")), { google: "not_configured", missing: ["GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"], lookup: "not_configured", timezone: "America/Chicago", retentionDays: 180, bookings: [] });
 });
 
 test("daily clean-up: bookings go 180 days after the meeting, counters after two", async () => {
