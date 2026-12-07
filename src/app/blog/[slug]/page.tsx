@@ -10,6 +10,7 @@ import Toc from "@/components/Toc";
 import { anchor } from "@/lib/anchor";
 import { essays, formatDate } from "@/content/blog";
 import { site } from "@/content/site";
+import { openGraph } from "@/lib/social";
 
 export function generateStaticParams() {
   return essays.map((e) => ({ slug: e.slug }));
@@ -19,16 +20,13 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   const { slug } = await props.params;
   const e = essays.find((x) => x.slug === slug);
   if (!e) return {};
-  const url = `${site.url}/blog/${e.slug}/`;
   return {
     title: e.title,
     description: e.description,
     alternates: { canonical: `/blog/${e.slug}/` },
     openGraph: {
+      ...openGraph({ title: `${e.title} · ${site.name}`, description: e.description, path: `/blog/${e.slug}/` }),
       type: "article",
-      title: `${e.title} · ${site.name}`,
-      description: e.description,
-      url,
       publishedTime: e.published,
       authors: [site.name],
       images: [{ url: e.ogImage, width: 1200, height: 630, alt: e.ogAlt ?? e.cover.alt }],

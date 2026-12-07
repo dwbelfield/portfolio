@@ -10,6 +10,7 @@ import { anchor } from "@/lib/anchor";
 import { chapters, site } from "@/content/site";
 import { architectures } from "@/content/positions";
 import { caseStudies, studyHref, type CaseStudy, type StudyChart } from "@/content/caseStudies";
+import { openGraph } from "@/lib/social";
 
 export function generateStaticParams() {
   return caseStudies.map((s) => ({ slug: s.chapter, study: s.slug }));
@@ -25,7 +26,7 @@ export async function generateMetadata(props: PageProps<"/work/[slug]/[study]">)
     title: s.title,
     description: s.summary,
     alternates: { canonical: studyHref(s) },
-    openGraph: { title: `${s.title} · ${site.name}`, description: s.summary, url: `${site.url}${studyHref(s)}` },
+    openGraph: openGraph({ title: `${s.title} · ${site.name}`, description: s.summary, path: studyHref(s) }),
     // A draft is not for search engines yet.
     robots: s.draft ? { index: false, follow: false } : undefined,
   };

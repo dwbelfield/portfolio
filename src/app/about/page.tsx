@@ -4,6 +4,7 @@ import Link from "next/link";
 import CredentialCarousel from "@/components/CredentialCarousel";
 import { Arrow } from "@/components/Doors";
 import { site, chapters, career, credentials, author } from "@/content/site";
+import { openGraph } from "@/lib/social";
 
 const description =
   "Derek Belfield: fourteen years of programs in Marine aviation, payments, and manufacturing. No failed audits. Now delivering with AI agents.";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/" },
   title: "About",
   description,
-  openGraph: { title: `About · ${site.name}`, description, url: `${site.url}/about/` },
+  openGraph: openGraph({ title: `About · ${site.name}`, description, path: "/about/" }),
 };
 
 /* The page is his career on one page, set on the same measure as a case study. */

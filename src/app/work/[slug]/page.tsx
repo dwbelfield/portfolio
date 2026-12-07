@@ -12,6 +12,7 @@ import { Arrow } from "@/components/Doors";
 import { chapters, career, site, type Stat } from "@/content/site";
 import { positions, programs, programLabels, entityMaps, mandates, architectures } from "@/content/positions";
 import { studiesFor, studyHref } from "@/content/caseStudies";
+import { openGraph } from "@/lib/social";
 
 export function generateStaticParams() {
   return chapters.map((c) => ({ slug: c.slug }));
@@ -25,7 +26,7 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
     title: c.name,
     description: c.order,
     alternates: { canonical: `/work/${c.slug}/` },
-    openGraph: { title: `${c.name} · ${site.name}`, description: c.order, url: `${site.url}/work/${c.slug}/` },
+    openGraph: openGraph({ title: `${c.name} · ${site.name}`, description: c.order, path: `/work/${c.slug}/` }),
   };
 }
 
