@@ -22,21 +22,23 @@
  *    Each of these sessions also carries a returning-visitor key (`v`): a one-way code of the address and the kind of
  *    device, browser, system and language, so the admin can show a visitor who comes back as one visitor. Unlike the
  *    daily hash of layer 1 it does not change from day to day; it lives and dies with the session row (180 days).
+ *    A booking made on /book carries the same key (booking.mjs), so the name someone typed there shows on their sessions.
  *
  * Routes (run_worker_first in wrangler.jsonc sends them here):
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
  *   GET  /admin, /admin/<page>      the admin pages     ─┐ only for OWNER_EMAIL, verified from the Cloudflare
  *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD)
- * /admin/api/bookings is here too, for the owner check, but its data is booking.mjs's and is never joined to a session.
+ * /admin/api/bookings is here too, for the owner check; its data is booking.mjs's.
  * Without ANALYTICS_DB every one of these answers 404 or 204 and nothing is recorded.
  */
 import { createEngine, migrate, safeLogger } from "./gtm/index.mjs";
 import visitors from "./gtm/visitors/module.mjs";
-import { parseIp, isPublicIp, canonicalIp, prefixOf } from "./gtm/visitors/net.mjs";
+import { parseIp, isPublicIp, canonicalIp } from "./gtm/visitors/net.mjs";
 import { browserOf, channelOf, ipHex, cacheRange, registryLookup, reverseDns, nameCompany } from "./identify.mjs";
 import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch } from "./report.mjs";
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
-import { bookingReport, ownerCancel } from "./booking.mjs";
+import { bookingReport, ownerCancel, bookingSchema } from "./booking.mjs";
+import { returningKey, optedOut } from "./visitor-key.mjs";
 import { adminPage } from "./admin/index.mjs";
 
 const MAX_BODY = 4096;
@@ -46,7 +48,7 @@ const SITE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS site_seen (day TEXT NOT NULL, h TEXT NOT NULL, PRIMARY KEY (day, h))`,
   `CREATE TABLE IF NOT EXISTS site_salt (day TEXT PRIMARY KEY, salt TEXT NOT NULL)`,
   // One row per engine session. `k` is the day's visitor hash, kept two days so a later time or click beacon finds its session.
-  // `v` is the returning-visitor key (returningKey below), kept as long as the row.
+  // `v` is the returning-visitor key (visitor-key.mjs), kept as long as the row.
   `CREATE TABLE IF NOT EXISTS site_sessions (
      session_id TEXT PRIMARY KEY, started_at TEXT NOT NULL, k TEXT, v TEXT, city TEXT, region TEXT, timezone TEXT, device TEXT, browser TEXT, os TEXT,
      referrer TEXT, channel TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, entry TEXT, asn INTEGER, as_org TEXT, net_class TEXT,
@@ -124,7 +126,6 @@ function referrerHost(value, ownHost) {
   }
 }
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|monitor|curl\/|wget\/|python-|go-http-client/i;
-const optedOut = (request) => request.headers.get("sec-gpc") === "1" || request.headers.get("dnt") === "1";
 
 async function saltFor(env, today) {
   const db = env.ANALYTICS_DB;
@@ -136,23 +137,8 @@ async function saltFor(env, today) {
 async function visitorHash(request, env, ua, today) {
   return sha256(`${await saltFor(env, today)}|${request.headers.get("cf-connecting-ip") || ""}|${ua}`);
 }
-// The key that stays the same when a visitor comes back, on any day: a one-way code of their address, the kind of
-// device, browser and system, and the browser's first language, hashed under a secret this Worker made (site_keys).
-// An IPv6 address counts by its /64, since the rest of it changes by the hour. Two people behind one office address
-// with the same kind of browser share a key; one person who changes network gets a new one. It is written only on a
-// session the visitors module kept, so the consent rules hold for it: never for the EU, EEA, UK or Switzerland, GPC or DNT.
-let returnSecret = null;
-async function returningKey(request, env, address, seenWith) {
-  if (!address) return null;
-  if (!returnSecret) {
-    const db = env.ANALYTICS_DB;
-    await db.prepare("INSERT OR IGNORE INTO site_keys (name, value) VALUES ('returning', ?)").bind(crypto.randomUUID() + crypto.randomUUID()).run();
-    returnSecret = (await db.prepare("SELECT value FROM site_keys WHERE name = 'returning'").first()).value;
-  }
-  const language = (request.headers.get("accept-language") || "").split(",")[0].trim().toLowerCase().slice(0, 16);
-  const where = prefixOf(address, { v4Bits: 32, v6Bits: 64 });
-  return (await sha256([returnSecret, where, seenWith.device, seenWith.browser, seenWith.os, language].join("|"))).slice(0, 32);
-}
+// The returning-visitor key (`v`) is made in visitor-key.mjs. Here it is written only on a session the visitors module
+// kept, so the consent rules hold for it: never for the EU, EEA, UK or Switzerland, GPC or DNT.
 const bumper = (db, today) => (kind, key, by = 1) =>
   db.prepare("INSERT INTO site_daily (day, kind, key, count) VALUES (?, ?, ?, ?) ON CONFLICT (day, kind, key) DO UPDATE SET count = count + excluded.count").bind(today, kind, key, by);
 
@@ -387,6 +373,7 @@ export async function handleAnalytics(request, env, ctx) {
 
   const db = env.ANALYTICS_DB;
   await engineFor(env);
+  await bookingSchema(db); // the visitor reports read a booker's name from site_bookings
   const route = `${method} ${pathname.slice("/admin/api/".length)}`;
   try {
     const body = method === "POST" ? await request.json().catch(() => ({})) : {};
@@ -394,7 +381,7 @@ export async function handleAnalytics(request, env, ctx) {
       case "GET summary":
         return json(await summary(db, Math.max(1, Math.min(SESSION_DAYS, Number(searchParams.get("days")) || 30))));
       case "GET sessions":
-        return json(await sessions(db, { company: searchParams.get("company"), link: searchParams.get("link") }));
+        return json(await sessions(db, { company: searchParams.get("company"), link: searchParams.get("link"), booking: searchParams.get("booking") }));
       case "GET session": {
         const found = await sessionDetail(db, searchParams.get("id") || "");
         return found ? json(found) : json({ error: "not_found" }, 404);

@@ -1,5 +1,5 @@
 <header class="head">
-  <h1>Bookings<button class="info" type="button" data-tip="Calls booked on /book. Each one is on your Google calendar too, and cancelling here has Google email the guest. Times are in your own time zone. Bookings are never matched to a visit."></button></h1>
+  <h1>Bookings<button class="info" type="button" data-tip="Calls booked on /book. Each one is on your Google calendar too, and cancelling here has Google email the guest. Times are in your own time zone. The name on a booking also shows on that person’s visits, unless their visits are opted out. Bookings made before that was added are not matched."></button></h1>
 </header>
 
 <!-- Shown only when booking is off or running against the local stand-in. -->
@@ -45,11 +45,15 @@ function openBooking(b) {
     ["Email", `<a href="mailto:${esc(b.email)}">${esc(b.email)}</a>`],
     b.timezone ? ["Their time zone", esc(b.timezone)] : null,
     ["Came from", esc(from(b) || "Direct")],
+    ["Visits", b.visits ? `${plural(b.visits, "visit")} <button class="btn small" type="button" id="bookingVisits" style="margin-left:8px">Open</button>` : "None matched"],
     ["Booked", esc(when(b.created))],
     ["Status", b.status === "cancelled" ? `cancelled${b.cancelled ? " " + esc(ago(b.cancelled)) : ""}` : Date.parse(b.end) > Date.now() ? "upcoming" : "took place"],
     b.status !== "cancelled" && b.meet && Date.parse(b.end) > Date.now() ? ["Meet", `<a href="${esc(b.meet)}" target="_blank" rel="noreferrer noopener">${esc(b.meet)}</a>`] : null,
   ].filter(Boolean);
   sheet(b.name, `<dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${b.note ? `<div class="session"><p class="sub">Their note</p><p style="margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(b.note)}</p></div>` : ""}`);
+  // Their visits: the sessions made as the same visitor, in the same sheet the Visitors page uses.
+  const visits = $("bookingVisits");
+  if (visits) visits.onclick = () => openUp({ title: b.name, query: "booking=" + encodeURIComponent(b.id) });
 }
 
 async function loadBookings() {

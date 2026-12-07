@@ -105,6 +105,15 @@ test("rollUp joins different devices that opened the same personal link, and wha
   assert.deepEqual(out.find((g) => g.visits === 3).sessions.map((s) => s.id), ["phone-later", "phone-link", "laptop-link"]);
 });
 
+test("rollUp joins two devices whose bookings were made under one email address", () => {
+  const out = rollUp([
+    { id: "laptop", at: "2026-12-01T10:00:00Z", vkey: "laptop", booker: "Ada", bookerEmail: "Ada@Example.com" },
+    { id: "phone", at: "2026-12-02T10:00:00Z", vkey: "phone", booker: "Ada L.", bookerEmail: "ada@example.com" },
+    { id: "someone-else", at: "2026-12-03T10:00:00Z", vkey: "other", booker: "Bob", bookerEmail: "bob@example.com" },
+  ]);
+  assert.deepEqual(out.map((g) => g.sessions.map((s) => s.id)), [["someone-else"], ["phone", "laptop"]]);
+});
+
 test("rollUp leaves a session with no key on its own", () => {
   const out = rollUp([{ id: "x", at: "2026-12-01T10:00:00Z" }, { id: "y", at: "2026-12-01T11:00:00Z" }]);
   assert.deepEqual(out.map((g) => g.visits), [1, 1]);

@@ -15,13 +15,16 @@
  * Needs three Worker secrets (docs/booking-setup.md): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN.
  * Without them, or without ANALYTICS_DB, every route answers 503 `unavailable` and the page offers the mailto link.
  *
- * A booking is stored on its own (site_bookings). It is never joined to an analytics session: the analytics name no
- * individual, and a booking is what a visitor chose to tell Derek.
+ * A booking is stored on its own (site_bookings). When the person booking is a visitor the analytics already follow
+ * (visitor-key.mjs: not opted out, not from the EU, EEA, UK or Switzerland), the booking also keeps that visitor's
+ * returning-visitor key, and the admin shows the name they typed on their sessions (report.mjs). Otherwise it keeps no
+ * key and stays apart. The key goes when the booking does, 180 days after the meeting.
  */
 import { channelOf } from "./identify.mjs";
 import { clip } from "./shared.mjs";
 // The rules live in booking-rules.mjs, which the /book page reads too.
 import { RULES } from "./booking-rules.mjs";
+import { knownVisitorKey } from "./visitor-key.mjs";
 
 export { RULES };
 
@@ -278,17 +281,28 @@ const SCHEMA = [
   // Per-day counters behind the abuse limits, keyed by a one-way code of the connection or the email address. Kept two days.
   `CREATE TABLE IF NOT EXISTS site_booking_limits (day TEXT NOT NULL, k TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, k))`,
 ];
-// Applied once per isolate and database (idempotent CREATE IF NOT EXISTS), as analytics.mjs does for its own tables.
+// Columns added after the table first shipped: CREATE IF NOT EXISTS leaves an existing table as it is, so each is added
+// here; on a database that already has it the statement fails and is ignored. `v` is the booker's returning-visitor
+// key (visitor-key.mjs), null for a visitor the analytics do not follow.
+const COLUMNS = [["site_bookings", "v TEXT"]];
+const INDEXES = [`CREATE INDEX IF NOT EXISTS site_bookings_v ON site_bookings (v)`];
+// Applied once per isolate and database (idempotent), as analytics.mjs does for its own tables.
 const ready = new WeakMap();
 function schema(db) {
   if (!ready.has(db)) {
-    ready.set(db, db.batch(SCHEMA.map((sql) => db.prepare(sql))).catch((error) => {
+    ready.set(db, (async () => {
+      await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
+      for (const [table, column] of COLUMNS) await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${column}`).run().catch(() => {});
+      await db.batch(INDEXES.map((sql) => db.prepare(sql)));
+    })().catch((error) => {
       ready.delete(db);
       throw error;
     }));
   }
   return ready.get(db);
 }
+/** For analytics.mjs: its visitor reports read site_bookings, so the table must exist before they run. */
+export const bookingSchema = schema;
 const iso = (ms) => new Date(ms).toISOString();
 const HOLDING = "(status = 'confirmed' OR (status = 'pending' AND created_at > ?))";
 
@@ -407,7 +421,7 @@ async function bump(db, today, key) {
 }
 const countOf = async (db, today, key) => (await db.prepare("SELECT count FROM site_booking_limits WHERE day = ? AND k = ?").bind(today, key).first())?.count ?? 0;
 
-async function book({ request, url, db, calendar, secret }) {
+async function book({ request, url, db, env, calendar, secret }) {
   if (Number(request.headers.get("content-length") || 0) > MAX_BODY) return json({ error: "too_large" }, 413);
   const raw = await request.text();
   if (raw.length > MAX_BODY) return json({ error: "too_large" }, 413);
@@ -476,9 +490,11 @@ async function book({ request, url, db, calendar, secret }) {
     await db.prepare("DELETE FROM site_bookings WHERE id = ? AND status = 'pending'").bind(id).run();
     throw error;
   }
+  // Whose visits this is, when the analytics already follow them; null otherwise, and the booking stays apart.
+  const visitor = await knownVisitorKey(request, env);
   try {
     await db.batch([
-      db.prepare("UPDATE site_bookings SET status = 'confirmed', event_id = ?, meet_url = ? WHERE id = ?").bind(event.id, event.meetUrl, id),
+      db.prepare("UPDATE site_bookings SET status = 'confirmed', event_id = ?, meet_url = ?, v = ? WHERE id = ?").bind(event.id, event.meetUrl, visitor, id),
       db.prepare("INSERT INTO site_booking_limits (day, k, count) VALUES (?, ?, 1) ON CONFLICT (day, k) DO UPDATE SET count = count + 1").bind(today, `ip:${address}`),
       db.prepare("INSERT INTO site_booking_limits (day, k, count) VALUES (?, ?, 1) ON CONFLICT (day, k) DO UPDATE SET count = count + 1").bind(today, `mail:${mailbox}`),
     ]);
@@ -527,7 +543,7 @@ export async function handleBooking(request, env, ctx) {
   try {
     const db = env.ANALYTICS_DB;
     await schema(db);
-    const context = { request, url, db, ctx, calendar: calendarFor(env, mode), secret: secretOf(env, mode) };
+    const context = { request, url, db, env, ctx, calendar: calendarFor(env, mode), secret: secretOf(env, mode) };
     if (route === "GET /api/book/slots") return await slots(context);
     if (route === "POST /api/book") return await book(context);
     return await cancel(context);
@@ -548,9 +564,13 @@ export async function bookingReport(env, url) {
   const missing = mode ? [] : SECRETS.filter((name) => !env[name]);
   if (!hasDb(env)) return { google, missing, bookings: [] };
   await schema(env.ANALYTICS_DB);
-  const { results } = await env.ANALYTICS_DB
-    .prepare("SELECT id, created_at AS created, type, start_at AS start, end_at AS end, name, email, note, timezone, meet_url AS meet, status, channel, referrer, cancelled_at AS cancelled FROM site_bookings WHERE status != 'pending' ORDER BY start_at DESC LIMIT 200")
+  // `visits`: how many of the visitor's sessions are on record under the key the booking kept. Null when the analytics
+  // tables are not there to ask.
+  const list = (visits) => env.ANALYTICS_DB
+    .prepare(`SELECT id, created_at AS created, type, start_at AS start, end_at AS end, name, email, note, timezone, meet_url AS meet, status, channel, referrer, cancelled_at AS cancelled, ${visits} AS visits
+              FROM site_bookings WHERE status != 'pending' ORDER BY start_at DESC LIMIT 200`)
     .all();
+  const { results } = await list("(SELECT COUNT(*) FROM site_sessions m WHERE m.v = site_bookings.v)").catch(() => list("NULL"));
   return { google, missing, timezone: RULES.timezone, retentionDays: RULES.retentionDays, bookings: (results ?? []).map((b) => ({ ...b, label: RULES.types[b.type]?.label ?? b.type })) };
 }
 

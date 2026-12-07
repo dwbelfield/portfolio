@@ -2,13 +2,15 @@
  * What the dashboard reads and the few things it can change. Everything here is behind the owner check in analytics.mjs.
  *
  *   summary(db, days)              counts, sources, pages, companies, people and recent visitors for the last `days` days
- *   sessions(db, {company | link}) the visitors of one company, or the one who opened a personal link, with their sessions
- *   rollUp(sessions)               sessions grouped into visitors: the same returning-visitor key, or the same personal link
+ *   sessions(db, {company | link | booking})  the visitors of one company, the one who opened a personal link, or the one
+ *                                  who made a booking, with their sessions
+ *   rollUp(sessions)               sessions grouped into visitors: the same returning-visitor key, personal link or booker
  *   sessionDetail(db, id)          one session: its pages in order with times, and what was clicked
  *   createLink / deleteLink        a link made for one person (?ref=<code>); deleting it forgets who opened it
  *   addWatch / removeWatch         names to flag when they show up among companies
  */
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
+import { RULES } from "./booking-rules.mjs";
 
 const bad = (message) => Object.assign(new Error(message), { status: 400 });
 const all = async (statement) => (await statement.all()).results;
@@ -19,8 +21,12 @@ const VISITOR = "COALESCE(m.v, m.k, s.id)";
 const SESSION_COLUMNS = `s.id, s.started_at AS at, s.last_at AS last, s.page_views AS views, s.pages, s.country, s.network_class AS net, s.organisation AS org,
   m.city, m.region, m.device, m.browser, m.os, m.referrer, m.channel, m.utm_source AS source, m.utm_campaign AS campaign, m.entry, m.company, m.company_domain AS domain,
   m.company_source AS via, m.company_kind AS kind, m.net_org AS netOrg, m.net_name AS netName, m.net_type AS netType, m.net_place AS netPlace, m.line, m.link_id AS link,
-  m.engaged_seconds AS secs, m.events, l.name AS person, l.company AS personCompany, ${VISITOR} AS vkey`;
-const SESSION_FROM = `FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id LEFT JOIN site_links l ON l.id = m.link_id`;
+  m.engaged_seconds AS secs, m.events, l.name AS person, l.company AS personCompany, ${VISITOR} AS vkey,
+  b.id AS booking, b.name AS booker, b.email AS bookerEmail, b.type AS bookedType, b.start_at AS bookedFor, b.status AS bookedStatus`;
+// The booker: whoever last booked a call (booking.mjs) as this session's visitor, by the returning-visitor key the
+// booking kept. A session without a key, or a booking without one, matches nothing.
+const SESSION_FROM = `FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id LEFT JOIN site_links l ON l.id = m.link_id
+  LEFT JOIN site_bookings b ON b.id = (SELECT x.id FROM site_bookings x WHERE x.v = m.v AND x.status != 'pending' ORDER BY x.created_at DESC LIMIT 1)`;
 
 function shape(row) {
   const parse = (text) => {
@@ -31,13 +37,14 @@ function shape(row) {
     }
   };
   const pages = parse(row.pages).map((p) => (typeof p === "string" ? { path: p, hits: 1 } : { path: p.path ?? p.url ?? "", hits: p.hits ?? 1 })).filter((p) => p.path);
-  return { ...row, pages: pages.slice(0, 20), events: parse(row.events ?? "[]").slice(0, 40) };
+  return { ...row, bookedLabel: row.booker ? (RULES.types[row.bookedType]?.label ?? row.bookedType) : undefined, pages: pages.slice(0, 20), events: parse(row.events ?? "[]").slice(0, 40) };
 }
 
 /**
- * Sessions rolled up into visitors. Two sessions are the same visitor when they share a returning-visitor key or were
+ * Sessions rolled up into visitors. Two sessions are the same visitor when they share a returning-visitor key, were
  * opened through the same personal link (so one person on a laptop and a phone is one visitor once they use their link
- * on both). Newest visitor first; each visitor's sessions newest first.
+ * on both), or belong to people who booked under the same email address. Newest visitor first; each visitor's sessions
+ * newest first.
  */
 export function rollUp(sessions) {
   const parent = new Map();
@@ -46,6 +53,7 @@ export function rollUp(sessions) {
   for (const s of sessions) {
     join("s:" + s.id, "v:" + (s.vkey ?? s.id));
     if (s.link) join("s:" + s.id, "l:" + s.link);
+    if (s.bookerEmail) join("s:" + s.id, "b:" + String(s.bookerEmail).toLowerCase());
   }
   const groups = new Map();
   for (const s of sessions) {
@@ -152,10 +160,11 @@ export async function summary(db, days) {
   };
 }
 
-export async function sessions(db, { company, link }) {
-  const where = company ? "m.company = ?" : link ? "m.link_id = ?" : null;
-  if (!where) throw bad("company or link is required");
-  const rows = await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND ${where} ORDER BY s.started_at DESC LIMIT 100`).bind(WORKSPACE, clip(company || link, 200)));
+export async function sessions(db, { company, link, booking }) {
+  // A booking's visitor: every session under the key that booking kept (none when it kept no key).
+  const where = company ? "m.company = ?" : link ? "m.link_id = ?" : booking ? "m.v = (SELECT v FROM site_bookings WHERE id = ? AND status != 'pending')" : null;
+  if (!where) throw bad("company, link or booking is required");
+  const rows = await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND ${where} ORDER BY s.started_at DESC LIMIT 100`).bind(WORKSPACE, clip(company || link || booking, 200)));
   return { visitors: trim(rollUp(rows.map(shape))) };
 }
 

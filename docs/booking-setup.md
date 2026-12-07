@@ -143,8 +143,13 @@ The admin's Bookings page says why, and `/book` falls back to the email link in 
 - **Changing the rules.** Meeting types and lengths, hours, buffer, notice, how far ahead, the daily cap and the
   abuse limits are all in `worker/booking-rules.mjs`. The page reads the same file.
 - **What is stored.** Name, email, note, the time, and where the visitor came from, in the `site_bookings` table of
-  the analytics database, deleted 180 days after the meeting by the daily cron. It is never joined to visitor
-  analytics.
+  the analytics database, deleted 180 days after the meeting by the daily cron.
+- **Who booked, among your visitors.** When the person booking is a visitor the analytics already follow, the booking
+  keeps that visitor's returning-visitor key, and the admin shows the name they typed on their visits: on the Visitors
+  page ("booked a call"), and under **Visits** when you open a booking. It never happens for a visit from the EU, EEA,
+  UK or Switzerland, a browser that sends Global Privacy Control or Do Not Track, or one that blocks the page beacon;
+  those bookings show "None matched". The match is by connection and browser, so a colleague on the same office
+  network with the same kind of browser can show under the name too. The privacy page says all of this.
 
 ## Running it locally without Google
 

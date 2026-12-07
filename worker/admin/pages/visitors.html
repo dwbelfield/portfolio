@@ -16,7 +16,7 @@
 
 <section>
   <div class="sec">
-    <h2>Recent visitors<button class="info" type="button" data-tip="Visits that look like the same person are rolled up into one row: the same connection and the same kind of device, browser and language, or the same personal link. Open a row for each visit."></button></h2>
+    <h2>Recent visitors<button class="info" type="button" data-tip="Visits that look like the same person are rolled up into one row: the same connection and the same kind of device, browser and language, or the same personal link or booking email. Open a row for each visit."></button></h2>
     <div class="switch" id="filter" role="group" aria-label="Which visitors">
       <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button>
     </div>
@@ -73,7 +73,7 @@ start((d) => {
   bars("countries", d.countries, { label: (r) => esc(country(r.key)) });
   bars("cities", d.cities.map((c) => ({ key: [c.city, c.region].filter(Boolean).join(", ") + " · " + c.country, count: c.count })), { none: "None yet." });
   bars("networks", d.networks.map((n) => ({ key: NETWORK[n.key] || n.key, count: n.count })));
-  $("limits").dataset.tip = "A company is named from the network a visit came from. A person is named only when they open a link you made for them. " + limits(d);
+  $("limits").dataset.tip = "A company is named from the network a visit came from. A person is named only when they open a link you made for them or book a call. " + limits(d);
 });
 
 $("filter").addEventListener("click", (e) => {

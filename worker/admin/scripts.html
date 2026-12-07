@@ -180,18 +180,20 @@ function flow(id, list) {
 // ── Who a visit was ──
 const place = (s) => [[s.city, s.region].filter(Boolean).join(", "), s.country].filter(Boolean).join(", ");
 const source = (s) => (s.source ? "tagged " + s.source : s.referrer || "came direct");
-const named = (s) => Boolean(s.person || s.company);
+const named = (s) => Boolean(s.person || s.booker || s.company);
 function who(s) {
   const hiring = s.channel === "Hiring tool" ? '<span class="tag flag">from a hiring tool</span>' : "";
   if (s.person) return `<b>${esc(s.person)}</b>${s.personCompany || s.company ? " · " + esc(s.personCompany || s.company) : ""}<span class="tag flag">your link</span>${hiring}`;
+  if (s.booker) return `<b>${esc(s.booker)}</b>${s.company ? " · " + esc(s.company) : ""}<span class="tag flag">booked a call</span>${hiring}`;
   if (s.company) return `<b>${esc(s.company)}</b><span class="tag">${esc(VIA[s.via] || "network")}</span>${hiring}`;
   return `<span class="unnamed">${esc(s.org || "Unnamed")}</span><span class="tag">${esc(NETWORK[s.net] || NETWORK.unknown)}</span>${hiring}`;
 }
 
 /** A visitor (one or more visits rolled up, newest first) as one face: the latest visit, with any name an earlier one earned. */
 function face(g) {
-  const all = g.sessions, latest = all[0], linked = all.find((s) => s.person), company = all.find((s) => s.company);
+  const all = g.sessions, latest = all[0], linked = all.find((s) => s.person), booked = all.find((s) => s.booker), company = all.find((s) => s.company);
   return { ...latest, person: linked?.person, personCompany: linked?.personCompany, company: company?.company, via: company?.via,
+    booker: booked?.booker, bookerEmail: booked?.bookerEmail, bookedLabel: booked?.bookedLabel, bookedFor: booked?.bookedFor, bookedStatus: booked?.bookedStatus,
     channel: all.some((s) => s.channel === "Hiring tool") ? "Hiring tool" : latest.channel, at: g.last };
 }
 /** Every page a visitor read, oldest visit first, each page once, with what they clicked. */
@@ -209,7 +211,7 @@ const visitsTag = (g) => (g.visits > 1 ? `<span class="tag">${g.visits} visits${
 const opens = [];
 const opener = (what) => `data-open="${opens.push(what) - 1}" tabindex="0" role="button"`;
 
-/** The named and the notable in a period: people who opened a link, companies, and visits from hiring tools. */
+/** The named and the notable in a period: people who opened a link or booked a call, companies, and visits from hiring tools. */
 function notable(d) {
   const out = [], since = Date.parse(d.since);
   for (const p of d.people) if (p.opens && Date.parse(p.last) >= since) {
@@ -222,6 +224,9 @@ function notable(d) {
     out.push({ name: c.name, how: c.watched ? "on your watch list" : VIA[c.via] || "named from its network", flag: c.watched, people: c.visitors, visits: c.sessions, pages: c.views, secs: c.secs, where: (c.cities || "").split(",").filter(Boolean).slice(0, 2).join(", "), last: c.last, open: { title: c.name, query: "company=" + encodeURIComponent(c.name), lookup: c.name } });
   for (const g of d.visitors) {
     const f = face(g);
+    // Someone who booked a call on /book: the name they typed, on the visits made as the same visitor.
+    if (f.booker && !f.person)
+      out.push({ name: f.booker, how: [f.company, "booked a call"].filter(Boolean).join(" · "), flag: true, visits: g.visits, pages: g.views, secs: g.secs, where: place(f), last: g.last, open: { visitor: g } });
     if (f.channel === "Hiring tool" && !named(f))
       out.push({ name: "Someone at a hiring tool", how: g.sessions.find((s) => s.channel === "Hiring tool").referrer || "hiring tool", flag: true, visits: g.visits, pages: g.views, secs: g.secs, where: place(f), last: g.last, open: { visitor: g } });
   }
@@ -238,6 +243,7 @@ function whoCard(n) {
 function sessionBlock(s, visits) {
   const facts = [
     ["Who", who(s)],
+    s.booker ? ["Booked", `${esc(s.bookedLabel)} · ${esc(when(s.bookedFor))}${s.bookedStatus === "cancelled" ? ' <span class="tag">cancelled</span>' : ""} · <a href="mailto:${esc(s.bookerEmail)}">${esc(s.bookerEmail)}</a>`] : null,
     ["Where", esc(place(s))],
     ["Came from", `${esc(source(s))}${s.channel ? ` <span class="tag">${esc(s.channel)}</span>` : ""}${s.campaign ? ` <span class="tag">campaign: ${esc(s.campaign)}</span>` : ""}`],
     ["On", esc([s.device, s.browser, s.os].filter(Boolean).join(", "))],
@@ -267,7 +273,7 @@ async function openUp(what) {
   if (what.visitor) {
     const g = what.visitor, f = face(g);
     if (g.visits === 1) return openUp({ session: g.sessions[0] });
-    return sheet(f.person || f.company || "Returning visitor", visitorBlock(g));
+    return sheet(f.person || f.booker || f.company || "Returning visitor", visitorBlock(g));
   }
   if (what.session) {
     sheet("Visit", '<p class="muted">Loading…</p>');
