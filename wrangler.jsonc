@@ -30,7 +30,10 @@
   "vars": {
     "OWNER_EMAIL": "dwbelfield@gmail.com",
     "ACCESS_TEAM_DOMAIN": "silent-truth-4e9a.cloudflareaccess.com",
-    "ACCESS_AUD": "4d0054330a255ad6887010552b30ca39091d7ee5174b713c2b14b8ff9c02a3c3"
+    "ACCESS_AUD": "4d0054330a255ad6887010552b30ca39091d7ee5174b713c2b14b8ff9c02a3c3",
+    // Where a confirmed booking starts the lookup on who booked: the fire address of the Claude scheduled task
+    // "Booking brief for derekbelfield.com" (docs/brief-setup.md). Not a secret; its token is (BRIEF_FIRE_TOKEN).
+    "BRIEF_FIRE_URL": "https://api.anthropic.com/v1/claude_code/routines/trig_01C65ogQVmtLooaACU2AWAPB/fire"
   },
   // Daily retention: visits 30 days, sessions 180, unique-visitor salts 2 days, bookings 180 days after the meeting.
   // The same run reads the day's totals from Cloudflare, and asks again for the brief on any upcoming booking without one.

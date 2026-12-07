@@ -27,7 +27,11 @@ one whenever you like.
 
 ## 1. Create the scheduled task
 
-At <https://claude.ai/code/routines>, create a task:
+The task exists: <https://claude.ai/code/routines/trig_01C65ogQVmtLooaACU2AWAPB>, with no connectors and no
+repository, and its fire address is already in `wrangler.jsonc`. It was created through the API, which insists on a
+schedule, so it carries a once-a-year one (1 January); a run without a booking stops at once. What is left is the API
+trigger and its token (step 2) and the environment's allowed domain (below). To make it again from scratch, at
+<https://claude.ai/code/routines> create a task:
 
 - **Name:** `Booking brief for derekbelfield.com`
 - **Repository:** none is needed.
@@ -42,8 +46,9 @@ At <https://claude.ai/code/routines>, create a task:
 
 On the task's page, under the API trigger:
 
-1. Copy the **fire address**. It looks like `https://api.anthropic.com/v1/claude_code/routines/trig_…/fire`. It is not
-   a secret; it goes in `wrangler.jsonc` as the var `BRIEF_FIRE_URL`.
+1. Add an **API** trigger if there is none (Edit, then the Trigger row's "+"). Its **fire address** looks like
+   `https://api.anthropic.com/v1/claude_code/routines/trig_…/fire`. It is not a secret; it is in `wrangler.jsonc` as
+   the var `BRIEF_FIRE_URL`.
 2. Choose **Generate token** and copy it. Claude shows it once.
 3. From the project folder:
 
@@ -51,7 +56,8 @@ On the task's page, under the API trigger:
 npx wrangler secret put BRIEF_FIRE_TOKEN
 ```
 
-Paste the token when asked. It is stored as a Worker secret, never in the repository. The Worker sends it to that fire
+Paste the token when asked. (Without a terminal: in the Cloudflare dashboard, open the `portfolio` Worker, then
+Settings, Variables and Secrets, and add a secret named `BRIEF_FIRE_TOKEN`.) It is stored as a Worker secret, never in the repository. The Worker sends it to that fire
 address and nowhere else; an address of any other shape is ignored.
 
 ## 3. Check it
