@@ -1,0 +1,116 @@
+<header class="head">
+  <h1>Crawlers<button class="info" type="button" id="about"></button></h1>
+  <div class="period" id="period"></div>
+</header>
+
+<!-- Shown only when Cloudflare's numbers are missing, behind, or the local stand-in. -->
+<div class="made" id="edgeState" role="status" style="margin:0 0 20px" hidden></div>
+
+<div class="grid" id="classes" style="grid-template-columns:repeat(auto-fill, minmax(230px, 1fr))"></div>
+
+<section>
+  <div class="sec">
+    <h2>Who, and what they read</h2>
+    <div class="switch" id="which" role="group" aria-label="Which software">
+      <button data-c="all" aria-pressed="true">All</button><button data-c="ai" aria-pressed="false">AI</button><button data-c="search" aria-pressed="false">Search</button><button data-c="preview" aria-pressed="false">Previews</button><button data-c="tool" aria-pressed="false">Tools</button>
+    </div>
+  </div>
+  <div class="grid cols-2">
+    <div class="card"><h3>By name<button class="info" type="button" data-tip="The name is what the software calls itself, which anyone can copy. Counts are requests for a page, a download, robots.txt, llms.txt or the sitemap."></button></h3><div class="rows" id="agents"></div></div>
+    <div class="card"><h3>Pages and files</h3><div class="rows" id="paths"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="grid cols-3">
+    <div class="card"><h3>Link previews<button class="info" type="button" data-tip="An app fetches a page to draw its preview card when someone pastes the link into a message or a post. Each line is a day that happened."></button></h3><div class="rows" id="previews"></div></div>
+    <div class="card"><h3>Downloads<button class="info" type="button" data-tip="Each file as Cloudflare served it to browsers, beside the clicks on it recorded on the site’s own pages. More opens than clicks means it was opened from a link somewhere else, such as an email or a post. Your own are in the opens."></button></h3><div class="rows" id="files"></div></div>
+    <div class="card"><h3>Browsers not counted<button class="info" type="button" id="checkInfo"></button></h3><div id="check"></div></div>
+  </div>
+</section>
+
+<script>
+/* This page draws from /admin/api/edge (worker/edge.mjs): Cloudflare's own totals, not the visitor summary. */
+const LABEL = { assistant: "AI assistant", ai: "AI crawler", search: "search engine", preview: "link preview", tool: "tool or script" };
+const CLASS_TIP = {
+  assistant: "Fetched there and then, because someone asked an assistant about you or about a page here.",
+  ai: "Collected for training a model or for an AI search index.",
+  search: "Indexing for a search engine.",
+  preview: "An app drawing a preview card, which means someone pasted a link to the site.",
+  tool: "SEO crawlers, uptime monitors, scripts and anything else that is not a browser.",
+};
+const STATE = {
+  not_configured: ["Cloudflare’s numbers are off: the token is not set.", "The one-time step is in docs/cloudflare-data-setup.md."],
+  stub: ["Local stand-in.", "Made-up numbers; Cloudflare is not asked."],
+};
+let group = "all", caughtUp = false;
+const inGroup = (cls) => group === "all" || cls === group || (group === "ai" && cls === "assistant");
+const shortDay = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString([], { month: "short", day: "numeric" });
+
+function lists(d) {
+  bars("agents", d.agents.filter((a) => inGroup(a.cls)).map((a) => ({ ...a, key: a.name })), { label: (a) => `${esc(a.name)}<span class="tag">${LABEL[a.cls] || esc(a.cls)}</span>`, limit: 8, none: "None in this period." });
+  const byPath = new Map();
+  for (const h of d.hits) if (inGroup(h.cls)) byPath.set(h.path, (byPath.get(h.path) ?? 0) + h.count);
+  bars("paths", [...byPath].map(([key, count]) => ({ key, count })).sort((a, b) => b.count - a.count), { limit: 8, none: "None in this period." });
+}
+
+function notice(d, progress) {
+  const el = $("edgeState");
+  const [says, more] = progress ? [progress, ""] : d.error ? ["Cloudflare could not be read: " + d.error, "The numbers below are the last ones that came through. If the token was replaced or deleted, set CF_ANALYTICS_TOKEN again: docs/cloudflare-data-setup.md."] : STATE[d.config] || (d.truncated ? ["Some days had more requests than one answer from Cloudflare holds.", "The busiest names and pages are all here; the smallest may be missing from those days."] : []);
+  el.innerHTML = says ? `${esc(says)}${more ? `<button class="info" type="button" data-tip="${esc(more)}"></button>` : ""}` : "";
+  el.hidden = !says;
+}
+
+/** On opening the page: fetch the days Cloudflare has that are not stored yet, a few at a time, then draw again. */
+async function catchUp(d) {
+  if (caughtUp || d.config === "not_configured" || !d.pending) return;
+  caughtUp = true;
+  let left = d.pending;
+  try {
+    for (let i = 0; i < 8 && left; i++) {
+      notice(d, `Reading Cloudflare: ${plural(left, "day")} to go.`);
+      const r = await api("POST", "edge/pull", {});
+      if (r.error || !r.pulled.length) break;
+      left = r.pending;
+    }
+  } catch {}
+  load();
+}
+
+start((d) => {
+  const dates = [], from = Date.parse(d.since + "T00:00:00Z");
+  for (let i = 0; i < d.days; i++) dates.push(new Date(from + i * 86400000).toISOString().slice(0, 10));
+  $("classes").innerHTML = d.classes.map((c) => {
+    const line = dates.map((x) => d.series.find((s) => s.day === x && s.cls === c.key)?.count ?? 0);
+    return `<div class="card stat"><p class="label">${esc(c.label)}<button class="info" type="button" data-tip="${esc(CLASS_TIP[c.key] || "")}"></button></p><div class="statrow"><b>${fmt(c.count)}</b><span>${dates.length > 1 && c.count ? spark(line) : ""}</span></div></div>`;
+  }).join("");
+  lists(d);
+
+  const previews = $("previews");
+  previews.classList.remove("open");
+  previews.innerHTML = d.previews.length
+    ? d.previews.map((p, i) => `<div class="row${i >= 6 ? " extra" : ""}"><span class="name">${esc(p.name)}<span class="tag">${esc(p.path)}</span></span><span class="value">${esc(shortDay(p.day))}</span></div>`).join("") + (d.previews.length > 6 ? `<button class="btn small showall" type="button" data-open-list>Show all ${d.previews.length}</button>` : "")
+    : '<p class="empty">None in this period.</p>';
+
+  $("files").innerHTML = d.files.length
+    ? d.files.map((f) => `<div class="row"><span class="name">${esc(f.path.split("/").pop())}</span><span class="value">${plural(f.opened, "open")}</span><span class="sub" style="grid-column:1 / -1">${[plural(f.clicks, "click") + " on the site", f.software ? `${fmt(f.software)} ${f.software === 1 ? "fetch" : "fetches"} by software` : ""].filter(Boolean).join(" · ")}</span></div>`).join("")
+    : '<p class="empty">None in this period.</p>';
+
+  const k = d.check;
+  $("check").innerHTML = k
+    ? `<div class="statrow" style="margin-bottom:18px"><b style="font-family:var(--display);font-size:2.3rem;line-height:1;font-weight:500">${fmt(k.missed)}</b><span class="sub">of ${plural(k.edge, "page load")}</span></div>
+       <dl class="facts" style="grid-template-columns:1fr auto;margin:0"><dt>Served to browsers</dt><dd>${fmt(k.edge)}</dd><dt>Counted by the site</dt><dd>${fmt(k.counted)}</dd><dt>Yours</dt><dd>${fmt(k.own)}</dd></dl>`
+    : '<p class="empty">Nothing to compare yet.</p>';
+  $("checkInfo").dataset.tip = "Pages Cloudflare served to browsers, set against the page loads the site counted itself and the ones that were yours. What is left over was never counted: a browser that blocks the counting script, or software calling itself a browser. Visits the site already counted are not added again." + (k ? ` Compared from ${shortDay(k.from)}, when the site began counting page loads this way.` : " The comparison starts with the first page load counted after this was added.");
+  $("about").dataset.tip = "Software that reads the site without being a person in a browser: AI assistants and crawlers, search engines, and the previews apps draw when a link is pasted. The site’s own counting only hears from browsers, so this comes from Cloudflare, which serves the site and sees every request. None of it is added to your visitor numbers, and nothing here is about one visitor. Days are UTC." + (d.pulledAt ? ` Read ${ago(d.pulledAt)}; it is read again daily and when this page is opened.` : "");
+  notice(d);
+  catchUp(d);
+}, "edge");
+
+$("which").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || !data) return;
+  group = b.dataset.c;
+  document.querySelectorAll("#which button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  lists(data);
+});
+</script>

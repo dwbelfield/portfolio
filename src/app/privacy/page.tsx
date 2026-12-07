@@ -16,6 +16,10 @@ const points: [string, string][] = [
     "Each page view adds one to that day's count for the page, the site that linked to it, the campaign tag in the link, and the country. The same goes for the kind of device and browser, how long a page was on screen, whether it was read to the end, and clicks on links that leave the site. A daily visitor count uses a one-way code made from your connection and browser with a key that's thrown away after two days, so these counts can't follow a visit from one day to the next. Your IP address isn't stored.",
   ],
   [
+    "What the host sees.",
+    "The site is served by Cloudflare, which, like any host, handles every request for a page. I read its daily totals to see what my own counting can't: how often search engines, AI crawlers and link previews fetched a page, and how many pages went to browsers that never reported in. These are counts by page and by the name the software gives itself. They hold no address and nothing about one visitor, and they are never matched to a visit.",
+  ],
+  [
     "Return visits.",
     "Unless a visit is opted out (see the last point), its session record also carries a second one-way code, made from your connection and the kind of device, browser and language you use. It lets a return visit show up as the same visitor instead of a new one. It can't be turned back into an address, and it is deleted with the session record after 180 days. On its own it says nothing about who you are; it gets a name only if you give one by booking a call (see below).",
   ],
