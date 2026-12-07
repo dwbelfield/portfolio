@@ -1,168 +1,150 @@
-"""Cyber ring that turns to face the camera and opens into an eye.
+"""The Ring of Gyges, reversed: a schematic film in the site's line style.
+
+A ring hovers over a plinth in isometric view, turning on its stone. It turns to face you, the stone sinks to the
+centre, and the ring opens into an eye: iris rings and spokes in steel, the lids drawn in white, the pupil's light
+the one amber mark. Thin steel lines on dark faces, as in components/schematics/kit.tsx.
 
 Run with Blender as a Python module (pip install bpy), from the repo root:
-    python3 scripts/blender/ring-of-gyges.py all <out_dir>
-Renders frames 1..72; the video plays them forward, holds, then plays them back.
+    python3 scripts/blender/ring-of-gyges.py all <out_dir> [start] [step]
+    python3 scripts/blender/ring-of-gyges.py 1,40,72 <out_dir>      (test frames)
+Renders frames 1..72. The film plays them forward, holds on the eye, plays them back and holds on the ring.
 """
 import math
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
-FRAME = sys.argv[1] if len(sys.argv) > 1 else "60"
-OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/ring/out"
+FRAME = sys.argv[1] if len(sys.argv) > 1 else "72"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/ring/out2"
 END = 72
 
-# ---------------------------------------------------------------- reset
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.frame_start, scene.frame_end = 1, END
 scene.render.fps = 24
 scene.render.resolution_x, scene.render.resolution_y = 1280, 720
-scene.render.resolution_percentage = 100
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
-scene.cycles.samples = 48
-scene.cycles.use_denoising = True
-scene.cycles.max_bounces = 4
+scene.cycles.samples = 6
+scene.cycles.use_denoising = False
+scene.cycles.max_bounces = 0
 scene.view_settings.view_transform = "Standard"
-scene.view_settings.look = "None"
-scene.render.film_transparent = False
+scene.render.filter_size = 1.2
 
-def srgb(h):
+
+def lin(h):
     h = h.lstrip("#")
     c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c] + [1.0]
+    return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
 
-BG = srgb("#171b1f")
-AMBER = srgb("#f5a524")
-STEEL = srgb("#8e9aa4")
-WHITE = srgb("#e6e9ec")
+
+# The kit's palette.
+PANEL = lin("#171b1f")
+FAINT, STEEL, LIGHT, WHITE = lin("#3A444D"), lin("#5B6772"), lin("#8E9AA4"), lin("#F5F6F7")
+AMBER = lin("#F5A524")
+TOP, LEFT, RIGHT = lin("#1B2126"), lin("#161B20"), lin("#12161A")
 
 world = bpy.data.worlds.new("w")
 scene.world = world
 world.use_nodes = True
-world.node_tree.nodes["Background"].inputs[0].default_value = BG
-world.node_tree.nodes["Background"].inputs[1].default_value = 1.0
+bg = world.node_tree.nodes["Background"]
+bg.inputs[0].default_value = PANEL + [1]
 
-# ---------------------------------------------------------------- materials
-def emission(name, color, strength):
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    e = nt.nodes.new("ShaderNodeEmission")
-    e.inputs[0].default_value = color
-    e.inputs[1].default_value = strength
-    nt.links.new(e.outputs[0], out.inputs[0])
-    return m
 
-def metal(name, base, rough=0.28, traces=None):
-    """Dark metal; with `traces`, glowing circuit lines cut into it along its UVs."""
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    p = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    p.inputs["Base Color"].default_value = base
-    p.inputs["Metallic"].default_value = 1.0
-    p.inputs["Roughness"].default_value = rough
-    if traces:
-        uv = nt.nodes.new("ShaderNodeTexCoord")
-        mp = nt.nodes.new("ShaderNodeMapping")
-        mp.inputs["Scale"].default_value = (traces["u"], traces["v"], 1)
-        br = nt.nodes.new("ShaderNodeTexBrick")
-        br.inputs["Mortar Size"].default_value = traces["mortar"]
-        br.inputs["Color1"].default_value = (0, 0, 0, 1)
-        br.inputs["Color2"].default_value = (0, 0, 0, 1)
-        br.inputs["Mortar"].default_value = (1, 1, 1, 1)
-        br.offset = 0.5
-        br.squash = 1.0
-        nt.links.new(uv.outputs["UV"], mp.inputs[0])
-        nt.links.new(mp.outputs[0], br.inputs[0])
-        # Only some of the mortar lines glow: a noise mask breaks them into circuit runs.
-        noise = nt.nodes.new("ShaderNodeTexNoise")
-        noise.inputs["Scale"].default_value = traces["noise"]
-        nt.links.new(uv.outputs["UV"], noise.inputs[0])
-        ramp = nt.nodes.new("ShaderNodeValToRGB")
-        ramp.color_ramp.elements[0].position = 0.55
-        ramp.color_ramp.elements[1].position = 0.57
-        nt.links.new(noise.outputs[0], ramp.inputs[0])
-        mul = nt.nodes.new("ShaderNodeMath")
-        mul.operation = "MULTIPLY"
-        nt.links.new(br.outputs["Fac"], mul.inputs[0])
-        nt.links.new(ramp.outputs[0], mul.inputs[1])
-        s = nt.nodes.new("ShaderNodeMath")
-        s.operation = "MULTIPLY"
-        s.inputs[1].default_value = traces["strength"]
-        nt.links.new(mul.outputs[0], s.inputs[0])
-        p.inputs["Emission Color"].default_value = traces["color"]
-        nt.links.new(s.outputs[0], p.inputs["Emission Strength"])
-    nt.links.new(p.outputs[0], out.inputs[0])
-    return m
-
-def trace_mat(name, n, seed, strength=1.3):
-    """Dark metal with glowing dashes along U: a circuit trace of runs and gaps."""
+def flat(name, line, faces=None, glow=None):
+    """A flat face colour that ignores light (or a glow), and the colour Freestyle draws its edges in."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
     L = nt.links.new
     out = nt.nodes.new("ShaderNodeOutputMaterial")
-    p = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    p.inputs["Base Color"].default_value = srgb("#20262b")
-    p.inputs["Metallic"].default_value = 1.0
-    p.inputs["Roughness"].default_value = 0.35
-    uv = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    L(uv.outputs["UV"], sep.inputs[0])
-    def math(op, a, b=None):
-        node = nt.nodes.new("ShaderNodeMath")
-        node.operation = op
-        for i, v in enumerate((a, b)):
-            if v is None:
-                continue
-            if isinstance(v, (int, float)):
-                node.inputs[i].default_value = v
-            else:
-                L(v, node.inputs[i])
-        return node.outputs[0]
-    u = math("ADD", math("MULTIPLY", sep.outputs[0], n), seed)
-    dash = math("LESS_THAN", math("FRACT", u), 0.72)
-    comb = nt.nodes.new("ShaderNodeCombineXYZ")
-    L(math("MULTIPLY", u, 0.17), comb.inputs[0])
-    comb.inputs[1].default_value = seed
-    noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 1.0
-    L(comb.outputs[0], noise.inputs[0])
-    on = math("GREATER_THAN", noise.outputs[0], 0.5)
-    glow = math("MULTIPLY", math("MULTIPLY", dash, on), strength)
-    p.inputs["Emission Color"].default_value = AMBER
-    L(glow, p.inputs["Emission Strength"])
-    L(p.outputs[0], out.inputs[0])
+    e = nt.nodes.new("ShaderNodeEmission")
+    e.inputs[1].default_value = 1.0
+    if glow:
+        e.inputs[0].default_value = glow + [1]
+    elif faces == "solid":
+        # Three tones by which way a face points, as the kit's boxes do.
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        L(geo.outputs["Normal"], sep.inputs[0])
+        up = nt.nodes.new("ShaderNodeMath")
+        up.operation = "GREATER_THAN"
+        up.inputs[1].default_value = 0.5
+        L(sep.outputs[2], up.inputs[0])
+        side = nt.nodes.new("ShaderNodeMath")
+        side.operation = "GREATER_THAN"
+        side.inputs[1].default_value = 0.0
+        L(sep.outputs[0], side.inputs[0])
+        m1 = nt.nodes.new("ShaderNodeMix")
+        m1.data_type = "RGBA"
+        m1.inputs["A"].default_value = LEFT + [1]
+        m1.inputs["B"].default_value = RIGHT + [1]
+        L(side.outputs[0], m1.inputs["Factor"])
+        m2 = nt.nodes.new("ShaderNodeMix")
+        m2.data_type = "RGBA"
+        L(m1.outputs["Result"], m2.inputs["A"])
+        m2.inputs["B"].default_value = TOP + [1]
+        L(up.outputs[0], m2.inputs["Factor"])
+        L(m2.outputs["Result"], e.inputs[0])
+    else:
+        e.inputs[0].default_value = (faces or LEFT) + [1]
+    L(e.outputs[0], out.inputs[0])
+    m.line_color = line + [1]
     return m
 
-M_BAND = metal("band", srgb("#3a434c"), 0.3)
-M_DARK = metal("dark", srgb("#2a3138"), 0.35)
-M_AMBER = emission("amber", AMBER, 1.7)
-M_AMBER_SOFT = emission("amberSoft", AMBER, 5)
-M_STEEL = emission("steel", STEEL, 2.2)
-M_FAINT = emission("faint", STEEL, 0.8)
-M_GRID = emission("grid", STEEL, 0.22)
-M_LID = emission("lid", WHITE, 4.5)
-M_PUPIL = metal("pupil", srgb("#0b0d0f"), 0.5)
 
-# ---------------------------------------------------------------- objects
-def torus(name, R, r, mat, maj=160, mino=32):
-    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=maj, minor_segments=mino, generate_uvs=True)
-    o = bpy.context.object
-    o.name = name
+M_PLINTH = flat("plinth", STEEL, "solid")
+M_BAND = flat("band", STEEL, TOP)
+M_RAIL = flat("rail", FAINT, LEFT)
+M_BEZEL = flat("bezel", STEEL, "solid")
+M_STONE = flat("stone", AMBER, glow=AMBER)
+M_IRIS = flat("iris", LIGHT, RIGHT)
+M_IRIS_F = flat("irisFaint", STEEL, RIGHT)
+M_PUPIL = flat("pupil", LIGHT, lin("#0e1114"))
+M_LID = flat("lid", WHITE, glow=WHITE)
+M_CREASE = flat("crease", FAINT, glow=FAINT)
+M_GUIDE = flat("guide", FAINT, glow=FAINT)
+
+# ---------------------------------------------------------------- Freestyle: the lines
+scene.render.use_freestyle = True
+scene.render.line_thickness_mode = "ABSOLUTE"
+vl = scene.view_layers[0]
+fs = vl.freestyle_settings
+fs.crease_angle = math.radians(140)
+ls = fs.linesets.active if fs.linesets else fs.linesets.new("lines")
+ls.select_by_visibility = True
+ls.visibility = "VISIBLE"
+ls.select_silhouette = True
+ls.select_border = True
+ls.select_crease = True
+ls.select_edge_mark = True
+ls.select_contour = False
+ls.select_external_contour = False
+style = ls.linestyle or bpy.data.linestyles.new("schem")
+ls.linestyle = style
+style.thickness = 1.9
+style.caps = "ROUND"
+style.chaining = "PLAIN"
+mod = style.color_modifiers.new("byMaterial", "MATERIAL")
+mod.material_attribute = "LINE"
+mod.blend = "MIX"
+mod.influence = 1.0
+
+
+def obj(o, mat):
+    o.data.materials.clear()
     o.data.materials.append(mat)
-    bpy.ops.object.shade_smooth()
     return o
+
+
+def torus(R, r, mat, maj=96, mino=12):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=maj, minor_segments=mino)
+    o = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    return obj(o, mat)
+
 
 def empty(name, loc=(0, 0, 0)):
     o = bpy.data.objects.new(name, None)
@@ -170,183 +152,185 @@ def empty(name, loc=(0, 0, 0)):
     o.location = loc
     return o
 
-def parent(child, to):
-    child.parent = to
 
-# Pivot for the ring: it starts tilted back, turning, and ends facing the camera.
-ring = empty("ringPivot")
-band = torus("band", 1.0, 0.13, M_BAND)
-parent(band, ring)
-# Circuit traces: thin rails around the tube, each broken into glowing runs and dark gaps.
-for k, (deg, n) in enumerate([(-62, 40), (-30, 64), (0, 52), (30, 72), (62, 44), (150, 36), (210, 36)]):
-    th = math.radians(deg)
-    rail = torus(f"rail{k}", 1.0 + 0.131 * math.cos(th), 0.0075, trace_mat(f"trace{k}", n, k * 1.37), 240, 8)
-    rail.location.z = 0.131 * math.sin(th)
-    parent(rail, ring)
-
-# The signet: a hexagonal bezel on top of the band, holding the amber stone.
-bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.2, depth=0.16, location=(0, 1.14, 0))
-bezel = bpy.context.object
-bezel.rotation_euler = (math.radians(90), 0, 0)
-bezel.data.materials.append(M_DARK)
-signet = empty("signet", (0, 1.14, 0))
-parent(signet, ring)
-parent(bezel, signet)
-bezel.location = (0, 0, 0)
-bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.11, location=(0, 1.24, 0))
-stone = bpy.context.object
-stone.data.materials.append(M_AMBER)
-bpy.ops.object.shade_smooth()
-# The stone has its own pivot so it can travel to the centre and become the pupil's light.
-stonePivot = empty("stonePivot")
-parent(stonePivot, ring)
-parent(stone, stonePivot)
-
-# ---- the eye, all of it inside the ring's plane (ring local XY), facing the camera once the ring has turned.
-eye = empty("eye")
-parent(eye, ring)
-# Iris: concentric rings and radial spokes, like a digital aperture.
-irisRings = []
-for i, (R, mat) in enumerate([(0.84, M_STEEL), (0.66, M_FAINT), (0.5, M_STEEL), (0.38, M_FAINT)]):
-    t = torus(f"iris{i}", R, 0.008, mat, 160, 8)
-    parent(t, eye)
-    irisRings.append(t)
-spokes = empty("spokes")
-parent(spokes, eye)
-N = 36
-for k in range(N):
-    a = 2 * math.pi * k / N
-    inner, outer = 0.32, (0.8 if k % 3 == 0 else 0.6)
-    mid = (inner + outer) / 2
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(math.cos(a) * mid, math.sin(a) * mid, 0))
-    s = bpy.context.object
-    s.scale = ((outer - inner), 0.006 if k % 3 else 0.011, 0.006)
-    s.rotation_euler = (0, 0, a)
-    s.data.materials.append(M_STEEL if k % 3 == 0 else M_FAINT)
-    parent(s, spokes)
-# Pupil: a dark disc with an amber ring of light.
-bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.3, depth=0.02, location=(0, 0, 0))
-pupil = bpy.context.object
-pupil.data.materials.append(M_PUPIL)
-parent(pupil, eye)
-pupilRing = torus("pupilRing", 0.3, 0.012, M_AMBER, 160, 12)
-parent(pupilRing, eye)
-
-# The lids: an almond drawn in light around the ring, as two curves that draw themselves in.
-def lid(name, sign):
-    cu = bpy.data.curves.new(name, "CURVE")
+def ribbon(points, mat, width=0.02):
+    """A flat strip through points in local XY, drawn as a filled line (no Freestyle edges)."""
+    cu = bpy.data.curves.new("strip", "CURVE")
     cu.dimensions = "3D"
-    cu.bevel_depth = 0.011
-    cu.bevel_resolution = 4
-    sp = cu.splines.new("BEZIER")
-    sp.bezier_points.add(1)
-    a, b = sp.bezier_points
-    a.co = (-2.35, 0, 0)
-    b.co = (2.35, 0, 0)
-    a.handle_left = (-2.6, -0.1 * sign, 0)
-    a.handle_right = (-0.9, 1.75 * sign, 0)
-    b.handle_left = (0.9, 1.75 * sign, 0)
-    b.handle_right = (2.6, -0.1 * sign, 0)
-    o = bpy.data.objects.new(name, cu)
+    cu.bevel_depth = width
+    cu.bevel_resolution = 2
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(points) - 1)
+    for p, (x, y) in zip(sp.points, points):
+        p.co = (x, y, 0, 1)
+    o = bpy.data.objects.new("strip", cu)
     scene.collection.objects.link(o)
-    o.data.materials.append(M_LID)
+    o.data.materials.append(mat)
     return o, cu
 
-lidTop, cuTop = lid("lidTop", 1)
-lidBot, cuBot = lid("lidBot", -1)
-# Lids live in camera-facing space (the XZ plane) since they appear once the ring faces the camera.
-for o in (lidTop, lidBot):
-    o.rotation_euler = (math.radians(90), 0, 0)
-    o.location = (0, 0.05, 0)
-# A faint second line inside each lid, and the lash marks of a crease.
-def crease(name, sign, scale, mat):
-    o, cu = lid(name, sign)
-    cu.bevel_depth = 0.006
-    o.data.materials[0] = mat
-    o.rotation_euler = (math.radians(90), 0, 0)
-    o.scale = (scale, 1, scale * 1.08)
-    o.location = (0, 0.06, 0.18 * sign)
-    return o, cu
 
-creaseTop, cuCrease = crease("creaseTop", 1, 0.92, M_FAINT)
-
-# Scan grid behind: faint horizontal lines that read as a screen.
-grid = empty("grid")
-for k in range(-9, 10):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 2.5, k * 0.36))
-    g = bpy.context.object
-    g.scale = (14, 0.004, 0.004)
-    g.data.materials.append(M_GRID)
-    parent(g, grid)
-grid.scale = (1, 1, 1)
-
-# ---------------------------------------------------------------- camera and light
+# ---------------------------------------------------------------- the camera: true isometric, orthographic
 cam_data = bpy.data.cameras.new("cam")
-cam_data.lens = 50
+cam_data.type = "ORTHO"
+cam_data.ortho_scale = 10.4
 cam = bpy.data.objects.new("cam", cam_data)
 scene.collection.objects.link(cam)
-cam.location = (0, -11.5, 0.25)
-cam.rotation_euler = (math.radians(90) - math.atan2(0.25, 11.5) * 0, 0, 0)
-cam.rotation_euler = (math.radians(89), 0, 0)
+VIEW = Vector((1, -1, 1)).normalized()
+cam.location = VIEW * 30 + Vector((0, 0, 0.75))
+cam.rotation_euler = (math.radians(54.7356), 0, math.radians(45))
 scene.camera = cam
-for loc, power, size in [((-4, -5, 5), 260, 4), ((5, -3, -2), 120, 3), ((0, 4, 3), 300, 4)]:
-    ld = bpy.data.lights.new("l", "AREA")
-    ld.energy = power
-    ld.size = size
-    ld.color = (0.85, 0.9, 1.0)
-    lo = bpy.data.objects.new("l", ld)
-    scene.collection.objects.link(lo)
-    lo.location = loc
-    lo.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 
-# ---------------------------------------------------------------- animation
+# ---------------------------------------------------------------- the plinth
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, -1.15))
+plinth = obj(bpy.context.object, M_PLINTH)
+plinth.scale = (2.4, 2.4, 0.36)
+
+# ---------------------------------------------------------------- the ring, on a pivot that faces the camera when it rests
+# `face` turns the ring's own Z toward the camera with its own Y up the screen; `ring` is turned away from that and
+# comes back to it.
+face = empty("face", (0, 0, 1.5))
+up = Vector((0, 0, 1))
+z = VIEW
+x = up.cross(z).normalized()
+y = z.cross(x).normalized()
+from mathutils import Matrix
+face.rotation_mode = "QUATERNION"
+face.rotation_quaternion = Matrix((x, y, z)).transposed().to_quaternion()
+ring = empty("ring")
+ring.parent = face
+
+band = torus(1.0, 0.14, M_BAND)
+band.parent = ring
+# Two fine rails on the band's face: the cut lines of a circuit.
+for zz in (-0.08, 0.08):
+    r = torus(1.0, 0.004, M_RAIL, 128, 4)
+    r.location.z = zz * 1.65
+    r.parent = ring
+# Tick marks around the band, like the teeth of a dial.
+ticks = empty("ticks")
+ticks.parent = ring
+for k in range(24):
+    a = 2 * math.pi * k / 24
+    o, cu = ribbon([(math.cos(a) * 1.15, math.sin(a) * 1.15), (math.cos(a) * 1.22, math.sin(a) * 1.22)], M_CREASE, 0.008)
+    o.location.z = 0.0
+    o.parent = ticks
+
+# The setting: a hexagonal bezel on top of the band, and the stone in it.
+signet = empty("signet", (0, 1.16, 0))
+signet.parent = ring
+bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.22, depth=0.2)
+bezel = obj(bpy.context.object, M_BEZEL)
+bezel.rotation_euler = (math.radians(90), 0, 0)
+bezel.parent = signet
+stoneP = empty("stoneP", (0, 1.3, 0))
+stoneP.parent = ring
+bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.1)
+stone = obj(bpy.context.object, M_STONE)
+bpy.ops.object.shade_smooth()
+stone.parent = stoneP
+
+# ---- the eye, in the ring's own plane
+eye = empty("eye")
+eye.parent = ring
+irisRings = []
+for R, mat in [(0.82, M_IRIS), (0.66, M_IRIS_F), (0.5, M_IRIS)]:
+    t = torus(R, 0.006, mat, 128, 4)
+    t.parent = eye
+    irisRings.append(t)
+spokes = empty("spokes")
+spokes.parent = eye
+for k in range(30):
+    a = 2 * math.pi * k / 30
+    outer = 0.8 if k % 3 == 0 else 0.64
+    o, cu = ribbon([(math.cos(a) * 0.36, math.sin(a) * 0.36), (math.cos(a) * outer, math.sin(a) * outer)], M_IRIS if k % 3 == 0 else M_IRIS_F, 0.0035)
+    o.parent = spokes
+bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.34, depth=0.03)
+pupil = obj(bpy.context.object, M_PUPIL)
+pupil.parent = eye
+
+
+def almond(sign, span, lift, steps=40):
+    pts = []
+    for i in range(steps + 1):
+        t = i / steps
+        xx = -span + 2 * span * t
+        pts.append((xx, sign * lift * math.sin(math.pi * t) ** 0.9))
+    return pts
+
+
+lids = []
+for sign in (1, -1):
+    o, cu = ribbon(almond(sign, 2.2, 1.3), M_LID, 0.009)
+    o.parent = ring
+    o.location.z = 0.02
+    lids.append(cu)
+crease_o, crease_cu = ribbon(almond(1, 1.85, 1.5), M_CREASE, 0.005)
+crease_o.parent = ring
+lids.append(crease_cu)
+lid_objs = [c for c in ring.children if c.type == "CURVE" and c.data in lids]
+
+# A dashed guide from the plinth up to the ring, as the drawings mark a thing held in the air.
+guide = empty("guide")
+for k in range(9):
+    z0 = -0.97 + k * 0.17
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.008, depth=0.08, location=(0, 0, z0))
+    obj(bpy.context.object, M_GUIDE).parent = guide
+
+
+# ---------------------------------------------------------------- motion
 def smooth(t):
     t = max(0.0, min(1.0, t))
     return t * t * (3 - 2 * t)
 
+
 def phase(f, a, b):
     return smooth((f - a) / (b - a))
 
+
 def pose(f):
-    turn = phase(f, 16, 44)       # ring turns to face the camera
-    grow = phase(f, 30, 50)       # ring widens into the eye's rim
-    bezelOut = phase(f, 28, 40)   # the setting sinks away
-    travel = phase(f, 32, 52)     # the stone travels to the centre
-    iris = [phase(f, 38 + 4 * i, 54 + 4 * i) for i in range(4)]
+    turn = phase(f, 10, 40)
+    grow = phase(f, 28, 48)
+    sink = phase(f, 26, 38)
+    travel = phase(f, 30, 50)
+    iris = [phase(f, 38 + 5 * i, 54 + 5 * i) for i in range(3)]
     spoke = phase(f, 44, 62)
-    lids = phase(f, 46, 68)
     pupilIn = phase(f, 40, 56)
-    # Tilted back and turning to begin with; facing the camera, signet up, at the end.
-    ring.rotation_euler = (math.radians(90 - 14 * (1 - turn)), 0, math.radians(72 * (1 - turn) + 10 * math.sin(f / 7) * (1 - turn)))
-    s = 1 + 0.22 * grow
+    lid = phase(f, 46, 68)
+    # The ring turns on its upright axis (its own Y) from nearly edge-on to facing.
+    ring.rotation_mode = "XYZ"
+    ring.rotation_euler = (0, math.radians(68 * (1 - turn) + 6 * math.sin(f / 8) * (1 - turn)), 0)
+    s = 1 + 0.18 * grow
     ring.scale = (s, s, s)
-    signet.scale = [max(1e-4, 1 - bezelOut)] * 3
-    stonePivot.location = (0, -1.24 * travel, 0.0)
-    st = 1 - 0.3 * travel
+    signet.scale = [max(1e-4, 1 - sink)] * 3
+    signet.hide_render = sink > 0.99
+    for c in signet.children:
+        c.hide_render = sink > 0.99
+    stoneP.location = (0, 1.3 * (1 - travel), 0.03 * travel)
+    st = 1 + 0.25 * travel
     stone.scale = (st, st, st)
+    ticks.rotation_euler = (0, 0, math.radians(30 * f / END))
     for t, k in zip(irisRings, iris):
-        v = max(1e-4, k)
-        t.scale = (v, v, v)
+        t.scale = [max(1e-4, k)] * 3
+        t.hide_render = k < 0.01
     spokes.scale = [max(1e-4, spoke)] * 3
-    spokes.rotation_euler = (0, 0, math.radians(-40 * (1 - spoke)))
-    pupil.scale = [max(1e-4, pupilIn)] * 2 + [1]
-    pupilRing.scale = [max(1e-4, pupilIn)] * 3
-    for cu in (cuTop, cuBot, cuCrease):
-        cu.bevel_factor_start = 0.5 - 0.5 * lids
-        cu.bevel_factor_end = 0.5 + 0.5 * lids
-    for o in (lidTop, lidBot, creaseTop):
-        o.hide_render = lids < 0.01
-    for o, v in [(pupil, pupilIn), (pupilRing, pupilIn)] + list(zip(irisRings, iris)):
-        o.hide_render = v < 0.01
+    spokes.rotation_euler = (0, 0, math.radians(-30 * (1 - spoke)))
     for c in spokes.children:
         c.hide_render = spoke < 0.01
-    grid.location.z = -0.18 * (f / END)
+    pupil.scale = (max(1e-4, pupilIn), max(1e-4, pupilIn), 1)
+    pupil.hide_render = pupilIn < 0.01
+    for cu in lids:
+        cu.bevel_factor_start = 0.5 - 0.5 * lid
+        cu.bevel_factor_end = 0.5 + 0.5 * lid
+    for o in lid_objs:
+        o.hide_render = lid < 0.01
+
 
 def render(f, path):
     scene.frame_set(f)
     pose(f)
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
+
 
 if FRAME == "all":
     start = int(sys.argv[3]) if len(sys.argv) > 3 else 1

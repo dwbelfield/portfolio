@@ -43,7 +43,7 @@ export const essays: Essay[] = [
     video: {
       src: "/media/blog/ring-of-gyges-reversed.mp4",
       poster: "/media/blog/ring-of-gyges-reversed-still.jpg",
-      label: "A dark metal ring traced with glowing amber circuit lines turns to face the viewer, its stone sinks to the centre, and it opens into a single watching eye.",
+      label: "A line schematic: a ring hovers above a plinth, turns to face the viewer, its amber stone sinks to the centre, and it opens into a single watching eye.",
     },
     title: "The Ring of Gyges, Reversed",
     subtitle: "Life after privacy",
@@ -52,12 +52,12 @@ export const essays: Essay[] = [
       "AI may soon unseal every digital secret, past and present. Plato’s Ring of Gyges, reversed: what happens to power when everyone can see.",
     cover: {
       src: "/media/blog/ring-of-gyges-reversed-card.png",
-      alt: "A dark metal ring traced with glowing amber circuit lines, opened into a single watching eye, beside the title: The Ring of Gyges, Reversed.",
+      alt: "A line schematic of a ring hovering above a plinth, opened into a single watching eye, beside the title: The Ring of Gyges, Reversed.",
       width: 1200,
       height: 630,
     },
     ogImage: "/media/blog/ring-of-gyges-reversed-card.png",
-    ogAlt: "A dark metal ring traced with glowing amber circuit lines, opened into a single watching eye, beside the title: The Ring of Gyges, Reversed, life after privacy.",
+    ogAlt: "A line schematic of a ring hovering above a plinth, opened into a single watching eye, beside the title: The Ring of Gyges, Reversed, life after privacy.",
     sections: [
       {
         heading: "",
