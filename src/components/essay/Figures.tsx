@@ -25,6 +25,54 @@ type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 /** How late a mark draws in, as a share of the figure's way into view. */
 const late = (percent: number): Vars => ({ "--d": `${percent}%` });
 
+/** Two screenshots side by side, each with a line saying whose post it is. */
+function Shots({ shots, note }: { shots: { src: string; alt: string; width: number; height: number; label: string }[]; note?: string }) {
+  return (
+    <figure className="my-8 md:my-10">
+      <div className="grid items-start gap-4 sm:grid-cols-2">
+        {shots.map((s) => (
+          <div key={s.src} className="flex flex-col gap-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are served as they are */}
+            <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" className="block h-auto w-full rounded-xl border border-white/[0.08]" />
+            <span className="text-[13px] text-[#7F8B95]">{s.label}</span>
+          </div>
+        ))}
+      </div>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
+/**
+ * A climb drawn as a staircase: each result a step, rising to the right, and the summit above them as a dashed,
+ * amber outline because no one has stood on it yet.
+ */
+function Climb({ title, steps, summit, note }: { title: string; steps: { label: string; by: string }[]; summit: { label: string; text: string }; note?: string }) {
+  const rise = 100 / (steps.length + 1);
+  return (
+    <figure className={`${CARD} fig`}>
+      <figcaption className={TITLE}>{title}</figcaption>
+      <ol className="mt-6 flex flex-col-reverse gap-2.5" aria-label="From the first step up to the summit">
+        {steps.map((s, i) => (
+          <li key={s.label} className="fig-fade" style={{ marginLeft: `${i * rise * 0.55}%`, ...late(i * 10) }}>
+            <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 rounded-lg bg-[#2A3239] px-4 py-2.5">
+              <span className="text-[15px] font-medium text-fg">{s.label}</span>
+              <span className="text-[13px] text-[#9AA6B0]">{s.by}</span>
+            </span>
+          </li>
+        ))}
+        <li className="fig-fade" style={{ marginLeft: `${steps.length * rise * 0.55}%`, ...late(steps.length * 10) }}>
+          <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 rounded-lg border border-dashed border-accent px-4 py-2.5">
+            <span className="text-[15px] font-medium text-accent">{summit.label}</span>
+            <span className="text-[13px] text-[#9AA6B0]">{summit.text}</span>
+          </span>
+        </li>
+      </ol>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
 /** Bars to compare sizes: steel for the rest, amber for the one that matters. */
 function Bars({ title, rows, note }: { title: string; rows: { label: string; value: string; width: number; result?: boolean }[]; note?: string }) {
   return (
@@ -609,6 +657,52 @@ const FIGURES: Record<FigureId, () => React.ReactElement> = {
       ticks={[0, 5000, 10000, 15000]}
       marker={{ before: 15, date: "7 April 2026", text: "Claude Mythos Preview announced" }}
       note="New CVE records by month of publication, January 2025 to November 2026. Epoch AI, from the CVE Program’s list, read 2 December 2026. Epoch notes that the jump coincided with the announcement; the chart cannot show cause."
+    />
+  ),
+  warnings: () => (
+    <Shots
+      shots={[
+        {
+          src: "/media/blog/ring-of-gyges-nsa.png",
+          alt: "A post from NSA Cyber on X, December 2: all partners and vendors should implement post-quantum mitigations now. The attached image reads: NSA releases Immediate Actions to Push Toward Post-Quantum, cybersecurity advisory.",
+          width: 596,
+          height: 464,
+          label: "NSA Cyber, December 2",
+        },
+        {
+          src: "/media/blog/ring-of-gyges-prince.png",
+          alt: "A post from Cloudflare CEO Matthew Prince on X, December 2: Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet. But it is urgent to move encrypted systems to post-quantum, maybe more appropriately called post-AI, standards. It quotes Cloudflare's joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle and SpaceX.",
+          width: 599,
+          height: 666,
+          label: "Matthew Prince, Cloudflare’s CEO, December 2",
+        },
+      ]}
+    />
+  ),
+  climb: () => (
+    <Climb
+      title="The climb toward P≠NP"
+      steps={[
+        { label: "VP ≠ VNP", by: "OpenAI and Anthropic" },
+        { label: "Matrix multiplication: ω = 9/4", by: "OpenAI" },
+        { label: "A tight bound for the Fourier transform", by: "OpenAI" },
+        { label: "QIP(2) = PSPACE", by: "Yupan Liu, with AI" },
+        { label: "The Riemann Hypothesis", by: "Alpöge and Anthropic, in Lean" },
+      ]}
+      summit={{ label: "P ≠ NP", text: "Not yet" }}
+      note="The results Scott Aaronson lists in “HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT,” Shtetl-Optimized, November 2026. Most are the labs’ own claims, which Aaronson takes as correct unless shown otherwise. The order is ours, not a timeline."
+    />
+  ),
+  glass: () => (
+    <Compare
+      left={{ label: "One-way glass", items: ["The state sees every citizen", "Citizens can’t see the Party", "Bentham’s Panopticon"] }}
+      right={{ label: "A window", items: ["Citizens see who holds power", "Trades, meetings and searches in the open", "Kant’s test, enforced"] }}
+    />
+  ),
+  paths: () => (
+    <Numbered
+      title="Six paths forward"
+      items={["Publish before it leaks", "Open a resignation window", "Rules for the AI labs", "Prove what’s real", "Make the glass two-way", "Get better at forgiving"]}
     />
   ),
   wall: () => (
