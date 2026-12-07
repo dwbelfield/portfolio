@@ -51,7 +51,7 @@ import { parseIp, isPublicIp, canonicalIp } from "./gtm/visitors/net.mjs";
 import { browserOf, channelOf, ipHex, cacheRange, registryLookup, reverseDns, nameCompany } from "./identify.mjs";
 import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch, markOwn } from "./report.mjs";
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
-import { bookingReport, ownerCancel, bookingSchema } from "./booking.mjs";
+import { bookingReport, ownerCancel, ownerBrief, bookingSchema } from "./booking.mjs";
 import { returningKey, addressCode, optedOut } from "./visitor-key.mjs";
 import { adminPage } from "./admin/index.mjs";
 import { agentOf, automatedBrowser, edgeReport, pullEdge } from "./edge.mjs";
@@ -493,6 +493,9 @@ export async function handleAnalytics(request, env, ctx) {
         return json(await bookingReport(env, url));
       case "POST bookings/cancel":
         return json(await ownerCancel(env, url, body?.id));
+      // Look up who booked, again or for the first time (brief.mjs).
+      case "POST bookings/brief":
+        return json(await ownerBrief(env, url, body?.id));
       // What Cloudflare saw (edge.mjs): the report, and pulling the days that are due.
       case "GET edge":
         return json(await edgeReport(env, Math.max(1, Math.min(SESSION_DAYS, Number(searchParams.get("days")) || 30))));

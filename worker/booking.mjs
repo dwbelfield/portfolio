@@ -6,6 +6,7 @@
  *   POST /api/book                                              make a booking (same-origin only)
  *   GET  /api/book/cancel?token=…                               what a cancel link refers to
  *   POST /api/book/cancel?token=…                               cancel it (same-origin only)
+ *   GET, POST /api/book/brief?token=…                           the lookup on who booked: its reading and its answer (brief.mjs)
  * and, through analytics.mjs, the owner's /admin/api/bookings.
  *
  * Google does the calendar work and sends every email: the free/busy query says when Derek is busy, events.insert puts
@@ -25,8 +26,11 @@ import { clip } from "./shared.mjs";
 // The rules live in booking-rules.mjs, which the /book page reads too.
 import { RULES } from "./booking-rules.mjs";
 import { knownVisitorKey } from "./visitor-key.mjs";
+import { signToken, readToken } from "./tokens.mjs";
+// The brief on who booked (brief.mjs): asked for when a booking is confirmed, read and answered at /api/book/brief.
+import { BRIEF_SCHEMA, askBrief, briefConfig, briefs, briefScheduled, handleBrief } from "./brief.mjs";
 
-export { RULES };
+export { RULES, signToken, readToken };
 
 const MIN = 60_000, HOUR = 3_600_000, DAY = 86_400_000;
 const MAX_BODY = 4096;
@@ -122,33 +126,7 @@ export function computeSlots({ rules = RULES, type, now, from, days, busy = [], 
   return out;
 }
 
-// ── Signed tokens: `<value>.<expires ms>.<HMAC-SHA256>`, one secret, a purpose mixed in so one kind can't pass for another. ──
 const encoder = new TextEncoder();
-const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-async function hmac(secret, text) {
-  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return b64url(await crypto.subtle.sign("HMAC", key, encoder.encode(text)));
-}
-const sameText = (a, b) => {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-};
-export async function signToken(secret, purpose, value, expires) {
-  return `${value}.${expires}.${await hmac(secret, `${purpose}|${value}|${expires}`)}`;
-}
-/** Null for a token that isn't ours; otherwise its value, and whether it has run out. */
-export async function readToken(secret, purpose, token, now = Date.now()) {
-  if (typeof token !== "string" || token.length > 300) return null;
-  const parts = token.split(".");
-  if (parts.length !== 3) return null;
-  const [value, expiresText, signature] = parts;
-  const expires = Number(expiresText);
-  if (!value || !Number.isSafeInteger(expires)) return null;
-  if (!sameText(signature, await hmac(secret, `${purpose}|${value}|${expires}`))) return null;
-  return { value, expires, expired: now >= expires };
-}
 async function sha256(text) {
   const bytes = await crypto.subtle.digest("SHA-256", encoder.encode(text));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -280,6 +258,7 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS site_bookings_start ON site_bookings (start_at)`,
   // Per-day counters behind the abuse limits, keyed by a one-way code of the connection or the email address. Kept two days.
   `CREATE TABLE IF NOT EXISTS site_booking_limits (day TEXT NOT NULL, k TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, k))`,
+  ...BRIEF_SCHEMA,
 ];
 // Columns added after the table first shipped: CREATE IF NOT EXISTS leaves an existing table as it is, so each is added
 // here; on a database that already has it the statement fails and is ignored. `v` is the booker's returning-visitor
@@ -421,7 +400,7 @@ async function bump(db, today, key) {
 }
 const countOf = async (db, today, key) => (await db.prepare("SELECT count FROM site_booking_limits WHERE day = ? AND k = ?").bind(today, key).first())?.count ?? 0;
 
-async function book({ request, url, db, env, calendar, secret }) {
+async function book({ request, url, db, env, ctx, calendar, secret }) {
   if (Number(request.headers.get("content-length") || 0) > MAX_BODY) return json({ error: "too_large" }, 413);
   const raw = await request.text();
   if (raw.length > MAX_BODY) return json({ error: "too_large" }, 413);
@@ -505,6 +484,8 @@ async function book({ request, url, db, env, calendar, secret }) {
     throw error;
   }
   await forgetBusy(url);
+  // Who is this? A Claude session is started to find out (brief.mjs); the answer to the visitor does not wait for it.
+  ctx?.waitUntil?.(askBrief({ env, db, secret, origin: url.origin, id, local: isLocal(url) }));
   return json({ ...answer, meetUrl: event.meetUrl });
 }
 
@@ -535,9 +516,11 @@ export async function handleBooking(request, env, ctx) {
   const path = url.pathname.replace(/\/$/, "");
   const method = request.method;
   const route = `${method} ${path}`;
-  if (!["GET /api/book/slots", "POST /api/book", "GET /api/book/cancel", "POST /api/book/cancel"].includes(route)) return json({ error: "not_found" }, 404);
-  // A write must come from a page on this site (the same check as the analytics beacon).
-  if (method !== "GET" && (request.headers.get("origin") !== url.origin || request.headers.get("sec-fetch-site") === "cross-site")) return json({ error: "forbidden" }, 403);
+  if (!["GET /api/book/slots", "POST /api/book", "GET /api/book/cancel", "POST /api/book/cancel", "GET /api/book/brief", "POST /api/book/brief"].includes(route)) return json({ error: "not_found" }, 404);
+  // A write must come from a page on this site (the same check as the analytics beacon). The brief's answer is the
+  // exception: it comes from a Claude session, not a page, and its token is the permission.
+  const fromSession = path === "/api/book/brief";
+  if (method !== "GET" && !fromSession && (request.headers.get("origin") !== url.origin || request.headers.get("sec-fetch-site") === "cross-site")) return json({ error: "forbidden" }, 403);
   const mode = modeOf(env, url);
   if (!mode) return unavailable();
   try {
@@ -546,6 +529,7 @@ export async function handleBooking(request, env, ctx) {
     const context = { request, url, db, env, ctx, calendar: calendarFor(env, mode), secret: secretOf(env, mode) };
     if (route === "GET /api/book/slots") return await slots(context);
     if (route === "POST /api/book") return await book(context);
+    if (fromSession) return await handleBrief(context);
     return await cancel(context);
   } catch (error) {
     // Google refused, or the database did. Logged by kind only; the page falls back to email.
@@ -562,7 +546,9 @@ export async function bookingReport(env, url) {
     google = await calendarFor(env, mode).check().then(() => "ok", (error) => (error?.code === "invalid_grant" ? "invalid_grant" : "error"));
   }
   const missing = mode ? [] : SECRETS.filter((name) => !env[name]);
-  if (!hasDb(env)) return { google, missing, bookings: [] };
+  // Whether a booking can start a lookup on who booked (brief.mjs).
+  const lookup = briefConfig(env, isLocal(url));
+  if (!hasDb(env)) return { google, missing, lookup, bookings: [] };
   await schema(env.ANALYTICS_DB);
   // `visits`: how many of the visitor's sessions are on record under the key the booking kept. Null when the analytics
   // tables are not there to ask.
@@ -571,7 +557,22 @@ export async function bookingReport(env, url) {
               FROM site_bookings WHERE status != 'pending' ORDER BY start_at DESC LIMIT 200`)
     .all();
   const { results } = await list("(SELECT COUNT(*) FROM site_sessions m WHERE m.v = site_bookings.v)").catch(() => list("NULL"));
-  return { google, missing, timezone: RULES.timezone, retentionDays: RULES.retentionDays, bookings: (results ?? []).map((b) => ({ ...b, label: RULES.types[b.type]?.label ?? b.type })) };
+  const found = await briefs(env.ANALYTICS_DB);
+  return {
+    google, missing, lookup, timezone: RULES.timezone, retentionDays: RULES.retentionDays,
+    bookings: (results ?? []).map((b) => ({ ...b, label: RULES.types[b.type]?.label ?? b.type, brief: found.get(b.id) ?? null })),
+  };
+}
+
+/** The owner asking for the lookup from that page, whether or not one has run. */
+export async function ownerBrief(env, url, id) {
+  const mode = modeOf(env, url);
+  if (!mode) throw Object.assign(new Error("Booking is not set up"), { status: 400 });
+  await schema(env.ANALYTICS_DB);
+  const done = await askBrief({ env, db: env.ANALYTICS_DB, secret: secretOf(env, mode), origin: url.origin, id, force: true, local: isLocal(url) });
+  if (done.config === "not_configured") throw Object.assign(new Error("Lookups are not set up"), { status: 400 });
+  if (!done.asked) throw Object.assign(new Error(done.error || "No upcoming booking with that id"), { status: 400 });
+  return { ok: true };
 }
 
 /** The owner cancelling from that page: the same as the visitor's link, without the token. */
@@ -594,4 +595,7 @@ export async function bookingScheduled(env) {
     db.prepare("DELETE FROM site_bookings WHERE status = 'pending' AND created_at < ?").bind(iso(now - HOUR)),
     db.prepare("DELETE FROM site_booking_limits WHERE day < ?").bind(iso(now - 2 * DAY).slice(0, 10)),
   ]);
+  // Briefs go with their bookings; an upcoming booking still without one is asked for again (brief.mjs).
+  const liveSecret = SECRETS.every((name) => typeof env[name] === "string" && env[name]) ? secretOf(env, "live") : null;
+  await briefScheduled({ env, db, secret: liveSecret, now });
 }
