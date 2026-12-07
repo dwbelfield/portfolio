@@ -83,7 +83,7 @@ start((d) => {
   $("classes").innerHTML = d.classes.map((c) => {
     const line = dates.map((x) => d.series.find((s) => s.day === x && s.cls === c.key)?.count ?? 0);
     return `<div class="card stat"><p class="label">${esc(c.label)}<button class="info" type="button" data-tip="${esc(CLASS_TIP[c.key] || "")}"></button></p><div class="statrow"><b>${fmt(c.count)}</b><span>${dates.length > 1 && c.count ? spark(line) : ""}</span></div></div>`;
-  }).join("");
+  }).join("") + `<div class="card stat"><p class="label">Automated browsers<button class="info" type="button" data-tip="Page views by a real browser driven by a program, such as an AI agent. It calls itself Chrome and runs the site’s script as a person’s would, so it is told apart by its network: a cloud or a data centre. Counted by the site itself, kept out of your visitor numbers, and listed under Visitors, Automated."></button></p><div class="statrow"><b>${fmt(d.automated)}</b><span></span></div></div>`;
   lists(d);
 
   const previews = $("previews");
@@ -99,9 +99,9 @@ start((d) => {
   const k = d.check;
   $("check").innerHTML = k
     ? `<div class="statrow" style="margin-bottom:18px"><b style="font-family:var(--display);font-size:2.3rem;line-height:1;font-weight:500">${fmt(k.missed)}</b><span class="sub">of ${plural(k.edge, "page load")}</span></div>
-       <dl class="facts" style="grid-template-columns:1fr auto;margin:0"><dt>Served to browsers</dt><dd>${fmt(k.edge)}</dd><dt>Counted by the site</dt><dd>${fmt(k.counted)}</dd><dt>Yours</dt><dd>${fmt(k.own)}</dd></dl>`
+       <dl class="facts" style="grid-template-columns:1fr auto;margin:0"><dt>Served to browsers</dt><dd>${fmt(k.edge)}</dd><dt>Counted by the site</dt><dd>${fmt(k.counted)}</dd><dt>Yours</dt><dd>${fmt(k.own)}</dd><dt>Automated browsers</dt><dd>${fmt(k.auto)}</dd></dl>`
     : '<p class="empty">Nothing to compare yet.</p>';
-  $("checkInfo").dataset.tip = "Pages Cloudflare served to browsers, set against the page loads the site counted itself and the ones that were yours. What is left over was never counted: a browser that blocks the counting script, or software calling itself a browser. Visits the site already counted are not added again." + (k ? ` Compared from ${shortDay(k.from)}, when the site began counting page loads this way.` : " The comparison starts with the first page load counted after this was added.");
+  $("checkInfo").dataset.tip = "Pages Cloudflare served to browsers, set against the page loads the site counted itself, the ones that were yours and the ones by automated browsers. What is left over was never counted: a browser that blocks the counting script, or software calling itself a browser. Visits the site already counted are not added again." + (k ? ` Compared from ${shortDay(k.from)}, when the site began counting page loads this way.` : " The comparison starts with the first page load counted after this was added.");
   $("about").dataset.tip = "Software that reads the site without being a person in a browser: AI assistants and crawlers, search engines, and the previews apps draw when a link is pasted. The site’s own counting only hears from browsers, so this comes from Cloudflare, which serves the site and sees every request. None of it is added to your visitor numbers, and nothing here is about one visitor. Days are UTC." + (d.pulledAt ? ` Read ${ago(d.pulledAt)}; it is read again daily and when this page is opened.` : "");
   notice(d);
   catchUp(d);

@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { agentOf, pathKind, digest, pullEdge, edgeReport, edgeScheduled, edgeConfig } from "./edge.mjs";
+import { agentOf, automatedBrowser, pathKind, digest, pullEdge, edgeReport, edgeScheduled, edgeConfig } from "./edge.mjs";
 
 const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1";
@@ -78,6 +78,23 @@ test("a browser is a browser, and everything else has a class and a name", () =>
     assert.ok(OLD.test(ua), ua);
     assert.notEqual(agentOf(ua).cls, "browser", ua);
   }
+});
+
+test("a browser from a data centre is a program, unless people really browse through that network", () => {
+  const from = (asOrganization, browser = "Chrome", os = "Windows", netClass = "hosting") => automatedBrowser({ netClass, asOrganization, browser, os });
+  assert.equal(from("Microsoft Corporation"), true); // an agent's browser in Azure
+  assert.equal(from("Amazon Technologies Inc.", "Chrome", "Linux"), true);
+  assert.equal(from("Akamai Connected Cloud", "Chrome", "Linux"), true);
+  // Apple's Private Relay: Safari on an Apple system, leaving through Cloudflare, Akamai or Fastly.
+  assert.equal(from("Akamai International B.V.", "Safari", "iOS"), false);
+  assert.equal(from("Fastly, Inc.", "Safari", "macOS"), false);
+  assert.equal(from("Cloudflare London, LLC", "Safari", "macOS"), false);
+  assert.equal(from("Fastly, Inc.", "Chrome", "Windows"), true); // not Safari: not the relay
+  // A company's web gateway, and Cloudflare's own WARP, carry staff.
+  assert.equal(from("ZSCALER, INC."), false);
+  assert.equal(from("Cloudflare, Inc."), false);
+  // Any other kind of network is a person's.
+  for (const net of ["isp", "mobile", "business", "education", "vpn", "unknown", null]) assert.equal(from("Comcast Cable", "Chrome", "Windows", net), false);
 });
 
 test("pages, downloads and what crawlers read first; nothing else", () => {
@@ -185,14 +202,17 @@ test("the report: software by name, previews, downloads against clicks, and brow
   daily.run("2027-01-20", "load", "own", 5);
   daily.run("2027-01-19", "load", "counted", 40); // a day Cloudflare has not been read for: left out of the comparison
   daily.run("2027-01-20", "click", "file cv.pdf", 1);
+  daily.run("2027-01-20", "load", "auto", 1);
+  daily.run("2027-01-20", "auto", "views", 3);
 
   const d = await edgeReport(env, 7, NOON);
   assert.deepEqual(d.classes.map((c) => [c.key, c.count]), [["assistant", 0], ["ai", 7], ["search", 3], ["preview", 2], ["tool", 0]]);
   assert.deepEqual(d.agents.map((a) => [a.cls, a.name, a.count]), [["ai", "OpenAI GPTBot", 7], ["search", "Google", 3], ["preview", "LinkedIn", 2]]);
   assert.deepEqual(d.previews, [{ day: "2027-01-20", name: "LinkedIn", path: "/consulting/", count: 2 }]);
   assert.deepEqual(d.files, [{ path: "/resume/cv.pdf", opened: 4, clicks: 1, software: 1 }]);
-  // 30 served to browsers, 21 counted, 5 the owner's: 4 nobody counted. Never 30 more visitors.
-  assert.deepEqual(d.check, { from: "2027-01-19", edge: 30, counted: 21, own: 5, missed: 4 });
+  // 30 served to browsers, 21 counted, 5 the owner's, 1 an automated browser: 3 nobody counted. Never 30 more visitors.
+  assert.deepEqual(d.check, { from: "2027-01-19", edge: 30, counted: 21, own: 5, auto: 1, missed: 3 });
+  assert.equal(d.automated, 3);
   assert.deepEqual(d.series.map((r) => ({ ...r })), [{ day: "2027-01-20", cls: "ai", count: 7 }, { day: "2027-01-20", cls: "preview", count: 2 }, { day: "2027-01-20", cls: "search", count: 3 }]);
   assert.equal(d.pending, 27);
   // The whole period: the two old days carry the same rows.

@@ -10,7 +10,9 @@
  *   addWatch / removeWatch         names to flag when they show up among companies
  *   markOwn(db, {session, mine})   "This is me" / "Not me": the visitor behind a session is the owner himself, or is not
  *
- * The owner's own sessions (site_own) are left out of every figure and list here; summary().mine lists them.
+ * The owner's own sessions (site_own) are left out of every figure and list here; summary().mine lists them. So are
+ * the sessions of browsers most likely driven by a program (site_sessions.auto, set by analytics.mjs);
+ * summary().automated lists those.
  */
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
 import { RULES } from "./booking-rules.mjs";
@@ -32,7 +34,13 @@ const SESSION_FROM = `FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON 
   LEFT JOIN site_bookings b ON b.id = (SELECT x.id FROM site_bookings x WHERE x.v = m.v AND x.status != 'pending' ORDER BY x.created_at DESC LIMIT 1)`;
 
 // A session that is the owner's own: its returning-visitor key is marked his, or the session itself is.
-const OWN = "EXISTS (SELECT 1 FROM site_own o WHERE (o.kind = 'v' AND o.k = m.v) OR (o.kind = 's' AND o.k = s.id))";
+export const OWN = "EXISTS (SELECT 1 FROM site_own o WHERE (o.kind = 'v' AND o.k = m.v) OR (o.kind = 's' AND o.k = s.id))";
+
+// A browser on a cloud or data-centre network, most likely driven by a program. Not one that opened a personal link
+// or booked a call: whoever did that is a person, whatever network they came over.
+export const AUTO = "(COALESCE(m.auto, 0) = 1 AND m.link_id IS NULL AND NOT EXISTS (SELECT 1 FROM site_bookings x WHERE x.v = m.v AND x.status != 'pending'))";
+// Kept apart from every figure: the owner's own, and the automated.
+export const APART = `(${OWN} OR ${AUTO})`;
 
 function shape(row) {
   const parse = (text) => {
@@ -111,7 +119,7 @@ export async function summary(db, days) {
                 COUNT(DISTINCT substr(s.started_at, 1, 10)) AS days, MIN(s.started_at) AS first, MAX(s.last_at) AS last, GROUP_CONCAT(DISTINCT m.city) AS cities,
                 SUM(m.engaged_seconds) AS secs, SUM(CASE WHEN m.link_id IS NOT NULL THEN 1 ELSE 0 END) AS linked
          FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
-         WHERE s.workspace_id = ? AND s.started_at >= ? AND m.company IS NOT NULL AND NOT ${OWN} GROUP BY m.company ORDER BY last DESC LIMIT 100`,
+         WHERE s.workspace_id = ? AND s.started_at >= ? AND m.company IS NOT NULL AND NOT ${APART} GROUP BY m.company ORDER BY last DESC LIMIT 100`,
       ).bind(WORKSPACE, sinceIso),
     )
   ).map((c) => ({ ...c, watched: watch.some((term) => `${c.name} ${c.domain ?? ""}`.toLowerCase().includes(term)) }));
@@ -124,28 +132,29 @@ export async function summary(db, days) {
     ).bind(WORKSPACE),
   );
 
-  // The latest sessions of the period, rolled up into the visitors they belong to; and, apart, the owner's own.
-  const latestWhere = (mine) => all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? AND ${mine ? "" : "NOT "}${OWN} ORDER BY s.started_at DESC LIMIT ${mine ? 100 : 400}`).bind(WORKSPACE, sinceIso));
-  const visitors = trim(rollUp((await latestWhere(false)).map(shape)).slice(0, 60));
-  const mine = trim(rollUp((await latestWhere(true)).map(shape)).slice(0, 20));
+  // The latest sessions of the period, rolled up into the visitors they belong to; and, apart, the owner's own and the automated.
+  const latestWhere = (which, most) => all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? AND ${which} ORDER BY s.started_at DESC LIMIT ${most}`).bind(WORKSPACE, sinceIso));
+  const visitors = trim(rollUp((await latestWhere(`NOT ${APART}`, 400)).map(shape)).slice(0, 60));
+  const mine = trim(rollUp((await latestWhere(OWN, 100)).map(shape)).slice(0, 20));
+  const automated = trim(rollUp((await latestWhere(`${AUTO} AND NOT ${OWN}`, 100)).map(shape)).slice(0, 40));
 
   const sessionTotals = await db
     .prepare(
       `SELECT COUNT(*) AS sessions, SUM(CASE WHEN s.page_views = 1 THEN 1 ELSE 0 END) AS single, COALESCE(SUM(s.page_views), 0) AS views,
               COALESCE(AVG((julianday(s.last_at) - julianday(s.started_at)) * 86400), 0) AS seconds
-       FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${OWN}`,
+       FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${APART}`,
     )
     .bind(WORKSPACE, sinceIso)
     .first();
   const cities = await all(
     db.prepare(
       `SELECT m.city, m.region, s.country, COUNT(DISTINCT ${VISITOR}) AS count FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
-       WHERE s.workspace_id = ? AND s.started_at >= ? AND m.city IS NOT NULL AND NOT ${OWN} GROUP BY m.city, m.region, s.country ORDER BY count DESC LIMIT 15`,
+       WHERE s.workspace_id = ? AND s.started_at >= ? AND m.city IS NOT NULL AND NOT ${APART} GROUP BY m.city, m.region, s.country ORDER BY count DESC LIMIT 15`,
     ).bind(WORKSPACE, sinceIso),
   );
   const networks = await all(
     db.prepare(`SELECT COALESCE(s.network_class, 'unknown') AS key, COUNT(DISTINCT ${VISITOR}) AS count FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id
-                WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${OWN} GROUP BY key ORDER BY count DESC`).bind(WORKSPACE, sinceIso),
+                WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${APART} GROUP BY key ORDER BY count DESC`).bind(WORKSPACE, sinceIso),
   );
   const dropped = Object.fromEntries((await all(db.prepare("SELECT reason, SUM(count) AS count FROM gtm_visitors_drops WHERE workspace_id = ? AND day >= ? GROUP BY reason").bind(WORKSPACE, since))).map((r) => [r.reason, r.count]));
 
@@ -162,7 +171,7 @@ export async function summary(db, days) {
     systems: await top("os"),
     clicks: await top("click"),
     missing: await top("notfound"),
-    cities, networks, companies, people, visitors, mine, watch, dropped,
+    cities, networks, companies, people, visitors, mine, automated, watch, dropped,
     sessionTotals,
   };
 }
