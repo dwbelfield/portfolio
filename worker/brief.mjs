@@ -203,9 +203,9 @@ export async function handleBrief({ request, url, db, secret, now = Date.now() }
 }
 
 // ── For the admin ──
-/** Every brief on record, by booking id, shaped for the Bookings page. */
-export async function briefs(db, now = Date.now()) {
-  const { results } = await db.prepare("SELECT booking, asked_at, tries, session, error, done_at, sure, headline, body, links FROM site_briefs").all();
+/** Every brief on record: the statement, for a batch, and its rows by booking id, shaped for the admin. */
+export const BRIEF_LIST = "SELECT booking, asked_at, tries, session, error, done_at, sure, headline, body, links FROM site_briefs";
+export function briefRows(results, now = Date.now()) {
   const out = new Map();
   for (const r of results ?? []) {
     const answered = Boolean(r.done_at) && (!r.asked_at || r.done_at >= r.asked_at);
@@ -222,6 +222,7 @@ export async function briefs(db, now = Date.now()) {
   }
   return out;
 }
+export const briefs = async (db, now = Date.now()) => briefRows((await db.prepare(BRIEF_LIST).all()).results, now);
 
 /** Daily: briefs go when their booking does, and upcoming bookings still without one are asked for again. */
 export async function briefScheduled({ env, db, secret, now = Date.now(), fetcher = fetch }) {

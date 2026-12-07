@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { RULES, computeSlots, zonedToUtc, localDate, signToken, readToken, readRequest, googleCalendar, handleBooking, bookingReport, ownerCancel, bookingScheduled } from "./booking.mjs";
+import { RULES, computeSlots, zonedToUtc, localDate, signToken, readToken, readRequest, googleCalendar, handleBooking, bookingState, bookingQueries, bookingRows, ownerCancel, bookingScheduled } from "./booking.mjs";
 import { sessions, markOwn, OWN, AUTO, APART } from "./report.mjs";
 import { returningKey } from "./visitor-key.mjs";
 import { browserOf } from "./identify.mjs";
@@ -207,8 +207,15 @@ function d1() {
     run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...args).changes) } }),
     first: async () => sqlite.prepare(sql).get(...args) ?? null,
     all: async () => ({ results: sqlite.prepare(sql).all(...args) }),
+    go() { return /^\s*(SELECT|WITH)\b/i.test(sql) ? this.all() : this.run(); }, // in a batch: a read answers with its rows
   });
-  return { prepare: (sql) => statement(sql), batch: async (list) => Promise.all(list.map((s) => s.run())), sqlite };
+  return { prepare: (sql) => statement(sql), batch: async (list) => Promise.all(list.map((s) => s.go())), sqlite };
+}
+// The bookings as the admin's Leads screen lists them: report.mjs sends these two statements in its one batch. The
+// first counts each booker's visits in site_sessions, which the admin makes sure is there before it reads.
+async function listed(env) {
+  env.ANALYTICS_DB.sqlite.exec("CREATE TABLE IF NOT EXISTS site_sessions (session_id TEXT PRIMARY KEY, v TEXT)");
+  return bookingRows((await env.ANALYTICS_DB.batch(bookingQueries(env.ANALYTICS_DB))).map((r) => r.results));
 }
 const ORIGIN = "http://localhost:8787";
 const SECRET = "booking|local-stub";
@@ -298,8 +305,8 @@ test("routes: book, refuse the same time twice, cancel", async () => {
 
   // The owner's view, and the owner cancelling.
   const second = await (await post(env, "/api/book", person({ start, token: await formToken(), email: "eve@example.com" }))).json();
-  const report = await bookingReport(env, new URL(ORIGIN));
-  assert.deepEqual([report.google, report.bookings.length, report.bookings.filter((b) => b.status === "confirmed").length], ["stub", 2, 1]);
+  const state = await bookingState(env, new URL(ORIGIN)), list = await listed(env);
+  assert.deepEqual([state.google, list.length, list.filter((b) => b.status === "confirmed").length], ["stub", 2, 1]);
   assert.deepEqual(await ownerCancel(env, new URL(ORIGIN), second.id), { ok: true, status: "cancelled" });
   await assert.rejects(ownerCancel(env, new URL(ORIGIN), "nope"), { status: 400 });
 });
@@ -371,11 +378,11 @@ test("live: a refresh token Google refuses turns booking off, and the dashboard 
   try {
     const res = await get(env, "/api/book/slots?type=intro");
     assert.deepEqual([res.status, await res.json()], [503, { error: "unavailable" }]);
-    assert.equal((await bookingReport(env, new URL("https://derekbelfield.com"))).google, "invalid_grant");
+    assert.equal((await bookingState(env, new URL("https://derekbelfield.com"))).google, "invalid_grant");
   } finally {
     globalThis.fetch = real;
   }
-  assert.deepEqual(await bookingReport({ ANALYTICS_DB: d1(), GOOGLE_CLIENT_ID: "a" }, new URL("https://derekbelfield.com")), { google: "not_configured", missing: ["GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"], lookup: "not_configured", timezone: "America/Chicago", retentionDays: 180, bookings: [] });
+  assert.deepEqual(await bookingState({ ANALYTICS_DB: d1(), GOOGLE_CLIENT_ID: "a" }, new URL("https://derekbelfield.com")), { google: "not_configured", missing: ["GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"], lookup: "not_configured" });
 });
 
 test("daily clean-up: bookings go 180 days after the meeting, counters after two", async () => {
@@ -447,9 +454,8 @@ test("a booking puts the name on that visitor's sessions, unless the visit is op
   assert.deepEqual((await sessions(env.ANALYTICS_DB, { booking: optedOut.id })).visitors, []);
   assert.deepEqual((await sessions(env.ANALYTICS_DB, { booking: "no-such-booking" })).visitors, []);
 
-  // The Bookings page: how many visits each booking is matched to.
-  const report = await bookingReport(env, new URL(ORIGIN));
-  const visits = Object.fromEntries(report.bookings.map((b) => [b.name, b.visits]));
+  // The Leads screen: how many visits each booking is matched to.
+  const visits = Object.fromEntries((await listed(env)).map((b) => [b.name, b.visits]));
   assert.deepEqual(visits, { "Ada Lovelace": 2, "Grace Hopper": 0, "Alan Turing": 0 });
 
   // Cancelling keeps the name (they still told Derek who they are); deleting the booking takes it off.
@@ -458,15 +464,6 @@ test("a booking puts the name on that visitor's sessions, unless the visit is op
   env.ANALYTICS_DB.sqlite.prepare("DELETE FROM site_bookings WHERE id = ?").run(known.id);
   const after = env.ANALYTICS_DB.sqlite.prepare("SELECT COUNT(*) AS n FROM site_sessions m JOIN site_bookings b ON b.v = m.v").get();
   assert.equal(after.n, 0);
-});
-
-test("the bookings report still answers when the analytics tables are not there", async () => {
-  const env = stubEnv();
-  const { slots } = await firstSlots(env);
-  const made = await (await post(env, "/api/book", person({ start: slots[0], token: await formToken() }))).json();
-  assert.equal(made.ok, true);
-  const report = await bookingReport(env, new URL(ORIGIN));
-  assert.deepEqual(report.bookings.map((b) => [b.name, b.visits]), [["Ada Lovelace", null]]);
 });
 
 test("a table made before the visitor key existed gains the column", async () => {

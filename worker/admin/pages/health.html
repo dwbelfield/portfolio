@@ -1,16 +1,17 @@
 <header class="head">
-  <h1>Crawlers<button class="info" type="button" id="about"></button></h1>
+  <h1>Health<button class="info" type="button" id="about"></button></h1>
   <div class="period" id="period"></div>
 </header>
 
-<!-- Shown only when Cloudflare's numbers are missing, behind, or the local stand-in. -->
+<!-- Shown only for what is off: booking, the lookup on who booked, or Cloudflare's numbers. -->
+<div id="setup"></div>
 <div class="made" id="edgeState" role="status" style="margin:0 0 20px" hidden></div>
 
 <div class="grid" id="classes" style="grid-template-columns:repeat(auto-fill, minmax(230px, 1fr))"></div>
 
 <section>
   <div class="sec">
-    <h2>Who, and what they read</h2>
+    <h2>Crawlers<button class="info" type="button" id="crawlers"></button></h2>
     <div class="switch" id="which" role="group" aria-label="Which software">
       <button data-c="all" aria-pressed="true">All</button><button data-c="ai" aria-pressed="false">AI</button><button data-c="search" aria-pressed="false">Search</button><button data-c="preview" aria-pressed="false">Previews</button><button data-c="tool" aria-pressed="false">Tools</button>
     </div>
@@ -26,11 +27,21 @@
     <div class="card"><h3>Link previews<button class="info" type="button" data-tip="An app fetches a page to draw its preview card when someone pastes the link into a message or a post. Each line is a day that happened."></button></h3><div class="rows" id="previews"></div></div>
     <div class="card"><h3>Downloads<button class="info" type="button" data-tip="Each file as Cloudflare served it to browsers, beside the clicks on it recorded on the site’s own pages. More opens than clicks means it was opened from a link somewhere else, such as an email or a post. Your own are in the opens."></button></h3><div class="rows" id="files"></div></div>
     <div class="card"><h3>Browsers not counted<button class="info" type="button" id="checkInfo"></button></h3><div id="check"></div></div>
+    <div class="card"><h3>Missing pages<button class="info" type="button" data-tip="Addresses people tried that don’t exist."></button></h3><div class="rows" id="missing"></div></div>
   </div>
 </section>
 
 <script>
-/* This page draws from /admin/api/edge (worker/edge.mjs): Cloudflare's own totals, not the visitor summary. */
+/* Health: whether the site's own plumbing is working, and the software that reads the site. One answer from
+   /admin/api/health: Cloudflare's own totals (worker/edge.mjs), the site's missing pages, and whether booking is up. */
+const SETUP = {
+  google: {
+    not_configured: ["Booking is off: the Google secrets are not set.", "/book offers email instead. The steps are in docs/booking-setup.md."],
+    invalid_grant: ["Booking is off: Google no longer accepts the refresh token.", "/book offers email instead. Approve access again and replace GOOGLE_REFRESH_TOKEN: docs/booking-setup.md, “If booking stops working”."],
+    error: ["Google could not be reached just now.", "/book offers email until it can."],
+  },
+  lookup: { not_configured: ["Lookups on who booked are off: the trigger is not set.", "Bookings work as before, without a brief. The one-time step is in docs/brief-setup.md."] },
+};
 const LABEL = { assistant: "AI assistant", ai: "AI crawler", search: "search engine", preview: "link preview", tool: "tool or script" };
 const CLASS_TIP = {
   assistant: "Fetched there and then, because someone asked an assistant about you or about a page here.",
@@ -83,7 +94,7 @@ start((d) => {
   $("classes").innerHTML = d.classes.map((c) => {
     const line = dates.map((x) => d.series.find((s) => s.day === x && s.cls === c.key)?.count ?? 0);
     return `<div class="card stat"><p class="label">${esc(c.label)}<button class="info" type="button" data-tip="${esc(CLASS_TIP[c.key] || "")}"></button></p><div class="statrow"><b>${fmt(c.count)}</b><span>${dates.length > 1 && c.count ? spark(line) : ""}</span></div></div>`;
-  }).join("") + `<div class="card stat"><p class="label">Automated browsers<button class="info" type="button" data-tip="Page views by a real browser driven by a program, such as an AI agent. It calls itself Chrome and runs the site’s script as a person’s would, so it is told apart by its network: a cloud or a data centre. Counted by the site itself, kept out of your visitor numbers, and listed under Visitors, Automated."></button></p><div class="statrow"><b>${fmt(d.automated)}</b><span></span></div></div>`;
+  }).join("") + `<div class="card stat"><p class="label">Automated browsers<button class="info" type="button" data-tip="Page views by a real browser driven by a program, such as an AI agent. It calls itself Chrome and runs the site’s script as a person’s would, so it is told apart by its network: a cloud or a data centre. Counted by the site itself, kept out of your visitor numbers, and listed under Leads, Visitors, Automated."></button></p><div class="statrow"><b>${fmt(d.automated)}</b><span></span></div></div>`;
   lists(d);
 
   const previews = $("previews");
@@ -102,10 +113,13 @@ start((d) => {
        <dl class="facts" style="grid-template-columns:1fr auto;margin:0"><dt>Served to browsers</dt><dd>${fmt(k.edge)}</dd><dt>Counted by the site</dt><dd>${fmt(k.counted)}</dd><dt>Yours</dt><dd>${fmt(k.own)}</dd><dt>Automated browsers</dt><dd>${fmt(k.auto)}</dd></dl>`
     : '<p class="empty">Nothing to compare yet.</p>';
   $("checkInfo").dataset.tip = "Pages Cloudflare served to browsers, set against the page loads the site counted itself, the ones that were yours and the ones by automated browsers. What is left over was never counted: a browser that blocks the counting script, or software calling itself a browser. Visits the site already counted are not added again." + (k ? ` Compared from ${shortDay(k.from)}, when the site began counting page loads this way.` : " The comparison starts with the first page load counted after this was added.");
-  $("about").dataset.tip = "Software that reads the site without being a person in a browser: AI assistants and crawlers, search engines, and the previews apps draw when a link is pasted. The site’s own counting only hears from browsers, so this comes from Cloudflare, which serves the site and sees every request. None of it is added to your visitor numbers, and nothing here is about one visitor. Days are UTC." + (d.pulledAt ? ` Read ${ago(d.pulledAt)}; it is read again daily and when this page is opened.` : "");
+  bars("missing", d.notFound, { none: "None." });
+  $("setup").innerHTML = [SETUP.google[d.google], SETUP.lookup[d.lookup]].filter(Boolean).map(([says, more]) => `<div class="made" role="status" style="margin:0 0 20px">${esc(says)}<button class="info" type="button" data-tip="${esc(more)}"></button></div>`).join("");
+  $("about").dataset.tip = "Whether the site’s own plumbing is working, and what reads the site without being a person. Nothing here needs a look every day.";
+  $("crawlers").dataset.tip = "Software that reads the site without being a person in a browser: AI assistants and crawlers, search engines, and the previews apps draw when a link is pasted. The site’s own counting only hears from browsers, so this comes from Cloudflare, which serves the site and sees every request. None of it is added to your visitor numbers, and nothing here is about one visitor. Days are UTC." + (d.pulledAt ? ` Read ${ago(d.pulledAt)}; it is read again daily and when this page is opened.` : "");
   notice(d);
   catchUp(d);
-}, "edge");
+}, "health");
 
 $("which").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || !data) return;

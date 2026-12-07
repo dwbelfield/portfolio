@@ -3,7 +3,7 @@
 When someone books a call on `/book`, the site starts a Claude session in your own Claude account. The session looks
 the person up on the public web and files a short brief on the booking: who they are, where they work, why they may be
 calling, what is worth asking, and how sure it is that it found the right person. You read it in the admin under
-**Bookings**, on the booking itself, usually a few minutes after the booking is made.
+**Leads**, on the booking itself, usually a few minutes after the booking is made.
 
 The code is in `worker/brief.mjs`. Until the two settings below exist the admin says lookups are off, and booking works
 as before.
@@ -62,7 +62,7 @@ address and nowhere else; an address of any other shape is ignored.
 
 ## 3. Check it
 
-Open <https://derekbelfield.com/admin/bookings>. The "Lookups are off" notice is gone. Open an upcoming booking and
+Open <https://derekbelfield.com/admin>. The "Lookups are off" notice is gone. Open an upcoming booking and
 choose **Look up**: it says a lookup has started and links to the session, and the brief appears when the session
 finishes. Upcoming bookings made before this was set up get theirs on the next daily run.
 

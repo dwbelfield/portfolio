@@ -1,7 +1,10 @@
 /**
  * What the dashboard reads and the few things it can change. Everything here is behind the owner check in analytics.mjs.
  *
- *   summary(db, days)              counts, sources, pages, companies, people and recent visitors for the last `days` days
+ *   leads(db, days)                the Leads screen: clicks that start a conversation, bookings, companies, people, visitors
+ *   content(db, days)              the Content screen: pages, where readers came from, and what was shared or asked about
+ *   outreach(db)                   the Outreach screen: personal links and the watch list
+ *   upkeep(db, days)               the Health screen's own part: missing pages
  *   sessions(db, {company | link | booking})  the visitors of one company, the one who opened a personal link, or the one
  *                                  who made a booking, with their sessions
  *   rollUp(sessions)               sessions grouped into visitors: the same returning-visitor key, personal link or booker
@@ -10,12 +13,13 @@
  *   addWatch / removeWatch         names to flag when they show up among companies
  *   markOwn(db, {session, mine})   "This is me" / "Not me": the visitor behind a session is the owner himself, or is not
  *
- * The owner's own sessions (site_own) are left out of every figure and list here; summary().mine lists them. So are
+ * The owner's own sessions (site_own) are left out of every figure and list here; leads().mine lists them. So are
  * the sessions of browsers most likely driven by a program (site_sessions.auto, set by analytics.mjs);
- * summary().automated lists those.
+ * leads().automated lists those.
  */
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
 import { RULES } from "./booking-rules.mjs";
+import { bookingQueries, bookingRows } from "./booking.mjs";
 
 const bad = (message) => Object.assign(new Error(message), { status: 400 });
 const all = async (statement) => (await statement.all()).results;
@@ -95,85 +99,116 @@ export function rollUp(sessions) {
 const KEPT = 12; // sessions sent with each visitor; `visits` still counts them all
 const trim = (visitors) => visitors.map((v) => ({ ...v, sessions: v.sessions.slice(0, KEPT).map((s) => ({ ...s, vkey: undefined })) })); // the key itself stays on the server
 
-export async function summary(db, days) {
-  const now = Date.now();
+// ── The screens ──
+// Each screen reads what it draws in one batch: one round trip to the database, whatever the number of statements.
+const span = (days, now) => {
   const since = day(new Date(now - (days - 1) * 86400_000));
-  const before = day(new Date(now - (2 * days - 1) * 86400_000));
-  const sinceIso = `${since}T00:00:00.000Z`;
+  return { since, before: day(new Date(now - (2 * days - 1) * 86400_000)), sinceIso: `${since}T00:00:00.000Z` };
+};
+const batch = async (db, statements) => (await db.batch(statements)).map((r) => r.results ?? []);
 
-  const series = await all(db.prepare("SELECT day, key, count FROM site_daily WHERE kind = 'total' AND day >= ? ORDER BY day").bind(since));
-  const previous = Object.fromEntries((await all(db.prepare("SELECT key, SUM(count) AS count FROM site_daily WHERE kind = 'total' AND day >= ? AND day < ? GROUP BY key").bind(before, since))).map((r) => [r.key, r.count]));
-  const totals = Object.fromEntries((await all(db.prepare("SELECT kind, SUM(count) AS count FROM site_daily WHERE kind IN ('secs', 'timed', 'read', 'click', 'notfound') AND day >= ? GROUP BY kind").bind(since))).map((r) => [r.kind, r.count]));
-  const top = (kind, limit = 15) => all(db.prepare("SELECT key, SUM(count) AS count FROM site_daily WHERE kind = ? AND day >= ? GROUP BY key ORDER BY count DESC, key LIMIT ?").bind(kind, since, limit));
+const PEOPLE = `SELECT l.id, l.name, l.company, l.note, l.path, l.created_at AS created, COUNT(s.id) AS opens, MAX(s.last_at) AS last, COALESCE(SUM(s.page_views), 0) AS views
+  FROM site_links l LEFT JOIN site_sessions m ON m.link_id = l.id LEFT JOIN gtm_visitors_sessions s ON s.id = m.session_id AND s.workspace_id = ?
+  GROUP BY l.id ORDER BY COALESCE(MAX(s.last_at), l.created_at) DESC LIMIT 200`;
+const WATCH = "SELECT term FROM site_watch ORDER BY term";
+// What counts as someone acting on the site: a download, or a click on the email address or the phone number.
+const ACTED = (label) => `(${label} IN ('email', 'phone') OR ${label} LIKE 'file %')`;
 
-  // Pages, with the time spent on each and how often it was read to the end.
-  const perPage = async (kind) => new Map((await top(kind, 400)).map((r) => [r.key, r.count]));
-  const [secs, timed, read] = [await perPage("secs"), await perPage("timed"), await perPage("read")];
-  const pages = (await top("page", 30)).map((p) => ({ ...p, secs: secs.get(p.key) ?? 0, timed: timed.get(p.key) ?? 0, read: read.get(p.key) ?? 0 }));
-
-  const watch = (await all(db.prepare("SELECT term FROM site_watch ORDER BY term"))).map((r) => r.term);
-  const companies = (
-    await all(
-      db.prepare(
-        `SELECT m.company AS name, MAX(m.company_domain) AS domain, MAX(m.company_source) AS via, MAX(m.company_kind) AS kind, COUNT(*) AS sessions, COUNT(DISTINCT ${VISITOR}) AS visitors, SUM(s.page_views) AS views,
-                COUNT(DISTINCT substr(s.started_at, 1, 10)) AS days, MIN(s.started_at) AS first, MAX(s.last_at) AS last, GROUP_CONCAT(DISTINCT m.city) AS cities,
-                SUM(m.engaged_seconds) AS secs, SUM(CASE WHEN m.link_id IS NOT NULL THEN 1 ELSE 0 END) AS linked
-         FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
-         WHERE s.workspace_id = ? AND s.started_at >= ? AND m.company IS NOT NULL AND NOT ${APART} GROUP BY m.company ORDER BY last DESC LIMIT 100`,
-      ).bind(WORKSPACE, sinceIso),
-    )
-  ).map((c) => ({ ...c, watched: watch.some((term) => `${c.name} ${c.domain ?? ""}`.toLowerCase().includes(term)) }));
-
-  const people = await all(
+/**
+ * Leads: who is interested, and what they did about it. The clicks that start a conversation (this period and the one
+ * before), the bookings with their briefs, companies and people by name, and the latest visitors; apart from those,
+ * the owner's own visits and the automated.
+ */
+export async function leads(db, days, now = Date.now()) {
+  const { since, before, sinceIso } = span(days, now);
+  const latest = (which, most) => db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? AND ${which} ORDER BY s.started_at DESC LIMIT ${most}`).bind(WORKSPACE, sinceIso);
+  const [clicks, booked, found, named, people, watched, seen, own, auto, consent] = await batch(db, [
+    db.prepare("SELECT key, SUM(CASE WHEN day >= ?2 THEN count ELSE 0 END) AS count, SUM(CASE WHEN day < ?2 THEN count ELSE 0 END) AS before FROM site_daily WHERE kind = 'click' AND day >= ?1 GROUP BY key ORDER BY count DESC, key").bind(before, since),
+    ...bookingQueries(db),
     db.prepare(
-      `SELECT l.id, l.name, l.company, l.note, l.path, l.created_at AS created, COUNT(s.id) AS opens, MAX(s.last_at) AS last, COALESCE(SUM(s.page_views), 0) AS views
-       FROM site_links l LEFT JOIN site_sessions m ON m.link_id = l.id LEFT JOIN gtm_visitors_sessions s ON s.id = m.session_id AND s.workspace_id = ?
-       GROUP BY l.id ORDER BY COALESCE(MAX(s.last_at), l.created_at) DESC LIMIT 200`,
-    ).bind(WORKSPACE),
-  );
-
-  // The latest sessions of the period, rolled up into the visitors they belong to; and, apart, the owner's own and the automated.
-  const latestWhere = (which, most) => all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? AND ${which} ORDER BY s.started_at DESC LIMIT ${most}`).bind(WORKSPACE, sinceIso));
-  const visitors = trim(rollUp((await latestWhere(`NOT ${APART}`, 400)).map(shape)).slice(0, 60));
-  const mine = trim(rollUp((await latestWhere(OWN, 100)).map(shape)).slice(0, 20));
-  const automated = trim(rollUp((await latestWhere(`${AUTO} AND NOT ${OWN}`, 100)).map(shape)).slice(0, 40));
-
-  const sessionTotals = await db
-    .prepare(
-      `SELECT COUNT(*) AS sessions, SUM(CASE WHEN s.page_views = 1 THEN 1 ELSE 0 END) AS single, COALESCE(SUM(s.page_views), 0) AS views,
-              COALESCE(AVG((julianday(s.last_at) - julianday(s.started_at)) * 86400), 0) AS seconds
-       FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${APART}`,
-    )
-    .bind(WORKSPACE, sinceIso)
-    .first();
-  const cities = await all(
-    db.prepare(
-      `SELECT m.city, m.region, s.country, COUNT(DISTINCT ${VISITOR}) AS count FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
-       WHERE s.workspace_id = ? AND s.started_at >= ? AND m.city IS NOT NULL AND NOT ${APART} GROUP BY m.city, m.region, s.country ORDER BY count DESC LIMIT 15`,
+      `SELECT m.company AS name, MAX(m.company_domain) AS domain, MAX(m.company_source) AS via, MAX(m.company_kind) AS kind, COUNT(*) AS sessions, COUNT(DISTINCT ${VISITOR}) AS visitors, SUM(s.page_views) AS views,
+              COUNT(DISTINCT substr(s.started_at, 1, 10)) AS days, MIN(s.started_at) AS first, MAX(s.last_at) AS last, GROUP_CONCAT(DISTINCT m.city) AS cities,
+              SUM(m.engaged_seconds) AS secs, SUM(CASE WHEN m.link_id IS NOT NULL THEN 1 ELSE 0 END) AS linked
+       FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
+       WHERE s.workspace_id = ? AND s.started_at >= ? AND m.company IS NOT NULL AND NOT ${APART} GROUP BY m.company ORDER BY last DESC LIMIT 100`,
     ).bind(WORKSPACE, sinceIso),
-  );
-  const networks = await all(
-    db.prepare(`SELECT COALESCE(s.network_class, 'unknown') AS key, COUNT(DISTINCT ${VISITOR}) AS count FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id
-                WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${APART} GROUP BY key ORDER BY count DESC`).bind(WORKSPACE, sinceIso),
-  );
-  const dropped = Object.fromEntries((await all(db.prepare("SELECT reason, SUM(count) AS count FROM gtm_visitors_drops WHERE workspace_id = ? AND day >= ? GROUP BY reason").bind(WORKSPACE, since))).map((r) => [r.reason, r.count]));
-
+    db.prepare(PEOPLE).bind(WORKSPACE),
+    db.prepare(WATCH),
+    latest(`NOT ${APART}`, 400),
+    latest(OWN, 100),
+    latest(`${AUTO} AND NOT ${OWN}`, 100),
+    db.prepare("SELECT COALESCE(SUM(count), 0) AS count FROM gtm_visitors_drops WHERE workspace_id = ? AND day >= ? AND reason = 'consent'").bind(WORKSPACE, since),
+  ]);
+  const watch = watched.map((r) => r.term);
+  const rolled = (rows, most) => trim(rollUp(rows.map(shape)).slice(0, most));
   return {
-    days, since, series, previous, totals, pages,
-    entries: await top("entry"),
-    referrers: await top("visitor_referrer"),
-    channels: await top("channel"),
-    sources: await top("utm"),
-    campaigns: await top("campaign"),
-    countries: await top("visitor_country", 20),
-    devices: await top("device"),
-    browsers: await top("browser"),
-    systems: await top("os"),
-    clicks: await top("click"),
-    missing: await top("notfound"),
-    cities, networks, companies, people, visitors, mine, automated, watch, dropped,
-    sessionTotals,
+    days, since, clicks, people, watch,
+    bookings: bookingRows([booked, found], now), timezone: RULES.timezone, retentionDays: RULES.retentionDays,
+    companies: named.map((c) => ({ ...c, watched: watch.some((term) => `${c.name} ${c.domain ?? ""}`.toLowerCase().includes(term)) })),
+    visitors: rolled(seen, 60), mine: rolled(own, 20), automated: rolled(auto, 40),
+    consent: consent[0]?.count ?? 0,
   };
+}
+
+/**
+ * Content: what is being read, and what brought the readers. Every page with its views, time in view and reads to the
+ * end; the clicks that started a conversation, by the page they were made on; where visitors came from, and how many
+ * from each channel went on to act; and, from Cloudflare's totals (edge.mjs), the links pasted into an app and the
+ * pages an AI assistant fetched because someone asked it.
+ */
+export async function content(db, days, now = Date.now()) {
+  const { since, before, sinceIso } = span(days, now);
+  const label = "json_extract(e.value, '$.label')";
+  const [counts, series, previous, acts, yields, pasted, asked] = await batch(db, [
+    db.prepare("SELECT kind, key, SUM(count) AS count FROM site_daily WHERE day >= ? AND kind IN ('page', 'secs', 'timed', 'read', 'entry', 'visitor_referrer', 'channel', 'utm') GROUP BY kind, key").bind(since),
+    db.prepare("SELECT day, key, count FROM site_daily WHERE kind = 'total' AND day >= ? ORDER BY day").bind(since),
+    db.prepare("SELECT key, SUM(count) AS count FROM site_daily WHERE kind = 'total' AND day >= ? AND day < ? GROUP BY key").bind(before, since),
+    db.prepare(
+      // json_each has a column of its own called "key", so the page is named apart and grouped by its place.
+      `SELECT json_extract(e.value, '$.path') AS page, COUNT(*) AS count FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id, json_each(m.events) AS e
+       WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${APART} AND ${ACTED(label)} GROUP BY 1`,
+    ).bind(WORKSPACE, sinceIso),
+    db.prepare(
+      `SELECT COALESCE(m.channel, 'Unknown') AS key, COUNT(DISTINCT ${VISITOR}) AS visitors,
+              COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM json_each(m.events) AS e WHERE ${ACTED(label)}) OR EXISTS (SELECT 1 FROM site_bookings x WHERE x.v = m.v AND x.status != 'pending') THEN ${VISITOR} END) AS acted
+       FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${APART} GROUP BY key`,
+    ).bind(WORKSPACE, sinceIso),
+    db.prepare("SELECT day, key, count FROM site_edge WHERE kind = 'hit' AND key LIKE 'preview' || char(9) || '%' AND day >= ? ORDER BY day DESC, count DESC, key LIMIT 40").bind(since),
+    db.prepare("SELECT key, SUM(count) AS count, MAX(day) AS last FROM site_edge WHERE kind = 'hit' AND key LIKE 'assistant' || char(9) || '%' AND day >= ? GROUP BY key ORDER BY count DESC, key LIMIT 40").bind(since),
+  ]);
+  const by = (kind) => counts.filter((r) => r.kind === kind).map(({ key, count }) => ({ key, count })).sort((a, b) => b.count - a.count || String(a.key).localeCompare(String(b.key)));
+  const of = (kind) => new Map(by(kind).map((r) => [r.key, r.count]));
+  const [secs, timed, read, acted, yielded] = [of("secs"), of("timed"), of("read"), new Map(acts.map((r) => [r.page, r.count])), new Map(yields.map((r) => [r.key, r]))];
+  // A request Cloudflare counted is kept as class, name and path, tab-separated (edge.mjs).
+  const hit = (r) => { const [, name, path] = String(r.key).split(String.fromCharCode(9)); return { name, path, count: r.count, day: r.day, last: r.last }; };
+  return {
+    days, since, series,
+    previous: Object.fromEntries(previous.map((r) => [r.key, r.count])),
+    pages: by("page").slice(0, 80).map((p) => ({ ...p, secs: secs.get(p.key) ?? 0, timed: timed.get(p.key) ?? 0, read: read.get(p.key) ?? 0, acted: acted.get(p.key) ?? 0 })),
+    channels: by("channel").slice(0, 15).map((c) => ({ ...c, followed: yielded.get(c.key)?.visitors ?? 0, acted: yielded.get(c.key)?.acted ?? 0 })),
+    referrers: by("visitor_referrer").filter((r) => r.key !== "(direct)").slice(0, 15),
+    sources: by("utm").slice(0, 15),
+    entries: by("entry").slice(0, 15),
+    pasted: pasted.map(hit), asked: asked.map(hit),
+  };
+}
+
+/** Outreach: the links made for one person each, with who opened theirs; the watch list; and the pages a link can point at. */
+export async function outreach(db, now = Date.now()) {
+  const [people, watched, paths] = await batch(db, [
+    db.prepare(PEOPLE).bind(WORKSPACE),
+    db.prepare(WATCH),
+    db.prepare("SELECT key FROM site_daily WHERE kind = 'page' AND day >= ? GROUP BY key ORDER BY SUM(count) DESC, key LIMIT 60").bind(day(new Date(now - 90 * 86400_000))),
+  ]);
+  return { people, watch: watched.map((r) => r.term), paths: paths.map((r) => r.key) };
+}
+
+/** Health, the part that is the site's own count: addresses people tried that do not exist. */
+export async function upkeep(db, days, now = Date.now()) {
+  const [notFound] = await batch(db, [
+    db.prepare("SELECT key, SUM(count) AS count FROM site_daily WHERE kind = 'notfound' AND day >= ? GROUP BY key ORDER BY count DESC, key LIMIT 30").bind(span(days, now).since),
+  ]);
+  return { notFound };
 }
 
 export async function sessions(db, { company, link, booking }) {

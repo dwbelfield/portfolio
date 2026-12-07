@@ -7,7 +7,7 @@
  *   GET  /api/book/cancel?token=…                               what a cancel link refers to
  *   POST /api/book/cancel?token=…                               cancel it (same-origin only)
  *   GET, POST /api/book/brief?token=…                           the lookup on who booked: its reading and its answer (brief.mjs)
- * and, through analytics.mjs, the owner's /admin/api/bookings.
+ * and, through analytics.mjs, the owner's own: the list on the admin's Leads screen, cancelling, and the lookup.
  *
  * Google does the calendar work and sends every email: the free/busy query says when Derek is busy, events.insert puts
  * the meeting on his calendar with the visitor as a guest and a Meet link, and `sendUpdates=all` has Google send the
@@ -28,7 +28,7 @@ import { RULES } from "./booking-rules.mjs";
 import { knownVisitorKey } from "./visitor-key.mjs";
 import { signToken, readToken } from "./tokens.mjs";
 // The brief on who booked (brief.mjs): asked for when a booking is confirmed, read and answered at /api/book/brief.
-import { BRIEF_SCHEMA, askBrief, briefConfig, briefs, briefScheduled, handleBrief } from "./brief.mjs";
+import { BRIEF_SCHEMA, BRIEF_LIST, askBrief, briefConfig, briefRows, briefScheduled, handleBrief } from "./brief.mjs";
 
 export { RULES, signToken, readToken };
 
@@ -538,30 +538,34 @@ export async function handleBooking(request, env, ctx) {
   }
 }
 
-/** For the admin's Bookings page (worker/admin/pages/bookings.html): the bookings on record, and whether Google can be reached. */
-export async function bookingReport(env, url) {
+/**
+ * Whether booking works, for the admin: Google is asked, so no screen waits on this for its own numbers.
+ * `lookup` is whether a booking can start a lookup on who booked (brief.mjs).
+ */
+export async function bookingState(env, url) {
   const mode = modeOf(env, url);
   let google = mode === "stub" ? "stub" : "not_configured";
   if (mode === "live") {
     google = await calendarFor(env, mode).check().then(() => "ok", (error) => (error?.code === "invalid_grant" ? "invalid_grant" : "error"));
   }
-  const missing = mode ? [] : SECRETS.filter((name) => !env[name]);
-  // Whether a booking can start a lookup on who booked (brief.mjs).
-  const lookup = briefConfig(env, isLocal(url));
-  if (!hasDb(env)) return { google, missing, lookup, bookings: [] };
-  await schema(env.ANALYTICS_DB);
-  // `visits`: how many of the visitor's sessions are on record under the key the booking kept. Null when the analytics
-  // tables are not there to ask.
-  const list = (visits) => env.ANALYTICS_DB
-    .prepare(`SELECT id, created_at AS created, type, start_at AS start, end_at AS end, name, email, note, timezone, meet_url AS meet, status, channel, referrer, cancelled_at AS cancelled, ${visits} AS visits
-              FROM site_bookings WHERE status != 'pending' ORDER BY start_at DESC LIMIT 200`)
-    .all();
-  const { results } = await list("(SELECT COUNT(*) FROM site_sessions m WHERE m.v = site_bookings.v)").catch(() => list("NULL"));
-  const found = await briefs(env.ANALYTICS_DB);
-  return {
-    google, missing, lookup, timezone: RULES.timezone, retentionDays: RULES.retentionDays,
-    bookings: (results ?? []).map((b) => ({ ...b, label: RULES.types[b.type]?.label ?? b.type, brief: found.get(b.id) ?? null })),
-  };
+  return { google, missing: mode ? [] : SECRETS.filter((name) => !env[name]), lookup: lookupState(env, url) };
+}
+export const lookupState = (env, url) => briefConfig(env, isLocal(url));
+
+/**
+ * The bookings on record, for the admin's Leads screen (report.mjs): two statements to send in its one batch, and
+ * what to make of their answers. `visits` is how many of the visitor's sessions are on record under the key the
+ * booking kept.
+ */
+export const bookingQueries = (db) => [
+  db.prepare(`SELECT id, created_at AS created, type, start_at AS start, end_at AS end, name, email, note, timezone, meet_url AS meet, status, channel, referrer, cancelled_at AS cancelled,
+                     (SELECT COUNT(*) FROM site_sessions m WHERE m.v = site_bookings.v) AS visits
+              FROM site_bookings WHERE status != 'pending' ORDER BY start_at DESC LIMIT 200`),
+  db.prepare(BRIEF_LIST),
+];
+export function bookingRows([list, found], now = Date.now()) {
+  const brief = briefRows(found, now);
+  return (list ?? []).map((b) => ({ ...b, label: RULES.types[b.type]?.label ?? b.type, brief: brief.get(b.id) ?? null }));
 }
 
 /** The owner asking for the lookup from that page, whether or not one has run. */

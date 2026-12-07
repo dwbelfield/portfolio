@@ -1,0 +1,101 @@
+<header class="head">
+  <h1>Outreach<button class="info" type="button" data-tip="A personal link puts a person’s name on a visit; booking a call is the only other way. Whoever opens it is recorded under that name, so a forwarded link shows as them too. Nothing is sent: you get a link to copy. The tag leaves the address bar once the page loads."></button></h1>
+</header>
+
+<div class="card">
+  <h3>New link</h3>
+  <form class="make" id="linkForm">
+    <label>Name<input class="field" name="name" maxlength="80" required></label>
+    <label>Company<input class="field" name="company" maxlength="80"></label>
+    <label>Page<input class="field" name="path" placeholder="/" list="paths" maxlength="300"></label>
+    <label>Note<input class="field" name="note" maxlength="200"></label>
+    <div class="wide go"><button class="btn primary">Make link</button></div>
+  </form>
+  <datalist id="paths"></datalist>
+  <div class="made" id="made" hidden></div>
+</div>
+
+<section>
+  <div class="sec">
+    <h2>Your links</h2>
+    <div class="switch" id="which" role="group" aria-label="Which links">
+      <button data-w="all" aria-pressed="true">All</button><button data-w="opened" aria-pressed="false">Opened</button><button data-w="waiting" aria-pressed="false">Not yet</button>
+    </div>
+  </div>
+  <div class="grid cols-3" id="links"></div>
+</section>
+
+<section>
+  <div class="sec"><h2>Watch list<button class="info" type="button" data-tip="Names flagged the moment they show up among the companies on Leads, such as a company you applied to or a client you pitched."></button></h2></div>
+  <form class="inline" id="watchForm" style="max-width:560px">
+    <input class="field" name="term" placeholder="Company or domain" aria-label="Company to watch for" maxlength="60" required>
+    <button class="btn primary">Watch</button>
+  </form>
+  <div class="chips" id="watch"></div>
+</section>
+
+<script>
+/* Outreach: the links made for one person each, and the names to watch for. One answer from /admin/api/outreach. */
+const urlOf = (p) => `${location.origin}${p.path}?ref=${p.id}`;
+let which = "all", shown = [];
+
+function links(d) {
+  shown = d.people.filter((p) => which === "all" || (which === "opened") === Boolean(p.opens));
+  $("links").innerHTML = shown.length
+    ? shown.map((p, i) => `<article class="who lcard" ${opener({ title: p.name, query: "link=" + encodeURIComponent(p.id) })}>
+        <div><b><span class="mark${p.opens ? " flag" : ""}"></span>${esc(p.name)}</b><p class="how">${esc([p.company, p.note].filter(Boolean).join(" · ") || "No note")}</p><p class="code">${esc(p.path)}?ref=${esc(p.id)}</p></div>
+        <dl><div><dt>Opened</dt><dd>${p.opens ? plural(p.opens, "time") : "Not yet"}</dd></div>${p.opens ? `<div><dt>Pages</dt><dd>${fmt(p.views)}</dd></div><div><dt>Last</dt><dd>${ago(p.last)}</dd></div>` : ""}</dl>
+        <div class="foot"><span>made ${ago(p.created)}</span><span class="acts"><button class="btn small" type="button" data-act="copy" data-i="${i}">Copy</button><button class="btn small" type="button" data-act="delete" data-i="${i}">Delete</button></span></div>
+      </article>`).join("")
+    : `<p class="empty">${which === "all" ? "No links yet." : which === "opened" ? "None opened yet." : "Every link has been opened."}</p>`;
+}
+
+start((d) => {
+  $("paths").innerHTML = d.paths.map((path) => `<option value="${esc(path)}">`).join("");
+  links(d);
+  $("watch").innerHTML = d.watch.map((term) => `<span class="chip">${esc(term)}<button type="button" data-unwatch="${esc(term)}" aria-label="Stop watching ${esc(term)}">×</button></span>`).join("");
+}, "outreach");
+
+$("which").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || !data) return;
+  which = b.dataset.w;
+  document.querySelectorAll("#which button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  opens.length = 0;
+  links(data);
+});
+$("links").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]"); if (!b || !data) return;
+  const p = shown[b.dataset.i];
+  if (b.dataset.act === "copy") {
+    await navigator.clipboard.writeText(urlOf(p)).catch(() => {});
+    b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500);
+  } else if (confirm(`Delete the link for ${p.name}? Visits already recorded stay, but stop being tied to them.`)) {
+    await api("DELETE", "links?id=" + encodeURIComponent(p.id)).catch(() => {});
+    load();
+  }
+});
+$("linkForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target), made = $("made");
+  made.hidden = false; made.textContent = "";
+  try {
+    const out = await api("POST", "links", Object.fromEntries(f));
+    const b = document.createElement("b"); b.textContent = out.url;
+    const copy = Object.assign(document.createElement("button"), { className: "btn small", type: "button", textContent: "Copy" });
+    copy.style.marginLeft = "12px";
+    copy.onclick = () => navigator.clipboard.writeText(out.url).then(() => (copy.textContent = "Copied"));
+    made.append("Link for " + f.get("name") + ": ", b, copy);
+    e.target.reset(); load();
+  } catch (err) { made.textContent = "Could not make the link: " + err.message; }
+});
+$("watchForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  await api("POST", "watch", { term: new FormData(e.target).get("term") }).catch(() => {});
+  e.target.reset(); load();
+});
+$("watch").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-unwatch]"); if (!b) return;
+  await api("DELETE", "watch?term=" + encodeURIComponent(b.dataset.unwatch)).catch(() => {});
+  load();
+});
+</script>

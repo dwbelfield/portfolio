@@ -109,15 +109,15 @@ booking code is merged: the old code ignores them.
 ## 7. Check it
 
 1. <https://derekbelfield.com/api/book/slots?type=intro> should answer `{"ok":true,…,"slots":[…]}`. A `503` means a secret is missing or Google refused; the next step says which.
-2. <https://derekbelfield.com/admin/bookings>. No notice under the heading means Google is connected. Otherwise it names the problem.
-3. Book a call on <https://derekbelfield.com/book/> with a second email address of yours. Check that the event is on your calendar with a Meet link, that the invitation arrived at the other address, and that the booking is on the admin's Bookings page. Then cancel it with the link in the invitation and check that it leaves the calendar.
+2. <https://derekbelfield.com/admin>. No notice under the heading means Google is connected. Otherwise it names the problem.
+3. Book a call on <https://derekbelfield.com/book/> with a second email address of yours. Check that the event is on your calendar with a Meet link, that the invitation arrived at the other address, and that the booking is under Calls on the admin's Leads screen. Then cancel it with the link in the invitation and check that it leaves the calendar.
 
 This last check is the first time the code meets the real Google API: everything before it was tested against a
 stand-in. If step 1 fails with the secrets set, see below.
 
 ## If booking stops working
 
-The admin's Bookings page says why, and `/book` falls back to the email link in the meantime.
+The admin's Leads screen says why (and Health, in the footer), and `/book` falls back to the email link in the meantime.
 
 - **"Google no longer accepts the refresh token"** (`invalid_grant`). The token was revoked or has expired. Check
   **Audience** still says In production, then repeat steps 5 and 6 for `GOOGLE_REFRESH_TOKEN` only. Besides the
@@ -137,16 +137,16 @@ The admin's Bookings page says why, and `/book` falls back to the email link in 
   block anything.
 - **Other calendars.** Only the main calendar is checked. To have another one block time too, add its id to
   `busyCalendars` in `worker/booking-rules.mjs` (the id is under that calendar's Settings → Integrate calendar).
-- **Cancelling.** The guest's invitation carries a cancel link, and each upcoming call on the admin's Bookings page has a Cancel button. Both delete
+- **Cancelling.** The guest's invitation carries a cancel link, and each upcoming call on the admin's Leads screen has a Cancel button. Both delete
   the event and have Google email the other side. If you delete a meeting in Google Calendar directly, press Cancel
-  on the Bookings page as well: the site keeps its own record and would otherwise go on treating that time as taken.
+  on the Leads screen as well: the site keeps its own record and would otherwise go on treating that time as taken.
 - **Changing the rules.** Meeting types and lengths, hours, buffer, notice, how far ahead, the daily cap and the
   abuse limits are all in `worker/booking-rules.mjs`. The page reads the same file.
 - **What is stored.** Name, email, note, the time, and where the visitor came from, in the `site_bookings` table of
   the analytics database, deleted 180 days after the meeting by the daily cron.
 - **Who booked, among your visitors.** When the person booking is a visitor the analytics already follow, the booking
-  keeps that visitor's returning-visitor key, and the admin shows the name they typed on their visits: on the Visitors
-  page ("booked a call"), and under **Visits** when you open a booking. It never happens for a visit from the EU, EEA,
+  keeps that visitor's returning-visitor key, and the admin shows the name they typed on their visits: on the Leads
+  screen ("booked a call"), and under **Visits** when you open a booking. It never happens for a visit from the EU, EEA,
   UK or Switzerland, a browser that sends Global Privacy Control or Do Not Track, or one that blocks the page beacon;
   those bookings show "None matched". The match is by connection and browser, so a colleague on the same office
   network with the same kind of browser can show under the name too. The privacy page says all of this.
