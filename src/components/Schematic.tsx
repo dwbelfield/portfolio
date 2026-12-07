@@ -7,6 +7,8 @@ import LastFrontier, { label as lastFrontier } from "./schematics/LastFrontier";
 import SupportAtScale, { label as supportAtScale } from "./schematics/SupportAtScale";
 import PurchasingTurnaround, { label as purchasingTurnaround } from "./schematics/PurchasingTurnaround";
 import WhoHoldsTheRope, { label as whoHoldsTheRope } from "./schematics/WhoHoldsTheRope";
+import RingOfGyges, { label as ringOfGyges } from "./schematics/RingOfGyges";
+import Panopticon, { PanopticonOpen, label as panopticon, openLabel as panopticonOpen } from "./schematics/Panopticon";
 import InProgress, { label as inProgress } from "./schematics/InProgress";
 
 /**
@@ -25,6 +27,10 @@ const DRAWINGS = {
   "support-at-scale": { label: supportAtScale, draw: SupportAtScale },
   "purchasing-turnaround": { label: purchasingTurnaround, draw: PurchasingTurnaround },
   "who-holds-the-rope": { label: whoHoldsTheRope, draw: WhoHoldsTheRope },
+  "ring-of-gyges": { label: ringOfGyges, draw: RingOfGyges },
+  /** Drawn inside an essay, not for a card. */
+  panopticon: { label: panopticon, draw: Panopticon },
+  "panopticon-open": { label: panopticonOpen, draw: PanopticonOpen },
   /** Not a story: the stand-in for one not yet written. */
   "in-progress": { label: inProgress, draw: InProgress },
 } satisfies Record<string, { label: string; draw: () => React.ReactElement }>;

@@ -1,4 +1,5 @@
 import type { FigureId } from "@/content/blog";
+import Schematic, { type SchematicId } from "@/components/Schematic";
 
 /**
  * The graphics an essay can place between its paragraphs, by id
@@ -25,16 +26,156 @@ type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 /** How late a mark draws in, as a share of the figure's way into view. */
 const late = (percent: number): Vars => ({ "--d": `${percent}%` });
 
-/** Two screenshots side by side, each with a line saying whose post it is. */
-function Shots({ shots, note }: { shots: { src: string; alt: string; width: number; height: number; label: string }[]; note?: string }) {
+/** Words with **the point** brightened, as in the essay's own paragraphs. */
+const bright = (text: string, on: string) =>
+  text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") ? (
+      <strong key={i} className={`font-medium ${on}`}>
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+
+type Post = {
+  /** Two or three letters for the round mark beside the name. */
+  mark: string;
+  name: string;
+  /** Who they are, when the name alone does not say. */
+  role?: string;
+  handle: string;
+  date: string;
+  /** The post's words, a paragraph each; **words** are brightened. */
+  text: string[];
+  /** What the post carries with it: an advisory, or the post it quotes. */
+  attached: { kind: string; title: string; text?: string };
+  /** How far it had travelled when it was read. */
+  reach?: string;
+  href?: string;
+};
+
+/**
+ * Posts from X, set in the page's own type instead of pasted in as screenshots: who said it, what they said,
+ * what they attached, and a link to the post itself.
+ */
+function Posts({ posts, note }: { posts: Post[]; note?: string }) {
   return (
     <figure className="my-8 md:my-10">
-      <div className="grid items-start gap-4 sm:grid-cols-2">
-        {shots.map((s) => (
-          <div key={s.src} className="flex flex-col gap-2.5">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are served as they are */}
-            <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" className="block h-auto w-full rounded-xl border border-white/[0.08]" />
-            <span className="text-[13px] text-[#7F8B95]">{s.label}</span>
+      <div className="grid gap-4 md:grid-cols-2">
+        {posts.map((p) => (
+          <blockquote key={p.handle} cite={p.href} className="flex flex-col rounded-2xl bg-[#1b2025] p-6">
+            <footer className="flex items-center gap-3">
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2A3239] text-[12px] font-medium tracking-[0.04em] text-[#C9D1D8] ring-1 ring-white/10">
+                {p.mark}
+              </span>
+              <span className="min-w-0 leading-tight">
+                <span className="block truncate text-[15px]">
+                  <cite className="font-medium not-italic text-fg">{p.name}</cite>
+                  {p.role && <span className="ml-2 text-[13px] text-[#7F8B95]">{p.role}</span>}
+                </span>
+                <span className="mt-1 block truncate text-[13px] text-[#7F8B95]">
+                  {p.handle} · {p.date}
+                </span>
+              </span>
+            </footer>
+            <div className="mt-5 flex flex-col gap-3 text-[17px] leading-[1.5] text-[#A9B4BD]">
+              {p.text.map((t) => (
+                <p key={t}>{bright(t, "text-fg")}</p>
+              ))}
+            </div>
+            <div className="mt-auto pt-6">
+            <div className="rounded-xl border border-white/[0.08] bg-[#12161a] p-4">
+              <p className={`${LABEL} text-[#7F8B95]`}>{p.attached.kind}</p>
+              <p className="mt-2 text-[15px] font-medium leading-snug text-fg">{p.attached.title}</p>
+              {p.attached.text && <p className="mt-2 text-sm leading-[1.5] text-[#9AA6B0]">{p.attached.text}</p>}
+            </div>
+            <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-5 text-[13px] text-[#7F8B95]">
+              <span>{p.reach}</span>
+              {p.href && (
+                <a href={p.href} target="_blank" rel="noreferrer" className="text-[#C9D1D8] underline decoration-white/25 underline-offset-4 transition-colors hover:text-fg hover:decoration-white/70">
+                  Read it on X<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+            </p>
+            </div>
+          </blockquote>
+        ))}
+      </div>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
+/** A line from the book the essay is arguing with, set large, with where it comes from underneath. */
+function Quote({ text, by, from }: { text: string; by: string; from: string }) {
+  return (
+    <figure className="my-10 border-l-2 border-accent pl-6 md:my-12 md:pl-8">
+      <blockquote className="home-display text-[1.375rem] font-medium leading-[1.3] text-fg md:text-[1.75rem]">“{text}”</blockquote>
+      <figcaption className="mt-4 text-[13px] leading-[1.5] text-[#7F8B95]">
+        <span className="text-[#C9D1D8]">{by}</span> · {from}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Two or three numbers that carry a paragraph, set large, each with a line saying what it counts. One may be amber. */
+function Stats({ title, stats, note }: { title: string; stats: { value: string; text: string; key?: boolean }[]; note?: string }) {
+  return (
+    <figure className={`${CARD} fig`}>
+      <figcaption className={TITLE}>{title}</figcaption>
+      <dl className={`mt-6 grid gap-x-8 gap-y-6 ${stats.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+        {stats.map((s, i) => (
+          <div key={s.text} className="fig-fade flex flex-col-reverse justify-end gap-2 border-t border-white/[0.1] pt-4" style={late(i * 12)}>
+            <dt className="text-sm leading-[1.5] text-[#9AA6B0]">{s.text}</dt>
+            <dd className={`home-display text-[2.5rem] font-medium leading-none tabular-nums md:text-[2.75rem] ${s.key ? "text-accent" : "text-fg"}`}>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {note && <p className={NOTE}>{note}</p>}
+    </figure>
+  );
+}
+
+/** Dated entries down a line, each with what became of it. The last may be amber: where things stand now. */
+function Ledger({ title, rows, note }: { title: string; rows: { when: string; what: string; then: string; key?: boolean }[]; note?: string }) {
+  return (
+    <figure className={`${CARD} fig`}>
+      <figcaption className={TITLE}>{title}</figcaption>
+      <ol className="mt-6">
+        {rows.map((r, i) => (
+          <li key={r.when + r.what} className="fig-fade grid grid-cols-[3.25rem_1.25rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[4rem_1.5rem_minmax(0,1fr)]" style={late(i * 8)}>
+            <span className="pt-0.5 text-sm tabular-nums text-[#7F8B95]">{r.when}</span>
+            <span aria-hidden="true" className="relative flex justify-center">
+              {i < rows.length - 1 && <span className="absolute bottom-0 top-3 w-px bg-white/[0.12]" />}
+              <span className={`relative mt-[7px] block h-2.5 w-2.5 rounded-full ${r.key ? "fig-pulse bg-accent" : "bg-[#5B6772]"}`} />
+            </span>
+            <span className="pb-5 text-[15px] leading-snug">
+              <span className={`block font-medium ${r.key ? "text-accent" : "text-fg"}`}>{r.what}</span>
+              <span className="mt-1 block text-sm leading-[1.5] text-[#9AA6B0]">{r.then}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      {note && <p className="mt-1 text-[13px] leading-[1.5] text-[#7F8B95]">{note}</p>}
+    </figure>
+  );
+}
+
+/** Line schematics inside the essay, on the same dark panel as the one in its header: one, or two to compare, each with a line underneath. */
+function Scenes({ scenes, note }: { scenes: { art: SchematicId; title: string; text: string }[]; note?: string }) {
+  return (
+    <figure className="my-8 md:my-10">
+      <div className={`grid gap-4 ${scenes.length > 1 ? "sm:grid-cols-2" : ""}`}>
+        {scenes.map((s) => (
+          <div key={s.art} className="overflow-hidden rounded-2xl bg-[#171b1f]">
+            <div className="flex justify-center px-4 pt-4">
+              <Schematic id={s.art} className={scenes.length > 1 ? "max-w-[360px]" : "max-w-[440px]"} />
+            </div>
+            <p className="p-6 pt-1">
+              <span className={`${TITLE} block`}>{s.title}</span>
+              <span className="mt-2 block text-[15px] leading-[1.55] text-[#9AA6B0]">{s.text}</span>
+            </p>
           </div>
         ))}
       </div>
@@ -144,7 +285,7 @@ function Steps({ plans }: { plans: { label: string; steps: (string | null)[]; en
 }
 
 /** A short flow: boxes in a row, the middle one filled. */
-function Flow({ title, steps }: { title: string; steps: { text: string; sub?: string; key?: boolean }[] }) {
+function Flow({ title, steps, note }: { title: string; steps: { text: string; sub?: string; key?: boolean }[]; note?: string }) {
   return (
     <figure className={CARD}>
       <figcaption className={TITLE}>{title}</figcaption>
@@ -163,6 +304,7 @@ function Flow({ title, steps }: { title: string; steps: { text: string; sub?: st
           </li>
         ))}
       </ol>
+      {note && <p className={NOTE}>{note}</p>}
     </figure>
   );
 }
@@ -660,23 +802,41 @@ const FIGURES: Record<FigureId, () => React.ReactElement> = {
     />
   ),
   warnings: () => (
-    <Shots
-      shots={[
+    <Posts
+      posts={[
         {
-          src: "/media/blog/ring-of-gyges-nsa.png",
-          alt: "A post from NSA Cyber on X, December 2: all partners and vendors should implement post-quantum mitigations now. The attached image reads: NSA releases Immediate Actions to Push Toward Post-Quantum, cybersecurity advisory.",
-          width: 596,
-          height: 464,
-          label: "NSA Cyber, December 2",
+          mark: "NSA",
+          name: "NSA Cyber",
+          handle: "@NSACyber",
+          date: "December 2, 2026",
+          text: [
+            "**All partners & vendors should implement PQC mitigations now.** Understanding cryptographic dependencies and risk of vulnerabilities in their supply chain will make the coming transition seamless.",
+            "Ask questions, verify PQC readiness, update crypto mechanisms, and follow standards.",
+          ],
+          attached: { kind: "NSA cybersecurity advisory", title: "Immediate Actions to Push Toward Post-Quantum" },
+          reach: "1.4M views",
+          href: "https://x.com/NSACyber/status/2128214519084163363",
         },
         {
-          src: "/media/blog/ring-of-gyges-prince.png",
-          alt: "A post from Cloudflare CEO Matthew Prince on X, December 2: Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet. But it is urgent to move encrypted systems to post-quantum, maybe more appropriately called post-AI, standards. It quotes Cloudflare's joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle and SpaceX.",
-          width: 599,
-          height: 666,
-          label: "Matthew Prince, Cloudflare’s CEO, December 2",
+          mark: "MP",
+          name: "Matthew Prince",
+          role: "Cloudflare’s CEO",
+          handle: "@eastdakota",
+          date: "December 2, 2026",
+          text: [
+            "**Do not ignore this. Do not underestimate it.** Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet.",
+            "But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.",
+          ],
+          attached: {
+            kind: "Quoting Cloudflare",
+            title: "Joint statement on transition to post-quantum cryptography",
+            text: "“We strongly support the guidance issued by the U.S. government … to accelerate the migration as soon as possible.”",
+          },
+          reach: "16M views",
+          href: "https://x.com/eastdakota/status/2128329678633287903",
         },
       ]}
+      note="Two posts on X, in their authors’ words. View counts as they stood when this essay was published."
     />
   ),
   climb: () => (
@@ -694,15 +854,128 @@ const FIGURES: Record<FigureId, () => React.ReactElement> = {
     />
   ),
   glass: () => (
-    <Compare
-      left={{ label: "One-way glass", items: ["The state sees every citizen", "Citizens can’t see the Party", "Bentham’s Panopticon"] }}
-      right={{ label: "A window", items: ["Citizens see who holds power", "Trades, meetings and searches in the open", "Kant’s test, enforced"] }}
+    <Scenes
+      scenes={[
+        { art: "panopticon", title: "One-way glass", text: "One guard sees every cell. No cell sees the guard." },
+        { art: "panopticon-open", title: "A window", text: "The same building. Now every cell can see who is in the tower." },
+      ]}
     />
   ),
-  paths: () => (
-    <Numbered
-      title="Six paths forward"
-      items={["Publish before it leaks", "Open a resignation window", "Rules for the AI labs", "Prove what’s real", "Make the glass two-way", "Get better at forgiving"]}
+  harvest: () => (
+    <Flow
+      title="Harvest now, decrypt later"
+      steps={[
+        { text: "Copied today", sub: "Encrypted traffic is collected and stored, unread." },
+        { text: "Kept", sub: "Storage is cheap. The copy waits." },
+        { text: "Opened later", sub: "When the math arrives, every old copy opens with it.", key: true },
+      ]}
+      note="“Adversaries are already collecting encrypted information to decrypt once the capabilities become available.” NSA, 2 December 2026. The name is NIST’s, from its transition plan, IR 8547, October 2026."
+    />
+  ),
+  gygesline: () => <Quote text="…wherever any one thinks that he can safely be unjust, there he is unjust." by="Glaucon" from="Plato, Republic, Book II. Translated by Benjamin Jowett." />,
+  control: () => (
+    <Bars
+      title="Americans who feel they have little or no control over the data collected about them"
+      rows={[
+        { label: "By the government", value: "79%", width: 79, result: true },
+        { label: "By companies", value: "73%", width: 73 },
+      ]}
+      note="Pew Research Center, a survey of 5,101 U.S. adults, May 2023."
+    />
+  ),
+  returns: () => (
+    <Bars
+      title="Estimated stock returns in 2023"
+      rows={[
+        { label: "Nancy Pelosi", value: "+65%", width: 100, result: true },
+        { label: "Dan Crenshaw", value: "+38%", width: 58.5 },
+        { label: "S&P 500", value: "+24%", width: 36.9 },
+      ]}
+      note="Unusual Whales’ estimates from members’ own disclosures, reported by Fortune, January 2024. For 2024 its estimate for Pelosi was 70.9% against the index’s 24.9%. Most members do worse: in 2025, 100 of 311 congressional portfolios beat the index."
+    />
+  ),
+  stockact: () => (
+    <Stats
+      title="The STOCK Act: the rule, and the worst case of 2025"
+      stats={[
+        { value: "45 days", text: "to report a trade." },
+        { value: "$200", text: "the usual fine for reporting late. It can be waived." },
+        { value: "953 days", text: "the longest delay disclosed in 2025.", key: true },
+      ]}
+      note="Unusual Whales, Congress Trading Report 2025, which counted more than 1,200 late-disclosed trades by 40 politicians that year."
+    />
+  ),
+  bills: () => (
+    <Ledger
+      title="Bills to stop members of Congress trading stocks"
+      rows={[
+        { when: "2020", what: "TRUST in Congress Act", then: "Sent to committee. No vote." },
+        { when: "2021", what: "TRUST in Congress Act, again, and the Ban Conflicted Trading Act", then: "Sent to committee. No vote." },
+        { when: "2022", what: "Ban Congressional Stock Trading Act", then: "Sent to committee. No vote." },
+        { when: "2023", what: "TRUST in Congress Act, a third time, and the ETHICS Act", then: "The ETHICS Act cleared its committee in 2024 and never reached the floor." },
+        { when: "2025", what: "HONEST Act", then: "Cleared its committee 8 to 7. Never reached the floor." },
+        { when: "2026", what: "Stop Insider Trading Act", then: "Passed the House 232 to 198 in July. Blocked in the Senate in September, 53 to 47, short of the 60 it needed.", key: true },
+      ]}
+      note="Congress.gov bill records and Senate roll call vote 253. In an Economist/YouGov poll in May 2026, 76% of Americans said members of Congress should not be allowed to trade individual stocks."
+    />
+  ),
+  publicity: () => (
+    <Quote
+      text="All actions relating to the rights of other men are wrong, if the maxims from which they follow are inconsistent with publicity."
+      by="Immanuel Kant"
+      from="Perpetual Peace, 1795, Appendix II. Translated by M. Campbell Smith."
+    />
+  ),
+  watchers: () => (
+    <Stats
+      title="What the watchers collect in the United States"
+      stats={[
+        { value: "349,823", text: "people targeted under Section 702, the main foreign-surveillance law, in 2025. The year before: 291,824." },
+        { value: "24,487", text: "U.S. persons’ identities the NSA unmasked on request in 2025. The year before: 12,873." },
+        { value: "20B+", text: "vehicle reads a month by Flock’s cameras, by the company’s own count.", key: true },
+      ]}
+      note="Section 702 targets are people outside the United States who are not U.S. persons. Office of the Director of National Intelligence, Annual Statistical Transparency Report for 2025, April 2026; Flock Safety, February 2026."
+    />
+  ),
+  amnesty: () => (
+    <Bars
+      title="South Africa’s amnesty: asked for by thousands, granted to few"
+      rows={[
+        { label: "Applied", value: "7,112", width: 100 },
+        { label: "Refused", value: "5,392", width: 75.8 },
+        { label: "Granted", value: "849", width: 11.9, result: true },
+      ]}
+      note="South African Department of Justice, summary of amnesty decisions as of 1 November 2000, before the committee had finished. The rest were withdrawn or still undecided."
+    />
+  ),
+  forgery: () => (
+    <Stats
+      title="AI forgery, counted"
+      stats={[
+        { value: "22,364", text: "complaints to the FBI in 2025 that involved AI, the first year it counted them." },
+        { value: "$893M", text: "lost in those complaints." },
+        { value: "6,000+", text: "members and affiliates with Content Credentials, the leading proof-of-origin standard, live in their products.", key: true },
+      ]}
+      note="FBI Internet Crime Complaint Center, 2025 annual report; Coalition for Content Provenance and Authenticity (C2PA), February 2026."
+    />
+  ),
+  portals: () => (
+    <Share
+      title="How much of Flock’s network the public can already inspect"
+      percent={36}
+      text="of the Flock cameras mapped by volunteers belong to an agency with a public transparency page."
+      aside={{ value: "Half", text: "of those pages show the individual searches police ran." }}
+      note="Pew Research Center, November 2026, from 1,517 agencies’ transparency pages and OpenStreetMap."
+    />
+  ),
+  trust: () => (
+    <Stats
+      title="Americans who trust the government in Washington to do what is right, always or most of the time"
+      stats={[
+        { value: "77%", text: "in 1964, the highest on record." },
+        { value: "17%", text: "in September 2025.", key: true },
+      ]}
+      note="Pew Research Center, Public Trust in Government: 1958–2025, December 2025."
     />
   ),
   wall: () => (
