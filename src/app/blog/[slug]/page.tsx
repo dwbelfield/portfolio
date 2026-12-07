@@ -21,7 +21,9 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   const e = essays.find((x) => x.slug === slug);
   if (!e) return {};
   return {
-    title: e.title,
+    // The tab and the search result carry the subtitle, which names what the essay is about; the essay title alone does not.
+    // The site's name is left off so the whole of it fits in a search result.
+    title: { absolute: `${e.title}: ${e.subtitle}` },
     description: e.description,
     alternates: { canonical: `/blog/${e.slug}/` },
     openGraph: {
