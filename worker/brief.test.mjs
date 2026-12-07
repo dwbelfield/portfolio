@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { handleBooking, bookingReport, ownerBrief, ownerCancel, bookingScheduled, signToken } from "./booking.mjs";
+import { handleBooking, bookingState, bookingQueries, bookingRows, ownerBrief, ownerCancel, bookingScheduled, signToken } from "./booking.mjs";
 import { briefConfig, readBrief, askBrief, briefs, briefScheduled, LIMITS } from "./brief.mjs";
 
 // A real SQLite database behind D1's interface, with Google stubbed as in local development (as booking.test.mjs does).
@@ -13,8 +13,15 @@ function d1() {
     run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...args).changes) } }),
     first: async () => sqlite.prepare(sql).get(...args) ?? null,
     all: async () => ({ results: sqlite.prepare(sql).all(...args) }),
+    go() { return /^\s*(SELECT|WITH)\b/i.test(sql) ? this.all() : this.run(); }, // in a batch: a read answers with its rows
   });
-  return { prepare: (sql) => statement(sql), batch: async (list) => Promise.all(list.map((s) => s.run())), sqlite };
+  return { prepare: (sql) => statement(sql), batch: async (list) => Promise.all(list.map((s) => s.go())), sqlite };
+}
+// The bookings as the admin's Leads screen lists them: report.mjs sends these two statements in its one batch. The
+// first counts each booker's visits in site_sessions, which the admin makes sure is there before it reads.
+async function listed(env) {
+  env.ANALYTICS_DB.sqlite.exec("CREATE TABLE IF NOT EXISTS site_sessions (session_id TEXT PRIMARY KEY, v TEXT)");
+  return bookingRows((await env.ANALYTICS_DB.batch(bookingQueries(env.ANALYTICS_DB))).map((r) => r.results));
 }
 const ORIGIN = "http://localhost:8787";
 const SECRET = "booking|local-stub";
@@ -102,7 +109,7 @@ test("a confirmed booking starts one lookup, which reads the booking and files t
   assert.ok(address.startsWith(`${ORIGIN}/api/book/brief?token=`));
   assert.ok(!calls[0].body.text.includes("ada@"), "the payload names the booking, not the person");
   assert.deepEqual(rows(env).map((r) => [r.booking, r.tries, r.session, r.error, r.done_at]), [[made.id, 1, "https://claude.ai/code/session_1", null, null]]);
-  assert.equal((await bookingReport(env, new URL(ORIGIN))).bookings[0].brief.state, "asked");
+  assert.equal((await listed(env))[0].brief.state, "asked");
 
   // The session reads the booking: what was typed, nothing about the connection.
   const read = await handleBooking(new Request(address), env, {});
@@ -119,7 +126,7 @@ test("a confirmed booking starts one lookup, which reads the booking and files t
   const stored = await post(brief());
   assert.deepEqual([stored.status, await stored.json()], [200, { ok: true }]);
 
-  const shown = (await bookingReport(env, new URL(ORIGIN))).bookings[0].brief;
+  const shown = (await listed(env))[0].brief;
   assert.deepEqual([shown.state, shown.sure, shown.headline, shown.links], ["done", "high", "Founder of Analytical Engines, London", [{ label: "LinkedIn", url: "https://www.linkedin.com/in/ada" }]]);
 
   // Another token, another purpose, a token for a booking that isn't there: all the same 404.
@@ -167,7 +174,7 @@ test("when Claude refuses or can't be reached the booking still stands, and the 
   const made = await withFetch(refused.fetcher, () => book(env));
   assert.equal(made.ok, true);
   assert.deepEqual(rows(env).map((r) => [r.tries, r.session, r.error]), [[1, null, "Too many runs this hour"]]);
-  const shown = (await bookingReport(env, new URL(ORIGIN))).bookings[0].brief;
+  const shown = (await listed(env))[0].brief;
   assert.deepEqual([shown.state, shown.error], ["failed", "Too many runs this hour"]);
 
   const other = liveEnv();
@@ -180,8 +187,7 @@ test("when Claude refuses or can't be reached the booking still stands, and the 
   const none = claude();
   await withFetch(none.fetcher, () => book(off));
   assert.deepEqual([none.calls.length, rows(off).length], [0, 0]);
-  const report = await bookingReport(off, new URL(ORIGIN));
-  assert.deepEqual([report.lookup, report.bookings[0].brief], ["not_configured", null]);
+  assert.deepEqual([(await bookingState(off, new URL(ORIGIN))).lookup, (await listed(off))[0].brief], ["not_configured", null]);
 });
 
 test("daily: upcoming bookings still without a brief are asked for, and a brief goes when its booking does", async () => {

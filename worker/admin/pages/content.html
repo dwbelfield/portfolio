@@ -1,0 +1,89 @@
+<header class="head">
+  <h1>Content<button class="info" type="button" id="about"></button></h1>
+  <div class="period" id="period"></div>
+</header>
+
+<div class="tiles" id="tiles"></div>
+
+<section>
+  <div class="card">
+    <div class="phead">
+      <span class="label">Page</span><span class="label">Views</span><span class="label r">In view<button class="info" type="button" data-tip="The average time the page was actually on screen."></button></span><span class="label r">Read<button class="info" type="button" data-tip="The share of views scrolled to the end."></button></span><span class="label r">Acted<button class="info" type="button" data-tip="Resume downloads and clicks on your email address or phone number made from this page, by visitors the site follows."></button></span>
+    </div>
+    <div id="pages"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec"><h2>Where readers came from</h2></div>
+  <div class="grid cols-2">
+    <div class="card"><h3>Channels<button class="info" type="button" data-tip="How visitors arrived, one count per visitor per day. The tag is how many of them went on to download a resume, click your email address or phone number, or book a call, among the visitors the site follows."></button></h3><div class="rows" id="channels"></div></div>
+    <div class="card"><h3>Sites that linked here</h3><div class="rows" id="referrers"></div></div>
+    <div class="card"><h3>Tagged links<button class="info" type="button" data-tip="Links with utm_source or ref on the end."></button></h3><div class="rows" id="tagged"></div></div>
+    <div class="card"><h3>First page<button class="info" type="button" data-tip="The page each visit started on."></button></h3><div class="rows" id="entries"></div></div>
+  </div>
+</section>
+
+<section id="edge" hidden>
+  <div class="sec"><h2>Shared and asked about<button class="info" type="button" data-tip="From Cloudflare, which serves the site and sees every request. An app fetches a page to draw its preview card when someone pastes the link into a message or a post. An AI assistant fetches a page there and then when someone asks it about you or about that page. Neither is a visitor, and neither is in the numbers above."></button></h2></div>
+  <div class="grid cols-2">
+    <div class="card"><h3>Links pasted</h3><div class="rows" id="pasted"></div></div>
+    <div class="card"><h3>Asked of an AI assistant</h3><div class="rows" id="asked"></div></div>
+  </div>
+</section>
+
+<script>
+/* Content: what is being read and what brought the readers. One answer from /admin/api/content (worker/report.mjs). */
+const FIRST = 6; // pages shown in each group before "Show all"
+const GROUPS = [["Work", (p) => p === "/work" || p.startsWith("/work/")], ["Writing", (p) => p === "/blog" || p.startsWith("/blog/")], ["Everything else", () => true]];
+const shortDay = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString([], { month: "short", day: "numeric" });
+
+function pageRows(list, max) {
+  return list.map((p, i) => {
+    const read = p.timed ? Math.round((100 * p.read) / p.timed) : null;
+    return `<div class="prow${i >= FIRST ? " extra" : ""}">
+      <span class="path">${esc(p.key)}</span>
+      <span class="views" title="${plural(p.count, "view")}"><span><i style="width:${(100 * p.count / max).toFixed(1)}%"></i></span><em>${fmt(p.count)}</em></span>
+      <span class="time r">${p.timed ? span(p.secs / p.timed) : "–"}</span>
+      <span class="read">${read === null ? "–" : read + "%" + ring(read, 26, 4)}</span>
+      <span class="acted r">${p.acted ? `<span class="tag flag">${fmt(p.acted)}</span>` : "–"}</span>
+    </div>`;
+  }).join("") + (list.length > FIRST ? `<button class="btn small showall" type="button" data-open-list>Show all ${list.length}</button>` : "");
+}
+
+start((d) => {
+  const t = daily(d), sum = (field) => d.pages.reduce((n, p) => n + (p[field] || 0), 0);
+  const timed = sum("timed"), read = sum("read"), pasted = d.pasted.reduce((n, p) => n + p.count, 0), asked = d.asked.reduce((n, p) => n + p.count, 0);
+  const on = d.edge !== "not_configured";
+  const list = [
+    ["Visitors", fmt(t.totalVisitors), delta(t.totalVisitors, d.previous.visitors), t.dates.length > 1 ? spark(t.visitors, "series-1") : "", "A visitor is counted once a day. " + limits({ consent: 0 })],
+    ["Read to the end", fmt(read), timed ? `${Math.round((100 * read) / timed)}% of ${plural(timed, "page view")}` : "", timed ? ring((100 * read) / timed, 40, 4) : "", "Page views scrolled to the end of the page."],
+    on ? ["Links pasted", fmt(pasted), "", "", "Times an app fetched a page to draw a preview card: someone pasted a link to the site into a message or a post."] : null,
+    on ? ["AI assistants", fmt(asked), "", "", "Pages an AI assistant fetched there and then, because someone asked it about you or about a page here."] : null,
+  ].filter(Boolean);
+  $("tiles").innerHTML = list.map(([label, n, change, drawing, tip]) => `<div class="card stat"><p class="label">${label}<button class="info" type="button" data-tip="${esc(tip)}"></button></p><div class="statrow"><b>${n}</b><span>${drawing}</span></div><p class="delta">${change || "&nbsp;"}</p></div>`).join("");
+
+  // The pages, in the three kinds the site holds: the work, the writing, and the rest.
+  const max = Math.max(1, ...d.pages.map((p) => p.count)), left = [...d.pages];
+  $("pages").innerHTML = d.pages.length
+    ? GROUPS.map(([name, mine]) => {
+        const group = left.filter((p) => mine(p.key));
+        for (const p of group) left.splice(left.indexOf(p), 1);
+        return group.length ? `<p class="label group">${name}</p><div class="plist">${pageRows(group, max)}</div>` : "";
+      }).join("")
+    : '<p class="empty">No page views in this period.</p>';
+
+  bars("channels", d.channels, { limit: 8, none: "No visitors in this period.", label: (c) => `${esc(c.key)}${c.acted ? `<span class="tag flag">${fmt(c.acted)} acted</span>` : ""}` });
+  bars("referrers", d.referrers, { none: "None in this period." });
+  bars("tagged", d.sources, { none: "None in this period." });
+  bars("entries", d.entries);
+
+  $("edge").hidden = !on;
+  const line = (list, value) => list.map((p, i) => `<div class="row${i >= 6 ? " extra" : ""}"><span class="name">${esc(p.path)}<span class="tag">${esc(p.name)}</span></span><span class="value">${value(p)}</span></div>`).join("") + (list.length > 6 ? `<button class="btn small showall" type="button" data-open-list>Show all ${list.length}</button>` : "");
+  for (const [id, rows, value] of [["pasted", d.pasted, (p) => esc(shortDay(p.day))], ["asked", d.asked, (p) => fmt(p.count)]]) {
+    $(id).classList.remove("open");
+    $(id).innerHTML = rows.length ? line(rows, value) : '<p class="empty">None in this period.</p>';
+  }
+  $("about").dataset.tip = "What is being read, and what brought the readers. Your own visits and automated browsers are left out. Days are UTC.";
+}, "content");
+</script>

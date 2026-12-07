@@ -1,0 +1,235 @@
+<header class="head">
+  <h1>Leads<button class="info" type="button" id="about"></button></h1>
+  <div class="period" id="period"></div>
+</header>
+
+<!-- Shown only when booking or the lookup is off, or running against the local stand-in. -->
+<div id="notices"></div>
+
+<div class="tiles" id="tiles"></div>
+
+<section>
+  <div class="sec">
+    <h2>Calls<button class="info" type="button" id="kept"></button></h2>
+    <div class="switch" id="callsWhich" role="group" aria-label="Which calls">
+      <button data-c="next" aria-pressed="true">Upcoming</button><button data-c="past" aria-pressed="false">Past</button>
+    </div>
+  </div>
+  <div class="grid cols-3" id="calls"></div>
+</section>
+
+<section>
+  <div class="sec"><h2>Worth a follow-up<button class="info" type="button" data-tip="People who opened a link you sent or booked a call, companies named from their network, anyone who downloaded a resume or clicked your email address or phone number, and visits that came from a hiring tool. Flagged ones first, then the most recent."></button></h2></div>
+  <div class="grid cols-3 fold" id="named"></div>
+</section>
+
+<section>
+  <div class="sec">
+    <h2>Visitors<button class="info" type="button" data-tip="Visits that look like the same person are rolled up into one row: the same connection and the same kind of device, browser and language, or the same personal link or booking email. Open a row for each visit. Mine and Automated are left out of every number on these screens."></button></h2>
+    <div class="switch" id="filter" role="group" aria-label="Which visitors">
+      <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button><button data-f="auto" aria-pressed="false">Automated</button><button data-f="mine" aria-pressed="false">Mine</button>
+    </div>
+  </div>
+  <div class="feed" id="feed"></div>
+</section>
+
+<script>
+/* Leads: who is interested, and what to do about it. One answer from /admin/api/leads (worker/report.mjs) draws the
+   whole screen; whether booking can reach Google is asked afterwards (/admin/api/status), so nothing waits on it. */
+const SURE = { high: "sure it’s them", medium: "probably them", low: "may not be them", none: "not found" };
+const FIRST = 8;    // visitors shown before "Show all"
+const CARDS = 6;    // follow-ups shown before "Show all"
+let only = "all", calls = "next", booked = [], google = null;
+const meeting = (iso) => new Date(iso).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const minutes = (b) => Math.round((Date.parse(b.end) - Date.parse(b.start)) / 60000);
+const ahead = (b) => b.status === "confirmed" && Date.parse(b.end) > Date.now();
+
+// ── The four numbers ──
+function tiles(d, worth) {
+  const from = Date.parse(d.since + "T00:00:00Z"), earlier = from - d.days * 86400000;
+  const made = d.bookings.filter((b) => Date.parse(b.created) >= from), before = d.bookings.filter((b) => Date.parse(b.created) >= earlier && Date.parse(b.created) < from);
+  const sum = (list, field) => list.reduce((n, r) => n + (r[field] || 0), 0);
+  const files = d.clicks.filter((c) => c.key.startsWith("file ")), contact = d.clicks.filter((c) => ["email", "phone", "linkedin.com"].includes(c.key));
+  const one = (key) => d.clicks.find((c) => c.key === key)?.count ?? 0;
+  const companies = worth.filter((n) => n.company).length, people = worth.filter((n) => n.person).length;
+  const list = [
+    ["Calls booked", made.length, delta(made.length, before.length),
+      [d.bookings.some(ahead) ? fmt(d.bookings.filter(ahead).length) + " coming up" : "", made.some((b) => b.status === "cancelled") ? fmt(made.filter((b) => b.status === "cancelled").length) + " cancelled" : ""].filter(Boolean).join(" · "),
+      "Calls booked on /book in this period, including any since cancelled."],
+    ["Downloads", sum(files, "count"), delta(sum(files, "count"), sum(files, "before")),
+      files.filter((f) => f.count).slice(0, 2).map((f) => `${fileName(f.key)} ${fmt(f.count)}`).join(" · "),
+      "Clicks on a resume or another file on the site. Your own and automated browsers are left out."],
+    ["Contact clicks", sum(contact, "count"), delta(sum(contact, "count"), sum(contact, "before")),
+      [["email", "email"], ["phone", "phone"], ["linkedin.com", "LinkedIn"]].filter(([key]) => one(key)).map(([key, name]) => `${name} ${fmt(one(key))}`).join(" · "),
+      "Clicks on your email address, your phone number, or the link to your LinkedIn profile."],
+    ["Follow-ups", worth.length, "",
+      [companies ? `${fmt(companies)} ${companies === 1 ? "company" : "companies"}` : "", people ? `${fmt(people)} by name` : ""].filter(Boolean).join(" · "),
+      "Everyone in the list below. A company is named from the network a visit came from. A person is named only when they open a link you made for them or book a call. " + limits(d)],
+  ];
+  $("tiles").innerHTML = list.map(([label, n, change, detail, tip]) => `<div class="card stat"><p class="label">${label}<button class="info" type="button" data-tip="${esc(tip)}"></button></p><b>${fmt(n)}</b><p class="delta">${[change, esc(detail)].filter(Boolean).join("<br>") || "&nbsp;"}</p></div>`).join("");
+}
+
+// ── Calls ──
+function bookingCard(b, i) {
+  const next = ahead(b);
+  const state = b.status === "cancelled" ? `cancelled ${ago(b.cancelled)}` : next ? `booked ${ago(b.created)}` : "took place";
+  const acts = next
+    ? `<span class="acts">${b.meet ? `<a class="btn small" style="text-decoration:none" href="${esc(b.meet)}" target="_blank" rel="noreferrer noopener" data-act="meet">Meet</a>` : ""}<button class="btn small" type="button" data-act="cancel" data-i="${i}">Cancel</button></span>`
+    : "";
+  return `<article class="who lcard" data-booking="${i}" tabindex="0" role="button" aria-label="${esc(`${b.label} with ${b.name}, ${meeting(b.start)}`)}">
+    <div><b><span class="mark${next ? " flag" : ""}"></span>${esc(meeting(b.start))}</b><p class="how">${esc(b.label)} · ${minutes(b)} min · ${esc(b.name)}</p>${b.brief?.headline ? `<p class="how">${esc(b.brief.headline)}</p>` : ""}${b.note ? `<p class="code">${esc(b.note.length > 140 ? b.note.slice(0, 140) + "…" : b.note)}</p>` : ""}</div>
+    <div class="foot"><span>${esc(state)}</span>${acts}</div>
+  </article>`;
+}
+function drawCalls(d) {
+  const next = d.bookings.filter(ahead).sort((a, b) => a.start.localeCompare(b.start)), past = d.bookings.filter((b) => !ahead(b));
+  booked = calls === "next" ? next : past;
+  $("calls").innerHTML = booked.length ? booked.map(bookingCard).join("") : `<p class="empty">${calls === "next" ? "Nothing coming up." : "None yet."}</p>`;
+}
+
+// A brief's text: paragraphs apart, and a short first line over the rest of its paragraph set as that paragraph's label.
+const briefText = (text) => text.split(/\n{2,}/).map((block) => {
+  const lines = block.split("\n");
+  const head = lines.length > 1 && lines[0].length <= 40 && !/[.:;,]$/.test(lines[0]) ? lines.shift() : "";
+  return `<div style="margin-top:16px">${head ? `<p class="sub">${esc(head)}</p>` : ""}<p style="margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(lines.join("\n"))}</p></div>`;
+}).join("");
+
+/** "Before the call" in a booking's sheet: the brief, or where the lookup stands. */
+function briefBlock(b) {
+  const r = b.brief, lookup = data.lookup;
+  if (!r && (lookup === "not_configured" || !ahead(b))) return "";
+  const stands = !r ? "Not looked up yet."
+    : r.state === "asked" ? `Looking them up, started ${ago(r.asked)}.`
+    : r.state === "failed" ? `The lookup could not be started: ${r.error}.`
+    : r.state === "late" ? `The lookup started ${ago(r.asked)} and has not answered.`
+    : `Looked up ${ago(r.done)}.`;
+  const session = r?.session && r.state !== "done" ? ` <a href="${esc(r.session)}" target="_blank" rel="noreferrer noopener">Open the session</a>` : "";
+  const button = ahead(b) && lookup !== "not_configured" && r?.state !== "asked" ? `<button class="btn small" type="button" id="briefAsk" style="margin-left:10px">${r?.headline ? "Look up again" : "Look up"}</button>` : "";
+  const brief = r?.headline
+    ? `<p style="margin-top:10px"><b>${esc(r.headline)}</b><span class="tag${r.sure === "high" ? "" : " flag"}">${esc(SURE[r.sure] || r.sure)}</span></p>
+       ${briefText(r.body)}
+       ${r.links?.length ? `<p class="sub" style="margin-top:16px">${r.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noreferrer noopener">${esc(l.label)}</a>`).join(" · ")}</p>` : ""}`
+    : "";
+  return `<div class="session"><p class="sub">Before the call</p>${brief}<p class="sub" style="margin-top:${brief ? 14 : 8}px">${esc(stands)}${session}${button}</p></div>`;
+}
+
+function openBooking(b) {
+  const facts = [
+    ["When", `${esc(meeting(b.start))} <span class="tag">${minutes(b)} min</span>`],
+    ["What", esc(b.label)],
+    ["Who", `<b>${esc(b.name)}</b>`],
+    ["Email", `<a href="mailto:${esc(b.email)}">${esc(b.email)}</a>`],
+    b.timezone ? ["Their time zone", esc(b.timezone)] : null,
+    ["Came from", esc([b.channel, b.referrer].filter(Boolean).join(" · ") || "Direct")],
+    ["Visits", b.visits ? `${plural(b.visits, "visit")} <button class="btn small" type="button" id="bookingVisits" style="margin-left:8px">Open</button>` : "None matched"],
+    ["Booked", esc(when(b.created))],
+    ["Status", b.status === "cancelled" ? `cancelled${b.cancelled ? " " + esc(ago(b.cancelled)) : ""}` : ahead(b) ? "upcoming" : "took place"],
+    ahead(b) && b.meet ? ["Meet", `<a href="${esc(b.meet)}" target="_blank" rel="noreferrer noopener">${esc(b.meet)}</a>`] : null,
+  ].filter(Boolean);
+  sheet(b.name, `<dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${b.note ? `<div class="session"><p class="sub">Their note</p><p style="margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(b.note)}</p></div>` : ""}${briefBlock(b)}`);
+  // Look up, or look up again: starts the session, then shows where it stands.
+  const askFor = $("briefAsk");
+  if (askFor) askFor.onclick = async () => {
+    askFor.disabled = true;
+    try { await api("POST", "bookings/brief", { id: b.id }); } catch (err) { alert("Could not start the lookup: " + err.message); }
+    await load();
+    const now = data.bookings.find((x) => x.id === b.id);
+    if (now) openBooking(now);
+  };
+  // Their visits: the sessions made as the same visitor, in the sheet a visitor opens in.
+  const visits = $("bookingVisits");
+  if (visits) visits.onclick = () => openUp({ title: b.name, query: "booking=" + encodeURIComponent(b.id) });
+}
+
+// ── Visitors ──
+function dayName(iso) {
+  const d = new Date(iso), today = new Date(), y = new Date(Date.now() - 86400000);
+  if (d.toDateString() === today.toDateString()) return "Today";
+  if (d.toDateString() === y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" });
+}
+function feed(d) {
+  // "Mine": the owner's own visits. "Automated": browsers most likely driven by a program. Neither is in any number here.
+  const list = only === "mine" ? d.mine.map((g) => ({ g: { ...g, mine: true }, f: face(g) }))
+    : only === "auto" ? d.automated.map((g) => ({ g, f: face(g) }))
+    : d.visitors.map((g) => ({ g, f: face(g) })).filter(({ g, f }) => only === "all" || named(f) || f.channel === "Hiring tool" || deeds(g).length);
+  const el = $("feed");
+  el.classList.remove("open");
+  if (!list.length) {
+    el.innerHTML = `<p class="empty">${only === "all" ? "No visitors in this period." : only === "mine" ? "None of your own visits in this period." : only === "auto" ? "No automated browsers in this period." : "No named visitors in this period."}</p>`;
+    return;
+  }
+  let day = "";
+  el.innerHTML = list.map(({ g, f }, i) => {
+    const name = dayName(g.last), head = name === day ? "" : `<p class="label day${i >= FIRST ? " extra" : ""}">${esc(name)}</p>`;
+    day = name;
+    return `${head}<article class="visit${i >= FIRST ? " extra" : ""}" ${opener({ visitor: g })}>
+      <time>${esc(hour(g.last))}</time>
+      <div><div>${who(f)}${deedTags(g)}${visitsTag(g)}</div><p class="meta">${esc([place(f), source(f), [f.device, f.browser].filter(Boolean).join(", ")].filter(Boolean).join(" · "))}</p>${trail(journey(g))}</div>
+      <p class="nums">${plural(g.views, "page")}${g.secs ? "<br>" + span(g.secs) : ""}</p>
+    </article>`;
+  }).join("") + (list.length > FIRST ? `<button class="btn small showall" type="button" data-open-list>Show all ${list.length}</button>` : "");
+}
+
+// ── What is off, if anything ──
+const GOOGLE = {
+  stub: ["Local stand-in.", "No Google account is in use, and no invitation is sent."],
+  not_configured: ["Booking is off: the Google secrets are not set.", "/book offers email instead. The steps are in docs/booking-setup.md."],
+  invalid_grant: ["Booking is off: Google no longer accepts the refresh token.", "/book offers email instead. Approve access again and replace GOOGLE_REFRESH_TOKEN: docs/booking-setup.md, “If booking stops working”."],
+  error: ["Google could not be reached just now.", "/book offers email until it can."],
+};
+const LOOKUP = {
+  stub: ["Lookups: local stand-in.", "No Claude session is started; a stand-in brief is written at once."],
+  not_configured: ["Lookups are off: the trigger is not set.", "Bookings work as before, without a brief on who booked. The one-time step is in docs/brief-setup.md."],
+};
+function notices() {
+  const lines = [GOOGLE[google], LOOKUP[data?.lookup]].filter(Boolean);
+  $("notices").innerHTML = lines.map(([says, more]) => `<div class="made" role="status" style="margin:0 0 20px">${esc(says)}<button class="info" type="button" data-tip="${esc(more)}" aria-label="${esc(more)}"></button></div>`).join("");
+}
+
+start((d) => {
+  const worth = notable(d);
+  tiles(d, worth);
+  drawCalls(d);
+  $("named").classList.remove("open");
+  $("named").innerHTML = worth.length
+    ? worth.map((n, i) => whoCard(n).replace('class="who"', `class="who${i >= CARDS ? " extra" : ""}"`)).join("") + (worth.length > CARDS ? `<button class="btn small showall" type="button" data-open-list>Show all ${worth.length}</button>` : "")
+    : '<p class="empty">Nobody named in this period.</p>';
+  feed(d);
+  $("kept").dataset.tip = `Calls booked on /book. Each one is on your Google calendar too, and cancelling here has Google email the guest. Times are in your own time zone. When a call is booked, a Claude session in your account looks the person up on the public web and files a brief on the booking, usually within a few minutes; it says how sure it is that it found the right person. A booking is deleted from the site ${d.retentionDays ?? 180} days after the meeting. If you delete a meeting in Google Calendar instead, cancel it here too so the time opens up again.`;
+  $("about").dataset.tip = "Who is interested, and what they did about it. Your own visits are left out: the browser and connection you open the admin from are learned each time, and “This is me” on any visit hides that visitor too. A browser on a cloud or data-centre network is most likely driven by a program, such as an AI agent, so it is left out as well; one that opens your link or books a call counts as a person.";
+  notices();
+}, "leads");
+
+// Whether booking can reach Google: asked once, after the screen has its numbers.
+api("GET", "status").then((s) => { google = s.google; if (data) notices(); }).catch(() => {});
+
+$("callsWhich").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || !data) return;
+  calls = b.dataset.c;
+  document.querySelectorAll("#callsWhich button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  drawCalls(data);
+});
+$("calls").addEventListener("click", async (e) => {
+  const act = e.target.closest("[data-act]");
+  if (act?.dataset.act === "cancel") {
+    const b = booked[act.dataset.i];
+    if (!b || !confirm(`Cancel the ${b.label.toLowerCase()} with ${b.name} on ${meeting(b.start)}? Google will email them the cancellation.`)) return;
+    act.disabled = true;
+    try { await api("POST", "bookings/cancel", { id: b.id }); } catch (err) { alert("Could not cancel: " + err.message); }
+    return load();
+  }
+  if (act) return; // the Meet link does its own job
+  const card = e.target.closest("[data-booking]");
+  if (card && booked[card.dataset.booking]) openBooking(booked[card.dataset.booking]);
+});
+$("calls").addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-booking]")) { e.preventDefault(); openBooking(booked[e.target.dataset.booking]); }
+});
+$("filter").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || !data) return;
+  only = b.dataset.f;
+  document.querySelectorAll("#filter button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  feed(data);
+});
+</script>

@@ -1,6 +1,6 @@
 # Cloudflare's numbers in the admin: one-time setup
 
-The admin's **Crawlers** page shows what the site's own counting cannot see: AI assistants and crawlers, search engines,
+The admin's **Health** screen (the link at the foot of every admin page) shows what the site's own counting cannot see: AI assistants and crawlers, search engines,
 the previews apps draw when someone pastes a link, and how many pages went to browsers that never reported in. Those
 numbers come from Cloudflare, which serves the site and sees every request. The code is in `worker/edge.mjs`.
 
@@ -37,7 +37,7 @@ effect at once without a deploy.
 
 ## 3. Check it
 
-Open <https://derekbelfield.com/admin/crawlers>. The first time, it reads the last 30 days from Cloudflare a few days
+Open <https://derekbelfield.com/admin/health>. The first time, it reads the last 30 days from Cloudflare a few days
 at a time (a line at the top counts them down), then draws. After that the day's numbers are read once a day, and
 again when you open the page.
 

@@ -8,7 +8,8 @@
   // A small Worker: HTTP range support for /media/* (Safari needs it to play video), visitor analytics
   // (worker/analytics.mjs: the /api/v beacon and the owner-only /admin dashboard), and booking (worker/booking.mjs:
   // /api/book*, which needs the three Google secrets in docs/booking-setup.md and answers 503 without them).
-  // The admin's Crawlers page reads Cloudflare's own request totals (worker/edge.mjs); that needs the secret
+  // The admin's Health screen, and the pasted links and AI fetches on Content, read Cloudflare's own request totals
+  // (worker/edge.mjs); that needs the secret
   // CF_ANALYTICS_TOKEN (docs/cloudflare-data-setup.md) and shows nothing from Cloudflare without it.
   // A confirmed booking starts a Claude session that looks up who booked and files a brief on the booking
   // (worker/brief.mjs). That needs BRIEF_FIRE_URL and the secret BRIEF_FIRE_TOKEN (docs/brief-setup.md); without them

@@ -35,26 +35,27 @@
  *
  * A browser on a cloud or data-centre network is most likely driven by a program (edge.mjs, automatedBrowser). It is
  * counted apart (site_daily 'auto'), never in the visitor figures; its session is kept, marked `auto`, and the admin
- * lists it under Visitors → Automated. A session that opened a personal link or booked a call is a person whatever
+ * lists it under Leads → Visitors → Automated. A session that opened a personal link or booked a call is a person whatever
  * its network (report.mjs).
  *
  * Routes (run_worker_first in wrangler.jsonc sends them here):
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
  *   GET  /admin, /admin/<page>      the admin pages     ─┐ only for OWNER_EMAIL, verified from the Cloudflare
  *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD)
- * /admin/api/bookings is here too, for the owner check; its data is booking.mjs's. Likewise /admin/api/edge (edge.mjs).
+ * The bookings on the Leads screen are here too, for the owner check; their data is booking.mjs's. Likewise what
+ * Cloudflare saw, on Health (edge.mjs).
  * Without ANALYTICS_DB every one of these answers 404 or 204 and nothing is recorded.
  */
 import { createEngine, migrate, safeLogger } from "./gtm/index.mjs";
 import visitors from "./gtm/visitors/module.mjs";
 import { parseIp, isPublicIp, canonicalIp } from "./gtm/visitors/net.mjs";
 import { browserOf, channelOf, ipHex, cacheRange, registryLookup, reverseDns, nameCompany } from "./identify.mjs";
-import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch, markOwn } from "./report.mjs";
+import { leads, content, outreach, upkeep, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch, markOwn } from "./report.mjs";
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
-import { bookingReport, ownerCancel, ownerBrief, bookingSchema } from "./booking.mjs";
+import { bookingState, lookupState, ownerCancel, ownerBrief, bookingSchema } from "./booking.mjs";
 import { returningKey, addressCode, optedOut } from "./visitor-key.mjs";
-import { adminPage } from "./admin/index.mjs";
-import { agentOf, automatedBrowser, edgeReport, pullEdge } from "./edge.mjs";
+import { adminPage, MOVED } from "./admin/index.mjs";
+import { agentOf, automatedBrowser, edgeConfig, edgeReport, edgeSchema, pullEdge } from "./edge.mjs";
 
 const MAX_BODY = 4096;
 const SESSION_DAYS = 180;
@@ -448,6 +449,9 @@ export async function handleAnalytics(request, env, ctx) {
   if (!(await ownerEmail(request, env))) return env.ASSETS.fetch(new Request(new URL("/__not_found__", request.url)));
   const method = request.method;
   if (method === "GET" && !pathname.startsWith("/admin/api/")) {
+    // A page from before the admin was three screens: sent on to where its contents went.
+    const moved = MOVED[pathname.replace(/\/+$/, "")];
+    if (moved) return new Response(null, { status: 302, headers: { location: moved, "cache-control": "no-store" } });
     const page = adminPage(pathname, await look(request, env));
     if (!page) return notFound();
     ctx?.waitUntil?.(rememberOwner(request, env).catch(() => {}));
@@ -460,18 +464,47 @@ export async function handleAnalytics(request, env, ctx) {
   if (method !== "GET" && request.headers.get("origin") !== url.origin) return json({ error: "forbidden" }, 403);
 
   const db = env.ANALYTICS_DB;
-  await engineFor(env);
-  await bookingSchema(db); // the visitor reports read a booker's name from site_bookings
+  const tables = async () => {
+    await engineFor(env);
+    await bookingSchema(db); // the visitor reports read a booker's name from site_bookings
+    await edgeSchema(db);
+  };
+  // A read goes straight to the database. The tables are there on all but a brand-new one, and making sure of it
+  // costs a cold Worker ten round trips before the first number; so a read that fails has them made and one more try.
+  const read = async (run) => {
+    try {
+      return await run();
+    } catch (error) {
+      if (error?.status === 400) throw error;
+      await tables();
+      return run();
+    }
+  };
+  const days = Math.max(1, Math.min(SESSION_DAYS, Number(searchParams.get("days")) || 30));
   const route = `${method} ${pathname.slice("/admin/api/".length)}`;
   try {
+    if (method !== "GET") await tables();
     const body = method === "POST" ? await request.json().catch(() => ({})) : {};
     switch (route) {
-      case "GET summary":
-        return json(await summary(db, Math.max(1, Math.min(SESSION_DAYS, Number(searchParams.get("days")) || 30))));
+      // One answer per screen (report.mjs), each a single batch.
+      case "GET leads":
+        return json({ ...(await read(() => leads(db, days))), lookup: lookupState(env, url) });
+      case "GET content":
+        return json({ ...(await read(() => content(db, days))), edge: edgeConfig(env) });
+      case "GET outreach":
+        return json(await read(() => outreach(db)));
+      // Health: what Cloudflare saw (edge.mjs), the site's own missing pages, and whether booking can reach Google.
+      case "GET health": {
+        const [edge, kept, state] = await read(() => Promise.all([edgeReport(env, days), upkeep(db, days), bookingState(env, url)]));
+        return json({ ...edge, ...kept, ...state });
+      }
+      // Whether booking works. Google is asked, so the Leads screen reads this after it has drawn.
+      case "GET status":
+        return json(await bookingState(env, url));
       case "GET sessions":
-        return json(await sessions(db, { company: searchParams.get("company"), link: searchParams.get("link"), booking: searchParams.get("booking") }));
+        return json(await read(() => sessions(db, { company: searchParams.get("company"), link: searchParams.get("link"), booking: searchParams.get("booking") })));
       case "GET session": {
-        const found = await sessionDetail(db, searchParams.get("id") || "");
+        const found = await read(() => sessionDetail(db, searchParams.get("id") || ""));
         return found ? json(found) : json({ error: "not_found" }, 404);
       }
       case "POST links":
@@ -488,17 +521,13 @@ export async function handleAnalytics(request, env, ctx) {
         own.set = null;
         return json(done);
       }
-      // Bookings made on /book (booking.mjs): the list, and the owner cancelling one.
-      case "GET bookings":
-        return json(await bookingReport(env, url));
+      // Bookings made on /book (booking.mjs): the owner cancelling one.
       case "POST bookings/cancel":
         return json(await ownerCancel(env, url, body?.id));
       // Look up who booked, again or for the first time (brief.mjs).
       case "POST bookings/brief":
         return json(await ownerBrief(env, url, body?.id));
-      // What Cloudflare saw (edge.mjs): the report, and pulling the days that are due.
-      case "GET edge":
-        return json(await edgeReport(env, Math.max(1, Math.min(SESSION_DAYS, Number(searchParams.get("days")) || 30))));
+      // Pulling the days of Cloudflare's numbers that are due (edge.mjs).
       case "POST edge/pull":
         return json(await pullEdge(env, { force: Boolean(body?.force) }));
       default:

@@ -3,7 +3,7 @@
  *
  * The page beacon (analytics.mjs) only hears from a browser that runs the site's script. Cloudflare serves the site, so
  * it sees every request: the crawlers, the AI assistants fetching a page for someone, the preview an app draws when a
- * link is pasted into a message, and the browsers whose script never reported in. Once a day, and when the Crawlers
+ * link is pasted into a message, and the browsers whose script never reported in. Once a day, and when the Health
  * page is opened, this reads Cloudflare's own totals for the zone (GraphQL Analytics API, httpRequestsAdaptiveGroups:
  * a count per user agent, path and status; no address, nothing per visitor) and keeps a small summary in site_edge.
  *
@@ -22,7 +22,7 @@
  * checker), which calls itself Chrome and runs the site's script like a person's would. It is told apart by where it
  * comes from: automatedBrowser() says yes for a browser on a cloud or data-centre network, unless that network is one
  * people really browse through (Apple's Private Relay, a company's web gateway). The beacon counts those apart
- * (site_daily 'auto') and their sessions are listed under Visitors → Automated, out of every visitor figure.
+ * (site_daily 'auto') and their sessions are listed under Leads → Visitors → Automated, out of every visitor figure.
  *
  * site_edge (day, kind, key, count), days in UTC like site_daily:
  *   agent   "<class>\t<name>"           requests for pages, files and robots.txt/llms.txt/sitemap.xml by that software
@@ -332,7 +332,7 @@ export async function edgeScheduled(env, now = Date.now()) {
   await env.ANALYTICS_DB.prepare("DELETE FROM site_edge WHERE day != '-' AND day < ?").bind(day(new Date(now - KEEP_DAYS * 86400_000))).run();
 }
 
-// ── What the Crawlers page reads ──
+// ── What the Health screen reads ──
 const all = async (statement) => (await statement.all()).results ?? [];
 
 export async function edgeReport(env, days, now = Date.now()) {
