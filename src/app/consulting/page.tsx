@@ -5,6 +5,7 @@ import { Arrow } from "@/components/Doors";
 import Schematic from "@/components/Schematic";
 import { caseStudies, studyHref } from "@/content/caseStudies";
 import { site, services, engagement, chapters } from "@/content/site";
+import { openGraph } from "@/lib/social";
 
 const description =
   "AI enablement consulting in Dallas–Fort Worth and remote: readiness walkthroughs, team training, workflow and agent builds, and AI guardrails.";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/consulting/" },
   title: "AI Enablement Consulting",
   description,
-  openGraph: { title: `AI Enablement Consulting · ${site.name}`, description, url: `${site.url}/consulting/` },
+  openGraph: openGraph({ title: `AI Enablement Consulting · ${site.name}`, description, path: "/consulting/" }),
 };
 
 const subject = encodeURIComponent("AI enablement inquiry");

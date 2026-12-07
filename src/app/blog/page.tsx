@@ -5,6 +5,7 @@ import { Reveal } from "@/components/primitives";
 import { Arrow } from "@/components/Doors";
 import { essays, formatDate } from "@/content/blog";
 import { site } from "@/content/site";
+import { openGraph } from "@/lib/social";
 
 const description = "Essays by Derek Belfield on AI, work, and raising kids in the age of AI.";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog/" },
   title: "Blog",
   description,
-  openGraph: { title: `Blog · ${site.name}`, description, url: `${site.url}/blog/` },
+  openGraph: openGraph({ title: `Blog · ${site.name}`, description, path: "/blog/" }),
 };
 
 export default function BlogPage() {

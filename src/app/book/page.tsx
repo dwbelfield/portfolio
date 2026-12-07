@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BookingPicker from "@/components/BookingPicker";
 import { site } from "@/content/site";
 import { RULES } from "../../../worker/booking-rules.mjs";
+import { openGraph } from "@/lib/social";
 
 const description = "Book a call with Derek Belfield: a short intro call or a longer consult on AI enablement, straight onto his calendar.";
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/book/" },
   title: "Book a call",
   description,
-  openGraph: { title: `Book a call · ${site.name}`, description, url: `${site.url}/book/` },
+  openGraph: openGraph({ title: `Book a call · ${site.name}`, description, path: "/book/" }),
 };
 
 const subject = encodeURIComponent("Finding a time to talk");

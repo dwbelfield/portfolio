@@ -7,6 +7,7 @@ import ProductCards from "@/components/ProductCards";
 import { Arrow } from "@/components/Doors";
 import { Reveal } from "@/components/primitives";
 import { career, chapters, site, type Stat } from "@/content/site";
+import { openGraph } from "@/lib/social";
 
 const description =
   "Three employers over fourteen years: the Marine Corps, RallyPay, and PMB Companies. Two products delivered with AI agents: Mythener and Zenblis.";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work/" },
   title: "Work",
   description,
-  openGraph: { title: `Work · ${site.name}`, description, url: `${site.url}/work/` },
+  openGraph: openGraph({ title: `Work · ${site.name}`, description, path: "/work/" }),
 };
 
 /** A figure as plain text. It is not counted up, so a crawler that renders the page never reads a number part-way. */

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Beacon from "@/components/Beacon";
 import { site, training } from "@/content/site";
 import "./globals.css";
+import { openGraph } from "@/lib/social";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,14 +32,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: `${site.name} · ${site.title}`,
-    description: site.description,
-    url: site.url,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: ${site.title}` }],
-  },
+  openGraph: openGraph({ title: `${site.name} · ${site.title}`, description: site.description, path: "" }),
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
