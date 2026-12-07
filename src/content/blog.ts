@@ -33,9 +33,88 @@ export type Essay = {
 };
 
 /** The graphics an essay can place between paragraphs (components/essay/Figures). */
-export type FigureId = "door" | "playbook" | "cheats" | "growth" | "filter" | "distance" | "wall" | "verify" | "principles" | "poison" | "coup" | "checking" | "hawk" | "openshare" | "cves";
+export type FigureId = "door" | "playbook" | "cheats" | "growth" | "filter" | "distance" | "wall" | "verify" | "principles" | "poison" | "coup" | "checking" | "hawk" | "openshare" | "cves" | "warnings" | "climb" | "glass" | "paths";
 
 export const essays: Essay[] = [
+  {
+    slug: "ring-of-gyges-reversed",
+    art: "ring-of-gyges",
+    title: "The Ring of Gyges, Reversed",
+    subtitle: "Life after privacy",
+    published: "2026-12-07",
+    description:
+      "AI may soon unseal every digital secret, past and present. Plato’s Ring of Gyges, reversed: what happens to power when everyone can see.",
+    cover: {
+      src: "/media/blog/ring-of-gyges-reversed-card.png",
+      alt: "A line drawing of a shepherd with a crook standing on a plinth inside a room of glass panes, a gold ring at his feet, beside the title: The Ring of Gyges, Reversed.",
+      width: 1200,
+      height: 630,
+    },
+    ogImage: "/media/blog/ring-of-gyges-reversed-card.png",
+    ogAlt: "A line drawing of a shepherd with a crook standing on a plinth inside a room of glass panes, a gold ring at his feet, beside the title: The Ring of Gyges, Reversed, life after privacy.",
+    sections: [
+      {
+        heading: "",
+        figures: [{ id: "warnings", after: 0 }, { id: "climb", after: 2 }],
+        paragraphs: [
+          "The government and our tech priesthood have [warned the public](https://aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning) to switch to a {{post-quantum}} or post-AI level of security.",
+          "The switch presupposes that we’ll be able to defend ourselves in this Brave New World. But what if we can’t? **What if we actually need to be prepared for a post-privacy world** wherein no digital secret going forward or looking backward can be obscured?",
+          "There’s reason to believe that these encryption changes are merely delaying the inevitable. In the last few weeks, AI labs have knocked down math problems that stood for decades. Scott Aaronson, one of the most respected computer scientists alive and not a man prone to hype, [titled his blog post about it](https://scottaaronson.blog/?p=10379) “HOLY SHIT” (four times). He now thinks AI is climbing the mountain toward {{P≠NP|p vs np}}, the biggest open question in computer science (for my fellow non-mathematicians: it asks whether every problem whose answer is easy to check is also easy to solve). And he’s **“virtually certain” the labs are sitting on unpublished results** that affect the cryptography we use every day.",
+          "Of course, there’s value in delaying the inevitable, but we need to prepare for the world of radical transparency. **These changes don’t just affect our future, they affect our past.**",
+          "As always in my series of essays, let’s look to history to explain the future.",
+        ],
+      },
+      {
+        heading: "The Ring of Gyges, reversed",
+        paragraphs: [
+          "In Plato’s Republic II, {{Glaucon}} introduces the story of Gyges, a shepherd who finds a golden ring that turns him invisible (yes, that golden ring, my LOTR nerds).",
+          "While invisible, Gyges seduces the queen, kills the king, and seizes the throne. Glaucon posits that anyone, just or unjust, would do the same thing with the ring. The ring is an inherent temptation that no normal person can resist. **People behave righteously because they’re seen.** They’re held accountable for their visible actions. Conversely, justice is merely fear of getting caught.",
+          "Socrates, who frequently explores virtue (check [Who Holds the Rope](https://derekbelfield.com/blog/who-holds-the-rope/) for more Socrates), argues that justice is a health of the soul, worth having in and of itself, ring or no ring.",
+          "Our advances in math and cryptography mean **the ring of Gyges is about to get ripped away suddenly and violently for everyone, all at once.** Everyone will have their privacy snatched away, including everything they did while they thought they were invisible. Granted, this won’t bother most people. In the world of {{Flock cameras}}, cheap facial recognition, self-driving cars, and NSA algorithms (check ‘The Mirror’ for a fun rabbit hole), many would assume they already have no privacy and they’re probably right. Most people don’t live scandalous enough lives that stripping away the little privacy left is worth much.",
+          "No, the ones who should be worried are **the people who donned the ring and used it to accrue power and wealth**—our politicians, our elites, every NGO slush fund. I shouldn’t have to say that of course there are good people in power and I don’t mean they’re all bad. This warning is only for the ones that wore the ring and seized the throne.",
+          "Going forward, I don’t think radical transparency will make our political and elite class more virtuous, but **it will make corruption, or the appearance of corruption, more expensive.** Imagine a world where a politician does a bit of insider trading, and some watchdog group’s automated process pings their constituency with information of their trade and how the politician or their family stands to benefit.",
+        ],
+      },
+      {
+        heading: "Politics with nowhere to hide",
+        figures: [{ id: "glass", after: 9 }],
+        paragraphs: [
+          "Take the previous example a step further. Theoretically, the political elite have had to disclose their stock trades since the {{STOCK Act}} passed in 2012. There are whole platforms created around tracking congressional stock trades for your own portfolio (Nancy Pelosi is evidently a better investor than the late great Warren Buffett).",
+          "Yet, the disclosures land weeks late, and [the fine for missing the deadline](https://cbsaustin.com/news/connect-to-congress/lawmakers-try-to-find-consensus-in-push-to-ban-congressional-stock-trading) is small enough that it isn’t a true incentive for transparency. Every few years (on both sides of the political spectrum), a new crop of legislators proposes banning the political class from trading individual stocks, and every few years the bill quietly dies, while the loudest critics of Pelosi’s trades post market-beating returns of their own ([looking at you, Dan Crenshaw](https://www.newsweek.com/dan-crenshaw-slams-congressional-stock-trading-ban-1992404)).",
+          "**In a post-privacy world the debate becomes academic.** Every insider trade and “spontaneous” tip becomes immediately discoverable by the electorate.",
+          "Imagine a world where the bribes, side deals, and quiet patronage for a donor’s nephew or pet project become just as visible. Corruption depends on records staying sealed or at least quiet enough to survive the 24-hour news cycle before the public’s attention is captured by some other new scandal or crisis. If AI takes away the ring of invisibility, **the calculations made by those in power must change.** Sure, they may still profit in the short term, but their long-term horizon gets much closer.",
+          "Hopefully, our journalism transforms too. Today, a reporter has to spend an inordinate amount of time researching connections and conducting interviews to get to a story. Usually, they just default to whichever partisan point they want to make and focus their attention there.",
+          "In a world dominated by radical transparency, anyone with the right tool can scan a candidate’s full record in the middle of a campaign rally. With AI, those tools get easier and cheaper to build. Journalism returns to its roots. Instead of being an Ivy League-infected institution, it goes back to citizen journalists pounding shoe leather to get the hottest scoop because everything else is already identified, analyzed, and available to anyone with an internet connection. Maybe **the professional journalist class will transition from people who find things to report to the people who verify and contextualize them** for viewers/readers who lead lives too busy to do it themselves. That is an important job when forged documents and information flood in faster than any single person has time to read them (again, thanks to AI).",
+          "Immanuel Kant saw this coming in 1795 (a nod to you philosophy majors out there). In Perpetual Peace he argued that **any action affecting other people is unjust if it can’t survive being made public.** Until now, that take was positioned merely as a thought experiment. A post-privacy political and social landscape enforces it automatically.",
+          "Now, the uncomfortable part. If you’re a politician who wore the ring, **the strategic move is to resign on your own terms**, before someone with a Claude subscription decides when your secrets come out. Worse, an AI lab could start deciding themselves when these details filter into the public consciousness. At that point, the constituency decides. It would be better to resign unscathed than hold tight to power until AI rips it away.",
+          "Unfortunately, there’s a version of this that goes badly. We merely need to look toward our primary geopolitical adversary to see how. Technically, China isn’t a society without privacy. It’s a society where the state sees its citizens in granular detail, but the Chinese Communist Party is a black box to the citizenry. For those keeping track of the philosophy references dropped in this essay, that’s Bentham’s {{Panopticon}} in a nutshell. The CCP is the one guard watching every cell while remaining blanketed in darkness. Further, we can’t prove that the U.S. operates in the same manner, but a society dominated by Flock cameras, the NSA and the {{PATRIOT Act}}, and social media platforms that siphon up personal data for sale, may lead a reasoned person to believe that we’ve already quietly lost our collective privacy.",
+          "The choice in front of the American public isn’t privacy or no privacy. No, we’re already sitting in the interrogation room. **The choice is whether there’s one-way glass, or a window that allows us to see who’s actually in power.**",
+          "But back to Glaucon. Will radical transparency make politicians good? No, I think anyone drawn to the profession is either a masochist or a sociopath, but I do think it will force political actors to behave in a moral, virtuous way. For the sake of our republic, I hope that’s enough.",
+        ],
+      },
+      {
+        heading: "Paths forward",
+        figures: [{ id: "paths", after: 0 }],
+        paragraphs: [
+          "So what do we actually do about it? Here’s where I’ll lose many of the AI doomers. **Regulation and big government won’t save us.** The doomers constantly overestimate their ability to pace the frontier. AI has too many {{dual-use}} capabilities to shut down progress. If you ban the research here, it’ll just move to Beijing, Moscow or a basement with a {{black hat}} who wants to burn the world down. There, the people decrypting our secrets have every incentive to release them at the worst possible moment (merely look to the wave of sextortion cooking GenZ). Unfortunately, you can’t close the mathematical Pandora’s box.",
+          "**First, publish before it leaks.** If every trade, meeting and lobbyist phone call is coming out anyway, Congress should post them in real time instead of filing STOCK Act disclosures weeks late that nobody reads. With AI becoming so prevalent, there’s really no excuse not to. A simple Grok bot routine or Claude trigger could make this seamless. A leak can’t hurt a political representative if there’s nothing left to reveal.",
+          "**Second, open a resignation window.** South Africa traded amnesty for full disclosure after apartheid (I acknowledge that South Africa today isn’t exactly a model of fundamental human rights). We could do a lighter version. If a politician comes clean within a set period they can walk away with their pension and some of their dignity. If they do what we all expect them to (wait it out and hold tight to power) they’ll be taking their chances with whoever holds the {{kompromat}}.",
+          "**Third (and where I support legislation), rules for the AI labs.** If Anthropic, OpenAI, or Google (or the NSA, or a rival nation) cracks our digital security first, they shouldn’t get to drip out our elites’ secrets one news cycle at a time (they may be the worst/best we have to offer, but they’re our worst/best). That isn’t radical transparency. That’s leverage at best or treason at worst. Decrypted material about public officials should come out through one public process. Preferably, all at once (I also grant that we can’t control rival nations or independent hacker groups). Legislation should be aimed at things we can actually enforce.",
+          "**Fourth, and the various labs are making strides in this area, we need to prove what’s real.** Soon forged documents and images will flood into the public consciousness next to real ones. They will look entirely believable even to a savvy digital native (not to mention boomers already getting fooled by the AI-generated content flooding the likes of Facebook and LinkedIn). Every official record, vote, livestreamed speech and public statement needs a post-quantum signature that can be audited by the public. Otherwise calling everything a deepfake becomes the alibi for bad behavior.",
+          "**Fifth, make the one-way glass two-way.** If your local government can run your plate through a Flock camera, you should be able to see why they did so. I’ll take the hated middle position where I think Flock cameras are a net positive. It not only helps solve serious crimes, it also acts as a deterrent (a topic for a different article). That said, it needs the same level of transparency that’s forced on the American public—that’s the difference between a Panopticon and a window.",
+          "**Finally, we have to get better at forgiving.** You hear it all the time from public influencers and it makes you wonder what skeletons are hiding in their closets. However, the Judeo-Christian worldview seems unusually applicable in the post-privacy, AI era. Forgiveness is the only thing that frees us from our past and allows us to make rational decisions about the future. We’re crashing headlong into a society that never forgets. One where we’ll all be answerable forever for who we were at nineteen (I don’t want my Marine Corps group chats read aloud on cable news—I was, and in many ways still am, an idiot). We need to judge our fellow humans by the totality of the circumstances, not the worst text someone sent a decade ago. Otherwise post-privacy turns into a {{struggle session}}, and as we’ve seen in recent years, the only people left willing to run for office are the ones who don’t care what the public thinks of them.",
+        ],
+      },
+      {
+        heading: "Life after privacy",
+        paragraphs: [
+          "The point of this essay is to hint at a more positive future. Plato gave us the ring of Gyges about 2,400 years ago. Since then, we’ve operated under a system wondering and coming up with conspiracy theories about what powerful people do when no one can see them. Despite the anti-AI rhetoric, **we’re about to find out what society does when everything is revealed.** My point for those arguing for privacy is that your privacy was already taken away. It was stolen by governments, legislation, tech companies, and big data. It was chipped away in spurts and starts until there was only the appearance of privacy—a modicum of modesty. This is finally the chance we get to turn it back around on our elites and yet you’ll still decry the result and pine for a world that doesn’t actually exist.",
+          "If we can get this right, **“losing” our privacy could be the best thing to happen to American politics in a century.**",
+          "Privacy was never a wall, an encryption standard, or an offshore bank account. It was Gyges’ ring and we’re about to see what happens when it’s forcibly taken off.",
+        ],
+      },
+    ],
+  },
   {
     slug: "who-holds-the-rope",
     art: "who-holds-the-rope",

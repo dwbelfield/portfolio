@@ -34,6 +34,12 @@ CARDS = [
         "subtitle": "The Meno problem and AI governance",
         "out": "public/media/blog/who-holds-the-rope-card.png",
     },
+    {
+        "schematic": "ring-of-gyges",
+        "title": ["The Ring of", "Gyges, Reversed"],
+        "subtitle": "Life after privacy",
+        "out": "public/media/blog/ring-of-gyges-reversed-card.png",
+    },
 ]
 BYLINE = "Derek Belfield  ·  derekbelfield.com"
 

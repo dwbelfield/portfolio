@@ -7,6 +7,7 @@ import LastFrontier, { label as lastFrontier } from "./schematics/LastFrontier";
 import SupportAtScale, { label as supportAtScale } from "./schematics/SupportAtScale";
 import PurchasingTurnaround, { label as purchasingTurnaround } from "./schematics/PurchasingTurnaround";
 import WhoHoldsTheRope, { label as whoHoldsTheRope } from "./schematics/WhoHoldsTheRope";
+import RingOfGyges, { label as ringOfGyges } from "./schematics/RingOfGyges";
 import InProgress, { label as inProgress } from "./schematics/InProgress";
 
 /**
@@ -25,6 +26,7 @@ const DRAWINGS = {
   "support-at-scale": { label: supportAtScale, draw: SupportAtScale },
   "purchasing-turnaround": { label: purchasingTurnaround, draw: PurchasingTurnaround },
   "who-holds-the-rope": { label: whoHoldsTheRope, draw: WhoHoldsTheRope },
+  "ring-of-gyges": { label: ringOfGyges, draw: RingOfGyges },
   /** Not a story: the stand-in for one not yet written. */
   "in-progress": { label: inProgress, draw: InProgress },
 } satisfies Record<string, { label: string; draw: () => React.ReactElement }>;
