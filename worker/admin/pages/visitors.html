@@ -18,7 +18,7 @@
   <div class="sec">
     <h2>Recent visitors<button class="info" type="button" data-tip="Named also shows anyone who downloaded a file or clicked your email address. Visits that look like the same person are rolled up into one row: the same connection and the same kind of device, browser and language, or the same personal link or booking email. Open a row for each visit."></button></h2>
     <div class="switch" id="filter" role="group" aria-label="Which visitors">
-      <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button><button data-f="mine" aria-pressed="false">Mine</button>
+      <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button><button data-f="auto" aria-pressed="false">Automated</button><button data-f="mine" aria-pressed="false">Mine</button>
     </div>
   </div>
   <div class="feed" id="feed"></div>
@@ -45,12 +45,14 @@ function dayName(iso) {
 
 function feed(d) {
   // "Mine": the owner's own visits, which are left out of everything else on these pages.
+  // "Automated": browsers most likely driven by a program, left out the same way.
   const list = only === "mine" ? d.mine.map((g) => ({ g: { ...g, mine: true }, f: face(g) }))
+    : only === "auto" ? d.automated.map((g) => ({ g, f: face(g) }))
     : d.visitors.map((g) => ({ g, f: face(g) })).filter(({ g, f }) => only === "all" || named(f) || f.channel === "Hiring tool" || deeds(g).length);
   const el = $("feed");
   el.classList.remove("open");
   if (!list.length) {
-    el.innerHTML = `<p class="empty">${only === "all" ? "No visitors in this period." : only === "mine" ? "None of your own visits in this period." : "No named visitors in this period."}</p>`;
+    el.innerHTML = `<p class="empty">${only === "all" ? "No visitors in this period." : only === "mine" ? "None of your own visits in this period." : only === "auto" ? "No automated browsers in this period." : "No named visitors in this period."}</p>`;
     return;
   }
   let day = "";
@@ -75,7 +77,7 @@ start((d) => {
   bars("countries", d.countries, { label: (r) => esc(country(r.key)) });
   bars("cities", d.cities.map((c) => ({ key: [c.city, c.region].filter(Boolean).join(", ") + " · " + c.country, count: c.count })), { none: "None yet." });
   bars("networks", d.networks.map((n) => ({ key: NETWORK[n.key] || n.key, count: n.count })));
-  $("limits").dataset.tip = "A company is named from the network a visit came from. A person is named only when they open a link you made for them or book a call. Your own visits are left out: the browser and connection you open the admin from are learned each time, and “This is me” on any visit hides that visitor too. They are listed under Mine. " + limits(d);
+  $("limits").dataset.tip = "A company is named from the network a visit came from. A person is named only when they open a link you made for them or book a call. Your own visits are left out: the browser and connection you open the admin from are learned each time, and “This is me” on any visit hides that visitor too. They are listed under Mine. A browser on a cloud or data-centre network is most likely driven by a program, such as an AI agent, so it is left out too and listed under Automated; one that opens your link or books a call counts as a person. " + limits(d);
 });
 
 $("filter").addEventListener("click", (e) => {

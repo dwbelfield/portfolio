@@ -33,6 +33,11 @@
  * edge.mjs lists by name only what it does not. Each first page load of a document is also counted on its own here
  * (site_daily 'load': 'counted', or 'own' for the owner's), so Cloudflare's browser total can be set against it.
  *
+ * A browser on a cloud or data-centre network is most likely driven by a program (edge.mjs, automatedBrowser). It is
+ * counted apart (site_daily 'auto'), never in the visitor figures; its session is kept, marked `auto`, and the admin
+ * lists it under Visitors → Automated. A session that opened a personal link or booked a call is a person whatever
+ * its network (report.mjs).
+ *
  * Routes (run_worker_first in wrangler.jsonc sends them here):
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
  *   GET  /admin, /admin/<page>      the admin pages     ─┐ only for OWNER_EMAIL, verified from the Cloudflare
@@ -49,7 +54,7 @@ import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
 import { bookingReport, ownerCancel, bookingSchema } from "./booking.mjs";
 import { returningKey, addressCode, optedOut } from "./visitor-key.mjs";
 import { adminPage } from "./admin/index.mjs";
-import { agentOf, edgeReport, pullEdge } from "./edge.mjs";
+import { agentOf, automatedBrowser, edgeReport, pullEdge } from "./edge.mjs";
 
 const MAX_BODY = 4096;
 const SESSION_DAYS = 180;
@@ -64,7 +69,7 @@ const SITE_SCHEMA = [
      referrer TEXT, channel TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, entry TEXT, asn INTEGER, as_org TEXT, net_class TEXT,
      net_name TEXT, net_org TEXT, net_type TEXT, net_place TEXT, rdns_domain TEXT, line TEXT,
      company TEXT, company_domain TEXT, company_source TEXT, company_kind TEXT, link_id TEXT,
-     engaged_seconds INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL DEFAULT '[]')`,
+     engaged_seconds INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL DEFAULT '[]', auto INTEGER)`,
   `CREATE INDEX IF NOT EXISTS site_sessions_k ON site_sessions (k)`,
   `CREATE INDEX IF NOT EXISTS site_sessions_company ON site_sessions (company, started_at)`,
   `CREATE INDEX IF NOT EXISTS site_sessions_link ON site_sessions (link_id)`,
@@ -81,7 +86,7 @@ const SITE_SCHEMA = [
 ];
 // Columns added after a table first shipped. CREATE IF NOT EXISTS leaves an existing table as it is, so each is added
 // here, once per isolate; on a database that already has it the statement fails and is ignored.
-const SITE_COLUMNS = [["site_sessions", "v TEXT"]];
+const SITE_COLUMNS = [["site_sessions", "v TEXT"], ["site_sessions", "auto INTEGER"]];
 const SITE_INDEXES = [`CREATE INDEX IF NOT EXISTS site_sessions_v ON site_sessions (v)`];
 
 const notFound = () => new Response("Not found", { status: 404 });
@@ -100,6 +105,7 @@ function engineFor(env) {
       await env.ANALYTICS_DB.batch(SITE_SCHEMA.map((sql) => env.ANALYTICS_DB.prepare(sql)));
       for (const [table, column] of SITE_COLUMNS) await env.ANALYTICS_DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${column}`).run().catch(() => {});
       await env.ANALYTICS_DB.batch(SITE_INDEXES.map((sql) => env.ANALYTICS_DB.prepare(sql)));
+      await markAutomated(env.ANALYTICS_DB);
       await migrate(env.ANALYTICS_DB, [visitors]);
       const engine = createEngine({ db: env.ANALYTICS_DB, ports: { logger: safeLogger(console) }, modules: [visitors], settings: {} });
       await engine.kernel.workspaces.ensure(WORKSPACE, { name: "derekbelfield.com" });
@@ -112,7 +118,21 @@ function engineFor(env) {
   return ready;
 }
 
+// Sessions from before `auto` existed: decide each one once, by the same rule the beacon uses.
+async function markAutomated(db) {
+  const { results } = await db.prepare("SELECT session_id AS id, net_class AS netClass, as_org AS asOrganization, browser, os FROM site_sessions WHERE auto IS NULL LIMIT 500").all();
+  if (!results?.length) return;
+  const marks = JSON.stringify(results.map((r) => [r.id, automatedBrowser(r) ? 1 : 0]));
+  await db.prepare(`UPDATE site_sessions SET auto = (SELECT json_extract(j.value, '$[1]') FROM json_each(?1) AS j WHERE json_extract(j.value, '$[0]') = session_id)
+                    WHERE session_id IN (SELECT json_extract(j.value, '$[0]') FROM json_each(?1) AS j)`).bind(marks).run();
+}
+
 // ── Helpers ──
+/** Is this request a browser most likely driven by a program: one on a cloud or data-centre network? */
+function automated(request, ua) {
+  const cf = request.cf ?? {}, asOrganization = typeof cf.asOrganization === "string" ? cf.asOrganization : "";
+  return automatedBrowser({ netClass: nameCompany({ asn: cf.asn, asOrganization }).netClass, asOrganization, ...browserOf(ua) });
+}
 async function sha256(text) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -246,16 +266,19 @@ async function recordView(request, env, { body, ua, path, host }) {
   const code = tag(query.get("ref"));
   const link = code ? await db.prepare("SELECT id, company FROM site_links WHERE id = ?").bind(code).first() : null;
   if (code && !link && !source) source = code;
+  const auto = !link && automated(request, ua); // someone opening their own link is a person, whatever the network
   const channel = channelOf({ referrer: ref, source, medium, app: seenWith.app });
   const refKey = ref ?? (seenWith.app ? `(${seenWith.app})` : "(direct)");
 
   const seen = await db.prepare("INSERT OR IGNORE INTO site_seen (day, h) VALUES (?, ?)").bind(today, h).run();
   const firstToday = (seen.meta?.changes ?? 0) > 0;
-  const statements = [bump("total", "views"), bump("page", path), bump("country", country), bump("referrer", refKey)];
-  if (source) statements.push(bump("utm", source));
-  if (campaign) statements.push(bump("campaign", campaign));
-  if (body?.d) statements.push(bump("load", "counted")); // the document was loaded, not reached by a link inside the site
-  if (firstToday) {
+  // A browser driven by a program is counted apart, and in none of the visitor figures.
+  const statements = auto ? [bump("auto", "views")] : [bump("total", "views"), bump("page", path), bump("country", country), bump("referrer", refKey)];
+  if (source && !auto) statements.push(bump("utm", source));
+  if (campaign && !auto) statements.push(bump("campaign", campaign));
+  if (body?.d) statements.push(bump("load", auto ? "auto" : "counted")); // the document was loaded, not reached by a link inside the site
+  if (firstToday && auto) statements.push(bump("auto", "visitors"));
+  else if (firstToday) {
     statements.push(bump("total", "visitors"), bump("entry", path), bump("visitor_country", country), bump("visitor_referrer", refKey), bump("channel", channel),
       bump("device", seenWith.device), bump("browser", seenWith.browser), bump("os", seenWith.os));
   }
@@ -288,13 +311,13 @@ async function recordView(request, env, { body, ua, path, host }) {
     await db
       .prepare(
         `INSERT OR IGNORE INTO site_sessions (session_id, started_at, k, v, city, region, timezone, device, browser, os, referrer, channel, utm_source, utm_medium, utm_campaign, entry,
-           asn, as_org, net_class, net_name, net_org, net_type, net_place, rdns_domain, line, company, company_domain, company_source, company_kind)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           asn, as_org, net_class, net_name, net_org, net_type, net_place, rdns_domain, line, company, company_domain, company_source, company_kind, auto)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(result.sessionId, new Date().toISOString(), h, await returningKey(request, env, address, seenWith), text(cf.city), text(cf.regionCode ?? cf.region), text(cf.timezone), seenWith.device, seenWith.browser, seenWith.os,
         ref ?? (seenWith.app ? `(${seenWith.app})` : null), channel, source, medium, campaign, path, Number.isInteger(cf.asn) ? cf.asn : null, asOrg || null, named.netClass,
         registry?.name ?? null, registry?.org ?? null, registry?.type ?? null, registry?.place ?? null, rdns?.domain ?? null, rdns?.line ?? null,
-        named.company, named.domain, named.source, named.kind)
+        named.company, named.domain, named.source, named.kind, auto ? 1 : 0)
       .run();
   }
   if (link) {
@@ -345,7 +368,7 @@ async function recordTime(request, env, { body, ua, path }) {
   if (body?.f) statements.push(bump("timed", path));
   if (body?.c) statements.push(bump("read", path));
   if (!statements.length) return;
-  await db.batch(statements);
+  if (!automated(request, ua)) await db.batch(statements); // a program's time on a page is kept on its session only
   if (!seconds || optedOut(request)) return;
   await db.prepare(`UPDATE site_sessions SET engaged_seconds = MIN(engaged_seconds + ?, 14400) WHERE session_id = ${sessionOf}`).bind(seconds, await visitorHash(request, env, ua, today)).run();
 }
@@ -358,7 +381,7 @@ async function recordClick(request, env, { body, ua, path }) {
   const target = clip(body?.t, 80).toLowerCase();
   if (!/^[a-z0-9][a-z0-9._:\- ]*$/.test(target)) return;
   const today = day();
-  await bumper(db, today)("click", target).run();
+  if (!automated(request, ua)) await bumper(db, today)("click", target).run();
   if (optedOut(request)) return;
   const event = JSON.stringify({ at: new Date().toISOString(), kind: "click", label: target, path });
   await db.prepare(`UPDATE site_sessions SET events = json_insert(events, '$[#]', json(?)) WHERE json_array_length(events) < 40 AND session_id = ${sessionOf}`)
