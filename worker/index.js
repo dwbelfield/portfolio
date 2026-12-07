@@ -10,6 +10,7 @@
  */
 import { handleAnalytics, isAnalyticsPath, analyticsScheduled } from "./analytics.mjs";
 import { handleBooking, isBookingPath, bookingScheduled } from "./booking.mjs";
+import { edgeScheduled } from "./edge.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -71,5 +72,7 @@ export default {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(analyticsScheduled(env).catch((e) => console.error("analytics tick", e?.name || "error")));
     ctx.waitUntil(bookingScheduled(env).catch((e) => console.error("booking tick", e?.name || "error")));
+    // Cloudflare's own totals for the day: crawlers, link previews, browsers the beacon never heard from (worker/edge.mjs).
+    ctx.waitUntil(edgeScheduled(env).catch((e) => console.error("edge tick", e?.name || "error")));
   },
 };

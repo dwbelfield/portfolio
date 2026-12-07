@@ -11,7 +11,13 @@ import { usePathname } from "next/navigation";
  *   - a click on an email link, a download, or a link to another site (which kind, never the address).
  * A link made for one person carries `?ref=<code>`; it is sent with the page view and then taken out of the address bar.
  * Opening /admin sets "nostat" so the owner's own visits aren't counted.
+ *
+ * The first view of a loaded document is marked (`d`), as opposed to one reached by a link inside the site, which asks
+ * the server for no page. That lets the Worker set its count of page loads against the host's (worker/edge.mjs). For
+ * the same sum a "nostat" browser says one thing on a load: that it was the owner's.
  */
+let fresh = true; // true until this document's first view has been sent
+
 function quiet(pathname: string) {
   if (location.hostname === "localhost" || pathname.startsWith("/admin")) return true;
   try {
@@ -34,7 +40,8 @@ const LIMIT = 30 * 60 * 1000; // a tab left open counts for half an hour at most
 /** Sends the page view, then reports the time the page was in view. Returns what stops the watching. */
 function watch() {
   const path = location.pathname;
-  send({ u: path + location.search, r: document.referrer, nf: document.querySelector("[data-notfound]") ? 1 : undefined });
+  send({ u: path + location.search, r: document.referrer, nf: document.querySelector("[data-notfound]") ? 1 : undefined, d: fresh ? 1 : undefined });
+  fresh = false;
 
   const params = new URLSearchParams(location.search);
   if (params.has("ref")) {
@@ -93,7 +100,12 @@ export default function Beacon() {
 
   // The page view, then the time spent on it.
   useEffect(() => {
-    if (quiet(pathname)) return;
+    if (quiet(pathname)) {
+      // The owner's browser: nothing about the visit, only that a page was loaded.
+      if (fresh && location.hostname !== "localhost" && !pathname.startsWith("/admin") && !document.querySelector("[data-notfound]")) send({ e: "o", u: pathname });
+      fresh = false;
+      return;
+    }
     // A page the browser loaded ahead of time (prerender) isn't a view until it is shown.
     if ((document as Document & { prerendering?: boolean }).prerendering) {
       let stop = () => {};

@@ -28,11 +28,16 @@
  * returning-visitor key; a page view, time or click from either is dropped before anything is counted. "This is me" on
  * a visit in the admin adds that visitor's key by hand (report.mjs), which also hides what they already did.
  *
+ * What the beacon cannot see (crawlers, link previews, browsers that block the script) comes from Cloudflare's own
+ * totals, in edge.mjs. The two never overlap: the beacon counts only what edge.mjs's agentOf() calls a browser, and
+ * edge.mjs lists by name only what it does not. Each first page load of a document is also counted on its own here
+ * (site_daily 'load': 'counted', or 'own' for the owner's), so Cloudflare's browser total can be set against it.
+ *
  * Routes (run_worker_first in wrangler.jsonc sends them here):
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
  *   GET  /admin, /admin/<page>      the admin pages     ─┐ only for OWNER_EMAIL, verified from the Cloudflare
  *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD)
- * /admin/api/bookings is here too, for the owner check; its data is booking.mjs's.
+ * /admin/api/bookings is here too, for the owner check; its data is booking.mjs's. Likewise /admin/api/edge (edge.mjs).
  * Without ANALYTICS_DB every one of these answers 404 or 204 and nothing is recorded.
  */
 import { createEngine, migrate, safeLogger } from "./gtm/index.mjs";
@@ -44,6 +49,7 @@ import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
 import { bookingReport, ownerCancel, bookingSchema } from "./booking.mjs";
 import { returningKey, addressCode, optedOut } from "./visitor-key.mjs";
 import { adminPage } from "./admin/index.mjs";
+import { agentOf, edgeReport, pullEdge } from "./edge.mjs";
 
 const MAX_BODY = 4096;
 const SESSION_DAYS = 180;
@@ -132,7 +138,6 @@ function referrerHost(value, ownHost) {
     return null;
   }
 }
-const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|monitor|curl\/|wget\/|python-|go-http-client/i;
 
 async function saltFor(env, today) {
   const db = env.ANALYTICS_DB;
@@ -209,9 +214,10 @@ async function beacon(request, env, ctx) {
   }
   const ua = request.headers.get("user-agent") || "";
   const path = cleanPath(body?.u);
-  if (!path || path.startsWith("/admin") || BOT.test(ua) || !ua) return new Response(null, { status: 204 });
+  // Only a person's browser is counted here. Everything else is edge.mjs's to list, from Cloudflare's totals.
+  if (!path || path.startsWith("/admin") || agentOf(ua).cls !== "browser") return new Response(null, { status: 204 });
 
-  const work = body?.e === "t" ? recordTime : body?.e === "c" ? recordClick : recordView;
+  const work = body?.e === "t" ? recordTime : body?.e === "c" ? recordClick : body?.e === "o" ? recordOwnLoad : recordView;
   ctx.waitUntil(work(request, env, { body, ua, path, host: url.hostname }).catch((e) => console.error("analytics", e?.name || "error")));
   return new Response(null, { status: 204 });
 }
@@ -219,7 +225,8 @@ async function beacon(request, env, ctx) {
 async function recordView(request, env, { body, ua, path, host }) {
   const db = env.ANALYTICS_DB;
   const engine = await engineFor(env);
-  if (await isOwn(request, env)) return;
+  // The owner's own: nothing is counted, except that a page load happened, so Cloudflare's total can be explained.
+  if (await isOwn(request, env)) return void (body?.d && !body?.nf && (await bumper(db, day())("load", "own").run()));
   const cf = request.cf ?? {};
   const today = day();
   const ip = request.headers.get("cf-connecting-ip") || "";
@@ -247,6 +254,7 @@ async function recordView(request, env, { body, ua, path, host }) {
   const statements = [bump("total", "views"), bump("page", path), bump("country", country), bump("referrer", refKey)];
   if (source) statements.push(bump("utm", source));
   if (campaign) statements.push(bump("campaign", campaign));
+  if (body?.d) statements.push(bump("load", "counted")); // the document was loaded, not reached by a link inside the site
   if (firstToday) {
     statements.push(bump("total", "visitors"), bump("entry", path), bump("visitor_country", country), bump("visitor_referrer", refKey), bump("channel", channel),
       bump("device", seenWith.device), bump("browser", seenWith.browser), bump("os", seenWith.os));
@@ -314,6 +322,12 @@ async function networkOwner(env, address) {
   } catch {
     return null;
   }
+}
+
+// A page load in a browser that has opened the admin (the Beacon's "nostat"): the owner's, and all that is kept of it.
+async function recordOwnLoad(request, env) {
+  await engineFor(env);
+  await bumper(env.ANALYTICS_DB, day())("load", "own").run();
 }
 
 // The session a later beacon belongs to: the visitor's newest one today. None for a visit that was only counted.
@@ -456,6 +470,11 @@ export async function handleAnalytics(request, env, ctx) {
         return json(await bookingReport(env, url));
       case "POST bookings/cancel":
         return json(await ownerCancel(env, url, body?.id));
+      // What Cloudflare saw (edge.mjs): the report, and pulling the days that are due.
+      case "GET edge":
+        return json(await edgeReport(env, Math.max(1, Math.min(SESSION_DAYS, Number(searchParams.get("days")) || 30))));
+      case "POST edge/pull":
+        return json(await pullEdge(env, { force: Boolean(body?.force) }));
       default:
         return notFound();
     }

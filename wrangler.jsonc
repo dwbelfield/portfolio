@@ -8,6 +8,8 @@
   // A small Worker: HTTP range support for /media/* (Safari needs it to play video), visitor analytics
   // (worker/analytics.mjs: the /api/v beacon and the owner-only /admin dashboard), and booking (worker/booking.mjs:
   // /api/book*, which needs the three Google secrets in docs/booking-setup.md and answers 503 without them).
+  // The admin's Crawlers page reads Cloudflare's own request totals (worker/edge.mjs); that needs the secret
+  // CF_ANALYTICS_TOKEN (docs/cloudflare-data-setup.md) and shows nothing from Cloudflare without it.
   "main": "worker/index.js",
   // Static export from `next build` lands in ./out; serve it as Worker assets.
   "assets": {
@@ -28,5 +30,6 @@
     "ACCESS_AUD": "4d0054330a255ad6887010552b30ca39091d7ee5174b713c2b14b8ff9c02a3c3"
   },
   // Daily retention: visits 30 days, sessions 180, unique-visitor salts 2 days, bookings 180 days after the meeting.
+  // The same run reads the day's totals from Cloudflare.
   "triggers": { "crons": ["17 9 * * *"] }
 }
