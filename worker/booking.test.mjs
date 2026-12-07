@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { RULES, computeSlots, zonedToUtc, localDate, signToken, readToken, readRequest, googleCalendar, handleBooking, bookingReport, ownerCancel, bookingScheduled } from "./booking.mjs";
-import { sessions } from "./report.mjs";
+import { sessions, markOwn } from "./report.mjs";
 import { returningKey } from "./visitor-key.mjs";
 import { browserOf } from "./identify.mjs";
 import { parseIp } from "./gtm/visitors/net.mjs";
@@ -403,6 +403,7 @@ function analyticsTables(env) {
        utm_source TEXT, utm_campaign TEXT, entry TEXT, net_name TEXT, net_org TEXT, net_type TEXT, net_place TEXT, line TEXT, company TEXT, company_domain TEXT, company_source TEXT,
        company_kind TEXT, link_id TEXT, engaged_seconds INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL DEFAULT '[]')`,
     "CREATE TABLE site_links (id TEXT PRIMARY KEY, name TEXT NOT NULL, company TEXT)",
+    "CREATE TABLE site_own (kind TEXT NOT NULL, k TEXT NOT NULL, seen_at TEXT NOT NULL, PRIMARY KEY (kind, k))",
     `CREATE TABLE gtm_visitors_sessions (id TEXT PRIMARY KEY, workspace_id TEXT, started_at TEXT, last_at TEXT, page_views INTEGER, pages TEXT, country TEXT, network_class TEXT, organisation TEXT)`,
   ]) env.ANALYTICS_DB.sqlite.exec(sql);
 }
@@ -478,4 +479,29 @@ test("a table made before the visitor key existed gains the column", async () =>
   const made = await (await post(env, "/api/book", person({ start: slots[0], token: await formToken() }))).json();
   assert.equal(made.ok, true);
   assert.deepEqual(rows(env, "SELECT status, v FROM site_bookings").map((r) => ({ ...r })), [{ status: "confirmed", v: null }]);
+});
+
+test("“This is me” hides a visitor's sessions, with or without a key, and “Not me” brings them back", async () => {
+  const env = stubEnv(), db = env.ANALYTICS_DB;
+  await firstSlots(env);
+  analyticsTables(env);
+  visit(env, "mine-today", "my-key", "2026-12-06T17:05:00.000Z");
+  visit(env, "mine-earlier", "my-key", "2026-12-05T20:27:00.000Z");
+  visit(env, "mine-no-key", null, "2026-12-05T18:43:00.000Z");
+  visit(env, "theirs", "their-key", "2026-12-06T19:33:00.000Z");
+  db.sqlite.exec("UPDATE site_sessions SET company = 'Acme'");
+  const shown = async () => (await sessions(db, { company: "Acme" })).visitors.flatMap((g) => g.sessions.map((s) => s.id)).sort();
+  assert.deepEqual(await shown(), ["mine-earlier", "mine-no-key", "mine-today", "theirs"]);
+
+  // One click on any of a visitor's sessions takes all of them out; a session with no key goes on its own.
+  assert.deepEqual(await markOwn(db, { session: "mine-today" }), { ok: true });
+  assert.deepEqual(await shown(), ["mine-no-key", "theirs"]);
+  await markOwn(db, { session: "mine-no-key" });
+  assert.deepEqual(await shown(), ["theirs"]);
+  assert.deepEqual(db.sqlite.prepare("SELECT kind, k FROM site_own ORDER BY kind").all().map((r) => [r.kind, r.k]), [["s", "mine-no-key"], ["v", "my-key"]]);
+
+  await markOwn(db, { session: "mine-earlier", mine: false });
+  await markOwn(db, { session: "mine-no-key", mine: false });
+  assert.deepEqual(await shown(), ["mine-earlier", "mine-no-key", "mine-today", "theirs"]);
+  await assert.rejects(markOwn(db, { session: "nope" }), /No such visit/);
 });

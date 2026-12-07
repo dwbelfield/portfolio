@@ -6,7 +6,10 @@
  * changes by the hour. Two people behind one office address with the same kind of browser share a key; one person who
  * changes network gets a new one. It cannot be turned back into an address.
  *
- * Two places use it, and only for a visit the consent rules allow (never the EU, EEA, UK or Switzerland, never a
+ * addressCode() is the same idea for the address alone, whatever browser is on it. Only the owner's own address is
+ * ever kept that way (site_own, analytics.mjs), so that his visits can be left out of the numbers.
+ *
+ * Two places use the key, and only for a visit the consent rules allow (never the EU, EEA, UK or Switzerland, never a
  * browser that sends Global Privacy Control or Do Not Track):
  *   analytics.mjs  writes it on a session the visitors module kept, so a return visit shows as the same visitor
  *   booking.mjs    writes it on a booking, so the name someone typed on /book shows on that visitor's sessions
@@ -42,6 +45,11 @@ export async function returningKey(request, env, address, seenWith) {
   const language = (request.headers.get("accept-language") || "").split(",")[0].trim().toLowerCase().slice(0, 16);
   const where = prefixOf(address, { v4Bits: 32, v6Bits: 64 });
   return (await sha256([await secretFor(env.ANALYTICS_DB), where, seenWith.device, seenWith.browser, seenWith.os, language].join("|"))).slice(0, 32);
+}
+
+/** A one-way code of the address alone (an IPv6 address by its /64). */
+export async function addressCode(env, address) {
+  return (await sha256([await secretFor(env.ANALYTICS_DB), "address", prefixOf(address, { v4Bits: 32, v6Bits: 64 })].join("|"))).slice(0, 32);
 }
 
 /**

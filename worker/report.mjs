@@ -8,6 +8,9 @@
  *   sessionDetail(db, id)          one session: its pages in order with times, and what was clicked
  *   createLink / deleteLink        a link made for one person (?ref=<code>); deleting it forgets who opened it
  *   addWatch / removeWatch         names to flag when they show up among companies
+ *   markOwn(db, {session, mine})   "This is me" / "Not me": the visitor behind a session is the owner himself, or is not
+ *
+ * The owner's own sessions (site_own) are left out of every figure and list here; summary().mine lists them.
  */
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
 import { RULES } from "./booking-rules.mjs";
@@ -27,6 +30,9 @@ const SESSION_COLUMNS = `s.id, s.started_at AS at, s.last_at AS last, s.page_vie
 // booking kept. A session without a key, or a booking without one, matches nothing.
 const SESSION_FROM = `FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id LEFT JOIN site_links l ON l.id = m.link_id
   LEFT JOIN site_bookings b ON b.id = (SELECT x.id FROM site_bookings x WHERE x.v = m.v AND x.status != 'pending' ORDER BY x.created_at DESC LIMIT 1)`;
+
+// A session that is the owner's own: its returning-visitor key is marked his, or the session itself is.
+const OWN = "EXISTS (SELECT 1 FROM site_own o WHERE (o.kind = 'v' AND o.k = m.v) OR (o.kind = 's' AND o.k = s.id))";
 
 function shape(row) {
   const parse = (text) => {
@@ -105,7 +111,7 @@ export async function summary(db, days) {
                 COUNT(DISTINCT substr(s.started_at, 1, 10)) AS days, MIN(s.started_at) AS first, MAX(s.last_at) AS last, GROUP_CONCAT(DISTINCT m.city) AS cities,
                 SUM(m.engaged_seconds) AS secs, SUM(CASE WHEN m.link_id IS NOT NULL THEN 1 ELSE 0 END) AS linked
          FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
-         WHERE s.workspace_id = ? AND s.started_at >= ? AND m.company IS NOT NULL GROUP BY m.company ORDER BY last DESC LIMIT 100`,
+         WHERE s.workspace_id = ? AND s.started_at >= ? AND m.company IS NOT NULL AND NOT ${OWN} GROUP BY m.company ORDER BY last DESC LIMIT 100`,
       ).bind(WORKSPACE, sinceIso),
     )
   ).map((c) => ({ ...c, watched: watch.some((term) => `${c.name} ${c.domain ?? ""}`.toLowerCase().includes(term)) }));
@@ -118,27 +124,28 @@ export async function summary(db, days) {
     ).bind(WORKSPACE),
   );
 
-  // The latest sessions of the period, rolled up into the visitors they belong to.
-  const latest = (await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? ORDER BY s.started_at DESC LIMIT 400`).bind(WORKSPACE, sinceIso))).map(shape);
-  const visitors = trim(rollUp(latest).slice(0, 60));
+  // The latest sessions of the period, rolled up into the visitors they belong to; and, apart, the owner's own.
+  const latestWhere = (mine) => all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND s.started_at >= ? AND ${mine ? "" : "NOT "}${OWN} ORDER BY s.started_at DESC LIMIT ${mine ? 100 : 400}`).bind(WORKSPACE, sinceIso));
+  const visitors = trim(rollUp((await latestWhere(false)).map(shape)).slice(0, 60));
+  const mine = trim(rollUp((await latestWhere(true)).map(shape)).slice(0, 20));
 
   const sessionTotals = await db
     .prepare(
-      `SELECT COUNT(*) AS sessions, SUM(CASE WHEN page_views = 1 THEN 1 ELSE 0 END) AS single, COALESCE(SUM(page_views), 0) AS views,
-              COALESCE(AVG((julianday(last_at) - julianday(started_at)) * 86400), 0) AS seconds
-       FROM gtm_visitors_sessions WHERE workspace_id = ? AND started_at >= ?`,
+      `SELECT COUNT(*) AS sessions, SUM(CASE WHEN s.page_views = 1 THEN 1 ELSE 0 END) AS single, COALESCE(SUM(s.page_views), 0) AS views,
+              COALESCE(AVG((julianday(s.last_at) - julianday(s.started_at)) * 86400), 0) AS seconds
+       FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${OWN}`,
     )
     .bind(WORKSPACE, sinceIso)
     .first();
   const cities = await all(
     db.prepare(
       `SELECT m.city, m.region, s.country, COUNT(DISTINCT ${VISITOR}) AS count FROM gtm_visitors_sessions s JOIN site_sessions m ON m.session_id = s.id
-       WHERE s.workspace_id = ? AND s.started_at >= ? AND m.city IS NOT NULL GROUP BY m.city, m.region, s.country ORDER BY count DESC LIMIT 15`,
+       WHERE s.workspace_id = ? AND s.started_at >= ? AND m.city IS NOT NULL AND NOT ${OWN} GROUP BY m.city, m.region, s.country ORDER BY count DESC LIMIT 15`,
     ).bind(WORKSPACE, sinceIso),
   );
   const networks = await all(
     db.prepare(`SELECT COALESCE(s.network_class, 'unknown') AS key, COUNT(DISTINCT ${VISITOR}) AS count FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id
-                WHERE s.workspace_id = ? AND s.started_at >= ? GROUP BY key ORDER BY count DESC`).bind(WORKSPACE, sinceIso),
+                WHERE s.workspace_id = ? AND s.started_at >= ? AND NOT ${OWN} GROUP BY key ORDER BY count DESC`).bind(WORKSPACE, sinceIso),
   );
   const dropped = Object.fromEntries((await all(db.prepare("SELECT reason, SUM(count) AS count FROM gtm_visitors_drops WHERE workspace_id = ? AND day >= ? GROUP BY reason").bind(WORKSPACE, since))).map((r) => [r.reason, r.count]));
 
@@ -155,7 +162,7 @@ export async function summary(db, days) {
     systems: await top("os"),
     clicks: await top("click"),
     missing: await top("notfound"),
-    cities, networks, companies, people, visitors, watch, dropped,
+    cities, networks, companies, people, visitors, mine, watch, dropped,
     sessionTotals,
   };
 }
@@ -164,7 +171,7 @@ export async function sessions(db, { company, link, booking }) {
   // A booking's visitor: every session under the key that booking kept (none when it kept no key).
   const where = company ? "m.company = ?" : link ? "m.link_id = ?" : booking ? "m.v = (SELECT v FROM site_bookings WHERE id = ? AND status != 'pending')" : null;
   if (!where) throw bad("company, link or booking is required");
-  const rows = await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND ${where} ORDER BY s.started_at DESC LIMIT 100`).bind(WORKSPACE, clip(company || link || booking, 200)));
+  const rows = await all(db.prepare(`SELECT ${SESSION_COLUMNS} ${SESSION_FROM} WHERE s.workspace_id = ? AND ${where} AND NOT ${OWN} ORDER BY s.started_at DESC LIMIT 100`).bind(WORKSPACE, clip(company || link || booking, 200)));
   return { visitors: trim(rollUp(rows.map(shape))) };
 }
 
@@ -174,6 +181,25 @@ export async function sessionDetail(db, id) {
   // The page views in order (kept 30 days; older sessions keep only their list of pages).
   const visits = await all(db.prepare("SELECT occurred_at AS at, url FROM gtm_visitors_visits WHERE workspace_id = ? AND session_id = ? ORDER BY occurred_at, id LIMIT 200").bind(WORKSPACE, row.id));
   return { session: shape(row), visits: visits.map((v) => ({ at: v.at, path: cleanPath(v.url) ?? v.url })) };
+}
+
+// ── The owner's own visits ──
+/**
+ * "This is me" on a visit: the visitor behind that session is the owner. Their returning-visitor key is marked his, so
+ * everything under it leaves the figures and (analytics.mjs) nothing more is recorded for it; a session with no key is
+ * marked on its own. `mine: false` takes both marks back.
+ */
+export async function markOwn(db, body) {
+  const id = clip(body?.session, 100);
+  const row = id ? await db.prepare("SELECT s.id, m.v FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id WHERE s.workspace_id = ? AND s.id = ?").bind(WORKSPACE, id).first() : null;
+  if (!row) throw bad("No such visit");
+  const marks = [["s", row.id], ...(row.v ? [["v", row.v]] : [])];
+  if (body?.mine === false) await db.batch(marks.map(([kind, k]) => db.prepare("DELETE FROM site_own WHERE kind = ? AND k = ?").bind(kind, k)));
+  else {
+    const [kind, k] = marks[marks.length - 1]; // the key when there is one, else the session
+    await db.prepare("INSERT INTO site_own (kind, k, seen_at) VALUES (?, ?, ?) ON CONFLICT (kind, k) DO UPDATE SET seen_at = excluded.seen_at").bind(kind, k, new Date().toISOString()).run();
+  }
+  return { ok: true };
 }
 
 // ── Personal links ──

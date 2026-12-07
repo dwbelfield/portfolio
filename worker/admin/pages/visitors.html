@@ -16,9 +16,9 @@
 
 <section>
   <div class="sec">
-    <h2>Recent visitors<button class="info" type="button" data-tip="Visits that look like the same person are rolled up into one row: the same connection and the same kind of device, browser and language, or the same personal link or booking email. Open a row for each visit."></button></h2>
+    <h2>Recent visitors<button class="info" type="button" data-tip="Named also shows anyone who downloaded a file or clicked your email address. Visits that look like the same person are rolled up into one row: the same connection and the same kind of device, browser and language, or the same personal link or booking email. Open a row for each visit."></button></h2>
     <div class="switch" id="filter" role="group" aria-label="Which visitors">
-      <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button>
+      <button data-f="all" aria-pressed="true">All</button><button data-f="named" aria-pressed="false">Named</button><button data-f="mine" aria-pressed="false">Mine</button>
     </div>
   </div>
   <div class="feed" id="feed"></div>
@@ -44,11 +44,13 @@ function dayName(iso) {
 }
 
 function feed(d) {
-  const list = d.visitors.map((g) => ({ g, f: face(g) })).filter(({ f }) => only === "all" || named(f) || f.channel === "Hiring tool");
+  // "Mine": the owner's own visits, which are left out of everything else on these pages.
+  const list = only === "mine" ? d.mine.map((g) => ({ g: { ...g, mine: true }, f: face(g) }))
+    : d.visitors.map((g) => ({ g, f: face(g) })).filter(({ g, f }) => only === "all" || named(f) || f.channel === "Hiring tool" || deeds(g).length);
   const el = $("feed");
   el.classList.remove("open");
   if (!list.length) {
-    el.innerHTML = `<p class="empty">${only === "all" ? "No visitors in this period." : "No named visitors in this period."}</p>`;
+    el.innerHTML = `<p class="empty">${only === "all" ? "No visitors in this period." : only === "mine" ? "None of your own visits in this period." : "No named visitors in this period."}</p>`;
     return;
   }
   let day = "";
@@ -57,7 +59,7 @@ function feed(d) {
     day = name;
     return `${head}<article class="visit${i >= FIRST ? " extra" : ""}" ${opener({ visitor: g })}>
       <time>${esc(hour(g.last))}</time>
-      <div><div>${who(f)}${visitsTag(g)}</div><p class="meta">${esc([place(f), source(f), [f.device, f.browser].filter(Boolean).join(", ")].filter(Boolean).join(" · "))}</p>${trail(journey(g))}</div>
+      <div><div>${who(f)}${deedTags(g)}${visitsTag(g)}</div><p class="meta">${esc([place(f), source(f), [f.device, f.browser].filter(Boolean).join(", ")].filter(Boolean).join(" · "))}</p>${trail(journey(g))}</div>
       <p class="nums">${plural(g.views, "page")}${g.secs ? "<br>" + span(g.secs) : ""}</p>
     </article>`;
   }).join("") + (list.length > FIRST ? `<button class="btn small showall" type="button" data-open-list>Show all ${list.length}</button>` : "");
@@ -73,7 +75,7 @@ start((d) => {
   bars("countries", d.countries, { label: (r) => esc(country(r.key)) });
   bars("cities", d.cities.map((c) => ({ key: [c.city, c.region].filter(Boolean).join(", ") + " · " + c.country, count: c.count })), { none: "None yet." });
   bars("networks", d.networks.map((n) => ({ key: NETWORK[n.key] || n.key, count: n.count })));
-  $("limits").dataset.tip = "A company is named from the network a visit came from. A person is named only when they open a link you made for them or book a call. " + limits(d);
+  $("limits").dataset.tip = "A company is named from the network a visit came from. A person is named only when they open a link you made for them or book a call. Your own visits are left out: the browser and connection you open the admin from are learned each time, and “This is me” on any visit hides that visitor too. They are listed under Mine. " + limits(d);
 });
 
 $("filter").addEventListener("click", (e) => {
