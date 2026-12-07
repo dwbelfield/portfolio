@@ -109,13 +109,23 @@ export default async function EssayPage(props: PageProps<"/blog/[slug]">) {
           <Toc groups={[{ label: "In this essay", items: e.sections.filter((s) => s.heading).map((s) => ({ id: anchor(s.heading), text: s.heading })) }]} />
           <div className="mx-auto w-full min-w-0 max-w-[736px] lg:mx-0">
           {e.sections.map((s, n) => (
-            <section key={s.heading || n} id={s.heading ? anchor(s.heading) : undefined} className="mt-16 scroll-mt-28 border-t border-white/[0.08] pt-16 first:mt-0 first:border-t-0 first:pt-0 md:mt-20 md:pt-20">
+            <section key={s.heading || n} id={s.heading ? anchor(s.heading) : undefined} className="mt-14 scroll-mt-28 first:mt-0 md:mt-16">
               {s.heading && <h2 className="home-display text-[1.75rem] font-medium leading-[1.15] md:text-4xl">{s.heading}</h2>}
               {s.paragraphs.map((p, i) => (
                 <Fragment key={i}>
                   {/* A paragraph that starts with "### " is a subheading inside the section. */}
                   {p.startsWith("### ") ? (
                     <h3 className="home-display mt-10 text-xl font-medium leading-snug text-fg md:text-2xl">{p.slice(4)}</h3>
+                  ) : /^#\d+ /.test(p) ? (
+                    // A paragraph that starts with "#1 " is one of a numbered run: the number stands beside it.
+                    <div className="mt-9 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-2 md:grid-cols-[3rem_minmax(0,1fr)]">
+                      <span aria-hidden="true" className="home-display pt-0.5 text-xl font-medium tabular-nums leading-[1.3] text-accent md:text-2xl">
+                        {p.slice(1, p.indexOf(" ")).padStart(2, "0")}
+                      </span>
+                      <p className="text-base leading-[1.65] text-[#A9B4BD] md:text-[17px]">
+                        <Rich text={p.slice(p.indexOf(" ") + 1)} />
+                      </p>
+                    </div>
                   ) : (
                     <p className={`${i === 0 && !s.heading ? "" : "mt-5"} text-base leading-[1.65] text-[#A9B4BD] md:text-[17px]`}>
                       <Rich text={p} />
