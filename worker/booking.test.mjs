@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { RULES, computeSlots, zonedToUtc, localDate, signToken, readToken, readRequest, googleCalendar, handleBooking, bookingReport, ownerCancel, bookingScheduled } from "./booking.mjs";
-import { sessions, markOwn } from "./report.mjs";
+import { sessions, markOwn, OWN, AUTO, APART } from "./report.mjs";
 import { returningKey } from "./visitor-key.mjs";
 import { browserOf } from "./identify.mjs";
 import { parseIp } from "./gtm/visitors/net.mjs";
@@ -401,7 +401,7 @@ function analyticsTables(env) {
     "CREATE TABLE site_keys (name TEXT PRIMARY KEY, value TEXT NOT NULL)",
     `CREATE TABLE site_sessions (session_id TEXT PRIMARY KEY, started_at TEXT, k TEXT, v TEXT, city TEXT, region TEXT, device TEXT, browser TEXT, os TEXT, referrer TEXT, channel TEXT,
        utm_source TEXT, utm_campaign TEXT, entry TEXT, net_name TEXT, net_org TEXT, net_type TEXT, net_place TEXT, line TEXT, company TEXT, company_domain TEXT, company_source TEXT,
-       company_kind TEXT, link_id TEXT, engaged_seconds INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL DEFAULT '[]')`,
+       company_kind TEXT, link_id TEXT, engaged_seconds INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL DEFAULT '[]', auto INTEGER)`,
     "CREATE TABLE site_links (id TEXT PRIMARY KEY, name TEXT NOT NULL, company TEXT)",
     "CREATE TABLE site_own (kind TEXT NOT NULL, k TEXT NOT NULL, seen_at TEXT NOT NULL, PRIMARY KEY (kind, k))",
     `CREATE TABLE gtm_visitors_sessions (id TEXT PRIMARY KEY, workspace_id TEXT, started_at TEXT, last_at TEXT, page_views INTEGER, pages TEXT, country TEXT, network_class TEXT, organisation TEXT)`,
@@ -504,4 +504,26 @@ test("“This is me” hides a visitor's sessions, with or without a key, and �
   await markOwn(db, { session: "mine-no-key", mine: false });
   assert.deepEqual(await shown(), ["mine-earlier", "mine-no-key", "mine-today", "theirs"]);
   await assert.rejects(markOwn(db, { session: "nope" }), /No such visit/);
+});
+
+test("an automated browser's sessions are left out, unless it opened a link or booked a call", async () => {
+  const env = stubEnv(), db = env.ANALYTICS_DB;
+  await firstSlots(env);
+  analyticsTables(env);
+  visit(env, "person", "key-a", "2026-12-06T19:33:00.000Z");
+  visit(env, "agent", "key-b", "2026-12-06T17:10:00.000Z");
+  visit(env, "cloud-pc-booker", "key-c", "2026-12-06T16:00:00.000Z");
+  visit(env, "cloud-pc-link", "key-d", "2026-12-06T15:00:00.000Z");
+  db.sqlite.exec("UPDATE site_sessions SET company = 'Acme'");
+  db.sqlite.exec("UPDATE site_sessions SET auto = 1 WHERE session_id != 'person'");
+  db.sqlite.exec("INSERT INTO site_links (id, name) VALUES ('abc', 'Pat')");
+  db.sqlite.exec("UPDATE site_sessions SET link_id = 'abc' WHERE session_id = 'cloud-pc-link'");
+  db.sqlite.prepare("INSERT INTO site_bookings (id, created_at, type, start_at, end_at, day, name, email, status, v) VALUES ('b1', '2026-12-06T16:05:00.000Z', 'intro', '2026-12-08T19:00:00.000Z', '2026-12-08T19:20:00.000Z', '2026-12-08', 'Sam', 'sam@example.com', 'confirmed', 'key-c')").run();
+  // The same condition the summary uses for its figures and its Automated list.
+  const ids = (where) => db.sqlite.prepare(`SELECT s.id FROM gtm_visitors_sessions s LEFT JOIN site_sessions m ON m.session_id = s.id WHERE ${where} ORDER BY s.id`).all().map((r) => r.id);
+  assert.deepEqual(ids(`NOT ${APART}`), ["cloud-pc-booker", "cloud-pc-link", "person"]);
+  assert.deepEqual(ids(AUTO), ["agent"]);
+  // "This is me" on it (your own agent) moves it to yours.
+  await markOwn(db, { session: "agent" });
+  assert.deepEqual(ids(`${AUTO} AND NOT ${OWN}`), []);
 });

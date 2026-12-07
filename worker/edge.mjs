@@ -13,9 +13,16 @@
  *      request is either the beacon's to count or this file's, never both.
  *   2. Browser traffic from Cloudflare is never added to the visitor numbers. It is kept as two totals a day (pages
  *      and files served to browsers) and only set against what the site counted itself: page loads the beacon reported
- *      (site_daily 'load'/'counted'), the owner's own (site_daily 'load'/'own'), and what is left over.
+ *      (site_daily 'load'/'counted'), the owner's own ('load'/'own'), automated browsers ('load'/'auto'), and what
+ *      is left over.
  *   3. A day is stored by replacing it: every pull deletes the day's rows and writes them again in one transaction, so
  *      pulling a day twice, or pulling today again tomorrow, cannot add to it.
+ *
+ * One kind of software the classifier cannot see: a real browser driven by a program (an AI agent, a headless
+ * checker), which calls itself Chrome and runs the site's script like a person's would. It is told apart by where it
+ * comes from: automatedBrowser() says yes for a browser on a cloud or data-centre network, unless that network is one
+ * people really browse through (Apple's Private Relay, a company's web gateway). The beacon counts those apart
+ * (site_daily 'auto') and their sessions are listed under Visitors → Automated, out of every visitor figure.
  *
  * site_edge (day, kind, key, count), days in UTC like site_daily:
  *   agent   "<class>\t<name>"           requests for pages, files and robots.txt/llms.txt/sitemap.xml by that software
@@ -160,6 +167,23 @@ export function agentOf(userAgent) {
   for (const [cls, name, pattern] of KNOWN) if (pattern.test(ua)) return { cls, name };
   if (BOT.test(ua) || !BROWSER.test(ua)) return { cls: "tool", name: selfName(ua) };
   return { cls: "browser", name: "Browser" };
+}
+
+// ── A browser, but probably not a person ──
+// Networks in data centres that people do browse through: Apple's Private Relay leaves through Cloudflare, Akamai and
+// Fastly (always Safari on an Apple system), and a company's secure web gateway or Cloudflare's own WARP carry staff.
+const RELAY = /cloudflare|akamai|fastly/i;
+const GATEWAY = /cloudflare|zscaler|netskope|palo alto|cisco|opendns|iboss|forcepoint|menlo security|skyhigh|mcafee|symantec/i;
+/**
+ * Is this browser most likely driven by a program? True for a browser on a cloud or data-centre network (`netClass`
+ * "hosting", from identify.mjs) that is not one of the networks people browse through.
+ */
+export function automatedBrowser({ netClass, asOrganization = "", browser = "", os = "" }) {
+  if (netClass !== "hosting") return false;
+  const network = String(asOrganization ?? "");
+  if (GATEWAY.test(network)) return false;
+  if (browser === "Safari" && (os === "iOS" || os === "macOS") && RELAY.test(network)) return false;
+  return true;
 }
 
 // ── What was asked for ──
@@ -344,9 +368,12 @@ export async function edgeReport(env, days, now = Date.now()) {
     const both = "day >= ?1 AND day IN (SELECT day FROM site_edge WHERE kind = 'state' AND key = 'pulled')";
     const edge = (await db.prepare(`SELECT COALESCE(SUM(count), 0) AS n FROM site_edge WHERE kind = 'total' AND key = 'browser pages' AND ${both}`).bind(from).first()).n;
     const own = Object.fromEntries((await all(db.prepare(`SELECT key, SUM(count) AS n FROM site_daily WHERE kind = 'load' AND ${both} GROUP BY key`).bind(from))).map((r) => [r.key, r.n]));
-    const counted = own.counted ?? 0, mine = own.own ?? 0;
-    check = { from, edge, counted, own: mine, missed: Math.max(0, edge - counted - mine) };
+    const counted = own.counted ?? 0, mine = own.own ?? 0, auto = own.auto ?? 0;
+    check = { from, edge, counted, own: mine, auto, missed: Math.max(0, edge - counted - mine - auto) };
   }
+
+  // Browsers driven by a program, which the beacon counted apart (analytics.mjs): page views in the period.
+  const automated = (await db.prepare("SELECT COALESCE(SUM(count), 0) AS n FROM site_daily WHERE kind = 'auto' AND key = 'views' AND day >= ?").bind(since).first().catch(() => null))?.n ?? 0;
 
   const state = Object.fromEntries((await all(db.prepare("SELECT kind, key, count FROM site_edge WHERE day = '-'"))).map((r) => (r.kind === "error" ? ["error", r.key] : [r.key, r.count])));
   const newest = (await db.prepare("SELECT MAX(count) AS at FROM site_edge WHERE kind = 'state' AND key = 'pulled'").first())?.at ?? null;
@@ -357,6 +384,6 @@ export async function edgeReport(env, days, now = Date.now()) {
     config, days, since, pending, truncated, error: state.error ?? null,
     pulledAt: newest ? new Date(newest * 1000).toISOString() : null,
     classes: Object.entries(CLASSES).map(([key, label]) => ({ key, label, count: agents.filter((a) => a.cls === key).reduce((n, a) => n + a.count, 0) })),
-    agents, hits: hits.slice(0, 200), series, previews, files, check,
+    agents, hits: hits.slice(0, 200), series, previews, files, check, automated,
   };
 }
