@@ -3,6 +3,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { RULES, computeSlots, zonedToUtc, localDate, signToken, readToken, readRequest, googleCalendar, handleBooking, bookingReport, ownerCancel, bookingScheduled } from "./booking.mjs";
+import { sessions, markOwn } from "./report.mjs";
+import { returningKey } from "./visitor-key.mjs";
+import { browserOf } from "./identify.mjs";
+import { parseIp } from "./gtm/visitors/net.mjs";
+import { WORKSPACE } from "./shared.mjs";
 
 const at = (text) => Date.parse(text);
 const chicago = (isoStart) => new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).format(new Date(isoStart));
@@ -387,4 +392,116 @@ test("daily clean-up: bookings go 180 days after the meeting, counters after two
   assert.deepEqual(rows(env, "SELECT id FROM site_bookings ORDER BY id").map((r) => r.id), ["holding", "kept"]);
   assert.deepEqual(rows(env, "SELECT k FROM site_booking_limits").map((r) => r.k), ["ip:y"]);
   assert.equal(RULES.retentionDays, 180);
+});
+
+// ── A booker's name on their visits ──
+// The analytics tables the match reads, as analytics.mjs and the visitors module make them (only the columns used here).
+function analyticsTables(env) {
+  for (const sql of [
+    "CREATE TABLE site_keys (name TEXT PRIMARY KEY, value TEXT NOT NULL)",
+    `CREATE TABLE site_sessions (session_id TEXT PRIMARY KEY, started_at TEXT, k TEXT, v TEXT, city TEXT, region TEXT, device TEXT, browser TEXT, os TEXT, referrer TEXT, channel TEXT,
+       utm_source TEXT, utm_campaign TEXT, entry TEXT, net_name TEXT, net_org TEXT, net_type TEXT, net_place TEXT, line TEXT, company TEXT, company_domain TEXT, company_source TEXT,
+       company_kind TEXT, link_id TEXT, engaged_seconds INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL DEFAULT '[]')`,
+    "CREATE TABLE site_links (id TEXT PRIMARY KEY, name TEXT NOT NULL, company TEXT)",
+    "CREATE TABLE site_own (kind TEXT NOT NULL, k TEXT NOT NULL, seen_at TEXT NOT NULL, PRIMARY KEY (kind, k))",
+    `CREATE TABLE gtm_visitors_sessions (id TEXT PRIMARY KEY, workspace_id TEXT, started_at TEXT, last_at TEXT, page_views INTEGER, pages TEXT, country TEXT, network_class TEXT, organisation TEXT)`,
+  ]) env.ANALYTICS_DB.sqlite.exec(sql);
+}
+function visit(env, id, v, startedAt) {
+  env.ANALYTICS_DB.sqlite.prepare("INSERT INTO gtm_visitors_sessions (id, workspace_id, started_at, last_at, page_views, pages, country) VALUES (?, ?, ?, ?, 2, '[\"/consulting/\",\"/book/\"]', 'US')").run(id, WORKSPACE, startedAt, startedAt);
+  env.ANALYTICS_DB.sqlite.prepare("INSERT INTO site_sessions (session_id, started_at, v) VALUES (?, ?, ?)").run(id, startedAt, v);
+}
+
+test("a booking puts the name on that visitor's sessions, unless the visit is opted out or unknown", async () => {
+  const env = stubEnv();
+  const { slots } = await firstSlots(env);
+  analyticsTables(env);
+  const dayOf = (s) => localDate(Date.parse(s), "America/Chicago");
+  const onTheHour = slots.filter((s) => new Date(s).getUTCMinutes() === 0);
+  const whole = [...new Set(onTheHour.map(dayOf))].find((d) => onTheHour.filter((s) => dayOf(s) === d).length === 8);
+  const [first, second, third] = onTheHour.filter((s) => dayOf(s) === whole);
+
+  const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+  const from = (ip, more = {}) => ({ origin: ORIGIN, "cf-connecting-ip": ip, "user-agent": UA, "accept-language": "en-US,en;q=0.9", ...more });
+  // The visitor the analytics follow: two sessions under one key, one of them weeks ago. And a stranger.
+  const key = await returningKey(new Request(ORIGIN, { headers: from("93.184.216.34") }), env, parseIp("93.184.216.34"), browserOf(UA));
+  assert.match(key, /^[0-9a-f]{32}$/);
+  visit(env, "s-today", key, "2026-12-06T19:30:00.000Z");
+  visit(env, "s-earlier", key, "2026-11-20T15:00:00.000Z");
+  visit(env, "s-stranger", "someone-else", "2026-12-06T19:31:00.000Z");
+
+  const book = async (headers, over) => (await post(env, "/api/book", person({ token: await formToken(), ...over }), headers)).json();
+  const known = await book(from("93.184.216.34"), { start: first });
+  const optedOut = await book(from("93.184.216.34", { "sec-gpc": "1" }), { start: second, email: "gpc@example.com", name: "Grace Hopper" });
+  const unseen = await book(from("93.184.216.99"), { start: third, email: "new@example.com", name: "Alan Turing" });
+  assert.deepEqual([known.ok, optedOut.ok, unseen.ok], [true, true, true]);
+  const kept = Object.fromEntries(rows(env, "SELECT id, v FROM site_bookings").map((r) => [r.id, r.v]));
+  assert.deepEqual([kept[known.id], kept[optedOut.id], kept[unseen.id]], [key, null, null]);
+
+  // The admin: both of the visitor's sessions carry the name; the stranger's does not.
+  const theirs = await sessions(env.ANALYTICS_DB, { booking: known.id });
+  assert.equal(theirs.visitors.length, 1);
+  assert.deepEqual(theirs.visitors[0].sessions.map((s) => [s.id, s.booker, s.bookerEmail, s.bookedLabel, s.bookedFor, s.bookedStatus]),
+    [["s-today", "Ada Lovelace", "ada@example.com", "Intro call", first, "confirmed"], ["s-earlier", "Ada Lovelace", "ada@example.com", "Intro call", first, "confirmed"]]);
+  assert.equal(theirs.visitors[0].sessions[0].vkey, undefined); // the key itself never leaves the server
+  assert.deepEqual((await sessions(env.ANALYTICS_DB, { booking: optedOut.id })).visitors, []);
+  assert.deepEqual((await sessions(env.ANALYTICS_DB, { booking: "no-such-booking" })).visitors, []);
+
+  // The Bookings page: how many visits each booking is matched to.
+  const report = await bookingReport(env, new URL(ORIGIN));
+  const visits = Object.fromEntries(report.bookings.map((b) => [b.name, b.visits]));
+  assert.deepEqual(visits, { "Ada Lovelace": 2, "Grace Hopper": 0, "Alan Turing": 0 });
+
+  // Cancelling keeps the name (they still told Derek who they are); deleting the booking takes it off.
+  await ownerCancel(env, new URL(ORIGIN), known.id);
+  assert.equal((await sessions(env.ANALYTICS_DB, { booking: known.id })).visitors[0].sessions[0].bookedStatus, "cancelled");
+  env.ANALYTICS_DB.sqlite.prepare("DELETE FROM site_bookings WHERE id = ?").run(known.id);
+  const after = env.ANALYTICS_DB.sqlite.prepare("SELECT COUNT(*) AS n FROM site_sessions m JOIN site_bookings b ON b.v = m.v").get();
+  assert.equal(after.n, 0);
+});
+
+test("the bookings report still answers when the analytics tables are not there", async () => {
+  const env = stubEnv();
+  const { slots } = await firstSlots(env);
+  const made = await (await post(env, "/api/book", person({ start: slots[0], token: await formToken() }))).json();
+  assert.equal(made.ok, true);
+  const report = await bookingReport(env, new URL(ORIGIN));
+  assert.deepEqual(report.bookings.map((b) => [b.name, b.visits]), [["Ada Lovelace", null]]);
+});
+
+test("a table made before the visitor key existed gains the column", async () => {
+  const env = stubEnv();
+  env.ANALYTICS_DB.sqlite.exec(`CREATE TABLE site_bookings (
+     id TEXT PRIMARY KEY, created_at TEXT NOT NULL, type TEXT NOT NULL, start_at TEXT NOT NULL, end_at TEXT NOT NULL, day TEXT NOT NULL,
+     name TEXT NOT NULL, email TEXT NOT NULL, note TEXT, timezone TEXT, event_id TEXT, meet_url TEXT, status TEXT NOT NULL,
+     channel TEXT, referrer TEXT, cancelled_at TEXT)`);
+  const { slots } = await firstSlots(env);
+  const made = await (await post(env, "/api/book", person({ start: slots[0], token: await formToken() }))).json();
+  assert.equal(made.ok, true);
+  assert.deepEqual(rows(env, "SELECT status, v FROM site_bookings").map((r) => ({ ...r })), [{ status: "confirmed", v: null }]);
+});
+
+test("“This is me” hides a visitor's sessions, with or without a key, and “Not me” brings them back", async () => {
+  const env = stubEnv(), db = env.ANALYTICS_DB;
+  await firstSlots(env);
+  analyticsTables(env);
+  visit(env, "mine-today", "my-key", "2026-12-06T17:05:00.000Z");
+  visit(env, "mine-earlier", "my-key", "2026-12-05T20:27:00.000Z");
+  visit(env, "mine-no-key", null, "2026-12-05T18:43:00.000Z");
+  visit(env, "theirs", "their-key", "2026-12-06T19:33:00.000Z");
+  db.sqlite.exec("UPDATE site_sessions SET company = 'Acme'");
+  const shown = async () => (await sessions(db, { company: "Acme" })).visitors.flatMap((g) => g.sessions.map((s) => s.id)).sort();
+  assert.deepEqual(await shown(), ["mine-earlier", "mine-no-key", "mine-today", "theirs"]);
+
+  // One click on any of a visitor's sessions takes all of them out; a session with no key goes on its own.
+  assert.deepEqual(await markOwn(db, { session: "mine-today" }), { ok: true });
+  assert.deepEqual(await shown(), ["mine-no-key", "theirs"]);
+  await markOwn(db, { session: "mine-no-key" });
+  assert.deepEqual(await shown(), ["theirs"]);
+  assert.deepEqual(db.sqlite.prepare("SELECT kind, k FROM site_own ORDER BY kind").all().map((r) => [r.kind, r.k]), [["s", "mine-no-key"], ["v", "my-key"]]);
+
+  await markOwn(db, { session: "mine-earlier", mine: false });
+  await markOwn(db, { session: "mine-no-key", mine: false });
+  assert.deepEqual(await shown(), ["mine-earlier", "mine-no-key", "mine-today", "theirs"]);
+  await assert.rejects(markOwn(db, { session: "nope" }), /No such visit/);
 });

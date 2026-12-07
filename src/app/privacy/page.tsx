@@ -17,11 +17,11 @@ const points: [string, string][] = [
   ],
   [
     "Return visits.",
-    "Unless a visit is opted out (see the last point), its session record also carries a second one-way code, made from your connection and the kind of device, browser and language you use. It lets a return visit show up as the same visitor instead of a new one. It can't be turned back into an address, it isn't used to work out who you are, and it is deleted with the session record after 180 days.",
+    "Unless a visit is opted out (see the last point), its session record also carries a second one-way code, made from your connection and the kind of device, browser and language you use. It lets a return visit show up as the same visitor instead of a new one. It can't be turned back into an address, and it is deleted with the session record after 180 days. On its own it says nothing about who you are; it gets a name only if you give one by booking a call (see below).",
   ],
   [
     "Companies, not individuals.",
-    "If a visit comes from a company's own network, the site may record that company's name, the town, the pages viewed and when. To find the name it asks two public directories who an address belongs to: the internet registry that hands out address blocks, and the domain name system. It never tries to work out who the person is from their connection. Visits over a phone, a VPN or a cloud network stay unnamed, and so does home internet. Session records are deleted after 180 days, individual page views after 30.",
+    "If a visit comes from a company's own network, the site may record that company's name, the town, the pages viewed and when. To find the name it asks two public directories who an address belongs to: the internet registry that hands out address blocks, and the domain name system. It never tries to work out who the person is from their connection: a visit gets a person's name only through a link I sent them or a call they booked, as the next two points say. Visits over a phone, a VPN or a cloud network stay unnamed, and so does home internet. Session records are deleted after 180 days, individual page views after 30.",
   ],
   [
     "Links I send you myself.",
@@ -29,11 +29,11 @@ const points: [string, string][] = [
   ],
   [
     "Booking a call.",
-    "If you book a call, the site stores what you typed (your name, your email address and your note) with the time you picked, and puts the meeting on my Google calendar, which sends you the invitation. The site's copy is deleted 180 days after the meeting; cancelling takes the meeting off my calendar. A booking is kept apart from the visit counts above and is never matched to them. To stop one connection or address booking over and over, a one-way code of each is kept for two days.",
+    "If you book a call, the site stores what you typed (your name, your email address and your note) with the time you picked, and puts the meeting on my Google calendar, which sends you the invitation. The site's copy is deleted 180 days after the meeting; cancelling takes the meeting off my calendar. Booking a call also tells me whose visit it was: unless your visit is opted out (see the last point), the name you gave is shown to me alongside the session record of that visit, and of other visits from the same connection and browser, so I can see what you read before we talk. That link is deleted with the booking. The anonymous counts are never matched to a booking. To stop one connection or address booking over and over, a one-way code of each is kept for two days.",
   ],
   [
     "Opting out.",
-    "Visits from the EU, EEA, UK and Switzerland are only counted, never tied to a company, a town, a personal link or an earlier visit. The same goes for any browser that sends Global Privacy Control or Do Not Track.",
+    "Visits from the EU, EEA, UK and Switzerland are only counted, never tied to a company, a town, a personal link, a booking or an earlier visit. The same goes for any browser that sends Global Privacy Control or Do Not Track.",
   ],
 ];
 

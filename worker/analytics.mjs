@@ -22,21 +22,27 @@
  *    Each of these sessions also carries a returning-visitor key (`v`): a one-way code of the address and the kind of
  *    device, browser, system and language, so the admin can show a visitor who comes back as one visitor. Unlike the
  *    daily hash of layer 1 it does not change from day to day; it lives and dies with the session row (180 days).
+ *    A booking made on /book carries the same key (booking.mjs), so the name someone typed there shows on their sessions.
+ *
+ * The owner's own visits are left out (site_own). Opening an admin page records a one-way code of his address and his
+ * returning-visitor key; a page view, time or click from either is dropped before anything is counted. "This is me" on
+ * a visit in the admin adds that visitor's key by hand (report.mjs), which also hides what they already did.
  *
  * Routes (run_worker_first in wrangler.jsonc sends them here):
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
  *   GET  /admin, /admin/<page>      the admin pages     ─┐ only for OWNER_EMAIL, verified from the Cloudflare
  *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD)
- * /admin/api/bookings is here too, for the owner check, but its data is booking.mjs's and is never joined to a session.
+ * /admin/api/bookings is here too, for the owner check; its data is booking.mjs's.
  * Without ANALYTICS_DB every one of these answers 404 or 204 and nothing is recorded.
  */
 import { createEngine, migrate, safeLogger } from "./gtm/index.mjs";
 import visitors from "./gtm/visitors/module.mjs";
-import { parseIp, isPublicIp, canonicalIp, prefixOf } from "./gtm/visitors/net.mjs";
+import { parseIp, isPublicIp, canonicalIp } from "./gtm/visitors/net.mjs";
 import { browserOf, channelOf, ipHex, cacheRange, registryLookup, reverseDns, nameCompany } from "./identify.mjs";
-import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch } from "./report.mjs";
+import { summary, sessions, sessionDetail, createLink, deleteLink, addWatch, removeWatch, markOwn } from "./report.mjs";
 import { WORKSPACE, day, clip, cleanPath } from "./shared.mjs";
-import { bookingReport, ownerCancel } from "./booking.mjs";
+import { bookingReport, ownerCancel, bookingSchema } from "./booking.mjs";
+import { returningKey, addressCode, optedOut } from "./visitor-key.mjs";
 import { adminPage } from "./admin/index.mjs";
 
 const MAX_BODY = 4096;
@@ -46,7 +52,7 @@ const SITE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS site_seen (day TEXT NOT NULL, h TEXT NOT NULL, PRIMARY KEY (day, h))`,
   `CREATE TABLE IF NOT EXISTS site_salt (day TEXT PRIMARY KEY, salt TEXT NOT NULL)`,
   // One row per engine session. `k` is the day's visitor hash, kept two days so a later time or click beacon finds its session.
-  // `v` is the returning-visitor key (returningKey below), kept as long as the row.
+  // `v` is the returning-visitor key (visitor-key.mjs), kept as long as the row.
   `CREATE TABLE IF NOT EXISTS site_sessions (
      session_id TEXT PRIMARY KEY, started_at TEXT NOT NULL, k TEXT, v TEXT, city TEXT, region TEXT, timezone TEXT, device TEXT, browser TEXT, os TEXT,
      referrer TEXT, channel TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, entry TEXT, asn INTEGER, as_org TEXT, net_class TEXT,
@@ -63,6 +69,9 @@ const SITE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS site_watch (term TEXT PRIMARY KEY, created_at TEXT NOT NULL)`,
   // Secrets the Worker makes for itself and keeps: the key the returning-visitor code is hashed under.
   `CREATE TABLE IF NOT EXISTS site_keys (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
+  // The owner himself: 'a' a code of an address he opened the admin from, 'v' a returning-visitor key that is his (learned
+  // the same way, or marked "This is me"), 's' one session marked by hand that has no key.
+  `CREATE TABLE IF NOT EXISTS site_own (kind TEXT NOT NULL, k TEXT NOT NULL, seen_at TEXT NOT NULL, PRIMARY KEY (kind, k))`,
 ];
 // Columns added after a table first shipped. CREATE IF NOT EXISTS leaves an existing table as it is, so each is added
 // here, once per isolate; on a database that already has it the statement fails and is ignored.
@@ -124,7 +133,6 @@ function referrerHost(value, ownHost) {
   }
 }
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|monitor|curl\/|wget\/|python-|go-http-client/i;
-const optedOut = (request) => request.headers.get("sec-gpc") === "1" || request.headers.get("dnt") === "1";
 
 async function saltFor(env, today) {
   const db = env.ANALYTICS_DB;
@@ -136,23 +144,48 @@ async function saltFor(env, today) {
 async function visitorHash(request, env, ua, today) {
   return sha256(`${await saltFor(env, today)}|${request.headers.get("cf-connecting-ip") || ""}|${ua}`);
 }
-// The key that stays the same when a visitor comes back, on any day: a one-way code of their address, the kind of
-// device, browser and system, and the browser's first language, hashed under a secret this Worker made (site_keys).
-// An IPv6 address counts by its /64, since the rest of it changes by the hour. Two people behind one office address
-// with the same kind of browser share a key; one person who changes network gets a new one. It is written only on a
-// session the visitors module kept, so the consent rules hold for it: never for the EU, EEA, UK or Switzerland, GPC or DNT.
-let returnSecret = null;
-async function returningKey(request, env, address, seenWith) {
-  if (!address) return null;
-  if (!returnSecret) {
-    const db = env.ANALYTICS_DB;
-    await db.prepare("INSERT OR IGNORE INTO site_keys (name, value) VALUES ('returning', ?)").bind(crypto.randomUUID() + crypto.randomUUID()).run();
-    returnSecret = (await db.prepare("SELECT value FROM site_keys WHERE name = 'returning'").first()).value;
-  }
-  const language = (request.headers.get("accept-language") || "").split(",")[0].trim().toLowerCase().slice(0, 16);
-  const where = prefixOf(address, { v4Bits: 32, v6Bits: 64 });
-  return (await sha256([returnSecret, where, seenWith.device, seenWith.browser, seenWith.os, language].join("|"))).slice(0, 32);
+// The returning-visitor key (`v`) is made in visitor-key.mjs. Here it is written only on a session the visitors module
+// kept, so the consent rules hold for it: never for the EU, EEA, UK or Switzerland, GPC or DNT.
+// ── The owner's own visits ──
+const OWN_ADDRESS_DAYS = 90;
+let own = { at: 0, set: null }; // site_own, re-read at most once a minute per isolate
+const remembered = new Map(); // what this isolate last wrote, so an afternoon in the admin is one write an hour
+function whoIs(request) {
+  const parsed = parseIp(request.headers.get("cf-connecting-ip") || "");
+  return { address: parsed && isPublicIp(parsed) ? parsed : null, seenWith: browserOf(request.headers.get("user-agent") || "") };
 }
+/** Is this request the owner's: from an address he opened the admin on, or a browser whose key is marked his? */
+async function isOwn(request, env) {
+  try {
+    const { address, seenWith } = whoIs(request);
+    if (!address) return false;
+    if (!own.set || Date.now() - own.at > 60_000) {
+      const { results } = await env.ANALYTICS_DB.prepare("SELECT kind, k FROM site_own WHERE kind IN ('a', 'v')").all();
+      own = { at: Date.now(), set: new Set((results ?? []).map((r) => `${r.kind}:${r.k}`)) };
+    }
+    if (!own.set.size) return false;
+    return own.set.has("a:" + (await addressCode(env, address))) || own.set.has("v:" + (await returningKey(request, env, address, seenWith)));
+  } catch {
+    return false;
+  }
+}
+/** The owner has opened an admin page: remember this browser, and this address unless many people share it. */
+async function rememberOwner(request, env) {
+  const { address, seenWith } = whoIs(request);
+  if (!address) return;
+  await engineFor(env);
+  const cf = request.cf ?? {};
+  const shared = ["mobile", "vpn", "hosting"].includes(nameCompany({ asn: cf.asn, asOrganization: typeof cf.asOrganization === "string" ? cf.asOrganization : "" }).netClass);
+  const keys = [["v", await returningKey(request, env, address, seenWith)]];
+  if (!shared) keys.push(["a", await addressCode(env, address)]); // a phone carrier's or a VPN's address is other people's too
+  const now = Date.now(), due = keys.filter(([kind, k]) => k && now - (remembered.get(kind + k) ?? 0) > 3600_000);
+  if (!due.length) return;
+  const db = env.ANALYTICS_DB;
+  await db.batch(due.map(([kind, k]) => db.prepare("INSERT INTO site_own (kind, k, seen_at) VALUES (?, ?, ?) ON CONFLICT (kind, k) DO UPDATE SET seen_at = excluded.seen_at").bind(kind, k, new Date(now).toISOString())));
+  for (const [kind, k] of due) remembered.set(kind + k, now);
+  own.set = null;
+}
+
 const bumper = (db, today) => (kind, key, by = 1) =>
   db.prepare("INSERT INTO site_daily (day, kind, key, count) VALUES (?, ?, ?, ?) ON CONFLICT (day, kind, key) DO UPDATE SET count = count + excluded.count").bind(today, kind, key, by);
 
@@ -186,6 +219,7 @@ async function beacon(request, env, ctx) {
 async function recordView(request, env, { body, ua, path, host }) {
   const db = env.ANALYTICS_DB;
   const engine = await engineFor(env);
+  if (await isOwn(request, env)) return;
   const cf = request.cf ?? {};
   const today = day();
   const ip = request.headers.get("cf-connecting-ip") || "";
@@ -289,6 +323,7 @@ const sessionOf = "(SELECT session_id FROM site_sessions WHERE k = ? ORDER BY st
 async function recordTime(request, env, { body, ua, path }) {
   const db = env.ANALYTICS_DB;
   await engineFor(env);
+  if (await isOwn(request, env)) return;
   const today = day(), bump = bumper(db, today);
   const seconds = Math.max(0, Math.min(1800, Math.round(Number(body?.s) || 0)));
   const statements = [];
@@ -305,6 +340,7 @@ async function recordTime(request, env, { body, ua, path }) {
 async function recordClick(request, env, { body, ua, path }) {
   const db = env.ANALYTICS_DB;
   await engineFor(env);
+  if (await isOwn(request, env)) return;
   const target = clip(body?.t, 80).toLowerCase();
   if (!/^[a-z0-9][a-z0-9._:\- ]*$/.test(target)) return;
   const today = day();
@@ -377,6 +413,7 @@ export async function handleAnalytics(request, env, ctx) {
   if (method === "GET" && !pathname.startsWith("/admin/api/")) {
     const page = adminPage(pathname, await look(request, env));
     if (!page) return notFound();
+    ctx?.waitUntil?.(rememberOwner(request, env).catch(() => {}));
     return new Response(page, {
       headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" },
     });
@@ -387,6 +424,7 @@ export async function handleAnalytics(request, env, ctx) {
 
   const db = env.ANALYTICS_DB;
   await engineFor(env);
+  await bookingSchema(db); // the visitor reports read a booker's name from site_bookings
   const route = `${method} ${pathname.slice("/admin/api/".length)}`;
   try {
     const body = method === "POST" ? await request.json().catch(() => ({})) : {};
@@ -394,7 +432,7 @@ export async function handleAnalytics(request, env, ctx) {
       case "GET summary":
         return json(await summary(db, Math.max(1, Math.min(SESSION_DAYS, Number(searchParams.get("days")) || 30))));
       case "GET sessions":
-        return json(await sessions(db, { company: searchParams.get("company"), link: searchParams.get("link") }));
+        return json(await sessions(db, { company: searchParams.get("company"), link: searchParams.get("link"), booking: searchParams.get("booking") }));
       case "GET session": {
         const found = await sessionDetail(db, searchParams.get("id") || "");
         return found ? json(found) : json({ error: "not_found" }, 404);
@@ -407,6 +445,12 @@ export async function handleAnalytics(request, env, ctx) {
         return json(await addWatch(db, body));
       case "DELETE watch":
         return json(await removeWatch(db, searchParams.get("term") || ""));
+      // "This is me" / "Not me" on a visit: hides that visitor, and drops what they do from now on.
+      case "POST own": {
+        const done = await markOwn(db, body);
+        own.set = null;
+        return json(done);
+      }
       // Bookings made on /book (booking.mjs): the list, and the owner cancelling one.
       case "GET bookings":
         return json(await bookingReport(env, url));
@@ -436,5 +480,8 @@ export async function analyticsScheduled(env) {
     db.prepare("UPDATE site_sessions SET k = NULL WHERE k IS NOT NULL AND started_at < ?").bind(new Date(now - 2 * 86400_000).toISOString()),
     db.prepare("DELETE FROM site_sessions WHERE started_at < ?").bind(new Date(now - SESSION_DAYS * 86400_000).toISOString()),
     db.prepare("DELETE FROM site_netcache WHERE expires_at < ?").bind(new Date(now).toISOString()),
+    // An address the admin has not been opened from in three months is probably no longer the owner's; a key or a
+    // session marked his lasts as long as a session does.
+    db.prepare("DELETE FROM site_own WHERE (kind = 'a' AND seen_at < ?) OR (kind != 'a' AND seen_at < ?)").bind(new Date(now - OWN_ADDRESS_DAYS * 86400_000).toISOString(), new Date(now - SESSION_DAYS * 86400_000).toISOString()),
   ]);
 }
