@@ -9,6 +9,8 @@ import type { SchematicId } from "@/components/Schematic";
 export type Essay = {
   /** The line schematic that stands for the essay on cards (components/Schematic). */
   art?: SchematicId;
+  /** A short looping film for the header panel instead of a schematic: an MP4 and its still (paths under /public). */
+  video?: { src: string; poster: string; label: string };
   slug: string;
   title: string;
   subtitle: string;
@@ -38,7 +40,11 @@ export type FigureId = "door" | "playbook" | "cheats" | "growth" | "filter" | "d
 export const essays: Essay[] = [
   {
     slug: "ring-of-gyges-reversed",
-    art: "ring-of-gyges",
+    video: {
+      src: "/media/blog/ring-of-gyges-reversed.mp4",
+      poster: "/media/blog/ring-of-gyges-reversed-still.jpg",
+      label: "A dark metal ring traced with glowing amber circuit lines turns to face the viewer, its stone sinks to the centre, and it opens into a single watching eye.",
+    },
     title: "The Ring of Gyges, Reversed",
     subtitle: "Life after privacy",
     published: "2026-12-07",
@@ -46,12 +52,12 @@ export const essays: Essay[] = [
       "AI may soon unseal every digital secret, past and present. Plato’s Ring of Gyges, reversed: what happens to power when everyone can see.",
     cover: {
       src: "/media/blog/ring-of-gyges-reversed-card.png",
-      alt: "A line drawing of a shepherd with a crook standing on a plinth inside a room of glass panes, watched by a single open eye that hangs above him, beside the title: The Ring of Gyges, Reversed.",
+      alt: "A dark metal ring traced with glowing amber circuit lines, opened into a single watching eye, beside the title: The Ring of Gyges, Reversed.",
       width: 1200,
       height: 630,
     },
     ogImage: "/media/blog/ring-of-gyges-reversed-card.png",
-    ogAlt: "A line drawing of a shepherd with a crook standing on a plinth inside a room of glass panes, watched by a single open eye that hangs above him, beside the title: The Ring of Gyges, Reversed, life after privacy.",
+    ogAlt: "A dark metal ring traced with glowing amber circuit lines, opened into a single watching eye, beside the title: The Ring of Gyges, Reversed, life after privacy.",
     sections: [
       {
         heading: "",

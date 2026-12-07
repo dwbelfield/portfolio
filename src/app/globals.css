@@ -469,31 +469,7 @@ html.lenis body {
     scale: var(--sx, 1) var(--sy, 1);
   }
 }
-/* The reverse of schem-move: there at the start, then travels by (--x, --y) and fades out for the rest of the loop.
-   Hidden when still, so the resting drawing is the picture without it (set opacity: 0 on the element too, so a
-   drawing rendered without this stylesheet also leaves it out; the animation still wins over it). */
-.schem-out {
-  opacity: 0;
-  animation: schem-out 10s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--n, 0) * 0.22s) infinite both;
-}
-@keyframes schem-out {
-  0%,
-  12% {
-    translate: 0 0;
-    opacity: 1;
-  }
-  30%,
-  82% {
-    translate: calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px);
-    opacity: 0;
-  }
-  100% {
-    translate: 0 0;
-    opacity: 1;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .schem-out,
   .schem-turn,
   .schem-drop,
   .schem-move,

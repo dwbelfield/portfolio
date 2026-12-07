@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import EssayFigure from "@/components/essay/Figures";
 import Rich from "@/components/Rich";
 import Schematic from "@/components/Schematic";
+import EssayVideo from "@/components/EssayVideo";
 import { Arrow } from "@/components/Doors";
 import Toc from "@/components/Toc";
 import { anchor } from "@/lib/anchor";
@@ -88,10 +89,16 @@ export default async function EssayPage(props: PageProps<"/blog/[slug]">) {
               ))}
             </dl>
           </div>
-          {e.art && (
-            <div className="mt-14 flex aspect-[4/3] items-center justify-center rounded-[28px] bg-[#171b1f] sm:aspect-[16/9] md:mt-24">
-              <Schematic id={e.art} className="w-[88%] max-w-[760px] sm:w-[66%]" />
+          {e.video ? (
+            <div className="mt-14 aspect-[4/3] overflow-hidden rounded-[28px] bg-[#171b1f] sm:aspect-[16/9] md:mt-24">
+              <EssayVideo src={e.video.src} poster={e.video.poster} label={e.video.label} />
             </div>
+          ) : (
+            e.art && (
+              <div className="mt-14 flex aspect-[4/3] items-center justify-center rounded-[28px] bg-[#171b1f] sm:aspect-[16/9] md:mt-24">
+                <Schematic id={e.art} className="w-[88%] max-w-[760px] sm:w-[66%]" />
+              </div>
+            )
           )}
         </header>
 
