@@ -1,8 +1,8 @@
 # Signing in to the admin with Mochlos: setup
 
-`/admin` can be guarded by the site's own sign-in, through Mochlos (<https://mochlos.dev/connect.md>), in place of
-Cloudflare Access. The code is in `worker/signin.mjs`. It is off until `ADMIN_SIGN_IN` in `wrangler.jsonc` is
-`"mochlos"`: while it says `"access"`, nothing below is live, `/auth/*` is the site's 404 and no cookie is set.
+`/admin` is guarded by the site's own sign-in, through Mochlos (<https://mochlos.dev/connect.md>), in place of
+Cloudflare Access. The code is in `worker/signin.mjs`. It is on because `ADMIN_SIGN_IN` in `wrangler.jsonc` is
+`"mochlos"`: set to `"access"`, nothing below is live, `/auth/*` is the site's 404 and no cookie is set.
 
 There is no client secret and nothing to paste: sign-in is a public client with PKCE. The issuer
 (`https://mochlos.dev`) and the client id (`app-92cff41d204d768a`) are in `wrangler.jsonc`.
@@ -32,20 +32,21 @@ address the account carries later. So the first time, sign in at Mochlos with th
 Who can sign in can stay on **Invited only**: Mochlos lets a company's own administrators through, and the site turns
 away everyone but the owner in any case.
 
-## 3. Turn it on
+## 3. It is on
 
-Change one line in `wrangler.jsonc` and merge it:
+One line in `wrangler.jsonc` decides:
 
 ```jsonc
 "ADMIN_SIGN_IN": "mochlos",
 ```
 
-Then open <https://derekbelfield.com/admin>. Signed out, it goes to Mochlos and comes back to the page you asked for.
+Open <https://derekbelfield.com/admin>. Signed out, it goes to Mochlos and comes back to the page you asked for.
 **Sign out** is at the foot of every admin page.
 
 Once that works, the Cloudflare Access application "derekbelfield.com admin" (Zero Trust → Access → Applications) can
 be deleted. Until it is, Access still asks first and the site's sign-in second. To go back, set `ADMIN_SIGN_IN` to
-`"access"` again; the Access values are still in `wrangler.jsonc`.
+`"access"` and merge; the Access values are still in `wrangler.jsonc`, and going back needs the Access application to
+still exist.
 
 ## What it sets
 
@@ -70,8 +71,8 @@ A page of the public site never sets either. On `localhost` the names are `signi
 
 ## Testing on this machine
 
-`.dev.vars` (never deployed) decides: `DEV_ADMIN=1` opens `/admin` with no sign-in at all, so take it out and add
-`ADMIN_SIGN_IN=mochlos` to go through Mochlos. Sessions then live in wrangler's local database, not the real one.
+`.dev.vars` (never deployed) decides: `DEV_ADMIN=1` opens `/admin` with no sign-in at all, so take it out to go
+through Mochlos. Sessions then live in wrangler's local database, not the real one.
 
 ```powershell
 node --test worker/signin.test.mjs
