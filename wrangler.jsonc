@@ -21,17 +21,24 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    // Only media, the beacon, booking and /admin run the Worker; every other path is served straight from assets.
-    "run_worker_first": ["/media/*", "/api/v", "/api/book", "/api/book/*", "/admin", "/admin/*"]
+    // Only media, the beacon, booking, /admin and sign-in (/auth/*) run the Worker; every other path is served straight from assets.
+    "run_worker_first": ["/media/*", "/api/v", "/api/book", "/api/book/*", "/admin", "/admin/*", "/auth/*"]
   },
   // Visitor analytics. Without this binding the beacon is a no-op and /admin is a 404.
   "d1_databases": [{ "binding": "ANALYTICS_DB", "database_name": "portfolio-analytics", "database_id": "01d18fdf-1d8c-4c84-852c-1295dbd7a72d" }],
-  // Who may open /admin: the Cloudflare Access application's team domain and AUD tag, and the one email allowed.
-  // Both come from the Access application "derekbelfield.com admin" (Zero Trust → Access → Applications). Neither is a secret.
+  // Who may open /admin: the one email allowed, and what checks it (ADMIN_SIGN_IN below). The team domain and AUD tag
+  // come from the Access application "derekbelfield.com admin" (Zero Trust → Access → Applications) and are read only
+  // when ADMIN_SIGN_IN is "access". None of these is a secret.
   "vars": {
     "OWNER_EMAIL": "dwbelfield@gmail.com",
     "ACCESS_TEAM_DOMAIN": "silent-truth-4e9a.cloudflareaccess.com",
     "ACCESS_AUD": "4d0054330a255ad6887010552b30ca39091d7ee5174b713c2b14b8ff9c02a3c3",
+    // What guards /admin: "mochlos" (the site's own sign-in through Mochlos: worker/signin.mjs,
+    // docs/sign-in-setup.md) or "access" (Cloudflare Access, the two values above). On "access" the /auth/* routes are
+    // the site's 404 and no cookie is set. The issuer and client id are not secrets, and sign-in has no client secret.
+    "ADMIN_SIGN_IN": "mochlos",
+    "MOCHLOS_ISSUER": "https://mochlos.dev",
+    "MOCHLOS_CLIENT_ID": "app-92cff41d204d768a",
     // Where a confirmed booking starts the lookup on who booked: the fire address of the Claude scheduled task
     // "Booking brief for derekbelfield.com" (docs/brief-setup.md). Not a secret; its token is (BRIEF_FIRE_TOKEN).
     "BRIEF_FIRE_URL": "https://api.anthropic.com/v1/claude_code/routines/trig_01C65ogQVmtLooaACU2AWAPB/fire"

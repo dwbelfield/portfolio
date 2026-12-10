@@ -23,7 +23,7 @@ const link = "inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium 
  * The foot of every page: one panel that asks for the conversation (book a
  * call, email, or a resume), the
  * site's pages and Derek's profiles in a row, where he is and what time it is
- * there, and the copyright line.
+ * there, and the copyright line with the privacy page and the owner's sign-in.
  */
 export default function Footer() {
   return (
@@ -76,6 +76,11 @@ export default function Footer() {
             <Link href="/privacy/" className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-fg">
               Privacy
             </Link>
+            {/* The owner's way in. /admin is the Worker's, not a page of this export, so a plain link: signed in it
+                opens the admin, signed out it goes to sign in (worker/signin.mjs). */}
+            <a href="/admin" rel="nofollow" className="ml-4 underline decoration-white/20 underline-offset-4 transition-colors hover:text-fg">
+              Sign in
+            </a>
           </p>
           <p>
             <LocalTime place="Dallas–Fort Worth" zone="America/Chicago" />

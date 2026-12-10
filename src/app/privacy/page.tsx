@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 const points: [string, string][] = [
   [
-    "No cookies, no tracking scripts from anyone else.",
-    "The site counts visits itself, on its own server. Nothing is shared with an ad network or an analytics company.",
+    "No cookies on any public page, no tracking scripts from anyone else.",
+    "The site counts visits itself, on its own server. Nothing is shared with an ad network or an analytics company. The one place a cookie is set is the sign-in to the site's private admin, which only I use: starting a sign-in there sets a cookie that lasts ten minutes, and finishing one sets a cookie that keeps me signed in for up to 30 days. Neither is used to count or follow anyone.",
   ],
   [
     "Counts, not people.",

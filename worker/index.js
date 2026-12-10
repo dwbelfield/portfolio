@@ -1,16 +1,18 @@
 /**
- * Range support for /media/*, the visitor analytics routes (analytics.mjs) and the booking routes (booking.mjs).
+ * Range support for /media/*, the visitor analytics routes (analytics.mjs), the booking routes (booking.mjs) and
+ * sign-in for the admin (signin.mjs).
  *
  * Workers static assets answer a Range request with the whole file and a 200.
  * Safari will not play a <video> unless the server can hand back part of the
  * file with a 206, so the Marine Corps hero was blank there. This Worker sits
- * in front of /media/*, /api/v, /api/book* and /admin/* only (run_worker_first in
+ * in front of /media/*, /api/v, /api/book*, /admin/* and /auth/* only (run_worker_first in
  * wrangler.jsonc). Every other path is served by the asset handler directly
  * and never reaches this code.
  */
 import { handleAnalytics, isAnalyticsPath, analyticsScheduled } from "./analytics.mjs";
 import { handleBooking, isBookingPath, bookingScheduled } from "./booking.mjs";
 import { edgeScheduled } from "./edge.mjs";
+import { handleSignIn, isSignInPath, signInScheduled } from "./signin.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -19,6 +21,8 @@ export default {
     if (isAnalyticsPath(pathname)) return handleAnalytics(request, env, ctx);
     // Booking: open times, making a booking, cancelling one (worker/booking.mjs).
     if (isBookingPath(pathname)) return handleBooking(request, env, ctx);
+    // Sign-in with Mochlos for the admin (worker/signin.mjs); the site's 404 unless ADMIN_SIGN_IN is "mochlos".
+    if (isSignInPath(pathname)) return handleSignIn(request, env, ctx);
 
     const range = request.headers.get("range");
     const readable = request.method === "GET" || request.method === "HEAD";
@@ -74,5 +78,7 @@ export default {
     ctx.waitUntil(bookingScheduled(env).catch((e) => console.error("booking tick", e?.name || "error")));
     // Cloudflare's own totals for the day: crawlers, link previews, browsers the beacon never heard from (worker/edge.mjs).
     ctx.waitUntil(edgeScheduled(env).catch((e) => console.error("edge tick", e?.name || "error")));
+    // Admin sessions that have run out (worker/signin.mjs).
+    ctx.waitUntil(signInScheduled(env).catch((e) => console.error("sign-in tick", e?.name || "error")));
   },
 };

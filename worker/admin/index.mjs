@@ -48,8 +48,9 @@ export const MOVED = {
 /**
  * The HTML of the admin page at `pathname`, or null if there is none.
  * `look` is the site's stylesheet links and font classes ({ classes, links }), or null to fall back to system fonts.
+ * `signOut` adds the way out to the footer: only when the admin is opened by the site's own sign-in (signin.mjs).
  */
-export function adminPage(pathname, look) {
+export function adminPage(pathname, look, { signOut = false } = {}) {
   const path = pathname.replace(/\/+$/, "") || "/admin";
   const page = PAGES.find((p) => p.path === path);
   if (!page) return null;
@@ -57,7 +58,7 @@ export function adminPage(pathname, look) {
   const parts = {
     title: page.label, "site-css": look?.links ?? "", styles, scripts, page: page.body,
     nav: PAGES.filter((p) => !p.footer).map(link).join(""),
-    footer: PAGES.filter((p) => p.footer).map(link).join(""),
+    footer: PAGES.filter((p) => p.footer).map(link).join("") + (signOut ? '<form method="post" action="/auth/logout"><button>Sign out</button></form>' : ""),
   };
   // A function as the replacement, so a "$" in a page's script is never read as a pattern.
   return shell
