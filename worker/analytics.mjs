@@ -41,7 +41,8 @@
  * Routes (run_worker_first in wrangler.jsonc sends them here):
  *   POST /api/v                 the page beacon (same-origin only): a view, time on a page, or a click
  *   GET  /admin, /admin/<page>      the admin pages     ─┐ only for OWNER_EMAIL, verified from the Cloudflare
- *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD)
+ *   *    /admin/api/…              its data (report.mjs) ─┘ Access JWT (ACCESS_TEAM_DOMAIN, ACCESS_AUD); or, with
+ *                                  ADMIN_SIGN_IN "mochlos", only for the owner's Mochlos sign-in (signin.mjs)
  * The bookings on the Leads screen are here too, for the owner check; their data is booking.mjs's. Likewise what
  * Cloudflare saw, on Health (edge.mjs).
  * Without ANALYTICS_DB every one of these answers 404 or 204 and nothing is recorded.
@@ -56,6 +57,7 @@ import { bookingState, lookupState, ownerCancel, ownerBrief, bookingSchema } fro
 import { returningKey, addressCode, optedOut } from "./visitor-key.mjs";
 import { adminPage, MOVED } from "./admin/index.mjs";
 import { agentOf, automatedBrowser, edgeConfig, edgeReport, edgeSchema, pullEdge } from "./edge.mjs";
+import { signInOn, signedIn, toSignIn } from "./signin.mjs";
 
 const MAX_BODY = 4096;
 const SESSION_DAYS = 180;
@@ -390,6 +392,7 @@ async function recordClick(request, env, { body, ua, path }) {
 }
 
 // ── Owner check: the Cloudflare Access JWT, verified here (a header alone could be forged if Access were ever off). ──
+// With ADMIN_SIGN_IN "mochlos" the check is the site's own session instead (signin.mjs), and Access is not consulted.
 let certs = { at: 0, keys: null };
 const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 async function ownerEmail(request, env) {
@@ -397,6 +400,7 @@ async function ownerEmail(request, env) {
   // Local development only: `DEV_ADMIN=1` in .dev.vars (never deployed) opens /admin on this machine's own address.
   const { hostname } = new URL(request.url);
   if (env.DEV_ADMIN === "1" && (hostname === "localhost" || hostname === "127.0.0.1")) return owner || "dev";
+  if (signInOn(env)) return (await signedIn(request, env))?.email ?? null;
   if (!team || !aud || !owner) return null;
   const token = request.headers.get("cf-access-jwt-assertion") || /(?:^|;\s*)CF_Authorization=([^;]+)/.exec(request.headers.get("cookie") || "")?.[1];
   if (!token) return null;
@@ -445,14 +449,18 @@ export async function handleAnalytics(request, env, ctx) {
   if (!enabled(env)) return pathname === "/api/v" ? new Response(null, { status: 204 }) : notFound();
   if (pathname === "/api/v") return beacon(request, env, ctx);
 
-  // Everything under /admin is the owner's alone; anyone else sees the site's 404.
-  if (!(await ownerEmail(request, env))) return env.ASSETS.fetch(new Request(new URL("/__not_found__", request.url)));
+  // Everything under /admin is the owner's alone; anyone else sees the site's 404. With Mochlos sign-in, a signed-out
+  // visit to a page goes to sign in and comes back to that page; its data still answers 404.
   const method = request.method;
+  if (!(await ownerEmail(request, env))) {
+    if (signInOn(env) && method === "GET" && !pathname.startsWith("/admin/api/")) return toSignIn(request);
+    return env.ASSETS.fetch(new Request(new URL("/__not_found__", request.url)));
+  }
   if (method === "GET" && !pathname.startsWith("/admin/api/")) {
     // A page from before the admin was three screens: sent on to where its contents went.
     const moved = MOVED[pathname.replace(/\/+$/, "")];
     if (moved) return new Response(null, { status: 302, headers: { location: moved, "cache-control": "no-store" } });
-    const page = adminPage(pathname, await look(request, env));
+    const page = adminPage(pathname, await look(request, env), { signOut: signInOn(env) });
     if (!page) return notFound();
     ctx?.waitUntil?.(rememberOwner(request, env).catch(() => {}));
     return new Response(page, {
