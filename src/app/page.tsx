@@ -113,6 +113,17 @@ function Chip({ name, href, logo, external, after }: { name: string; href: strin
   );
 }
 
+/** Things built for the fun of it. Each has a page of its own. */
+const quests = [
+  {
+    href: "/side-quests/perfect-house/",
+    title: "Designing the perfect house",
+    teaser: "A family house I designed from a rough plan to a 3D model you can walk through, with floor plans and a cost estimate.",
+    action: "Walk through it",
+    cover: "/media/side-quests/perfect-house.jpg",
+  },
+];
+
 /** What the dashed tiles say, in order, when the row under the newest essay is short. */
 const pending = ["I’m writing the next one", "And the one after it"];
 /** How many of them it takes to fill that row of three. */
@@ -313,6 +324,36 @@ export default function Home() {
             </Link>
           </Reveal>
         </div>
+      </section>
+
+      {/* What he does for fun: each side quest is a card, picture beside the words, that opens its own page. */}
+      <section id="side-quests" className={`mx-auto w-full max-w-[1280px] scroll-mt-24 px-6 md:px-8 ${GAP}`}>
+        <Reveal>
+          <h2 className="home-display text-4xl font-medium leading-none md:text-5xl">Fun side quests</h2>
+        </Reveal>
+        <ul className="mt-10 grid gap-4 md:mt-14 md:gap-6">
+          {quests.map((q, i) => (
+            <li key={q.href}>
+              <Reveal delay={i * 0.06} className="h-full">
+                <Link
+                  href={q.href}
+                  className="home-raised home-lift group flex h-full flex-col overflow-hidden rounded-[28px] transition-[translate,border-color] duration-300 hover:-translate-y-1 md:min-h-[370px] md:flex-row md:items-stretch"
+                >
+                  <span className="relative block aspect-[8/5] shrink-0 md:aspect-auto md:w-[56%]">
+                    <Image src={q.cover} alt="" fill sizes="(min-width: 768px) 680px, 92vw" className="object-cover" />
+                  </span>
+                  <span className="flex flex-1 flex-col justify-center gap-3 px-7 pb-8 pt-6 md:py-10 md:pl-10 md:pr-12">
+                    <span className="home-display text-2xl font-medium leading-[1.15] md:text-[2rem]">{q.title}</span>
+                    <span className="text-base leading-relaxed text-[#9AA6B0]">{q.teaser}</span>
+                    <span className="mt-1 inline-flex items-center gap-2 text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
+                      {q.action} <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* The blog: the newest essay leads, cover beside the words; any others sit three to a row beneath. */}
