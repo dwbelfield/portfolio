@@ -381,13 +381,16 @@
    "brueningMem",
    "rcen1900bru",
    "bmsa1926john",
-   "bmsa1926idxJohn"
+   "bmsa1926idxJohn",
+   "rpolk1901",
+   "rpolk1908"
   ],
   "bio": [
    "John S. Bruening was born in Baltimore on October 13, 1870, the son of German-born John and Margaret Bruening. He was the husband of Nellie Louise Lutz and the father of Marguerite.",
    "In 1900 he was twenty-nine, single, and a stevedore, living in his father’s house on East Preston Street. Baltimore city directories then follow him to 1920 as a blacksmith, plumber, ironworker, fitter, patternmaker and machinist. About 1906 he moved two streets over to Mura Street, where two of his brothers, a barber and a carpenter, lived on the same block.",
    "The family lived at 2113 Mura Street in Baltimore through the censuses of 1910, 1920 and 1930, by which time Nellie was a widow. In 1940 she and Marguerite, still single, were at 3707 Ridgecroft Road.",
-   "He died in Baltimore on March 23, 1926, at fifty-five, and was buried at St. Matthews Cemetery three days later. Nellie gave the details for his death certificate, which appears to give his work as laying out blueprints."
+   "He died in Baltimore on March 23, 1926, at fifty-five, and was buried at St. Matthews Cemetery three days later. Nellie gave the details for his death certificate, which appears to give his work as laying out blueprints.",
+   "The directories follow him from his father’s house on East Preston Street in 1901, where he is a blacksmith, to 2113 Mura Street in 1908, where he is a fitter."
   ]
  },
  "19": {
@@ -906,7 +909,8 @@
   "bio": [
    "Johann Heinrich Brüning was born on 22 January 1838 in Armsen, a village on the heath east of Verden in the Kingdom of Hanover, and baptized on 1 February at St. Andreas in Verden. His father, a cottager, died suddenly in 1851 when the boy was thirteen. His mother married again in 1856.",
    "He came to America in the late 1860s and married Margaretha Wich in Baltimore about 1869. The city directories list him from the early 1870s as a laborer at 22 Walker Street and by 1890 as a stevedore. He became a citizen, and by 1900 he owned 2123 East Preston Street.",
-   "The parish book of Verden has only one Johann Heinrich Brüning born in those years. His birth month and year match the 1900 census, the censuses give Hanover, and the family tree names Armsen. No American record naming his parents has been found yet. A city death index lists him on 14 November 1921."
+   "The parish book of Verden has only one Johann Heinrich Brüning born in those years. His birth month and year match the 1900 census, the censuses give Hanover, and the family tree names Armsen. No American record naming his parents has been found yet. A city death index lists him on 14 November 1921.",
+   "The 1901 city directory lists John H. Bruening, laborer, at 2123 East Preston Street, in the same house as John S., a blacksmith, and William, a baker."
   ],
   "facts": [
    [
@@ -930,9 +934,10 @@
    "owOfbText",
    "owDirBalt",
    "rcen1880bruning",
-   "bmsa1926john"
+   "bmsa1926john",
+   "rpolk1901"
   ],
-  "born": "22 Jan 1838",
+  "born": "January 1838",
   "origin": "Armsen near Verden, Kingdom of Hanover"
  },
  "37": {
@@ -2743,11 +2748,13 @@
   "sources": [
    "runterrodach1839",
    "runterrodach1814",
-   "rkulturfloesserei"
+   "rkulturfloesserei",
+   "runterrodach1829"
   ],
   "bio": [
    "Simon Wich was a raft master at Unterrodach when his son Johann Simon was born in house no. 82 in August 1814, and he was still named as one when that son married in 1839. The register calls the family Fähndrich to tell it from the village’s other Wiches.",
-   "A Simon Wich of the same byname is linked to the raft master’s house of 1816 on the church square, and a family researcher gives a Simon Wich the dates 1780 to 1854. Neither has been tied to him by a record yet."
+   "A Simon Wich of the same byname is linked to the raft master’s house of 1816 on the church square, and a family researcher gives a Simon Wich the dates 1780 to 1854. Neither has been tied to him by a record yet.",
+   "The parish burial register of 1829 names him as the husband of Margaretha Wich when she died that July."
   ]
  },
  "149": {
@@ -2766,17 +2773,24 @@
    [
     "Church",
     "Lutheran"
+   ],
+   [
+    "Died",
+    "July 30, 1829, Unterrodach"
    ]
   ],
   "why": "Her son’s 1814 baptism names his mother as Margaretha, born Scheler, and his 1839 marriage entry repeats it. A tear in the page runs through her surname in the marriage entry.",
   "sources": [
    "runterrodach1839",
-   "runterrodach1814"
+   "runterrodach1814",
+   "runterrodach1829"
   ],
   "bio": [
-   "Margaretha Scheler was the wife of Simon Wich of Unterrodach and the mother of Johann Simon, born in 1814. Her son’s marriage entry adds that she was from Küps, a market village a few miles south. Her own dates are not yet known."
+   "Margaretha Scheler was the wife of Simon Wich of Unterrodach and the mother of Johann Simon, born in 1814. Her son’s marriage entry adds that she was from Küps, a market village a few miles south. Her own dates are not yet known.",
+   "She died at Unterrodach on July 30, 1829, and was buried on August 1. The burial register calls her Margaretha Wich, of the Fähndrich household, wife of Simon Wich, a raftsman’s wife. She was in her forties."
   ],
-  "origin": "Küps, Upper Franconia, Bavaria"
+  "origin": "Küps, Upper Franconia, Bavaria",
+  "died": "July 30, 1829"
  },
  "150": {
   "name": "Georg Eber",
@@ -3663,11 +3677,14 @@
   "sources": [
    "runterrodach1792",
    "runterrodach1791m",
-   "runterrodach1816m"
+   "runterrodach1816m",
+   "runterrodach1829"
   ],
   "bio": [
-   "Andreas Trapper was a raftsman at Unterrodach. He married Catharina Wich on February 28, 1791, and their daughter Margaretha was born in March 1792. An Andreas Trapper also had a son by a Katharina Ebert in 1790; whether that was the same man with an earlier wife is not yet settled."
-  ]
+   "Andreas Trapper was a raftsman at Unterrodach. He married Catharina Wich on February 28, 1791, and their daughter Margaretha was born in March 1792. An Andreas Trapper also had a son by a Katharina Ebert in 1790; whether that was the same man with an earlier wife is not yet settled.",
+   "An Andreas Trapper Senior, a raft master, died at Unterrodach on June 30, 1829, aged 64, and was buried on July 2. The name, village and trade fit, so this is probably him, though the entry does not name his wife."
+  ],
+  "died": "probably June 30, 1829"
  },
  "303": {
   "name": "Catharina Wich",
@@ -4052,11 +4069,14 @@
    "bredbook",
    "bcurrieWill1791",
    "bmontague",
-   "bbealeCurrie1764"
+   "bbealeCurrie1764",
+   "rbell1973",
+   "rmeade112"
   ],
   "bio": [
    "David Currie was a Scot. He had lived in Virginia as a tutor to the Lee family before he went to London, where the Bishop of London ordained him in December 1742.",
-   "In July 1743 the vestries of Christ Church and St. Mary's White Chapel engaged him after the death of John Bell. He served 48 years. His birthplace and parents are not known."
+   "In July 1743 the vestries of Christ Church and St. Mary's White Chapel engaged him after the death of John Bell. He served 48 years. His birthplace and parents are not known.",
+   "He was ordained a deacon on December 19, 1742, at the Chapel Royal in St James’s Palace, London. A letter Charles Carter of Shirley wrote him on May 12, 1790, printed in 1861, speaks of him as a Scot. Where in Scotland he was born is not established."
   ],
   "born": "by 1718",
   "origin": "Scotland"
@@ -5927,11 +5947,13 @@
    "owMdArch2",
    "owSweringenReg",
    "owMdWills2",
-   "owPapenfuseBladen"
+   "owPapenfuseBladen",
+   "rnycd12"
   ],
   "bio": [
    "Gerrit van Sweringen sailed from Amsterdam in 1656 as supercargo of a ship that was wrecked off Long Island. At New Amstel on the Delaware he became clerk, sheriff and councillor.",
-   "The English seized the colony and his goods in 1664. He moved to St. Mary's City, was naturalised in 1669, kept an inn and served as alderman and county sheriff. His birthplace is often given as Beemster; the record says \"Reensterdwan.\""
+   "The English seized the colony and his goods in 1664. He moved to St. Mary's City, was naturalised in 1669, kept an inn and served as alderman and county sheriff. His birthplace is often given as Beemster; the record says \"Reensterdwan.\"",
+   "On April 16, 1657, the Dutch West India Company released him from its service after the shipwreck, at his own request, so that he could make his own living on the Delaware."
   ],
   "origin": "Holland, the Netherlands"
  },
