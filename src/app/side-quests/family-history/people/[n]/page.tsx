@@ -6,7 +6,7 @@ import Avatar from "@/components/family/Avatar";
 import { Arrow } from "@/components/Doors";
 import { GRADES, HOME, ancestors, chaptersOf, docs, docsOf, generation, line, people, personHref, portraitCredit, portraitOf, recordHref, relation, servedAs, settingOf, shortTitle, sourceHref, sources, years } from "@/content/family";
 import { site } from "@/content/site";
-import { openGraph } from "@/lib/social";
+import { familyCard, openGraph } from "@/lib/social";
 
 export function generateStaticParams() {
   return ancestors.map((n) => ({ n: String(n) }));
@@ -17,7 +17,7 @@ export async function generateMetadata(props: PageProps<"/side-quests/family-his
   const p = people[n];
   if (!p || !ancestors.includes(+n)) return {};
   const title = `${p.name}${years(p) ? `, ${years(p)}` : ""}`;
-  return { title: { absolute: `${title} · Belfield family history` }, description: p.blurb ?? `${p.name}, ${relation(+n).toLowerCase()} of Derek Belfield.`, alternates: { canonical: personHref(n) }, openGraph: openGraph({ title: `${title} · ${site.name}`, description: p.blurb ?? "", path: personHref(n) }) };
+  return { title: { absolute: `${title} · Belfield family history` }, description: p.blurb ?? `${p.name}, ${relation(+n).toLowerCase()} of Derek Belfield.`, alternates: { canonical: personHref(n) }, openGraph: openGraph({ title: `${title} · ${site.name}`, description: p.blurb ?? "", path: personHref(n), image: familyCard }) };
 }
 
 /** A relative in the small family map: a face or initials, a name, and what they are to the person on the page. */

@@ -11,13 +11,16 @@ export const homeCard = { url: "/og.png", width: 1200, height: 630, alt: `${site
  * lost the picture, the type and the site name with it. Build a page's `openGraph` here and it keeps all three.
  * An essay has its own card and passes it as `images` after spreading this.
  */
-export function openGraph(page: { title: string; description: string; path: string }): NonNullable<Metadata["openGraph"]> {
+/** The family history's own card: its header, for every page under it. */
+export const familyCard = { url: "/media/side-quests/family-history-og.png", width: 1200, height: 630, alt: "Three centuries of an American family: six family portraits, from 1753 to the 1960s" };
+
+export function openGraph(page: { title: string; description: string; path: string; image?: typeof homeCard }): NonNullable<Metadata["openGraph"]> {
   return {
     type: "website",
     siteName: site.name,
     title: page.title,
     description: page.description,
     url: `${site.url}${page.path}`,
-    images: [homeCard],
+    images: [page.image ?? homeCard],
   };
 }

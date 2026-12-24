@@ -9,7 +9,7 @@ import ServiceRoll, { type RollEra } from "@/components/family/ServiceRoll";
 import { Reveal } from "@/components/primitives";
 import { GRADES, HOME, ancestors, chapters, cover, docKind, docYear, docs, face, notables, ownService, people, personHref, photo, portraitOf, record, recordHref, relation, service, shortTitle, sources, years } from "@/content/family";
 import { site } from "@/content/site";
-import { openGraph } from "@/lib/social";
+import { familyCard, openGraph } from "@/lib/social";
 
 const description =
   "I traced my family back as far as the records go: colonial Virginia, the Panama Canal Zone, West Texas and a lot of military service. Here is what turned up, with the documents.";
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/side-quests/family-history/" },
   title: "Three centuries of an American family",
   description,
-  openGraph: openGraph({ title: `Three centuries of an American family · ${site.name}`, description, path: "/side-quests/family-history/" }),
+  openGraph: openGraph({ title: `Three centuries of an American family · ${site.name}`, description, path: "/side-quests/family-history/", image: familyCard }),
+  twitter: { card: "summary_large_image", images: [familyCard.url] },
 };
 
 const WRAP = "mx-auto w-full max-w-[1216px] px-6 md:px-8";
