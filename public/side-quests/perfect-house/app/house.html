@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designing the perfect house: walkthrough and plans</title><meta name="robots" content="noindex">
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<style>
+:root{--bg:light-dark(#fff,#15181c);--ink:light-dark(#1d2126,#eceae5);--mut:light-dark(#5a6068,#a9adb3);--line:light-dark(#d9dbdd,#363b42);--indigo:#1b2126;--oak:light-dark(#ead9bf,#4a3c2a);--kaki:light-dark(#c9431a,#d9925e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}h1{font-size:32px}h2{font-size:clamp(28px,4.5vw,40px)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.scroll{overflow-x:auto}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-weight:500;font-size:15px;line-height:1;min-height:44px;padding:0 15px;border:1px solid currentColor;border-radius:22px;background:none;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--kaki);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px)}
+header h1{font-size:26px}header .seg{flex-wrap:nowrap}
+#stage{position:relative;height:calc(100svh - 150px);min-height:400px;background:#cfdde2;overflow:hidden;color:#1d2126;user-select:none;-webkit-user-select:none}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px}
+#stage.full{position:fixed;inset:0;height:auto;z-index:50}
+#stage button{font:inherit;font-weight:500;cursor:pointer;color:#1d2126;border:0;background:#fffffff0}
+#where{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:calc(100% - 250px);padding:7px 16px;border-radius:20px;background:#fffffff0;font-weight:700;font-size:15px;line-height:1.25;text-align:center}#where:empty{display:none}
+#mini{position:absolute;left:12px;top:12px;width:104px;padding:7px!important;border-radius:12px;line-height:0}#mini svg{width:100%;height:auto;display:block}
+#exp{position:absolute;right:12px;top:12px;min-width:44px;min-height:44px;padding:0 14px;border-radius:22px;font-size:15px}
+#stick{position:absolute;left:22px;bottom:22px;width:116px;height:116px;border-radius:50%;background:#ffffff66;border:2px solid #ffffffd9;touch-action:none}#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0004}
+@media(hover:hover) and (pointer:fine){#stick{display:none}}
+#hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 32px));padding:9px 16px;border-radius:14px;background:#1d2126d9;color:#fff;font-size:15px;line-height:1.35;text-align:center;pointer-events:none;transition:opacity .5s}#hint.off{opacity:0}
+@media(hover:none){#hint{left:auto;right:14px;bottom:40px;transform:none;width:190px;text-align:left}}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:var(--indigo);color:#fff;text-align:center;transition:opacity .7s}#load.off{opacity:0;pointer-events:none}#load p{margin:0;font-size:17px}#load b{font-size:clamp(28px,7vw,40px);line-height:1.1}#load i{display:block;width:min(300px,70vw);height:8px;border-radius:4px;background:#ffffff33;overflow:hidden}#load i::before{content:"";display:block;height:100%;width:var(--p,0%);background:#fff}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:none;border-bottom:1px solid var(--line)}#chips button{flex:none;font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:none;color:inherit;cursor:pointer}#chips button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+#map{border:0;padding:0;margin:auto;width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border-radius:16px;background:var(--indigo);color:#fff}#map::backdrop{background:#0008}#map .top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 12px 6px}#map .seg{flex-wrap:nowrap}#map .seg button[aria-pressed=true]{background:#fff;color:var(--indigo);border-color:#fff}#map svg{display:block;width:100%;height:auto;padding:0 6px 10px}#map .rm{cursor:pointer}#map .rm:hover{fill:#ffffff40}#map text{font-family:inherit;fill:#fff;text-anchor:middle;pointer-events:none}#map .x{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border:1px solid #fff;border-radius:22px;background:none;color:#fff;cursor:pointer}
+dl.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:18px max(5vw,16px);gap:12px}
+dl.key div{display:flex;flex-direction:column-reverse}dt{color:var(--mut);font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;font-size:clamp(18px,2.6vw,28px);line-height:1.15}
+@media(max-width:560px){dl.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="tour"><div class="thead"><h2>Walk through it</h2><div class="seg" id="tod" role="group" aria-label="Time of day"><button data-v="day" aria-pressed="true">Day</button><button data-v="eve" aria-pressed="false">Evening</button></div></div>
+<div id="stage"><canvas id="cv" tabindex="0" aria-label="3D house. Drag to look, tap the floor to walk there, or use the arrow keys"></canvas><div id="where" aria-live="polite"></div><button id="mini" aria-label="Open the plan to jump to a room"></button><button id="exp" aria-pressed="false">Full view</button><div id="stick" aria-hidden="true"><i></i></div><div id="hint"></div><div id="load"><b>Step inside</b><button id="go">Open the house</button><i id="pbar"></i><p id="ptext">About 30 MB. Best on Wi-Fi.</p></div></div>
+<div id="chips" role="group" aria-label="Go to a room"></div>
+<dialog id="map" aria-label="Choose a room"><div class="top"><div class="seg" id="maplev" role="group" aria-label="Floor"></div><button class="x" id="mapx">Close</button></div><div id="mapsvg"></div></dialog>
+<dl class="key" id="key"></dl></section>
+
+<style>
+#plans{background:var(--indigo);color:#fff}
+#plans .top{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;margin-bottom:14px}
+#plans .seg button[aria-pressed=true]{background:#fff;color:var(--indigo);border-color:#fff}
+#plan svg{display:block;width:100%;min-width:860px}
+#plan text{font-family:sans-serif;fill:#fff;text-anchor:middle}
+#plan .rm{cursor:pointer}#plan .rm:hover{fill:#ffffff2b}#plan .rm.on{fill:#e3a00888}
+#pick{margin:12px 0 0;min-height:1.6em}#leg{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 0;padding:0;font-size:15px}#leg:empty{display:none}#leg i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:3px}#leg i.r{border-radius:50%}#walkin{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--indigo);cursor:pointer}
+#build{background:var(--oak)}#yardnote{padding-top:0}#build dl,#look dl,#yardnote dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;margin:24px 0 0}#build dt,#look dt,#yardnote dt{color:inherit;font-weight:700;font-size:18px}#build dd,#look dd,#yardnote dd{font-weight:400;font-size:16px;line-height:1.5}
+</style>
+<section id="plans" class="band card"><div class="in"><div class="top"><h2 id="ptitle"></h2><div class="seg" id="lev" role="group" aria-label="Floor"></div></div>
+<div class="seg" id="lay" role="group" aria-label="What the plan shows" style="margin-bottom:14px"></div>
+<div class="scroll" id="plan" tabindex="0" aria-label="Floor plan, scrolls sideways on small screens"></div><p id="pick"></p><ul id="leg"></ul><p><button id="walkin" hidden>Walk into this room</button></p></div></section>
+<section id="look" class="band"><div class="in"><h2>Dark brick, warm woodgrain, black steel</h2><dl>
+<div><dt>Ground floor: charcoal brick</dt><dd>Extra-long, thin bricks with a pale joint. Four brick piers run past the upper floor to the roof, so the two floors lock together.</dd></div>
+<div><dt>Upper floor: warm woodgrain</dt><dd>Wide horizontal boards in woodgrain aluminum, not real timber, so there is no oiling, rot or termites. The same boards run between the stacked windows, under every eave, over the outdoor room and along the fence.</dd></div>
+<div><dt>Roof and edges: black metal</dt><dd>A dark standing-seam roof with three gables and 3 ft overhangs. Deep black fascias, a steel band at the floor line and black window frames tie it together.</dd></div>
+</dl></div></section>
+<section id="yardnote" class="band"><div class="in"><h2>The backyard is another living room</h2><dl>
+<div><dt>Outdoor room, 30 × 26 ft</dt><dd>A solid roof spans the whole back court with no posts. Fireplace and TV by the house, kitchen and bar toward the pool, a long table between. Fans, heaters and roll-down bug screens make it usable most of the year.</dd></div>
+<div><dt>Fire lounge</dt><dd>Sunken seating for about ten, between the outdoor kitchen, the pool and the gym. Everyone walks past it, so people will use it.</dd></div>
+<div><dt>Pool, 36 × 15 ft</dt><dd>It sits right outside the dining glass, with a wading shelf at the fire lounge end and a low wall spilling water at the back to cover road noise.</dd></div>
+<div><dt>Kitchen view</dt><dd>Water, trees and grasses. The outdoor kitchen is tucked against the media room wall.</dd></div>
+<div><dt>Gym and pool bath</dt><dd>Behind the parents’ wing, in a low bar with glass toward the pool. It screens that side, and its roof is planted, because the main bedroom window looks down on it.</dd></div>
+<div><dt>Fence and pool safety</dt><dd>The whole property is fenced, so nothing surrounds the pool. An automatic cover closes flush over the water, and the house doors get alarms.</dd></div>
+</dl></div></section>
+<section id="build" class="band"><div class="in"><h2>Built in concrete, wired to change</h2><dl>
+<div><dt>Walls</dt><dd>Insulated concrete forms: a poured, steel-reinforced core with foam on both faces, about 13 in thick. Both floors share one outline, so every outside wall stacks straight from slab to roof, and the two wings are identical shells.</dd></div>
+<div><dt>Floors</dt><dd>A poured concrete upper floor, so it’s quiet and can’t rot. Wood-look porcelain tile on the ground floor, polished concrete in the garage, storm room, armory and AV room.</dd></div>
+<div><dt>Roof</dt><dd>Steel trusses under dark standing-seam metal. The four valleys where the gables meet get a double membrane and wide metal pans, since that is where roofs leak first. Over the gathering room the ceiling rises to 20 ft, lined with wood slats that soak up sound.</dd></div>
+<div><dt>Inside walls</dt><dd>Steel studs, none holding the house up, so rooms can move later.</dd></div>
+<div><dt>AV + server room</dt><dd>Upstairs, with a door straight off the study, clear of flood risk and with its own cooling. Two cable risers, one per wing, link the floors.</dd></div>
+<div><dt>Cable routes</dt><dd>A main raceway, mostly above the halls, behind removable panels, plus two empty 2 in conduits with pull strings to each TV, desk and camera point, the roof, the street and the backyard. All of it has to be sleeved before concrete is poured.</dd></div>
+</dl></div></section>
+
+<section id="sys" class="band"><div class="in"><h2>Systems to settle before the concrete is poured</h2><dl>
+<div><dt>Lift</dt><dd>The stacked closets beside the mudroom are a two-stop lift in a 5 × 5 ft concrete shaft, sized for a wheelchair and a helper. It opens to the mudroom below and the gallery above. It needs a shallow pit cast into the slab and its own power circuit.</dd></div>
+<div><dt>Heating and cooling</dt><dd>Five electric heat-pump systems: parents’ wing, gathering room, kitchen wing, the main suite and the kids’ wing, with a thermostat in every bedroom. The slim indoor units sit above lowered hall ceilings, so they take no closet space. The AV room and the gym each get a small unit of their own.</dd></div>
+<div><dt>Fresh air</dt><dd>A concrete house is nearly airtight. Two fresh-air units bring in filtered outside air and reuse the cooling from the air they push out, each with a dehumidifier. The kitchen hood gets its own air supply.</dd></div>
+<div><dt>The 20 ft room</dt><dd>Cooled from grilles at about 9 ft on the mudroom side and under the gallery, with the return air low by the stair. A large ceiling fan pushes warm air back down in winter.</dd></div>
+<div><dt>Shades</dt><dd><span id="nshade"></span> motorized roller shades, wired, not battery. Each window head has a pocket formed in the concrete so the roller disappears, and a low-voltage cable back to a power panel. Blackout fabric in bedrooms and the movie room, sun-screen fabric elsewhere. The tall glass gets separate lower and upper shades.</dd></div>
+<div><dt>Hot water</dt><dd>Three electric heat-pump tank heaters close to the baths they serve: mechanical room, ground-floor laundry and pool bath. A small pump on the two longest runs keeps the wait short. Whole-house electric tankless heaters are left out, because each one can draw more power than the batteries deliver.</dd></div>
+<div><dt>Network, cameras, Wi-Fi</dt><dd>Everything is Cat6A from the UniFi rack in the AV room: <span id="ncam"></span> camera points and <span id="nwifi"></span> Wi-Fi points, each on one cable that also carries its power. Concrete walls and the concrete floor block Wi-Fi, so each wing and floor has its own points and the yard has outdoor ones. The pool house gets a fibre line and a small switch, since the back fence is close to the 328 ft limit for copper.</dd></div>
+<div><dt>Solar and batteries</dt><dd>About 25 kW of black panels clamped to the roof seams with no holes in the metal, on the east and west faces of both wings, feeding three Tesla Powerwall 3 batteries on the garage wall. A Tesla Solar Roof would replace the standing-seam metal with glass tiles, which changes the look. It is not priced here.</dd></div>
+</dl></div></section>
+
+<style>
+#sys dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;margin:24px 0 0}#sys dt{color:inherit;font-weight:700;font-size:18px}#sys dd{font-weight:400;font-size:16px;line-height:1.5}
+#cost .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 56px;margin-top:24px}
+.big{font-weight:700;font-size:clamp(36px,6vw,62px);line-height:1;margin:0;letter-spacing:-.02em}
+.bar{margin:0 0 12px}.bar p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px}.bar b{white-space:nowrap}.bar i{display:block;height:12px;background:var(--oak)}.bar.hi i{background:var(--kaki)}label.bar{display:block;cursor:pointer}.bar input{width:20px;height:20px;margin:0 10px 0 0;vertical-align:-4px;accent-color:var(--indigo)}.bar.off{opacity:.5}.bar.off b{text-decoration:line-through}
+#cost a{color:inherit}#cost small{font-size:14px;color:var(--mut);display:block}
+</style>
+<section id="cost" class="band card"><div class="in"><h2 id="chead"></h2>
+<div class="g"><div><p class="big" id="mid" aria-live="polite"></p><p id="rng"></p>
+<p id="diff"></p>
+<small>Excludes land, furniture, TVs, servers and financing. No tax credit is counted for the solar: the federal home solar credit ended after 2025. Planning numbers for Dallas–Fort Worth, not bids. The house is priced at $260 a sq ft (range $220–320); one Dallas builder publishes <a href="https://finhome-site.pages.dev/blog/home-building/cost-per-square-foot-to-build-a-house-in-dfw-2026/">$250–400+ for fully custom</a>. Pool range is set against <a href="https://www.miragecustompoolsdfw.com/pool-cost-guide">local pool pricing</a>, concrete against <a href="https://kai-customhomes.com/blog/insulated-concrete-forms-guide/">a Texas concrete-form builder</a>. The other lines are my own allowances.</small></div>
+<div id="bars"></div></div></div></section>
+
+<style>
+:root{--bg:transparent;--ink:#f5f6f7;--mut:#9aa6b0;--line:rgba(255,255,255,.1);--indigo:#1b2126;--oak:rgba(255,255,255,.16);--kaki:#e3a008;--disp:var(--font-display,system-ui),var(--font-geist-sans,system-ui),system-ui,sans-serif}
+html,body{background:transparent}
+body{font:16px/1.55 var(--font-geist-sans,system-ui),system-ui,sans-serif;color:var(--ink);display:flex;flex-direction:column;gap:clamp(72px,9vw,120px);padding:2px 0 8px;overflow:hidden}
+h2{font-family:var(--disp);font-weight:500;letter-spacing:-.03em;font-size:clamp(28px,4.2vw,40px);line-height:1.1;margin:0}
+p{margin:0 0 12px}
+.band{padding:0}.in{max-width:none}
+.card{background:linear-gradient(180deg,#20272d,#15191d);border:1px solid rgba(255,255,255,.07);box-shadow:0 26px 50px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);border-radius:28px;padding:clamp(20px,3.4vw,44px)}
+.seg button{border-color:rgba(255,255,255,.2);color:#c9d1d8;transition:border-color .18s}.seg button:hover{border-color:rgba(255,255,255,.45)}
+.seg button[aria-pressed=true],#plans .seg button[aria-pressed=true],#map .seg button[aria-pressed=true]{background:#f5f6f7;color:#111315;border-color:#f5f6f7}
+:focus-visible{outline:2px solid #e3a008;outline-offset:3px}
+.thead{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;justify-content:space-between;margin-bottom:20px}.thead .seg{flex-wrap:nowrap}
+#stage{height:clamp(400px,calc(var(--vh,760px)*.74),780px);border-radius:28px;border:1px solid rgba(255,255,255,.07);background:#131619}
+#stage.full{border-radius:0;border:0;height:auto}
+#load{background:linear-gradient(180deg,#0b0d0f66,#0b0d0fd9),url(poster.jpg) center/cover #131619;color:#f5f6f7}
+#load b{font-family:var(--disp);font-weight:500;letter-spacing:-.03em}#load p{color:#c9d1d8;font-size:15px}
+#load i{display:none}#load.going i{display:block}#load.going #go{display:none}
+#stage #go{min-height:48px;padding:0 26px;border-radius:9999px;background:#f5f6f7;color:#111315;font-size:16px}#stage #go:hover{background:#fff}
+#chips{padding:14px 2px 2px;border-bottom:0}#chips:empty{display:none}
+#chips button{border-color:rgba(255,255,255,.14);color:#c9d1d8}#chips button[aria-pressed=true]{background:#f5f6f7;border-color:#f5f6f7;color:#111315}
+#key{display:none}
+#map{position:absolute;inset:auto 0;top:var(--maptop,12px);margin:0 auto;max-height:calc(var(--vh,760px) - 24px);overflow:auto;border:1px solid rgba(255,255,255,.12);background:#1b2126}
+#map .x{border-color:rgba(255,255,255,.3)}
+#plans{background:linear-gradient(180deg,#20272d,#15191d);color:var(--ink)}
+#plan text,#map text{font-family:inherit}#plan .rm.on{fill:#e3a00866}
+#pick{color:#c9d1d8;margin:14px 0 0}#leg{color:#c9d1d8}
+#walkin{background:#f5f6f7;color:#111315;margin-top:12px}
+#build{background:none}#yardnote{padding-top:0}
+#build dt,#look dt,#yardnote dt,#sys dt{font-weight:500;color:#f5f6f7;margin-bottom:6px}
+#build dd,#look dd,#yardnote dd,#sys dd{color:#9aa6b0}
+#build dl,#look dl,#yardnote dl,#sys dl{margin-top:32px;gap:28px 48px}
+.big{font-family:var(--disp);font-weight:500;letter-spacing:-.03em;margin:0 0 14px}
+#rng,#diff{color:#c9d1d8}
+.bar{margin:0 0 14px}.bar p{margin:0 0 6px}.bar i{height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.bar.hi i{background:#91c8d9}.bar b{font-weight:500}.bar input{accent-color:#e3a008}
+#cost small{color:#7f8b95;margin-top:18px}#cost a{text-decoration:underline;text-underline-offset:3px}
+</style>
+<script src="house.js"></script>
+<script src="systems.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),L=H.levels,k$=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+Math.round(n/1e3)+'k';
+let lev='ground',pick=null,lay='rooms';
+try{const s=JSON.parse(localStorage.hhouse||'{}');if(Array.isArray(s.off))off=new Set(s.off.filter(i=>/^x(conc|pool|gym|room|fire|lift|solar)$/.test(i)))}catch(e){}
+const live=l=>H.area(l.rooms.filter(r=>r.live).flatMap(r=>r.r)),COND=live(L.ground)+live(L.upper),GAR=816;let off=new Set();
+/* rough cost lines: id, name, low, mid, high; ids starting with x can be switched off */
+const ls=[
+ ['house',`House, ${COND.toLocaleString('en-US')} sq ft`,COND*220,COND*260,COND*320],
+ ['xconc','Concrete walls and upper floor, over wood',90e3,170e3,260e3],['xpool','Pool, spa, water wall, automatic cover',115e3,170e3,240e3],
+ ['xroom','Outdoor room: roof, kitchen, fireplace, screens',115e3,175e3,260e3],['xgym','Gym and pool bath, 610 sq ft, planted roof',610*200+8e3,610*250+14e3,610*320+22e3],['xfire','Sunken fire lounge',15e3,28e3,45e3],
+ ['ext','Paving, planting, lighting, motor court',90e3,140e3,210e3],['fence','Property fence, walls and two gates',35e3,60e3,100e3],['face','Upgrade to long brick, woodgrain metal, black trim',75e3,120e3,190e3],
+ ['soft','Design, engineering, soil report, permits',75e3,115e3,165e3],['site','Site prep and utilities',55e3,85e3,130e3],
+ ['gar','Three-car garage',GAR*70,GAR*90,GAR*110],['av','AV room, conduit, TV points, fireplace',28e3,52e3,90e3],['tall','20 ft gathering room: tall glass, fireplace wall',25e3,45e3,75e3],['arm','Storm room, armory and vault doors',25e3,42e3,65e3],
+ ['xlift','Lift, two stops',40e3,60e3,85e3],['shade',`Motorized shades, ${SYS.count.shades} wired`,SYS.count.shades*900,SYS.count.shades*1500,SYS.count.shades*2400],
+ ['air','Zoned heat pumps, fresh air, heat-pump water heaters, over standard',40e3,68e3,108e3],['net',`Network cabling, ${SYS.count.cams} cameras, ${SYS.count.wifi} Wi-Fi points`,28e3,45e3,70e3],
+ ['xsolar','Solar, about 25 kW, and three Powerwalls',85e3,115e3,150e3]];
+const tot=i=>ls.reduce((s,l)=>s+(off.has(l[0])?0:l[i+1]),0)*1.1;
+const btn=(box,list,cur,fn)=>{box.innerHTML=list.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('');box.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}};
+
+const nm=(r,s)=>s&&r.s||r.n,HOUSE=[[-.9,-.9],[24.9,-.9],[24.9,23.1],[55.1,23.1],[55.1,-.9],[80.9,-.9],[80.9,70.9],[55.1,70.9],[55.1,46.9],[24.9,46.9],[24.9,70.9],[-.9,70.9]];
+function furnSVG(list,R){return list.filter(f=>!/rug|mat|tv/.test(f[0])).map(f=>R(f[1],f[2],f[3],f[4],`rx="${f[0]==='round'?'50%':2}" fill="${/fire|kitchen/.test(f[0])?'#d9925e55':'none'}" stroke="#ffffff77" pointer-events="none"`)).join('')}
+/* systems overlay: X,Y map feet to pixels */
+function sysLayer(o,key,X,Y,S){
+ const l=L[key],dot=(x,y,r,a)=>o.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" ${a} pointer-events="none"/>`),box=(x,y,w,h,a)=>o.push(`<rect x="${X(x)-w/2}" y="${Y(y)-h/2}" width="${w}" height="${h}" ${a} pointer-events="none"/>`),tx=(x,y,t,a='')=>o.push(`<text x="${X(x)}" y="${Y(y)+4}" font-size="11" font-weight="700" pointer-events="none" ${a}>${t}</text>`),leg=[];
+ if(l){const [a,b,c,d]=SYS.lift;o.push(`<rect x="${X(a)+3}" y="${Y(d)+3}" width="${(c-a)*S-6}" height="${(d-b)*S-6}" fill="#1b2126" stroke="#fff" stroke-width="2" pointer-events="none"/><path d="M${X(a)+3} ${Y(d)+3}L${X(c)-3} ${Y(b)-3}M${X(a)+3} ${Y(b)-3}L${X(c)-3} ${Y(d)+3}" stroke="#fff" pointer-events="none"/>`);tx((a+c)/2,(b+d)/2,'Lift','style="paint-order:stroke;stroke:#1b2126;stroke-width:5px"')}
+ if(lay==='air'&&l){
+  SYS.air.forEach(z=>l.rooms.filter(r=>z.rooms.includes(r.id)).forEach(r=>r.r.forEach(q=>o.push(`<rect x="${X(q[0])}" y="${Y(q[3])}" width="${(q[2]-q[0])*S}" height="${(q[3]-q[1])*S}" fill="${z.c}" opacity=".3" pointer-events="none"/>`))));
+  for(const [t,x,y,n] of SYS.units[key]){if(t==='o')box(x,y,26,26,'fill="none" stroke="#fff" stroke-width="2" rx="3"');else{box(x,y,t==='f'?24:30,20,`fill="${t==='f'?'#fff':'#1d2126'}" stroke="#fff" stroke-width="2" rx="3"`);tx(x,y,n,t==='f'?'style="fill:#1d2126"':'')}}
+  SYS.air.forEach(z=>{if(l.rooms.some(r=>z.rooms.includes(r.id)))leg.push(`<i style="background:${z.c}"></i>${z.n}`)});
+  leg.push('<i style="background:#1d2126;border:2px solid #fff"></i>Indoor unit above the hall ceiling','<i style="background:#fff"></i>Fresh-air unit with dehumidifier');if(key==='ground')leg.push('<i style="border:2px solid #fff"></i>Outdoor unit');
+ }
+ if(lay==='shade'&&l){for(const [d,at,a,b] of SYS.shades(l)){const m=at===0?.9:at===H.W||at===H.D?-.9:0,p=d==='v'?[X(at+m),Y(a)+2,X(at+m),Y(b)-2]:[X(a)+2,Y(at+m),X(b)-2,Y(at+m)];o.push(`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#d9925e" stroke-width="7" stroke-linecap="round" pointer-events="none"/>`)}
+  leg.push(`<i style="background:#d9925e"></i>Motorized shade, ${SYS.shades(l).length} on this floor`)}
+ if(lay==='power'&&l){for(const [t,x,y,n] of SYS.power[key]){if(t==='w')dot(x,y,11,'fill="#91c8d9" stroke="#1b2126" stroke-width="2"');else box(x,y,t==='e'?16:22,t==='e'?16:14,`fill="${t==='b'?'#fff':t==='p'?'#e3a008':'#b5d99c'}" stroke="#1b2126" stroke-width="2" rx="3"`);if(n)tx(x+(t==='e'?5.6:0),y+(t==='e'?0:t==='w'?2.2:-2),n,'style="paint-order:stroke;stroke:#1b2126;stroke-width:5px"')}
+  if(key==='ground')leg.push('<i class="r" style="background:#91c8d9"></i>Electric heat-pump water heater','<i style="background:#fff"></i>Powerwall battery','<i style="background:#e3a008"></i>Main panel and backup switch','<i style="background:#b5d99c"></i>Car charger');else leg.push('Solar panels sit on the roof above this floor; nothing else here.')}
+ if(lay==='net'){
+  if(l)for(const sp of l.spine)o.push(`<path d="M${sp.map(p=>X(p[0])+' '+Y(p[1])).join('L')}" fill="none" stroke="#e3a008" stroke-width="3" opacity=".7" pointer-events="none"/>`);
+  for(const [x,y,deg,n] of SYS.cams[key]||[]){const r=deg*Math.PI/180,dx=Math.sin(r),dy=Math.cos(r),px=X(x),py=Y(y),w=.5,f=30;o.push(`<path d="M${px} ${py}L${px+(dx*Math.cos(w)-dy*Math.sin(w))*f} ${py-(dy*Math.cos(w)+dx*Math.sin(w))*f}L${px+(dx*Math.cos(w)+dy*Math.sin(w))*f} ${py-(dy*Math.cos(w)-dx*Math.sin(w))*f}Z" fill="#d9925e" opacity=".45" pointer-events="none"/>`);dot(x,y,6,'fill="#d9925e" stroke="#fff" stroke-width="2"');if(n)tx(x,y-2.4,n,'style="paint-order:stroke;stroke:#1b2126;stroke-width:5px"')}
+  for(const [t,x,y] of SYS.wifi[key]||[]){dot(x,y,13,'fill="none" stroke="#91c8d9" stroke-width="2" stroke-dasharray="3 3"');dot(x,y,6,`fill="${t==='o'?'#1b2126':'#91c8d9'}" stroke="#91c8d9" stroke-width="2"`)}
+  if(key==='upper'){box(SYS.rack[0],SYS.rack[1],34,18,'fill="#e3a008" stroke="#1b2126" stroke-width="2" rx="3"');tx(SYS.rack[0],SYS.rack[1],'Rack','style="fill:#1d2126"')}
+  if(key==='yard'){box(8,108,34,18,'fill="#e3a008" stroke="#1b2126" stroke-width="2" rx="3"');tx(8,108,'Switch','style="fill:#1d2126"')}
+  leg.push('<i class="r" style="background:#d9925e"></i>Camera and where it looks','<i class="r" style="background:#91c8d9"></i>Wi-Fi point, indoor','<i class="r" style="border:2px solid #91c8d9"></i>Wi-Fi point, outdoor',key==='yard'?'<i style="background:#e3a008"></i>Pool-house switch on a fibre line':'<i style="background:#e3a008"></i>'+(key==='upper'?'UniFi rack and cable raceway':'Cable raceway'))}
+ $('leg').innerHTML=leg.map(t=>`<li>${t}</li>`).join('');
+ return {rooms:'',air:'Five heat-pump systems, one colour each. Every bedroom gets its own thermostat.',shade:'Every window over 3 ft tall gets a wired shade, one per 8 ft of glass.',power:'Hot water is made close to where it is used. Batteries and the panel share the garage wall.',net:'Every camera and Wi-Fi point is one cable back to the rack in the AV room.'}[lay];
+}
+function yardPlan(){
+ const Q=H.yard,[fx,fy,gx,gy]=Q.fence,S=6.4,x0=fx-4,y0=fy-8,x1=gx+4,y1=gy+10,X=x=>(x-x0)*S,Y=y=>(y1-y)*S,o=[],r=(a,b,c,d,e)=>`<rect x="${X(a)}" y="${Y(d)}" width="${(c-a)*S}" height="${(d-b)*S}" ${e}/>`,R=(a,b,c,d,f,e='')=>o.push(r(a,b,c,d,`fill="${f}" ${e}`)),t=(x,y,s,w,z=15)=>o.push(`<text x="${X(x)}" y="${Y(y)+5}" font-size="${z}" ${w?'font-weight="700"':''}>${s}</text>`),tree=(x,y,q=5)=>o.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="${q*S}" fill="#7fa06a55" stroke="#a9c795"/>`);
+ R(fx,fy,gx,gy,'none','stroke="#fff" stroke-width="2.5" stroke-dasharray="14 5"');R(81,-3,109,35,'#ffffff1c');R(89,y0,103,-3,'#ffffff1c');for(let i=0;i<15;i++)R(40.6,-44+i*4,47.8,-40.5+i*4,'#ffffff33');
+ R(25,0,55,23,'#ffffff0d');R(-1,71,83,79.5,'#ffffff1c');R(17,79.5,36,98,'#ffffff1c');R(72,79.5,83,98,'#ffffff1c');R(17,98,20.5,112,'#ffffff1c');
+ [[38,105,6],[51,107.4,6.5],[64,105,6],[73,112,5],[26,105,5.5],[104.4,70,5],[92,47,5],[97,62,6],[-7,24,4.4],[-7,52,4.6],[61.5,-11,4.8],[8,-20,5],[32.4,9,4.6]].forEach(q=>tree(...q));
+ o.push(`<path d="M${HOUSE.map(p=>X(p[0])+' '+Y(p[1])).join('L')}Z" fill="#2b343c" stroke="#fff" stroke-width="3"/>`);
+ R(...Q.room,'#ead9bf55','stroke="#e3a008" stroke-width="2"');o.push(furnSVG(Q.furn,r));R(...Q.pool,'#5fa9bd','rx="2"');R(...Q.ledge,'#91c8d9','rx="2"');R(...Q.spa,'#5fa9bd','rx="2"');R(...Q.fall,'#fff');
+ const L=Q.lounge;R(...L,'#ffffff22','stroke="#fff"');R(24.4,85,29.6,88,'#e3a008');R(...Q.bath,'#2b343c','stroke="#fff" stroke-width="2"');R(...Q.gym,'#2b343c','stroke="#fff" stroke-width="2"');
+ t(38.6,45,'Gathering',1);t(40,74.6,'Terrace');t(47.4,52.6,'Outdoor',1);t(47.4,49.6,'room',1);t(56,90,'Pool',1);t(56,86.6,'36′ × 15′');t(39,88,'Shelf',0,13);t(77.2,87,'Spa',0,13);t(54,99.6,'Water wall',0,13);t(27,90.6,'Fire lounge',1,14);t(8,103,'Gym',1);t(8,99.8,'18′ × 21′',0,14);t(8,85,'Pool bath',0,14);t(68,58,'Kitchen + dining');t(12,62,'Media');t(12,24,'Parents’ wing');t(68,17,'Garage');t(44,18,'Entry');t(95,18,'Motor court',1);t(95,-22,'Drive');t(95,-51,'Gate',0,13);t(44,-51,'Gate',0,13);t(95,96,'Lawn');t(17,-49.6,'Property fence, all sides',0,14);t(50,123.4,'124′ inside the fence',0,14);
+ const note=sysLayer(o,'yard',X,Y,S);if(lay==='net'){for(const k of ['ground'])for(const c of SYS.cams[k].filter(c=>!c[3]||c[3]==='Doorbell'))o.push(`<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="5" fill="#d9925e" stroke="#fff" stroke-width="2"/>`)}
+ $('plan').innerHTML=`<svg viewBox="0 0 ${(x1-x0)*S} ${(y1-y0)*S}" role="img" aria-label="Site plan">${o.join('')}</svg>`;$('ptitle').textContent='Yard';
+ $('walkin').hidden=true;$('pick').textContent=lay==='net'?'Cameras at both gates, the pool and the back lawn, plus the ones on the house. A fibre line in conduit feeds a small switch in the pool house.':'Shown on a lot about 125 × 165 ft, just under half an acre. A city’s setbacks and front fence height limit may shift things.';
+}
+function plan(){
+ if(lev==='yard')return yardPlan();
+ const l=L[lev],S=10,P=60,X=x=>P+x*S,Y=y=>P+(H.D-y)*S,o=[],R=(x0,y0,x1,y1,a)=>`<rect x="${X(x0)}" y="${Y(y1)}" width="${(x1-x0)*S}" height="${(y1-y0)*S}" ${a}/>`,T=(x,y,s)=>`<text x="${X(x)}" y="${Y(y)}" font-size="13">${s}</text>`;
+ if(lev==='ground')o.push(R(25,47,55,70.9,'fill="#ead9bf33"'),R(25,16.4,55,23,'fill="#ead9bf22"'),furnSVG(H.yard.furn.filter(f=>f[4]<71.2),R),T(48,53,'Outdoor room, 30′ × 26′'),T(40,8,'Entry court'),T(44,19,'Covered entry'));
+ l.rooms.forEach(r=>r.r.forEach(q=>{o.push(R(...q,`class="rm${pick===r.id?' on':''}" data-r="${r.id}" fill="#ffffff${r.void?'00':r.live?'14':'08'}"`));if(r.void)o.push(`<path d="M${X(q[0])} ${Y(q[1])}L${X(q[2])} ${Y(q[3])}M${X(q[0])} ${Y(q[3])}L${X(q[2])} ${Y(q[1])}" stroke="#ffffff55" stroke-dasharray="8 6" pointer-events="none"/><path d="M${X(q[0])} ${Y(q[1])}H${X(q[2])}" stroke="#fff" stroke-width="2" pointer-events="none"/>`)}));
+ for(const f of l.furn){const[t,a,b,c,d,hd]=f;if(t==='rug'||t==='mat'||t==='tv')continue;const rr=t==='round'?'50%':3;o.push(R(a,b,c,d,`rx="${rr}" fill="${t==='fire'?'#d9925e55':t==='safe'||t==='server'?'#ffffff33':'none'}" stroke="#ffffff66" pointer-events="none"`));
+  if(t==='bed'){const w=hd==='w'?[a+.3,b+.4,a+1.7,d-.4]:[c-1.7,b+.4,c-.3,d-.4];o.push(R(...w,'rx="3" fill="none" stroke="#ffffff66" pointer-events="none"'))}}
+ l.rooms.filter(r=>r.stair).forEach(r=>{const q=r.r[0];for(let x=q[0]+1;x<q[2];x++)o.push(`<path d="M${X(x)} ${Y(q[1])}V${Y(q[3])}" stroke="#ffffff77"/>`)});
+ for(const s of l.spine)o.push(`<path d="M${s.map(p=>X(p[0])+' '+Y(p[1])).join('L')}" fill="none" stroke="#e3a008" stroke-width="5" stroke-linejoin="round" stroke-dasharray="11 6" opacity=".85" pointer-events="none"/>`);
+ for(const w of H.walls(l)){const e=w.kind==='ext',D0=e?(w.side>0?-.2:-.9):-.18,D1=e?(w.side>0?.9:.2):.18;let p=w.a-(w.xa?.9:0);const end=w.b+(w.xb?.9:0),put=(a,b)=>{if(b-a>.02)o.push(w.o==='v'?R(w.at+D0,a,w.at+D1,b,'fill="#fff"'):R(a,w.at+D0,b,w.at+D1,'fill="#fff"'))};
+  for(const q of w.op){put(p,q.a);p=q.b;const line=(d,s)=>o.push(w.o==='v'?`<path d="M${X(w.at+d)} ${Y(q.a)}V${Y(q.b)}" ${s}/>`:`<path d="M${X(q.a)} ${Y(w.at+d)}H${X(q.b)}" ${s}/>`),m=e?w.side*.4:0,k=q.k;
+   if(!q.door||k==='garage'){line(m-.2,'stroke="#fff"');line(m+.2,'stroke="#fff"');if(k==='slider')line(m,'stroke="#d9925e" stroke-width="4"')}
+   else if(k==='pocket')line(0,'stroke="#fff" stroke-width="2" stroke-dasharray="5 3"');
+   else if(k!=='open'){const n=q.b-q.a,hg=q.h==='a'?q.a:q.b,fr=q.h==='a'?q.b:q.a,s=q.s;const A=w.o==='v'?[[w.at,hg],[w.at+s*n,hg],[w.at,fr]]:[[hg,w.at],[hg,w.at+s*n],[fr,w.at]];const c=A.map(z=>[X(z[0]),Y(z[1])]);
+    const cr=(c[1][0]-c[0][0])*(c[2][1]-c[0][1])-(c[1][1]-c[0][1])*(c[2][0]-c[0][0]);
+    o.push(`<path d="M${c[0]}L${c[1]}A${n*S} ${n*S} 0 0 ${cr>0?1:0} ${c[2]}" fill="none" stroke="#ffffffaa" ${k==='vault'?'stroke-width="4"':''}/>`)}}
+  put(p,end)}
+for(const s of H.RISERS)o.push(`<circle cx="${X(s[0])}" cy="${Y(s[1])}" r="6" fill="#e3a008" stroke="#1b2126" stroke-width="2" pointer-events="none"/>`);
+ for(const f of l.furn)if(f[0]==='tv'){const v=f[4]-f[2]>f[3]-f[1],x=(f[1]+f[3])/2,y=(f[2]+f[4])/2;o.push(v?R(x-.28,f[2],x+.28,f[4],'fill="#e3a008" pointer-events="none"'):R(f[1],y-.28,f[3],y+.28,'fill="#e3a008" pointer-events="none"'))}
+ for(const r of l.rooms){const q=r.r.slice().sort((a,b)=>H.area([b])-H.area([a]))[0],w=q[2]-q[0],d=q[3]-q[1],c=r.at||[(q[0]+q[2])/2,(q[1]+q[3])/2],n=nm(r,1);
+  if(H.area([q])<24&&w<5)continue;const fs=w<9?12:14,max=w*S/(fs*.54),wd=n.split(' '),ln=[''];for(const z of wd){if((ln.at(-1)+' '+z).trim().length>max&&ln.at(-1))ln.push(z);else ln[ln.length-1]=(ln.at(-1)+' '+z).trim()}
+  const big=w>=10&&d>=8;if(big)ln.push(r.r.length>1&&/living/.test(r.id)?`${H.area(r.r)} sq ft`:`${w}′ × ${d}′`);const y0=Y(c[1])-(ln.length-1)*fs*.6;
+  ln.forEach((t,i)=>o.push(`<text x="${X(c[0])}" y="${y0+i*fs*1.2+4}" font-size="${big&&i===ln.length-1?12:fs}" ${big&&i===ln.length-1?'opacity=".85"':'font-weight="700"'} pointer-events="none" style="paint-order:stroke;stroke:#1b2126;stroke-width:4px">${t}</text>`))}
+ const dim=(a,b,at,o2)=>{const v=o2==='v',p=v?[X(at),Y(a),X(at),Y(b)]:[X(a),Y(at),X(b),Y(at)];o.push(`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#ffffff99"/>`+[[p[0],p[1]],[p[2],p[3]]].map(z=>`<path d="M${z[0]-4} ${z[1]+4}l8 -8" stroke="#fff"/>`).join('')+`<text font-size="13" ${v?`transform="translate(${p[0]-7} ${(p[1]+p[3])/2}) rotate(-90)"`:`x="${(p[0]+p[2])/2}" y="${p[1]-6}"`}>${b-a}′</text>`)};
+ dim(0,24,72.6,'h');dim(24,56,72.6,'h');dim(56,80,72.6,'h');dim(0,24,-2.8,'v');dim(24,46,-2.8,'v');dim(46,70,-2.8,'v');dim(0,80,-3.6,'h');
+ const note=sysLayer(o,lev,X,Y,S);
+ $('plan').innerHTML=`<svg viewBox="0 0 ${80*S+P*2-14} ${70*S+P*2-6}" role="img" aria-label="${l.name} plan">${o.join('')}<text x="${X(40)}" y="${Y(1)}" font-size="13" opacity=".8">Street side</text></svg>`;
+ $('ptitle').textContent=l.name;
+ const r=l.rooms.find(r=>r.id===pick);$('pick').textContent=note&&!r?note:r?`${nm(r)}: about ${H.area(r.r)} sq ft`:'Tap a room for its size. Yellow bars are TVs, yellow dashes the cable raceway, yellow dots the risers. Orange lines are sliding glass.';$('walkin').hidden=!(r&&!r.void&&!r.stair);
+}
+$('plan').onclick=e=>{const r=e.target.closest('.rm');if(r){pick=pick===r.dataset.r?null:r.dataset.r;const s=$('plan').scrollLeft;plan();$('plan').scrollLeft=s}};
+
+function all(){
+ btn($('lev'),[['ground','Ground'],['upper','Upper'],['yard','Yard']],lev,v=>{lev=v;pick=null;all()});
+ btn($('lay'),[['rooms','Rooms'],['air','Heating + cooling'],['shade','Shades'],['power','Water + power'],['net','Cameras + Wi-Fi']],lay,v=>{lay=v;pick=null;all()});
+ const m=ls[0][3],c=tot(2)/11;
+ $('chead').textContent=`${off.size?'With those items off, it':'It all'} lands near ${k$(tot(2))}`;
+ $('mid').textContent=`${k$(tot(1))}–${k$(tot(3))}`;
+ $('bars').innerHTML=[...ls,['cont','Contingency, 10%',0,c]].map(l=>{const x=l[0][0]==='x',f=off.has(l[0]),b=`<i style="width:${Math.max(1,l[3]/m*100)}%"></i>`;return x?`<label class="bar hi${f?' off':''}"><p><span><input type="checkbox" id="c-${l[0]}" ${f?'':'checked'}>${l[1]}</span><b>${k$(l[3])}</b></p>${b}</label>`:`<div class="bar"><p><span>${l[1]}</span><b>${k$(l[3])}</b></p>${b}</div>`}).join('');
+ plan();try{localStorage.hhouse=JSON.stringify({off:[...off]})}catch(e){}
+}
+$('bars').onchange=e=>{const i=e.target.id.slice(2);off.has(i)?off.delete(i):off.add(i);all();$('c-'+i)?.focus()};
+$('key').innerHTML=[['Living area',COND.toLocaleString('en-US')+' sq ft'],['Bedrooms','6'],['Baths','5½ + pool bath'],['Kitchen + dining','24′ × 29′']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('nshade').textContent=SYS.count.shades;$('ncam').textContent=SYS.count.cams;$('nwifi').textContent=SYS.count.wifi;
+$('rng').textContent='Rough range, including a 10% contingency. Untick an item to see the total without it.';
+$('diff').textContent=`House size is the biggest lever: every 500 sq ft trimmed saves roughly ${k$(500*260*1.1)}.`;
+all();
+$('walkin').onclick=()=>{const p=pick;window.startTour().then(()=>window.walkTo?.(p));$('stage').scrollIntoView({behavior:'smooth',block:'center'})};
+}
+</script>
+<script type="module">
+/* The house loads only when asked for. The page around this frame is told when the view goes full screen. */
+const $=i=>document.getElementById(i);let going=null;
+window.startTour=()=>going||=($('load').classList.add('going'),$('ptext').textContent='Loading the rooms',import('./tour.js'));
+$('go').onclick=()=>window.startTour();
+$('mini').addEventListener('click',()=>{let top=$('stage').classList.contains('full')?scrollY:$('stage').offsetTop;try{top=Math.max(top,-frameElement.getBoundingClientRect().top)}catch(e){}$('map').style.setProperty('--maptop',top+12+'px')},true);
+</script></body></html>
