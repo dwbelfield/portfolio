@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { familyCard, openGraph } from "@/lib/social";
 import Link from "next/link";
 import PeopleBrowser, { type Card } from "@/components/family/PeopleBrowser";
 import { Arrow } from "@/components/Doors";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${HOME}people/` },
   title: { absolute: "The people · Belfield family history" },
   description: "Everyone we’ve found so far, one generation at a time. Each person has a short biography and the records we used.",
+  openGraph: openGraph({ title: `The people · Belfield family history`, description: "Everyone we’ve found so far, one generation at a time. Each person has a short biography and the records we used.", path: "/side-quests/family-history/people/", image: familyCard }),
 };
 
 const genName = (g: number) => (g === 1 ? "Parents" : g === 2 ? "Grandparents" : g === 3 ? "Great-grandparents" : `${g - 2}× great-grandparents`);

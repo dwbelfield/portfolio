@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { familyCard, openGraph } from "@/lib/social";
 import Link from "next/link";
 import RecordsBrowser, { type RecordCard } from "@/components/family/RecordsBrowser";
 import { Arrow } from "@/components/Doors";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${HOME}records/` },
   title: { absolute: "The records · Belfield family history" },
   description: "Copies of the original documents we worked from: census pages, service files, court papers and the family Bible.",
+  openGraph: openGraph({ title: `The records · Belfield family history`, description: "Copies of the original documents we worked from: census pages, service files, court papers and the family Bible.", path: "/side-quests/family-history/records/", image: familyCard }),
 };
 
 const items: RecordCard[] = Object.keys(docs)

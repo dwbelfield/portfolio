@@ -8,7 +8,7 @@ import { Arrow } from "@/components/Doors";
 import { anchor } from "@/lib/anchor";
 import { chapters, cover, people, photo, record, relation, docs, sourceHref, sources, years } from "@/content/family";
 import { site } from "@/content/site";
-import { openGraph } from "@/lib/social";
+import { familyCard, openGraph } from "@/lib/social";
 
 const HOME = "/side-quests/family-history/";
 
@@ -24,7 +24,8 @@ export async function generateMetadata(props: PageProps<"/side-quests/family-his
     title: { absolute: `${c.title}: ${c.place}, ${c.era}` },
     description: c.teaser,
     alternates: { canonical: `${HOME}${c.slug}/` },
-    openGraph: openGraph({ title: `${c.title} · ${site.name}`, description: c.teaser, path: `${HOME}${c.slug}/` }),
+    openGraph: openGraph({ title: `${c.title} · ${site.name}`, description: c.teaser, path: `${HOME}${c.slug}/`, image: familyCard }),
+    twitter: { card: "summary_large_image", images: [familyCard.url] },
   };
 }
 
