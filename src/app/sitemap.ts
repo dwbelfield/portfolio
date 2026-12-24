@@ -2,13 +2,14 @@ import type { MetadataRoute } from "next";
 import { caseStudies, studyHref } from "@/content/caseStudies";
 import { site, chapters } from "@/content/site";
 import { essays } from "@/content/blog";
+import { chapters as familyChapters } from "@/content/family";
 
 export const dynamic = "force-static";
 
 /** Built from the route list and the content model so it cannot drift from the site. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const top = ["/", "/work/", "/about/", "/blog/", "/consulting/", "/book/", "/side-quests/perfect-house/"].map((path, i) => ({
+  const top = ["/", "/work/", "/about/", "/blog/", "/consulting/", "/book/", "/side-quests/perfect-house/", "/side-quests/family-history/", "/side-quests/family-history/people/", "/side-quests/family-history/records/"].map((path, i) => ({
     url: `${site.url}${path}`,
     lastModified,
     changeFrequency: "monthly" as const,
@@ -34,5 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "yearly" as const,
     priority: 0.6,
   }));
-  return [...top, ...work, ...studies, ...blog];
+  const family = familyChapters.map((c) => ({
+    url: `${site.url}/side-quests/family-history/${c.slug}/`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+  return [...top, ...work, ...studies, ...blog, ...family];
 }

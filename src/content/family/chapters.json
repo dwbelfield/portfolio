@@ -1,0 +1,2740 @@
+{
+ "chapters": [
+  {
+   "slug": "before-america",
+   "title": "Before America",
+   "era": "1584–1747",
+   "place": "England, Holland and Ulster",
+   "teaser": "A Yorkshire manor, a London wine merchant’s son, a Dutch sheriff, three Puritan ships and two boys from Ulster. This is where the family’s lines stood before they crossed the Atlantic.",
+   "cover": {
+    "photo": 64
+   },
+   "people": [
+    2109,
+    2108,
+    4218,
+    1054,
+    2096,
+    2097,
+    1040,
+    2098,
+    1050,
+    1042,
+    2094,
+    2092,
+    1052,
+    1024,
+    2110,
+    1055,
+    12802,
+    25628,
+    12800,
+    12808,
+    928,
+    930
+   ],
+   "sections": [
+    {
+     "heading": "A baptism at Steeton, 1673",
+     "blocks": [
+      {
+       "photo": 64,
+       "caption": "Steeton Hall in Yorkshire, the Fairfax family’s house, in an engraving of 1885 made from a photograph of 1884. Setting only: it shows the house two centuries after Isabella Fairfax lived there. Magazine of American History, 1885 · Internet Archive."
+      },
+      {
+       "p": "On March 21, 1673, a baby was baptized in the chapel at Steeton Hall, a manor house in the flat country southwest of York. He was **William Bladen**, eldest son of a barrister, **Nathaniel Bladen**, and of **Isabella Fairfax**, a daughter of the house. A history drawn from the Fairfax family papers adds that he “afterwards settled in Maryland.”",
+       "s": [
+        "owMarkham",
+        "owPapenfuseBladen",
+        "rpaver1668"
+       ]
+      },
+      {
+       "p": "The records suggest William is Derek’s 8th great-grandfather. That would make Isabella’s father, **Sir William Fairfax**, a 10th great-grandfather. He was a colonel for Parliament in the English Civil War, the fight between King Charles I and Parliament over who governed England. He led a brigade of foot at Marston Moor in July 1644 and died that September of wounds taken at Montgomery Castle. Isabella was seven.",
+       "s": [
+        "owDnbFairfax",
+        "owMarkham"
+       ]
+      },
+      {
+       "aside": "The famous Fairfax of that war was Thomas, 3rd Lord Fairfax, commander of Parliament’s New Model Army. His mother and Sir William’s mother were sisters, so the two men were first cousins. He is a cousin of this family, twelve generations back, and not an ancestor.",
+       "title": "A cousin, not an ancestor"
+      },
+      {
+       "p": "The Bladens were lawyers from Hemsworth, in the same county. William entered the Inner Temple, one of London’s law schools, in 1687 and was in Maryland by the summer of 1692. He became the colony’s first public printer and, from 1704 until his death in 1718, its attorney general.",
+       "s": [
+        "owEllefson",
+        "owPapenfuseBladen"
+       ]
+      },
+      {
+       "aside": "William Bladen’s baptism and parents are well recorded. The softer step is in America: that his daughter Anne was the mother of Frances Tasker, who married Robert Carter III. It rests on a Maryland State Archives biography and a transcription of Carter’s daybook, so the whole Fairfax line is graded probable.",
+       "title": "How we know"
+      }
+     ]
+    },
+    {
+     "heading": "London, 1635",
+     "blocks": [
+      {
+       "p": "On August 10, 1635, a young man gave his age as twenty-two and boarded the ship Safety at London, bound for Virginia. He was **John Carter**, Derek’s 9th great-grandfather, probably the son of a London vintner, a wine merchant. Old books call him a Royalist who fled after the king was beheaded in 1649. The passenger list shows he had gone fourteen years before that.",
+       "s": [
+        "owdvbjcarter"
+       ]
+      },
+      {
+       "p": "His fourth wife, **Sarah Ludlow**, was the mother of Robert “King” Carter. John Carter’s tomb in Lancaster County calls her the “daughter of Mr. Gabriel Ludlow.” He is accepted, on strong but not final evidence, as a barrister of Dinton in Wiltshire whose brother Roger helped found Connecticut.",
+       "s": [
+        "owmeade",
+        "owludlow",
+        "owdvbkcarter"
+       ]
+      },
+      {
+       "p": "London’s riverside appears again in the Jones line. **Capt. Roger Jones**, a ship’s captain who came to Virginia with the governor in 1680, died at Stepney in the winter of 1701 to 1702. His will left his younger son Thomas “one Shilling & noe more.” That son is probably the Thomas Jones who founded the Virginia family, which would make the captain an 8th great-grandfather.",
+       "s": [
+        "owjones1891",
+        "owlocjones"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "The counties behind the gentry",
+     "blocks": [
+      {
+       "p": "Virginia’s planter families liked to claim old English houses. The records show something plainer and more varied. Behind the Carter, Jones and Belfield marriages stand a royal servant, a merchant’s agent, a doctor who married against a father’s wishes and a man who arrived as a servant."
+      },
+      {
+       "facts": [
+        [
+         "Landon",
+         "Credenhill, Herefordshire"
+        ],
+        [
+         "Churchhill",
+         "North Aston, Oxfordshire"
+        ],
+        [
+         "Cocke and Catesby",
+         "Sudbury, Suffolk"
+        ],
+        [
+         "Bathurst",
+         "Lechlade, Gloucestershire"
+        ]
+       ]
+      },
+      {
+       "p": "**Thomas Landon** of Credenhill was a groom of the King’s buttery, a post in the royal household, in 1679. He moved his family to Virginia and died there in the winter of 1700 to 1701. His youngest daughter married King Carter, and her tomb names the Herefordshire village as the “place of her nativity.” He is a 9th great-grandfather.",
+       "s": [
+        "owlandon",
+        "owmeade"
+       ]
+      },
+      {
+       "p": "**William Churchhill**, youngest of eleven children, was baptized at North Aston in 1649 and reached Virginia by 1675, probably as a merchant’s agent. **Dr. William Cocke** of Sudbury took a Cambridge medical degree, married Elizabeth Catesby without her father’s consent, and came out in 1710 as the governor’s physician. Her younger brother, who followed in 1712, was the naturalist Mark Catesby. Both men are 8th great-grandfathers, on links graded probable.",
+       "s": [
+        "owdvbchurchhill",
+        "owdvbcocke"
+       ]
+      },
+      {
+       "p": "One line stood with the king. **Lancelot Bathurst**, who took up land in New Kent County in 1683, is recorded as a younger son of Sir Edward Bathurst of Lechlade, made a baronet by Charles I in 1643 and fined by Parliament. And **Nicholas Meriwether**, long called a Welshman, was identified in 2020 as a Norfolk clergyman’s son baptized in 1631. Both are probably 9th great-grandfathers.",
+       "s": [
+        "owStanard",
+        "owKingsleyBathurst",
+        "owMeriwether2020"
+       ]
+      },
+      {
+       "aside": "Most links earlier than about 1650 in this chapter are graded probable. They rest on printed pedigrees, heralds’ visitations and scholarly dictionaries, and the original registers have not been read for this history.",
+       "title": "How we know"
+      },
+      {
+       "p": "**Thomas Tasker**, an 8th great-grandfather, came with no pedigree at all. He landed in Maryland about 1668 as an indentured servant, bound to work off the cost of his passage. He was free by 1673 and died in 1700 a merchant and a member of the Governor’s Council. No record names his English home.",
+       "s": [
+        "owPapenfuseTasker"
+       ]
+      },
+      {
+       "p": "The surgeon who gave the family its name left the thinnest trail. **Dr. Joseph Belfield** was in Richmond County, Virginia, by February 1704. A note by his grandson calls him the son of a John Belfield of England, and one copy says Devonshire. Later family papers add that he had been a navy surgeon. No English record of him has been found, so Devon and the navy remain family tradition.",
+       "s": [
+        "owbible",
+        "owjones1891",
+        "owryland",
+        "owlyman"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "A Dutchman on the Delaware",
+     "blocks": [
+      {
+       "p": "In 1669 a man asking Maryland’s assembly to make him a subject of the province said he was born in Holland, “vnder the Dominion of the states Generall.” He was **Garrett Van Sweringen**, probably Derek’s 9th great-grandfather. The clerk wrote his birthplace as “Reensterdwan,” a name on no map. Later writers turned it into Beemster. The town is still unknown.",
+       "s": [
+        "rmdnat1669",
+        "owMdArch2"
+       ]
+      },
+      {
+       "p": "He had sailed from Amsterdam in 1656 as supercargo, the officer in charge of the goods, on a ship that was wrecked off Long Island. He went on to New Amstel, the city of Amsterdam’s colony on the Delaware River, now New Castle, Delaware, and served as its clerk, sheriff and councillor. In 1664 an English fleet took New Netherland and the Delaware settlements with it. Van Sweringen lost his property.",
+       "s": [
+        "owSweringenReg",
+        "rmddep1684"
+       ]
+      },
+      {
+       "p": "He started over at St. Mary’s City, Maryland’s first capital, as an innkeeper, alderman and county sheriff. His will of 1698 mentions his “Council Rooms” and “Coffee House.” Early in 1696 his daughter **Anne**, a Catholic, married the Yorkshire lawyer William Bladen before a priest, and the Governor’s Council demanded to know by what authority.",
+       "s": [
+        "owMdWills2",
+        "rmdcouncil1696",
+        "rvanswill1713"
+       ]
+      },
+      {
+       "pull": "A Dutch sheriff’s daughter and a Yorkshire lawyer married in a Maryland river town."
+      }
+     ]
+    },
+    {
+     "heading": "Three ships for New England",
+     "blocks": [
+      {
+       "p": "On Derek’s mother’s side the crossings had a different cause. Between 1630 and 1640 some twenty thousand English Puritans, people who wanted a stricter Protestant church than the king allowed, sailed for Massachusetts. Historians call it the Great Migration. By links graded probable, at least four ancestors were part of it."
+      },
+      {
+       "p": "**Nathaniel Merriman**, about nineteen and the son of a London cooper, a barrel maker, reached Boston on the Whale on May 26, 1632, in a ship carrying about thirty passengers and seventy cows. He fought in the Pequot War of 1637, helped found Wallingford, Connecticut, and in King Philip’s War was captain of the county’s dragoons. He is an 11th great-grandfather.",
+       "s": [
+        "ow2Merriman1914",
+        "ow2Waters",
+        "ow2Savage3"
+       ]
+      },
+      {
+       "p": "The **Rev. John Lothropp**, baptized at Etton in Yorkshire in 1584, had left the Church of England to lead an independent congregation. He is a 12th great-grandfather. He landed at Boston from the Griffin on September 18, 1634, and Governor John Winthrop noted “two godly ministers coming in the same ship.” A year later **William Ives**, twenty-eight, was entered in the London port book for the Truelove. He became a founder of New Haven and is an 11th great-grandfather.",
+       "s": [
+        "ow2Huntington1884",
+        "owIves1932",
+        "owJacobusIves"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Whale",
+         "Boston, May 26, 1632"
+        ],
+        [
+         "Griffin",
+         "Boston, September 18, 1634"
+        ],
+        [
+         "Safety, for Virginia",
+         "London, August 10, 1635"
+        ],
+        [
+         "Truelove",
+         "London, September 19, 1635"
+        ]
+       ]
+      },
+      {
+       "p": "**Deacon Stephen Hart**, another 11th great-grandfather, was at Cambridge, Massachusetts, by 1632 and went with Thomas Hooker’s congregation to Hartford. His English home is not known, and neither is William Ives’s county. Their descendants married one another in Connecticut for four generations. One of them, David Ives, was in Texas by 1836, and his story is told in “The Road to Texas.”",
+       "s": [
+        "ow2Andrews1875",
+        "ow2HartfordFounders",
+        "owIves1932"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Ulster, and the crossings still to come",
+     "blocks": [
+      {
+       "p": "The last colonial arrivals came from the north of Ireland. **Thomas Paxton**, born in Ireland in 1719, was brought to Pennsylvania as a boy and moved about 1747 to the Valley of Virginia, where he kept a boat yard and mills on Buffalo Creek. **Joseph Walker**, born in Ireland in July 1722, settled nearby on Kerrs Creek. Both were Presbyterian elders, and both are probably Derek’s 7th great-grandfathers.",
+       "s": [
+        "owPaxton1903",
+        "owMorton1920"
+       ]
+      },
+      {
+       "p": "They belonged to a great movement. From about 1717, Presbyterian families whose forebears had gone from Scotland to Ulster a century earlier left for America by the tens of thousands. Most landed near Philadelphia and pushed down the Great Valley into Virginia. Americans later called them Scots-Irish."
+      },
+      {
+       "aside": "A family history of 1903 says only “Ireland” for both men. Ulster is the likely reading for Presbyterian elders in that valley, and no county has been proved.",
+       "title": "Still open"
+      },
+      {
+       "p": "Three more lines had not yet left Europe. In 1847 Margaretha Wich was baptized in the Lutheran church at Unterrodach, a timber-rafting village in Bavaria. Her future husband was probably the Johann Heinrich Brüning born in 1838 at Armsen, in the Kingdom of Hanover. And in 1888 Andrew Ryll was born near the Bug River in the Russian Empire. Their crossings belong to later chapters.",
+       "s": [
+        "runterrodach1847",
+        "owOfbBruening",
+        "owRyllBapt1888",
+        "rryllheadstone"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-surgeon-and-the-king",
+   "title": "The Surgeon and the King",
+   "era": "1704–1750",
+   "place": "The Northern Neck of Virginia",
+   "teaser": "In 1729 the richest man in Virginia fired his doctor. Both of them are on our family tree.",
+   "cover": {
+    "record": "northern-neck-1747"
+   },
+   "people": [
+    1024,
+    1025,
+    1048,
+    2096,
+    512,
+    513,
+    256,
+    257
+   ],
+   "sections": [
+    {
+     "heading": "A letter of dismissal",
+     "blocks": [
+      {
+       "p": "On June 30, 1729, probably the richest man in Virginia wrote a letter to his doctor. It was a dismissal. **Robert Carter** criticized the treatments and ended the arrangement. The doctor on the receiving end was **Dr. Joseph Belfield** of Richmond County.",
+       "s": [
+        "carterDoc"
+       ]
+      },
+      {
+       "p": "The patients were not Carter’s family. Belfield had been hired to treat the people Carter held in slavery on his plantations. The letter gives only Carter’s side. The doctor does not answer in it, and the men, women and children he was paid to treat are not heard at all.",
+       "s": [
+        "carterDoc",
+        "carterBio"
+       ]
+      },
+      {
+       "pull": "The planter who did the firing and the surgeon who was fired are on the same family tree."
+      },
+      {
+       "p": "The two had been neighbors for a quarter of a century. Belfield’s first Virginia land, 555 acres on Deep Run granted in February 1704, is described as adjoining “Col. Robert Carter Esq.” A 1706 agreement calls the newcomer a “Chyr.,” short for chirurgeon, the old word for surgeon.",
+       "s": [
+        "owgrant2023"
+       ]
+      },
+      {
+       "p": "Both men are Derek’s 8th great-grandfathers, ten generations up. The Belfield side is stated link by link in the family Bible. The Carter side runs through Carter’s grandson, Robert Carter III, whose daughter’s marriage into the Belfield line the same Bible records.",
+       "s": [
+        "rbible",
+        "owdvbkcarter",
+        "owdvbrc3"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "What is known of the surgeon",
+     "blocks": [
+      {
+       "p": "His English origin is the weakest part of the story. His grandson wrote that he was the son of a John Belfield of England, and one copy of that note says Devonshire. Family papers of the 1800s add that he had been a surgeon in the British navy. No baptism, warrant or other English record of him has been found, so Devon and the navy are family tradition.",
+       "s": [
+        "owbible",
+        "owjones1891",
+        "owryland",
+        "owlyman"
+       ]
+      },
+      {
+       "p": "Virginia is firmer ground. About 1704 he married **Frances Wright**, eighteen, whose father, a Virginia-born merchant who died in London, had left her 700 acres on Rappahannock Creek and a hundred pounds. She bore one son, **Thomas Wright Belfield**, on January 1, 1704/05, and died young.",
+       "s": [
+        "owgrant2023",
+        "rbible"
+       ]
+      },
+      {
+       "p": "The doctor became a county justice in 1721 and served as sheriff from 1726 to 1728. The Bible says “Joseph Belfield the Elder departed this life April 1738,” and his will was proved that June. It gave his eldest son twenty shillings “and no more.” Thomas already held his mother’s land.",
+       "s": [
+        "carterBio",
+        "rbible",
+        "rrichwb5"
+       ]
+      },
+      {
+       "aside": "The Belfield family Bible, printed in Philadelphia in 1834, is at the Library of Virginia, and its pages can be read on this site. On May 16, 1836, a Belfield of Richmond County, probably Captain Joseph, copied the older births, marriages and deaths into it “from the old record.” Its colonial pages are that copy, made a century after the surgeon died.",
+       "title": "The family Bible"
+      }
+     ]
+    },
+    {
+     "heading": "The land between two rivers",
+     "blocks": [
+      {
+       "record": "northern-neck-1747",
+       "caption": "John Warner’s map of the Northern Neck, surveyed in 1736–37 and printed in 1747. It shows the region, not any one family’s land. John Warner, 1747 · Library of Congress."
+      },
+      {
+       "p": "The **Northern Neck** is the long peninsula between the Potomac and Rappahannock rivers, running down to Chesapeake Bay. In the 1700s the rivers were the roads. Ocean-going ships came right up to plantation landings, loaded great barrels of tobacco and carried them to Britain."
+      },
+      {
+       "p": "It was also an odd piece of Virginia. In 1649 the exiled King Charles II gave the whole peninsula to a handful of loyal supporters, and in time it passed to the Fairfax family. This was the Northern Neck Proprietary. Settlers there got their land from the proprietor’s agent and paid their yearly land rent to him, not to the Crown."
+      },
+      {
+       "p": "Whoever held the agent’s job decided who got land. Robert Carter held it twice, from 1702 to 1711 and from 1722 until his death in 1732, and he did not forget himself. He ended with roughly 300,000 acres. People called him **“King” Carter**.",
+       "s": [
+        "xkingcarter"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "King Carter",
+     "blocks": [
+      {
+       "p": "Carter was born about 1664, the son of **John Carter**, the Londoner who had sailed for Virginia in 1635 and risen to the governor’s Council. He collected offices the way he collected land: vestryman, county justice, Speaker of the House of Burgesses, treasurer of the colony, and a Council seat from 1700 until he died. From August 1726 to September 1727 he was acting governor.",
+       "s": [
+        "xkingcarter",
+        "owdvbjcarter"
+       ]
+      },
+      {
+       "aside": "Carter’s seat was Corotoman, on the Rappahannock in Lancaster County. His mansion there, built about 1725, burned in 1729, the same year he dismissed Dr. Belfield. He is buried at Christ Church nearby.",
+       "title": "Corotoman"
+      },
+      {
+       "p": "He also commanded the militia of Lancaster and Northumberland counties, which makes him the earliest military officer in this history. A colonial militia was the county’s free men, required by law to turn out armed when called. Its commander was usually one of the county’s leading landowners.",
+       "s": [
+        "xkingcarter"
+       ]
+      },
+      {
+       "p": "All of it rested on slavery. Carter’s tobacco was planted, tended and packed by hundreds of enslaved people, some brought from Africa and some born in Virginia. That is the world Dr. Belfield worked in, and the one his own descendants would live in for five more generations.",
+       "s": [
+        "xkingcarter",
+        "xcorotoman"
+       ]
+      },
+      {
+       "aside": "Carter’s daughters married into Virginia’s ruling families. Through them this family counts, as distant cousins graded probable, two signers of the Declaration of Independence, Carter Braxton and Benjamin Harrison V. Harrison’s son William Henry Harrison became the ninth president. Robert E. Lee descends from Carter’s first marriage.",
+       "title": "Cousins through Carter"
+      }
+     ]
+    },
+    {
+     "heading": "The captain’s debts",
+     "blocks": [
+      {
+       "p": "The surgeon’s son, Thomas Wright Belfield, is Derek’s 7th great-grandfather. On March 9, 1723/24, he married **Mary Meriwether**. The Bible entry is exact: “Mary Colston widow of William Colston and daughter of Francis Meriwether.” Her mother was probably Mary Bathurst, and the couple named two sons Bathurst.",
+       "s": [
+        "rbible",
+        "ow2Jones1891",
+        "ow2Wmq1903"
+       ]
+      },
+      {
+       "p": "He followed his father as sheriff in 1732. A finding aid at the University of Virginia lists a militia commission to him dated August 6, 1739, which is the basis for calling him “Captain.” The paper itself has not been read.",
+       "s": [
+        "owgrant2023",
+        "thomasCommission"
+       ]
+      },
+      {
+       "aside": "Dates like “January 1, 1704/05” are not typos. Until 1752 the English legal year began on March 25, so a winter date fell in one year by the old count and in the next by the new. Careful records give both.",
+       "title": "Why two years?"
+      },
+      {
+       "p": "On paper he was rich. He owned about 1,500 acres in Richmond County, where he lived, another 1,500 in Orange County to the west, and inherited interests in Lancaster and Essex. He made his will on December 6, 1743, and died the next day, aged thirty-eight.",
+       "s": [
+        "act",
+        "will5Bellfield",
+        "rbible"
+       ]
+      },
+      {
+       "p": "Then the bills came in. His debts were larger than the property his creditors could reach, and the executors sold what they were allowed to sell. In a society where a family’s standing was its land, the Belfields were one generation from the surgeon and already in danger of losing the home place.",
+       "s": [
+        "act"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Roughly what King Carter owned",
+         "300,000 acres"
+        ],
+        [
+         "Thomas Wright Belfield’s land in two counties",
+         "3,000 acres"
+        ],
+        [
+         "John’s age when the Assembly stepped in",
+         "19"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "An act for Mary and John",
+     "blocks": [
+      {
+       "record": "hening-1744-p285",
+       "caption": "The 1744 act for Mary and John Belfield, as printed in 1819. This is the published law, not the handwritten original. Hening, Statutes at Large, vol. 5, p. 285."
+      },
+      {
+       "p": "Mary Belfield agreed to buy the Richmond County home tract for her eldest son, **John**, but she could not raise the full price. John had other land, left to him under an entail. An entail was a legal lock: the land had to pass down the family line and could not be sold. And John was nineteen, too young to act for himself.",
+       "s": [
+        "act"
+       ]
+      },
+      {
+       "p": "So the family went to the top. In September 1744 the Virginia General Assembly passed a special act, just for them, unlocking John’s entailed land so it could be sold to pay for the home, with the approval of his mother and of James Skelton. The act shows what they meant to do. It does not prove the sale went through, though John did live out his life in Richmond County.",
+       "s": [
+        "act",
+        "thomasDeed"
+       ]
+      },
+      {
+       "pull": "The Virginia Assembly passed a law for one family’s land."
+      },
+      {
+       "p": "John was newly married. The Bible records his wedding to **Ruth Sydnor** on April 5, 1744, five months before the act, and the birth of their first child, Thomas, the following February. Ruth’s father, Anthony Sydnor, named “daughter Ruth Belfield” in his will of 1759. John and Ruth are Derek’s 6th great-grandparents.",
+       "s": [
+        "rbible",
+        "owwmq17"
+       ]
+      },
+      {
+       "p": "In 1745 a planter named John Mercer advertised for an enslaved man who had once been coachman to a Mr. Belfield of Richmond County. He had escaped more than once and had been seen near the widow Belfield’s plantation. The notice gives no Belfield first names, so Mary’s household is a likely match and not a certain one. What became of him is not known.",
+       "s": [
+        "mercerJoe",
+        "mercerScan"
+       ]
+      },
+      {
+       "p": "Mary Belfield died on October 6, 1750, having outlived two husbands. She and Thomas had eight children.",
+       "s": [
+        "rbible"
+       ]
+      },
+      {
+       "aside": "Every parent-and-child link from the present back to the surgeon is graded well documented. The family Bible states each one, and wills, deeds, census pages and two court files stand behind it. The unproved part is the surgeon’s life before Virginia.",
+       "title": "How sure are we?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-resolves-and-the-deed",
+   "title": "The Resolves and the Deed",
+   "era": "1754–1802",
+   "place": "Annapolis, and Richmond and Westmoreland counties, Virginia",
+   "teaser": "A father and son sign a dangerous paper, an uncle rides in Washington’s cavalry, and a nine-year-old throws her shoe.",
+   "cover": {
+    "record": "robert-carter-iii"
+   },
+   "people": [
+    256,
+    257,
+    128,
+    129,
+    258,
+    259,
+    262,
+    263,
+    526,
+    527,
+    131,
+    130
+   ],
+   "sections": [
+    {
+     "heading": "Leedstown, February 27, 1766",
+     "blocks": [
+      {
+       "p": "On February 27, 1766, at the little river port of Leedstown on the Rappahannock, more than a hundred men put their names to a paper. Two of the signatures read “John Belfield” and “Thos. Belfield.” The only grown men of those names in the Richmond County family were the surgeon’s grandson **John**, then forty, and John’s eldest son **Thomas**, who had just turned twenty-one.",
+       "s": [
+        "leedstown",
+        "xleedstown",
+        "rbible"
+       ]
+      },
+      {
+       "p": "The paper was about a tax. In 1765 Parliament passed the **Stamp Act**, which made colonists buy stamped paper for newspapers, legal documents, even playing cards. The money was small. The principle was large. Americans had no vote for Parliament, and they said only their own elected assemblies could tax them."
+      },
+      {
+       "p": "The Leedstown Resolves, drafted by Richard Henry Lee, went further than a complaint. The signers promised to stop the Stamp Act from being carried out in Virginia “at every hazard,” and to rescue any one of them who was arrested for it. Parliament repealed the tax a few weeks later.",
+       "s": [
+        "leedstown",
+        "xleedstown"
+       ]
+      },
+      {
+       "pull": "Ten years before the Declaration of Independence, two Belfields had already signed their names against Parliament’s tax."
+      },
+      {
+       "aside": "The list of signers survives in print. No document says which John and which Thomas these were. They are matched by age: John’s other son John was only fifteen, and no other adult Thomas Belfield is known in the county. John had been a county justice since 1752.",
+       "title": "How we know"
+      }
+     ]
+    },
+    {
+     "heading": "Two brothers in the Revolution",
+     "blocks": [
+      {
+       "p": "When the war came, the Belfield who went farthest was a younger son. **John Belfield**, born on March 11, 1750/51, was Thomas’s brother. That makes him Derek’s uncle seven generations back and not a direct ancestor. In June 1776 he became a lieutenant in a company of Virginia dragoons.",
+       "s": [
+        "rbible",
+        "xheitman"
+       ]
+      },
+      {
+       "p": "Dragoons were soldiers on horseback. They scouted ahead of the army, carried messages, raided supply lines and guarded the infantry against surprise. On March 31, 1777, at Morristown, New Jersey, George Washington’s General Orders promoted Lieutenant John Belfield to captain of the 6th Troop of Bland’s Horse, the 1st Continental Light Dragoons. Its colonel, Theodorick Bland, was probably a distant cousin through the Meriwether line.",
+       "s": [
+        "xgworders",
+        "xheitman",
+        "revbland"
+       ]
+      },
+      {
+       "p": "One paper survives from the hard middle of the war. On July 4, 1780, Captain John Belfield, by then the regiment’s paymaster, signed for $150,000 in Continental currency to supply it. The paper money had lost most of its value, so the sum bought far less than it sounds. Congress printed his receipt in a report of 1838, which can be read on this site.",
+       "s": [
+        "rhouse315"
+       ]
+      },
+      {
+       "aside": "The editors of Washington’s papers say the cavalry officer was the father, born in 1725. The son is the better fit. A man of fifty-one would be an unlikely new lieutenant, and the father’s will of 1801 names a widow and several children, not one heir. The identification is graded probable.",
+       "title": "Which John?"
+      },
+      {
+       "p": "The standard register of Continental officers lists him as a major of dragoons in 1781 and has him retiring on November 9, 1782, a year after Yorktown. In 1807 Virginia issued a military land certificate naming Winifred B. Belfield as the major’s only heir.",
+       "s": [
+        "xheitman",
+        "majorJohn",
+        "majorCatalog"
+       ]
+      },
+      {
+       "p": "Thomas, the direct ancestor and Derek’s 5th great-grandfather, stayed home. A Sons of the American Revolution file credits him with supplying 120 pounds of beef to the Continental Army and paying the 1783 war tax. A county history lists lieutenants sworn into “Capt. Thomas Belfield’s Co.” of militia in 1777 and 1779. His own commission has not been found, so the rank is graded probable.",
+       "s": [
+        "sar",
+        "rsar",
+        "owryland"
+       ]
+      },
+      {
+       "p": "On October 25, 1780, he married **Ann Harwar Beale**. The family Bible calls her the “daughter of Thomas Beale of Chesnut Hill” and of Jane Currie, whose father, a Scot, was rector of Christ Church in Lancaster County for forty-eight years.",
+       "s": [
+        "rbible",
+        "rhodges",
+        "owChristChurch2025"
+       ]
+      },
+      {
+       "aside": "Thomas Beale and Jane Currie took out their marriage bond on July 10, 1764, with her father’s consent. If Jane was Ann’s mother, Ann was fifteen at most on her wedding day. That was legal, and Ann named her first daughter Jane Currie. Older books make her the child of William Beale and Ann Harwar, who were her grandparents.",
+       "title": "Still open"
+      }
+     ]
+    },
+    {
+     "heading": "A wedding at Annapolis",
+     "blocks": [
+      {
+       "photo": 53,
+       "caption": "Frances Ann Tasker Carter, painted about 1755 to 1758, soon after her wedding. Attributed to John Wollaston · Colonial Williamsburg Foundation."
+      },
+      {
+       "p": "On April 4, 1754, the Maryland Gazette printed a wedding notice. Two days earlier at Annapolis, Mr. Robert Carter of Westmoreland in Virginia had married “Miss Frances Tasker, youngest Daughter of the Honourable Benjamin Tasker, Esq.” The groom was **Robert Carter III**, King Carter’s grandson. He and **Frances Ann Tasker** are Derek’s 6th great-grandparents.",
+       "s": [
+        "rmdgaz1754"
+       ]
+      },
+      {
+       "p": "Her father, **Benjamin Tasker**, was mayor of Annapolis, president of Maryland’s Council for decades and acting governor in 1752 and 1753. He was a founding partner of the Baltimore Ironworks. His own father had come to Maryland as an indentured servant. His will, proved in 1768, left £2,500 to his daughter Frances Carter, wife of Robert Carter of Virginia.",
+       "s": [
+        "rmsatasker",
+        "rtaskerwill1768",
+        "owPapenfuseTasker"
+       ]
+      },
+      {
+       "p": "Frances’s mother was Anne Bladen, by a Maryland State Archives biography and a transcription of Carter’s daybook. That link, graded probable, carries the family back to the Yorkshire Fairfaxes and the Dutch sheriff of the opening chapter.",
+       "s": [
+        "rmsatasker",
+        "bcarterDaybook38"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Fanny Carter of Nomini Hall",
+     "blocks": [
+      {
+       "record": "robert-carter-iii",
+       "caption": "Robert Carter III, Fanny’s father, painted as a young man in England. Thomas Hudson, 1753 · Virginia Historical Society."
+      },
+      {
+       "p": "The couple settled at Nomini Hall in Westmoreland County, and Carter sat on the governor’s Council from 1758 until the Revolution swept it away. Their daughter **Frances**, called Fanny, was born there on May 25, 1764. Her father wrote the date in his own daybook.",
+       "s": [
+        "carterDaybook",
+        "xcarter3"
+       ]
+      },
+      {
+       "p": "Fanny is better known than almost any child in this history. In 1773 a young Princeton graduate, Philip Fithian, came to Nomini Hall as the family tutor and kept a journal. Fanny was nine. He called her the “Flower in the Family.” He wrote down her singing, her knitting with her sister Betsy, and the morning she and her sister Nancy fought over a shoe brush and Fanny threw her shoe.",
+       "s": [
+        "xfithian"
+       ]
+      },
+      {
+       "pull": "The tutor called nine-year-old Fanny the “Flower in the Family.”"
+      },
+      {
+       "p": "On New Year’s Day 1782, at seventeen, Fanny married **Thomas Jones** of Bathurst in Essex County. In letters the two fathers exchanged that December, Carter proposed to give her 500 acres and “eight or ten negroes old & young, in families.” Enslaved people were part of the dowry.",
+       "s": [
+        "carterDaybook",
+        "rjones1891"
+       ]
+      },
+      {
+       "p": "Family tradition made Thomas a major in the Revolution. The family’s own historian took that back in 1891, calling it “altogether improbable.” “Major” was his militia title afterward. Their daughter Jane was born on October 4, 1790, and Fanny died in 1795, at about thirty-one. The family Bible later called Jane’s mother “the daughter of Robert Carter of Nomone Hall.”",
+       "s": [
+        "xjones1891",
+        "jones1891p63",
+        "rbible"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "The Deed of Gift",
+     "blocks": [
+      {
+       "p": "Fanny’s father had inherited hundreds of enslaved people and was one of the largest slaveholders in Virginia. In 1778 he was baptized into the Baptist congregation at Morattico. Thirteen years later he acted.",
+       "s": [
+        "xcarter3",
+        "carterContext"
+       ]
+      },
+      {
+       "p": "On August 1, 1791, he signed a paper he called a **Deed of Gift**. It ran to pages of names, 452 of them, and then a plan: fifteen adults freed each New Year’s Day, oldest first, and every child freed on coming of age. He wrote that keeping them in slavery was “contrary to the true principles of Religion and Justice.”",
+       "s": [
+        "carterGift",
+        "carterContext"
+       ]
+      },
+      {
+       "p": "It was legal because Virginia had allowed owners to free people by their own act since 1782. It was slow by design, taking more than thirty years, and it ended by freeing between 500 and 600 people. Historians call it probably the largest emancipation by one person in the United States before 1860.",
+       "s": [
+        "carterContext"
+       ]
+      },
+      {
+       "pull": "One signature in 1791 set more than five hundred people on the way to freedom."
+      },
+      {
+       "p": "His own family fought it. Carter’s sons and sons-in-law generally resisted. Thomas Jones was one of those sons-in-law, and no record found so far shows what he himself did. After Carter died in 1804 his heirs sued to stop the process. In 1808 Virginia’s highest court ruled against them.",
+       "s": [
+        "carterContext"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "The inventory",
+     "blocks": [
+      {
+       "p": "Now the other side of the family. John Belfield, the Leedstown signer, died on August 19, 1801. His will, proved that October, names his wife Ruth, his sons Thomas and Sydnor, and a grandson Joseph, Thomas’s boy. By June 1802 appraisers had gone through his house room by room and written down what everything was worth.",
+       "s": [
+        "rbible",
+        "probate",
+        "johnInv"
+       ]
+      },
+      {
+       "p": "They began in the dining room with walnut furniture, silver and tea services. In the parlor they valued a mahogany desk, a bookcase and books at £30. There was a large Bible, a nursery, and a spyglass on the porch. Outside were ploughs, spinning wheels, boats, 150 gallons of brandy and fifteen large casks of tobacco.",
+       "s": [
+        "johnInv",
+        "johnInv4",
+        "johnInvFull"
+       ]
+      },
+      {
+       "p": "Then came the largest part of the list: more than forty human beings, each written down by name with a price beside it. Together those prices came to about £2,065 of a personal estate of £2,773, nearly three quarters of everything John Belfield owned apart from land.",
+       "s": [
+        "johnInv4",
+        "johnInv5",
+        "johnInvFull"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "People freed over time by Carter’s deed",
+         "500+"
+        ],
+        [
+         "People enslaved in John Belfield’s 1802 inventory",
+         "40+"
+        ],
+        [
+         "Their share of his appraised estate",
+         "nearly ¾"
+        ]
+       ]
+      },
+      {
+       "p": "So within eleven years, in one corner of Virginia, one of Derek’s ancestors signed hundreds of people toward freedom and another died holding more than forty. A generation later their grandchildren married each other.",
+       "s": [
+        "carterGift",
+        "johnInv5",
+        "rbible"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-captain-of-the-41st",
+   "title": "The Captain of the 41st",
+   "era": "1793–1848",
+   "place": "Richmond County, Virginia",
+   "teaser": "When British raiders crossed the Rappahannock in December 1814, three Belfield brothers were tied to the county regiment. One of their houses is said to have burned.",
+   "cover": {
+    "record": "bathurst"
+   },
+   "people": [
+    64,
+    65,
+    128,
+    129,
+    130,
+    131
+   ],
+   "sections": [
+    {
+     "heading": "A new stone for an old captain",
+     "blocks": [
+      {
+       "p": "On October 5, 2014, in a family cemetery on County Bridge Road in Richmond County, relatives and guests gathered to unveil a row of government headstones. One of them reads Captain, 41st Regiment, Virginia Militia. It marks **Joseph Belfield**, who died on October 11, 1848, and it names his wife, **Jane Skelton Jones**.",
+       "s": [
+        "xstones2014",
+        "capJoe",
+        "rbible"
+       ]
+      },
+      {
+       "p": "Joseph and Jane are Derek’s 4th great-grandparents. The stones honored four veterans of the Revolution and three of the War of 1812, and the Society of the War of 1812 in Virginia took part. Joseph’s father Thomas, the man who supplied beef to the Continental Army, was among those honored.",
+       "s": [
+        "xstones2014",
+        "sar"
+       ]
+      },
+      {
+       "p": "The family Bible carries what is probably Joseph’s own account of himself. It says he, “the son of Thomas and Ann,” was born “the 2nd day of May 1793.” His grandfather John named him in the will of 1801. A compilation gives his father’s death as October 30, 1803, when Joseph was ten.",
+       "s": [
+        "rbible",
+        "probate",
+        "jones1891p183"
+       ]
+      },
+      {
+       "aside": "The 2014 stone says September 12, 1792, a date the family supplied. An index to the Lunenburg Parish register lists a christening in 1792. The Bible, probably written by Joseph himself in 1836, says May 2, 1793. This history follows the Bible and leaves the question open until the parish page is read.",
+       "title": "Three records, three birthdays"
+      }
+     ]
+    },
+    {
+     "heading": "The second war with Britain",
+     "blocks": [
+      {
+       "p": "The **War of 1812** is the war Americans tend to forget. Britain, locked in a long fight with Napoleon’s France, was stopping American ships and seizing sailors for its own navy. In June 1812 Congress declared war. For two years most of the fighting was far away, along the Canadian border and at sea."
+      },
+      {
+       "p": "Then it came up the Chesapeake. In 1813 and 1814 British warships cruised the bay and landed raiding parties along the rivers of Virginia and Maryland. In August 1814 they burned the Capitol and the White House. In September they bombarded Fort McHenry at Baltimore, the fight that gave the country its national anthem."
+      },
+      {
+       "p": "The men who met those raids were mostly **militia**: farmers, shopkeepers and planters’ sons, enrolled by county. Richmond County’s regiment was the 41st, under Colonel Vincent Bramham. A militia captain answered for one company of his neighbors. He kept its roll, drilled it on muster days and led it out when the alarm came.",
+       "s": [
+        "xpayrolls"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "December 1814",
+     "blocks": [
+      {
+       "p": "Three Belfield brothers are tied to the 41st. **John W. Belfield**, the eldest, was the regiment’s second major at twenty-eight. **Thomas M. Belfield** was a private at seventeen. The Treasury’s auditors found him in Captain Robert W. Carter’s cavalry company from July 21 to September 30, 1814. John and Thomas are uncles in this tree. Joseph, the captain on the stone, is the ancestor.",
+       "s": [
+        "xstones2014",
+        "xpensionjw",
+        "xpensiontm",
+        "rbible"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Belfield brothers tied to the 41st Regiment",
+         "3"
+        ],
+        [
+         "Joseph’s age in December 1814",
+         "21"
+        ],
+        [
+         "Days from the skirmish to the treaty",
+         "18"
+        ]
+       ]
+      },
+      {
+       "p": "In early December 1814 a British force occupied Tappahannock, across the Rappahannock from Richmond County. On December 6 they crossed. The county militia met them at North Farnham Church, a parish church built in 1737, in a short skirmish.",
+       "s": [
+        "xraid1814",
+        "xfarnham"
+       ]
+      },
+      {
+       "p": "Family tradition, told by a descendant to a Sons of the American Revolution chapter in 2014, says the raiders burned **Belle Mount**, John W.’s house, leaving only the brick entrance. The raid is well documented. The burning rests on the family’s word, and no paper from 1814 has been found. John W.’s own pension file calls his home Belplains and says nothing of a fire.",
+       "s": [
+        "xbelfieldtalk",
+        "menokinBelle",
+        "xpensionjw"
+       ]
+      },
+      {
+       "pull": "The raid is on record, and the burning of the house rests on the family’s word."
+      },
+      {
+       "p": "Half a century later both brothers’ pension papers claimed the fight at Farnham Church: Thomas in his own words in 1871, John’s widow on his behalf in 1872. The auditors could find no roll for either man in that December call-out and paid on the summer service only. Neither file mentions Joseph.",
+       "s": [
+        "xpensionjw",
+        "xpensiontm"
+       ]
+      },
+      {
+       "p": "Joseph’s service is the least documented of the three. The printed pay rolls show two Richmond County companies of the 41st on duty from July 21 to October 5, 1814, under other captains, and no Belfield company. What survives is the title. A federal deputy marshal serving court papers in 1818 and 1819 wrote “Capt. Joseph Belfield” three times.",
+       "s": [
+        "xpayrolls",
+        "rchanc1818"
+       ]
+      },
+      {
+       "aside": "No muster roll naming Joseph has been read, so no battle or tour of duty can be attached to him. The government supplies such headstones only when service is on record, which is good evidence that a roll exists. Twenty-one was young for a captain.",
+       "title": "What we don’t know"
+      },
+      {
+       "p": "For enslaved people along these rivers the British ships meant something else: a chance at freedom. Several thousand escaped to the fleet in the Chesapeake during the war, and some came back ashore in British uniform as Colonial Marines."
+      }
+     ]
+    },
+    {
+     "heading": "Two brothers, two sisters",
+     "blocks": [
+      {
+       "record": "bathurst",
+       "caption": "Bathurst in Essex County, which the 1891 family history gives as the home of Thomas Jones and Fanny Carter, Jane’s parents. Photographed after 1933. Historic American Buildings Survey · Library of Congress."
+      },
+      {
+       "p": "The Belfield brothers married sisters. John W. married Frances Tasker Jones. On January 10, 1811, by the family Bible, Joseph married her younger sister Jane. He was seventeen and she was twenty. The brides were daughters of Thomas Jones and Fanny Carter of Bathurst, and granddaughters of Robert Carter III, the man of the Deed of Gift.",
+       "s": [
+        "rbible",
+        "jones1891p63"
+       ]
+      },
+      {
+       "p": "A court file stands behind the Bible. In a suit over the estate of Fanny’s brother John Tasker Carter, the bill names “Jos. Belfield & Jane his wife who was Jane Jones” among the heirs. On July 7, 1817, Joseph signed for the papers himself: “I acknowledge the service of the within bill for myself and my wife Jane Belfield.”",
+       "s": [
+        "rchanc1818"
+       ]
+      },
+      {
+       "p": "They never answered the suit, and it outlived them both. A decree at Fredericksburg on April 21, 1818, lists the couple as defendants. In August 1856, nine years after Jane died, her share of what was left, $54.68, was paid to an administrator.",
+       "s": [
+        "rchanc1818"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Married",
+         "January 10, 1811"
+        ],
+        [
+         "Children in the family Bible",
+         "10"
+        ],
+        [
+         "Jane’s share, paid in 1856",
+         "$54.68"
+        ]
+       ]
+      },
+      {
+       "p": "The marriage closed a circle. Joseph was the great-great-grandson of Dr. Joseph Belfield, the surgeon King Carter fired in 1729. Jane was King Carter’s great-great-granddaughter. The couple were probably third cousins as well, through Francis Meriwether and Mary Bathurst.",
+       "s": [
+        "rbible",
+        "ow2Wmq1903",
+        "carterDoc"
+       ]
+      },
+      {
+       "pull": "Eighty-two years after King Carter fired the surgeon, their great-great-grandchildren married."
+      },
+      {
+       "p": "They made their home at **Mild View**, whose site has not been found. The Bible lists ten children born there between 1811 and 1832. Two small sons, Robert Carter and Bathurst Jones, died within five months of each other in 1824 and 1825.",
+       "s": [
+        "rbible",
+        "jones1891p64"
+       ]
+      },
+      {
+       "p": "County records show a Joseph Belfield acting as a court commissioner in a land sale in 1816 and 1817 and as a magistrate in 1821. A county history adds that he was a justice from October 1813 and commissioner of the revenue from 1839 to 1849. The title “Colonel” appears only in the 1891 family history.",
+       "s": [
+        "joeDeed",
+        "mitchellInv",
+        "owryland",
+        "jones1891p63"
+       ]
+      },
+      {
+       "p": "The youngest child carried both of Jane’s mother’s family names: **George Tasker Carter Belfield**, born on February 19, 1832. Jane died in 1847 and Joseph the next year. George was an orphan at sixteen.",
+       "s": [
+        "rbible",
+        "rvhsbible",
+        "janeGr"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Cousins at sea",
+     "blocks": [
+      {
+       "p": "Jane’s side of the family supplied some of the best-known names in this history, and they need a clear label: these are cousins, not ancestors. Her first cousin **Thomas ap Catesby Jones** was a U.S. Navy officer. (“Ap” is Welsh for “son of.”) In December 1814, the month the British crossed into Richmond County, he was wounded commanding the American gunboats on Lake Borgne, the opening fight of the campaign for New Orleans.",
+       "s": [
+        "xjones1891"
+       ]
+      },
+      {
+       "aside": "The War of 1812 ended with a treaty signed at Ghent on December 24, 1814. News crossed the ocean slowly. The Battle of New Orleans, the war’s most famous American victory, was fought two weeks after the peace was signed.",
+       "title": "Meanwhile in America"
+      },
+      {
+       "p": "His brother Roger Jones was Adjutant General of the U.S. Army from 1825 to 1852. In 1842 Thomas ap Catesby Jones seized Monterey, California, in the mistaken belief that war with Mexico had begun, and had to give it back. Twenty years later Roger’s son, Catesby ap Roger Jones, commanded the Confederate ironclad Virginia against the USS Monitor on March 9, 1862.",
+       "s": [
+        "xjones1891"
+       ]
+      },
+      {
+       "p": "One more cousin can be counted exactly. The explorer **Meriwether Lewis**, of Lewis and Clark, shares an ancestor with this family: Nicholas Meriwether, who died in 1678. Through his father Lewis is probably Derek’s third cousin seven times removed, and through his mother a fourth cousin six times removed.",
+       "s": [
+        "rmontlewis",
+        "rwmq12"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "a-house-divided",
+   "title": "A House Divided",
+   "era": "1848–1923",
+   "place": "The Northern Neck of Virginia, with Texas and Alabama",
+   "teaser": "The great-grandson of the man who set out to free five hundred people enlisted as a Confederate private, left within a year and swore allegiance to the Union. Five other men on the family tree met the same war from Texas, Alabama and Virginia.",
+   "cover": {
+    "photo": 2
+   },
+   "people": [
+    32,
+    33,
+    16,
+    17,
+    64,
+    65,
+    100,
+    98,
+    112,
+    110,
+    68,
+    118
+   ],
+   "sections": [
+    {
+     "heading": "Nine cards in the National Archives",
+     "blocks": [
+      {
+       "p": "The National Archives keeps nine small cards for a private in Company D of the 47th Virginia Infantry, George T. C. Belfield. Every roll of 1862 carries the same line: “Deserted April 25, 1862.” He was **George Tasker Carter Belfield**, Derek’s 3rd great-grandfather.",
+       "s": [
+        "rcsrgeorge",
+        "rnps47va"
+       ]
+      },
+      {
+       "p": "The United States had argued for decades over slavery and whether it would spread west. After Abraham Lincoln’s election, eleven Southern states left the Union to protect slavery and formed the Confederacy. Virginia joined them in April 1861, and its counties began raising companies."
+      },
+      {
+       "p": "George enlisted at Warsaw, the Richmond County seat, on June 4, 1861, for one year. He was twenty-nine. Company D was a home company, and its second lieutenant, a J. D. Belfield, was probably his first cousin.",
+       "s": [
+        "rcsrgeorge",
+        "rvacounties",
+        "r9thva"
+       ]
+      },
+      {
+       "pull": "The great-grandson of Virginia’s great emancipator enlisted to defend the Confederacy."
+      },
+      {
+       "p": "He had been raised at Mild View, the last of ten children of Captain **Joseph Belfield** and **Jane Skelton Jones**. Both were dead by the time he was sixteen. Jane’s grandfather was Robert Carter III, who in 1791 set out to free more than five hundred people he held in slavery.",
+       "s": [
+        "rbible",
+        "jones1891p64",
+        "carterGift"
+       ]
+      },
+      {
+       "p": "Little of that world was left to him. In 1850 he was eighteen and living in another family’s house. By 1860 he had crossed into Lancaster County, where the census lists him as a farm “Manager” of twenty-eight, with a wife, “A. M.,” and two small children.",
+       "s": [
+        "rcen1850george",
+        "rcen1860george"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "“Sympathies with the North”",
+     "blocks": [
+      {
+       "p": "He did not serve out his year. A return for November 1861 marks him “With leave.” The 1862 rolls date his desertion ten months after he enlisted and before the 47th Virginia’s first major battle. None of the regiment’s fights belongs beside his name.",
+       "s": [
+        "rcsrgeorge"
+       ]
+      },
+      {
+       "p": "Nine days before that date the Confederate Congress had passed the first draft law in American history. It held one-year volunteers like George in the ranks for three years. His file gives no reason for his leaving.",
+       "s": [
+        "rcsrgeorge"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Enlisted",
+         "Warsaw, June 4, 1861"
+        ],
+        [
+         "Marked deserted",
+         "April 25, 1862"
+        ],
+        [
+         "In Union hands",
+         "May 27, 1863"
+        ],
+        [
+         "Took the oath",
+         "Philadelphia, June 24, 1863"
+        ]
+       ]
+      },
+      {
+       "p": "The next papers are Union ones. On May 27, 1863, the provost marshal of the Army of the Potomac received a “Rebel deserter” sent in by its 1st Cavalry Division. He was held at Old Capitol Prison in Washington.",
+       "s": [
+        "rcsrgeorge"
+       ]
+      },
+      {
+       "p": "The prison’s roll of Confederate deserters has a column for the cause. The clerk wrote a word, struck it out, and wrote “Sympathies with the North.” On June 24, 1863, in Philadelphia, George swore allegiance to the United States. The oath bound him not to go south of that city while the war lasted.",
+       "s": [
+        "rcsrgeorge"
+       ]
+      },
+      {
+       "aside": "The Union roll, taken down from what he said, has him enlisting on April 24, 1861, and deserting in Richmond County on May 22, 1863. The Confederate cards give June 4, 1861, and April 25, 1862. Union cavalry raided the Northern Neck that May, and “Sympathies with the North” was also the answer most likely to get a deserter released. The file records what he said and no more.",
+       "title": "How we know"
+      }
+     ]
+    },
+    {
+     "heading": "The same war from Texas and Alabama",
+     "blocks": [
+      {
+       "p": "Derek’s mother’s family met the war far to the southwest. In August 1861 **James Ives**, seventeen, went out from Hallettsville, Texas, with Company D of the 27th Texas Cavalry, Whitfield’s Legion. He is Derek’s 4th great-grandfather. The Legion was sent east of the Mississippi, where it fought on foot.",
+       "s": [
+        "pensionIves",
+        "x27texas"
+       ]
+      },
+      {
+       "p": "“I was on a train making my way to my command to be in the fight at Iuka,” he swore in 1920. “In a collision I lost my left leg above the knee.” A comrade saw him in the hospital. The army carried him as absent wounded into 1864. On his pension form he wrote, “Have but one leg.”",
+       "s": [
+        "pensionIves",
+        "pensionMaryIves"
+       ]
+      },
+      {
+       "p": "Iuka, in Mississippi, was fought on September 19, 1862. James gave October as the month he was hurt, and his file never names the place of the wreck. No record puts him in any battle.",
+       "s": [
+        "pensionIves"
+       ]
+      },
+      {
+       "pull": "A train wreck on the way to the front cost him his left leg."
+      },
+      {
+       "p": "**Reuben Anderson Walker**, another 4th great-grandfather, enlisted on February 1, 1862, in Company K of Nichols’ 9th Texas Infantry, a six-month regiment by his widow’s account. The War Department found him on one roll, absent on furlough that April: “No later record of him has been found.” His widow swore that he rode on with Durant’s company of Texas cavalry to the end, and two witnesses backed her. That rests on their word.",
+       "s": [
+        "pensionWalker"
+       ]
+      },
+      {
+       "p": "The gravestone of **John W. Brasher** at Canton, Texas, names Company E of the 29th Alabama Infantry, and a J. W. Brasher is on its rolls. That regiment guarded the Gulf coast, then fought at Resaca, Ezra Church, Franklin and Nashville. Several John Brashers lived in his Alabama county and his file is unread, so the match is probable, and no battle is his by record.",
+       "s": [
+        "rfgbrasher",
+        "rnps29ala",
+        "r29thala"
+       ]
+      },
+      {
+       "p": "**Robert A. Lackey** of Alabama “served four years in the Confederate Army,” his 1926 obituary says. It names no regiment, and none has been found. In Virginia a **Thaddeus Dodson**, probably the grandfather of the Cirdie Dodson who enters this story below, enlisted at Farnham Church in September 1861 in the 41st Virginia Militia. It disbanded six weeks later.",
+       "s": [
+        "lackeyOb26",
+        "rcsrdodson",
+        "rnpsdodson"
+       ]
+      },
+      {
+       "photo": 44,
+       "caption": "Farnham Church in Richmond County, Virginia, in the 1930s. The militia record has Thaddeus Dodson enlisting at Farnham Church in 1861. Setting only. Frances Benjamin Johnston · Library of Congress."
+      },
+      {
+       "aside": "Every soldier found so far wore gray. One may not have. An Amos Johnson of Catlin, New York, served eleven weeks in the 147th New York Infantry in 1863 before a disability discharge. He is probably the Amos Johnson of the next chapter, a 4th great-grandfather, but his pension record has not been read.",
+       "title": "Still open"
+      }
+     ]
+    },
+    {
+     "heading": "Forty-one and a half acres",
+     "blocks": [
+      {
+       "p": "The war killed more than 600,000 Americans, and in December 1865 the Thirteenth Amendment ended slavery. On the Northern Neck that also ended the plantation system that had kept families like the Carters rich for two hundred years. The peninsula became a country of small farms, steamboat landings and work on the water.",
+       "s": [
+        "baystudy"
+       ]
+      },
+      {
+       "p": "No record says when George came home. The family Bible counts three marriages. Alice bore at least five children and died in the 1870s. In 1874 he married Mollie Letitia Dodson, who was gone by 1880. On December 9, 1881, at forty-nine, he married **Lucy Jane Hazzard**, a farm widow’s daughter of about twenty.",
+       "s": [
+        "rbible",
+        "geo74",
+        "geo81",
+        "rcen1880george"
+       ]
+      },
+      {
+       "p": "Their son **William Joseph**, Derek’s 2nd great-grandfather, was born on August 24, 1882, and two daughters followed. George died on April 18, 1888, without a will. He owned 41½ acres on the river in Lancaster County, a farm called “Stakes.”",
+       "s": [
+        "rbible",
+        "rchanc1890"
+       ]
+      },
+      {
+       "pull": "The Councillor’s great-grandson left 41½ acres, and a court cut them into six lots."
+      },
+      {
+       "p": "Two years later his grown sons took the widow to court to divide it. The bill names “Mrs. L. J. Bellfield” and six children, among them “Joseph, Olie and Lizzie,” infants of tender years. Lucy received an acre and a half with the buildings. Joseph, aged eight, received about six acres with a small orchard. The surveyors noted that the river had washed part of the farm away.",
+       "s": [
+        "rchanc1890"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Lucy, Joseph and Cirdie",
+     "blocks": [
+      {
+       "photo": 2,
+       "caption": "William Joseph Belfield in an undated studio portrait. Family collection."
+      },
+      {
+       "p": "Lucy raised the three children alone. In 1900 the census lists “Wm J, Son,” born in August 1882, in her house. In 1910 he is “Joseph,” head of the household, with “Lucy J, Mother.” She outlived George by fifty years.",
+       "s": [
+        "rcen1900belf",
+        "rcen1910belf",
+        "rbible"
+       ]
+      },
+      {
+       "p": "In January 1911 the Virginia Citizen reported that a guest had spent Saturday night and Sunday with **Cirdie Dodson** at Beach Creek. That July, at seventeen, Cirdie married William Joseph, who was twenty-eight. The families were old neighbors: in 1880 a Dodson household, probably her grandfather’s, stood two doors from George Belfield’s.",
+       "s": [
+        "beach",
+        "cirdie",
+        "rcen1880george"
+       ]
+      },
+      {
+       "p": "By 1920 they were on a rented farm in the White Chapel district with three children: Lula, **William Benjamin**, who is Derek’s great-grandfather, and Mildred. William Joseph died on October 22, 1923, five days before Cirdie’s thirtieth birthday, and was buried at Corrottoman Baptist Church. His son was seven. For the second generation running, a Belfield boy lost his father as a small child.",
+       "s": [
+        "rcen1920belf",
+        "wj",
+        "rbible"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "One sentence in the family Bible",
+     "blocks": [
+      {
+       "p": "No census names a father ten years dead, and for a long time nothing said outright that William Joseph was George’s son. The family Bible does. Printed in Philadelphia in 1834 and now copied at the Library of Virginia, it reads: “William Joseph Belfield the Son of George and Lucy Belfield Was Born august the 24, 1882.”",
+       "s": [
+        "rbible",
+        "rcen1900belf"
+       ]
+      },
+      {
+       "p": "Another leaf has “George T. C. Belfield Died april the 18, 1888.” Later hands added William Joseph’s death in 1923 and Lucy Jane’s on August 14, 1938. The birth entry was written some years after the event, but while Lucy was living. The 1890 court papers say the same thing in a clerk’s hand.",
+       "s": [
+        "rbible",
+        "rchanc1890"
+       ]
+      },
+      {
+       "aside": "The same Bible lists George Tasker last among the children of Joseph and Jane, and calls Jane the daughter of Major Thomas Jones and Frances Tasker Carter, “the daughter of Robert Carter of Nomini Hall.” One book, kept by the family for a century, joins a tenant farmer of Lancaster County to the Councillor.",
+       "title": "One book, start to finish"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-road-to-texas",
+   "title": "The Road to Texas",
+   "era": "1836–1905",
+   "place": "From Vermont, Virginia, Georgia and Alabama to Texas",
+   "teaser": "A Vermont surveyor was paid by the Republic of Texas in 1836. A Virginia-born preacher was ordained at Houston ten years later. A Georgia boy walked west and joined the Texas Rangers. By 1905 nearly every line of Derek’s mother’s family had arrived.",
+   "cover": {
+    "photo": 46
+   },
+   "people": [
+    200,
+    201,
+    400,
+    401,
+    800,
+    6400,
+    12800,
+    100,
+    101,
+    116,
+    117,
+    928,
+    58,
+    59,
+    29,
+    118,
+    119,
+    96,
+    97,
+    192,
+    193,
+    98,
+    99,
+    48,
+    49,
+    124,
+    125,
+    126,
+    127,
+    63,
+    56,
+    57,
+    112,
+    110,
+    54,
+    55,
+    60,
+    61,
+    122
+   ],
+   "sections": [
+    {
+     "heading": "Twenty-four dollars at Velasco",
+     "blocks": [
+      {
+       "p": "The Texas State Archives hold a receipt signed at Velasco on September 23, 1836. **David Ives** acknowledges a treasury order for twenty-four dollars from the Republic of Texas, “for services as per accompanying certificate.” The certificate is missing from the file.",
+       "s": [
+        "rrepclaim977"
+       ]
+      },
+      {
+       "p": "Texas was five months old as a country. Its settlers had rebelled against Mexico, lost at the Alamo in March and won at San Jacinto on April 21. Velasco, on the Gulf, was a temporary capital. For nine years, until it joined the United States at the end of 1845, Texas had its own president, army and paper money."
+      },
+      {
+       "facts": [
+        [
+         "Signed",
+         "Velasco, September 23, 1836"
+        ],
+        [
+         "Amount",
+         "$24"
+        ],
+        [
+         "For",
+         "“services”; the certificate is lost"
+        ]
+       ]
+      },
+      {
+       "p": "Twenty-four dollars was about three months of a private’s pay, a hint and no more that the services were military. From 1837 a county history places David Ives, surveyor, on the Lavaca River in the household of Margaret Hallett, whose settlement became Hallettsville. He is probably Derek’s 5th great-grandfather.",
+       "s": [
+        "rrepclaim977",
+        "rlavaca"
+       ]
+      },
+      {
+       "p": "An 1844 letter calls him the brother of a clergyman lately come from Mobile. That was the Reverend Caleb S. Ives, the Vermont-born missionary who founded Christ Church at Matagorda, the first Episcopal parish in Texas. The family genealogy says a sister went to Texas too.",
+       "s": [
+        "bdinsmore1844",
+        "bives1881",
+        "owIves1932",
+        "btshaIves"
+       ]
+      },
+      {
+       "photo": 46,
+       "caption": "Christ Episcopal Church at Matagorda, Texas, in 2011. This later building belongs to the parish founded by the Rev. Caleb S. Ives, probably David Ives’s brother. Setting only. Jagarrison78 · Wikimedia Commons · CC BY-SA 4.0."
+      }
+     ]
+    },
+    {
+     "heading": "A Puritan ship and a Vermont fiddler",
+     "blocks": [
+      {
+       "p": "If the links hold, the Ives line is the longest on Derek’s mother’s side. On September 19, 1635, the London port register entered William Ives, aged 28, among the passengers for New England in the Truelove. By 1639 he was a founder of New Haven. His English home is not known. He would be Derek’s 11th great-grandfather.",
+       "s": [
+        "owIves1932",
+        "owJacobusIves"
+       ]
+      },
+      {
+       "p": "These were the years of the Puritan Great Migration, when some twenty thousand English people crossed to New England. William’s son John helped plant the new village of Wallingford, Connecticut. He married Hannah Merriman, whose father had fought in the Pequot War of 1637.",
+       "s": [
+        "owJacobusIves",
+        "ow2NHVR",
+        "ow2Merriman1914"
+       ]
+      },
+      {
+       "p": "John’s great-grandson, another David Ives, took his family north to Tinmouth, Vermont, in 1789. His son Jared farmed there. A county history remembers “a noted fiddler of those days, Jerud Ives, of Tinmouth,” a large man who stamped his foot to the music, and he was probably this Jared. The family genealogy lists Jared’s son David, born in 1808, as a civil engineer who died in Texas.",
+       "s": [
+        "owIves1932",
+        "owRutland1886",
+        "owSalisburyVR"
+       ]
+      },
+      {
+       "photo": 47,
+       "caption": "Vermont in 1795, from a survey engraved by Amos Doolittle. Tinmouth, the reported home of the Ives family, is on this map. Setting only. Library of Congress."
+      },
+      {
+       "aside": "Every link from William Ives down to the Texas surveyor is graded probable. The chain rests on town records as a careful genealogist printed them and on a 1932 family history. No Vermont birth record for David has been read, and his son told the 1880 census that his father was born in New York.",
+       "title": "How we know"
+      }
+     ]
+    },
+    {
+     "heading": "Born in the Republic",
+     "blocks": [
+      {
+       "p": "**James Ives**, Derek’s 4th great-grandfather, was born on the Lavaca River on March 25, 1844, while Texas was still a republic. In 1850, at six, he was in the house of David Ives, a Vermont-born farmer and surveyor, and Sarah, born in Kentucky. A Matagorda church register, in transcription, records his baptism in 1847 as their son.",
+       "s": [
+        "bcen1850ives",
+        "ivesBaptLead",
+        "pensionIves"
+       ]
+      },
+      {
+       "p": "David died about 1852, when James was eight. The war took the boy’s leg at eighteen, as the last chapter told. He came home to Lavaca County, married Alabama-born **Mollie Fitch** on June 25, 1874, and farmed for nearly fifty years. The 1880 census taker marked him in the column for the maimed and crippled.",
+       "s": [
+        "rfgdavidives",
+        "pensionMaryIves",
+        "rcen1880ives"
+       ]
+      },
+      {
+       "p": "At seventy-five he applied for a Texas Confederate pension and signed his own name. His home was assessed at $985. He died on May 11, 1923, and is buried at Salem Cemetery, Ezzell.",
+       "s": [
+        "pensionIves",
+        "rfgives"
+       ]
+      },
+      {
+       "pull": "He was born a citizen of the Republic of Texas and died a pensioner of the state."
+      }
+     ]
+    },
+    {
+     "heading": "The preacher from the Valley of Virginia",
+     "blocks": [
+      {
+       "p": "The Paxtons were Presbyterians from Ireland, almost certainly Ulster. Thomas Paxton, born there in 1719, came to Pennsylvania as a boy and about 1747 moved to the Valley of Virginia, part of the Scots-Irish stream then filling it. He kept a boat yard and mills on Buffalo Creek. By a 1903 family history he is probably Derek’s 7th great-grandfather, and twice over, because two of his grandchildren, first cousins, married in 1803.",
+       "s": [
+        "owPaxton1903",
+        "owMorton1920"
+       ]
+      },
+      {
+       "p": "His great-grandson, the Reverend **James Thompson Paxton**, was born near Fancy Hill in Rockbridge County in 1814. On April 6, 1846, a few months after Texas became a state, the Presbytery of Houston ordained him. The family history calls him the first Presbyterian candidate ordained in Texas, a claim nobody has checked. He preached in four states and died alone in Bossier Parish, Louisiana, in 1890.",
+       "s": [
+        "rpaxton1903"
+       ]
+      },
+      {
+       "p": "**James Joseph Paxton**, Derek’s 3rd great-grandfather and by that history the minister’s son, was born in Missouri in 1858 and stayed in the Ozarks. In 1889 he married **Emma May Johnson**, born at Sandoval, Illinois, a railroad town. Her death certificate names her parents, Amos Johnson and Louisa Johnston, and places both at Catlin Center, New York.",
+       "s": [
+        "rpaxton1903",
+        "remma1923"
+       ]
+      },
+      {
+       "photo": 63,
+       "caption": "Sandoval, Illinois, on a fire insurance map of 1912, forty-two years after Emma Johnson was born there. Setting only. Sanborn Map Company · Library of Congress."
+      },
+      {
+       "p": "By 1910 Emma had borne thirteen children, nine of them living, in Wood Township, Wright County, Missouri. One was five-year-old **Edna**, Derek’s 2nd great-grandmother, who would marry a Brasher and carry the Paxton line to Texas.",
+       "s": [
+        "rcen1910paxton"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Uncle Wash and the Rangers",
+     "blocks": [
+      {
+       "p": "The McCollums came from Georgia, and one came on foot. **James Washington McCollum**, called Wash, left at eighteen and walked most of the way beside an emigrant wagon, his obituary says, reaching Comanche County in 1871. The censuses make him the younger brother of Derek’s 4th great-grandfather, **John William McCollum**. He is an uncle in this history, not an ancestor.",
+       "s": [
+        "rfgwash",
+        "rcen1880mccollum"
+       ]
+      },
+      {
+       "p": "Comanche County was the frontier. In 1874 Texas created the Frontier Battalion of the Texas Rangers, six companies under Major John B. Jones, to guard the line of settlement. On May 25 a J. W. McCollum was mustered into Company A at Comanche. He was discharged that December.",
+       "s": [
+        "rranger13693"
+       ]
+      },
+      {
+       "p": "A second file has him in Company E from September 1, 1875. It ends at Camp Jim Ned in Coleman County on May 22, 1876, where Major Jones discharged him “for the reason that his parents need his attention and services at home.” His 1932 obituary called him the last man in Comanche who had served in Company A.",
+       "s": [
+        "rranger13694",
+        "rfgwash"
+       ]
+      },
+      {
+       "aside": "The Ranger papers give only initials, and John William was a J. W. too. But he was still in Georgia in 1874, and Wash’s obituary claims the service, so the match is very probable. The obituary remembered three years and a discharge at Burnet in 1877. The files show two shorter terms.",
+       "title": "How we know"
+      },
+      {
+       "p": "The family followed him. John William came about 1876 with his wife **Anna Jordan** and their children. In June 1880 the census found him farming in Comanche County, with “John McCollum Sr.,” 65, probably his father, in the next house and a James McCollum, 26, probably Wash, a few doors off. John William later settled near Carbon, in Eastland County, and is buried there at Long Branch.",
+       "s": [
+        "rcen1880mccollum",
+        "long",
+        "rfgjohnmccollum"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Gone to Texas",
+     "blocks": [
+      {
+       "p": "After the Civil War the worn-out cotton lands of the old South sent a steady stream of families west, pulled by cheap land and new railroads. Between 1865 and 1905 the rest of Derek’s mother’s family made the trip."
+      },
+      {
+       "p": "**Reuben Walker**, the Alabama-born soldier of the last chapter, married **Anna**, a Louisiana girl, in Leon County on June 22, 1869. Their daughter **Mary Charlotte**, born at Buffalo in 1873, married John William McCollum’s son **Wiley Washington**. They are Derek’s 3rd great-grandparents.",
+       "s": [
+        "pensionWalker",
+        "walker1880",
+        "rcen1910mcc"
+       ]
+      },
+      {
+       "p": "**John T. McMillan**, born in 1847, came as a boy. He married Arkansas-born **Catherine Huffman** in 1871, and in 1880 they were farming at Desdemona in Eastland County beside her sister’s family. By 1900 the Stones were at Desdemona too, with a ten-year-old daughter, **Callie**.",
+       "s": [
+        "rcen1880mcm",
+        "rcen1900mcm",
+        "rcen1900stone"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "David Ives",
+         "by 1836, from Vermont"
+        ],
+        [
+         "Wash McCollum",
+         "1871, from Georgia"
+        ],
+        [
+         "The Lackeys",
+         "1895, from Alabama"
+        ],
+        [
+         "John W. Brasher",
+         "after 1900, from Alabama"
+        ]
+       ]
+      },
+      {
+       "p": "The Alabama families came last. **William Logan Brasher**, John W. Brasher’s son, left Shelby County about 1892: the census has one son born in Alabama in 1891 and the next in Texas in 1893. His father followed after 1900 and died at Canton in 1905. **Robert Lackey** brought his family to Bell County in 1895. His daughter **Sallie** and her husband **Dock Brock** were renting in Parker County by 1896.",
+       "s": [
+        "rcen1900brasher",
+        "rfgbrasher",
+        "lackeyOb26",
+        "annisHaskell"
+       ]
+      },
+      {
+       "p": "Some were Texans already. **Charlie Henderson** was born in Bell County in 1871 and married **Mary Lucy Weems** in 1896. Her father was probably David A. Weems, a Tennessee-born farmer who patented 160 acres of Texas public land on the Colorado River in 1885. All of these couples are Derek’s 3rd or 4th great-grandparents.",
+       "s": [
+        "rfghenderson",
+        "rtch43",
+        "owWeems1914"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "oil-fire-and-cotton",
+   "title": "Oil, Fire and Cotton",
+   "era": "1900–1943",
+   "place": "Eastland County and the South Plains of Texas",
+   "teaser": "Two brothers on one census page became two of Derek’s 2nd great-grandfathers. Around them came the Ranger oil boom, a kitchen fire, the Dust Bowl, and a sixteen-year-old who wanted time out to play football.",
+   "cover": {
+    "photo": 29
+   },
+   "people": [
+    52,
+    53,
+    56,
+    57,
+    26,
+    27,
+    28,
+    29,
+    13,
+    14,
+    24,
+    25,
+    48,
+    49,
+    99,
+    62,
+    63,
+    124,
+    30,
+    31,
+    15,
+    60,
+    61,
+    58,
+    12
+   ],
+   "sections": [
+    {
+     "heading": "Two boys on one census page",
+     "blocks": [
+      {
+       "p": "On June 16, 1900, a census taker in Van Zandt County, Texas, wrote down the household of William L. Brasher, an Alabama-born farmer, and his wife Exa. On consecutive lines are two sons born in Alabama: “Clarence M.,” January 1890, and “Henry M.,” August 1891.",
+       "s": [
+        "rcen1900brasher"
+       ]
+      },
+      {
+       "p": "Both boys are Derek’s 2nd great-grandfathers. **Clarence Millard Brasher** became the father of Derek’s great-grandmother, born Helen Ruth Brasher and known to the family as Helen Jordan. Henry is **Malcolm Henry Brasher**, whose son Prentice is Derek’s great-grandfather. Their parents were **William Logan Brasher** and **Exa**.",
+       "s": [
+        "rcen1900brasher",
+        "rcen1910brasher",
+        "robitmhb66",
+        "naraHelen3A"
+       ]
+      },
+      {
+       "aside": "No single paper says that Malcolm Henry was William’s son. The proof is a match. Malcolm’s 1966 obituary gives his birth as August 7, 1891, in Alabama and names eight brothers and sisters. All eight are children in William and Exa’s census household. Exa’s maiden name is less sure. An 1889 marriage index says Cooper.",
+       "title": "How we know"
+      },
+      {
+       "p": "The family worked west a county at a time, from Van Zandt in 1900 to Parker in 1910 and 1920. In 1915 Clarence married Alabama-born **Annis Brock**, Robert Lackey’s granddaughter, whose family moved from Parker County to Haskell that year. Malcolm married **Edna Paxton** in Missouri on January 4, 1922, and by 1926 they were farming in West Texas.",
+       "s": [
+        "rcen1910brasher",
+        "annisHaskell",
+        "robitmhb66",
+        "edna"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Oil at Ranger",
+     "blocks": [
+      {
+       "photo": 29,
+       "caption": "A producing oil well in Eastland County, undated. The McCollums lived in this county, but no family member is known to have worked at this well. Texas State Archives · Hornaday 1975/3663."
+      },
+      {
+       "p": "In October 1917 a well came in near Ranger, in Eastland County, and one of the wildest oil booms in American history followed. Ranger and nearby Desdemona swelled from villages into crowded boomtowns within months, then emptied almost as fast. The McCollums at Carbon lived in the middle of it. So did **Author McMillan** and **Callie Stone**, who had married at Desdemona on January 16, 1909.",
+       "s": [
+        "rcen1910mcc",
+        "wedding",
+        "author73"
+       ]
+      },
+      {
+       "p": "On November 27, 1921, **Wiley Ural McCollum**, called Blackie, married **Loreta Ives**. The Ranger Daily Times printed their license: both of Carbon. They are Derek’s 2nd great-grandparents. Ural was Wash McCollum’s great-nephew. Loreta was the granddaughter of one-legged James Ives of the Lavaca.",
+       "s": [
+        "mar",
+        "rblackie1975",
+        "james"
+       ]
+      },
+      {
+       "pull": "With one marriage license the Ranger’s family and the Republic-of-Texas line became one."
+      }
+     ]
+    },
+    {
+     "heading": "Fire at Carbon",
+     "blocks": [
+      {
+       "p": "Ural’s grandmother **Anna Walker**, the soldier’s widow, spent her last years in his parents’ house near Carbon. When she applied for a Confederate widow’s pension in 1910, the form asked what property she owned. The answer written in was “Nothing.” She died there on June 30, 1926.",
+       "s": [
+        "pensionWalker"
+       ]
+      },
+      {
+       "p": "About five o’clock on a Friday morning in April 1932, Ural’s father, **Wiley Washington McCollum**, went to light the kitchen stove on his farm southwest of Carbon. A jug of kerosene exploded. The day before, he had received a government crop loan and spent it on seed and feed. The fire took the house, the seed, the feed and the meat in the smokehouse. He died the next morning at his sister’s home.",
+       "s": [
+        "fire",
+        "long"
+       ]
+      },
+      {
+       "p": "It was the third year of the Great Depression, and federal seed loans were keeping many Texas farmers planting. The rest of the family got out unhurt. Ural went where the work was. By 1950 he was at Kermit, far out in the West Texas oil fields, running a well-servicing rig fifty-six hours a week.",
+       "s": [
+        "fire",
+        "naraWinkler",
+        "rblackie1975"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Cotton on the South Plains",
+     "blocks": [
+      {
+       "p": "West of the oil country the plow was turning the high, flat grassland around Lubbock into cotton fields. Author and Callie McMillan, Derek’s 3rd great-grandparents, moved from Desdemona to Lynn County in 1923. Author’s father, **John T. McMillan**, died at O’Donnell just after midnight on November 2, 1932, and the O’Donnell Index called him “Grandpa McMillan.”",
+       "s": [
+        "callie",
+        "rodi32"
+       ]
+      },
+      {
+       "p": "In 1927 the McMillans’ eldest daughter, **Lillie Mae**, had a daughter in Lynn County: **Ula Dee**, Derek’s great-grandmother. A transcribed birth record names the father as **Jack Weems Henderson**, a cotton farmer’s son from Goldthwaite. The marriage did not last. On Friday, October 13, 1933, Lillie Mae married Foy Todd before a justice of the peace in Tahoka, and Ula grew up in the Todd household.",
+       "s": [
+        "birth",
+        "wedding",
+        "foy"
+       ]
+      },
+      {
+       "p": "Jack’s father, **Charlie Henderson**, and an uncle had married two Weems sisters, so the two Henderson families were double cousins. Charlie and Mary Lucy raised eight children and farmed near Brownfield.",
+       "s": [
+        "rdraftjack40",
+        "rtch43",
+        "rcen1910hend"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "McMillans reach Lynn County",
+         "1923"
+        ],
+        [
+         "Lynn County farms, 1930",
+         "2,138"
+        ],
+        [
+         "Lynn County farms, 1940",
+         "1,471"
+        ]
+       ]
+      },
+      {
+       "aside": "The Dust Bowl of the 1930s was the worst drought and wind erosion in the nation’s history. Plowed-up grassland on the southern plains blew away in black clouds, and hundreds of thousands of people left the region. Lynn County lost almost a third of its farms in ten years, and tenant farmers took the worst of it.",
+       "title": "Meanwhile in America"
+      },
+      {
+       "p": "The Brasher brothers farmed through the same years. In 1930 Clarence and Annis were in Cochran County, on the New Mexico line, with “Hellen R.,” five, at home. By April 1940 they were on a rented farm back in Eastland County, and Helen, sixteen, had finished the eighth grade.",
+       "s": [
+        "rcen1930brasher",
+        "naraHelen3A"
+       ]
+      },
+      {
+       "p": "Malcolm and Edna raised seven children in Kent County and near Spur. Edna’s father, James Joseph Paxton, the minister’s son, came from Missouri in old age. The Texas Spur reported that he died on April 4, 1938, at the home of his daughter, Mrs. M. H. Brasher, in the Steel Hill community, aged eighty.",
+       "s": [
+        "robitmhb66",
+        "paxton38",
+        "edna"
+       ]
+      },
+      {
+       "photo": 42,
+       "caption": "Farmers in town at Spur, Texas, in 1939, photographed by Russell Lee for the Farm Security Administration. The Brashers farmed near Spur in these years. Setting only: no family member is identified. Library of Congress."
+      }
+     ]
+    },
+    {
+     "heading": "New faces at Tahoka High",
+     "blocks": [
+      {
+       "p": "In the spring of 1942 **Prentice Brasher**, Malcolm and Edna’s son, was on the Spur football roster and finished junior high there with his sister Onetta. That winter the two enrolled at Tahoka High School, in Lynn County.",
+       "s": [
+        "rspur1942",
+        "rdct1942",
+        "rlcn1943"
+       ]
+      },
+      {
+       "p": "The school column of the Lynn County News introduced them on January 8, 1943, under “New Faces.” He was sixteen. “Prentice has grey eyes and black hair and wants time out sometime to play football, his favorite sport.” He had signed up for business, history, English, vocational agriculture and literature.",
+       "s": [
+        "rlcn1943"
+       ]
+      },
+      {
+       "pull": "He was sixteen, new in town, and wanted time out to play football."
+      },
+      {
+       "p": "The country had been at war for thirteen months. Eighteen months after that column ran, the Army inducted Prentice at Lubbock. In Eastland County, Ural and Loreta’s son **Alton McCollum**, Derek’s other great-grandfather on this side, was a few months older. Their war belongs to a later chapter.",
+       "s": [
+        "rprenticemr",
+        "raltondraft"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "The doubloon",
+     "blocks": [
+      {
+       "p": "Every family has a legend, and the Brashers have a good one. In 1787 a New York goldsmith named Ephraim Brasher struck gold coins stamped with his initials, EB. They are among the most valuable American coins, and one sold in 2005 for $2,415,000. Family tradition says these Brashers are his kin.",
+       "s": [
+        "coinSmith",
+        "coinY"
+       ]
+      },
+      {
+       "p": "The records do not support it. Ephraim was baptized in New York’s Dutch Reformed church in 1744. Derek’s Brashers were in Shelby County, Alabama, before the Civil War. In its 1850 census about seventy-five people carried the name, and of those born outside Alabama nearly all came from South Carolina and not one from New York. No document joins the two families.",
+       "s": [
+        "coinE",
+        "xshelby1850",
+        "rwikitreebrasher"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "between-two-oceans",
+   "title": "Between Two Oceans",
+   "era": "1859–1967",
+   "place": "Natchez, Washington and the Panama Canal Zone",
+   "teaser": "A Treasury clerk born at Natchez went to Panama in 1907 to help pay the men digging the canal. His granddaughter grew up in an American town in the tropics that no longer exists, and married the son of a cook from the Russian Empire.",
+   "cover": {
+    "photo": 4
+   },
+   "people": [
+    46,
+    47,
+    93,
+    187,
+    94,
+    95,
+    22,
+    23,
+    11,
+    10,
+    20,
+    21,
+    40,
+    41
+   ],
+   "sections": [
+    {
+     "heading": "A clerk from Natchez",
+     "blocks": [
+      {
+       "p": "On July 1, 1883, the federal government printed its list of everyone on its payroll. In the Treasury’s Second Auditor’s Office is **Joseph C. Wood**: born in Mississippi, appointed from Mississippi, $1,200 a year. He is Derek’s 3rd great-grandfather. His obituary says he was born at Natchez on December 16, 1859, and hired on August 19, 1882.",
+       "s": [
+        "rofreg1883",
+        "bpanam1929"
+       ]
+      },
+      {
+       "p": "That was five months before Congress passed the Pendleton Act, which began replacing patronage jobs with examinations. The Second Auditor’s clerks checked the Army’s accounts, and Wood stayed twenty-four years. The 1889 register lists him at the same salary, and Washington directories of 1893, 1894 and 1898 follow him along M Street Northwest.",
+       "s": [
+        "rofreg1889",
+        "rboyd1893",
+        "rboyd1894",
+        "rboyd1898"
+       ]
+      },
+      {
+       "photo": 55,
+       "caption": "Natchez on its bluff above the Mississippi, photographed in 1864, five years after Joseph Wood was born there. It shows the town, not his family or their house. Library of Congress."
+      },
+      {
+       "p": "The census of June 1880 probably shows where he came from. In the Third Ward of Natchez it lists Martha Wood keeping house for three sons: Joseph C., twenty, and Robert W., eighteen, both teaching school, and Edward, sixteen, still a pupil. Her widowed mother, Clara Gordon, sixty, lived with them.",
+       "s": [
+        "rcen1880natchez"
+       ]
+      },
+      {
+       "p": "The census taker recorded Martha and her sons as mulatto and Clara Gordon as Black. Martha was born in Mississippi in the early 1840s, two decades before emancipation; no record read so far says whether she was born free or enslaved. Her sons grew up during Reconstruction, when Natchez opened public schools for Black children. Later records, in Washington and the Canal Zone, list Joseph as white.",
+       "s": [
+        "rcen1880natchez",
+        "wood20"
+       ]
+      },
+      {
+       "aside": "The name, middle initial, town and age all match, and the Treasury listed its clerk as appointed from Mississippi. No record yet names his parents, and part of the 1880 census of Natchez is unread, so a second Joseph Wood of that age is not ruled out. The household is graded probable.",
+       "title": "How we know"
+      }
+     ]
+    },
+    {
+     "heading": "Charlotte of Millboro",
+     "blocks": [
+      {
+       "p": "In July 1901, his obituary says, Joseph married **Charlotte Withrow** of Millboro, Virginia. The family called her Lottie, and she is Derek’s 3rd great-grandmother. Their daughter Clara was born in Washington in 1902.",
+       "s": [
+        "bpanam1929",
+        "wood20"
+       ]
+      },
+      {
+       "p": "She was very probably the Lottie Jane Withrow, aged three, whom the 1880 census found in the mountains of Bath County, Virginia. Her father, John E. Withrow, worked in lumbering. Ten children were at home, and the youngest, nine days old, had no name yet.",
+       "s": [
+        "rcen1880withrow",
+        "bcen1880withrow"
+       ]
+      },
+      {
+       "p": "A printed abstract of the Rockbridge County register has John, a hatter’s son, marrying Talitha Ailstock on April 5, 1864, in the last full year of the Civil War. By June 1900 a Lottie Withrow, twenty-three and single, was living with her married sister on H Street in Washington.",
+       "s": [
+        "rwithrow1864",
+        "bcen1870withrow",
+        "rcen1900withrow"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "The pay office at Empire",
+     "blocks": [
+      {
+       "p": "On February 3, 1907, Joseph Wood started work on the Isthmus of Panama. He had transferred that January to the Isthmian Canal Commission, as a clerk in its Disbursing Office at Empire, a town on the edge of Culebra Cut.",
+       "s": [
+        "rcanalmedal",
+        "bpanam1929",
+        "xoffreg1907"
+       ]
+      },
+      {
+       "p": "The United States had taken over the canal works in 1904, on a strip ten miles wide leased from the new Republic of Panama. Tens of thousands of laborers, most of them from the Caribbean islands, spent ten years cutting a path between the oceans. It opened in August 1914 and shortened the voyage from New York to San Francisco by nearly 8,000 miles."
+      },
+      {
+       "p": "All of those men had to be paid. They were split between a “gold roll,” mostly white Americans, and a “silver roll,” mostly Black West Indians and Panamanians, with different pay, housing and stores. By 1913 the Commission’s directory lists J. C. Wood as chief clerk of the Disbursing Office. He earned the Canal Medal, given for two years of service during construction.",
+       "s": [
+        "xcanaldir13",
+        "rcanalmedal",
+        "canalGov",
+        "zone48"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Treasury clerk",
+         "1882–1907"
+        ],
+        [
+         "Reached the Isthmus",
+         "February 3, 1907"
+        ],
+        [
+         "Chief clerk, Disbursing Office",
+         "By 1913"
+        ],
+        [
+         "Children",
+         "Eight, five born in the Zone"
+        ]
+       ]
+      },
+      {
+       "p": "Charlotte followed in 1907 with three children, her obituary says, and went back to the States only once, in 1939. The 1920 census of Ancon lists Joseph, Lottie and eight children, five of them born in the Zone. Joseph died at Gorgas Hospital on March 25, 1929. The Panama American put his obituary on its front page.",
+       "s": [
+        "rcanalrec1967",
+        "wood20",
+        "bpanam1929",
+        "woodCorozal"
+       ]
+      },
+      {
+       "photo": 62,
+       "caption": "The grounds of Ancon Hospital about 1910. It was later renamed Gorgas, and Joseph Wood died there in 1929. A view of the setting only. Wellcome Collection."
+      }
+     ]
+    },
+    {
+     "heading": "Green Stockings and The Parrakeet",
+     "blocks": [
+      {
+       "photo": 17,
+       "caption": "Clara Wood in the 1920 Balboa annual, which names her. The Zonian, 1920."
+      },
+      {
+       "p": "The Zone was an American company town in the tropics. The government owned the houses, the schools, the clubhouses and the commissary stores. **Clara Wood**, Derek’s 2nd great-grandmother, grew up in it. In the Balboa High School annual for 1920 she plays Lady Trenchard in the class comedy, Green Stockings.",
+       "s": [
+        "woodPortrait",
+        "woodCast"
+       ]
+      },
+      {
+       "p": "In February 1922 she married **Craig Sidney Neville**, a Kentucky-born accountant for the Canal. He rose to chief of the section that kept the inventory for the commissaries, and in 1929 he was master of the Chagres Masonic lodge. Clara became a law clerk in the Canal’s legal office.",
+       "s": [
+        "woodMarriage",
+        "craig",
+        "lodge",
+        "woodOffice"
+       ]
+      },
+      {
+       "aside": "Every record made in Craig Neville’s lifetime says Kentucky. The California death index says Arizona, and his parents have not been found. The Canal’s newspaper credited him with 32 years of Canal service but 35 of government service, and the 1950 census marks him a veteran of some time other than the World Wars. That service is unidentified.",
+       "title": "Still open"
+      },
+      {
+       "p": "Their daughter **Barbara Ann Neville**, Derek’s great-grandmother, was born at Ancon on August 13, 1926. The 1944 annual shows her as exchange editor of the school paper, The Parrakeet, and manager of the Student Employment Bureau.",
+       "s": [
+        "a11",
+        "bob15",
+        "bob27",
+        "bob29"
+       ]
+      },
+      {
+       "photo": 7,
+       "caption": "Exchange editor Barbara Neville, with the paper’s news editor, looks over a story for The Parrakeet, Balboa High School, 1944. The Zonian, 1944 · AOSHS."
+      },
+      {
+       "p": "Her high school years were spent inside an armed camp. The canal let the Navy move between oceans in days, which made it a target. The Army garrison grew from about 13,500 men in early 1939 to some 22,000 by mid-1940, and from June 1940 the defenses stood on alert against air attack.",
+       "s": [
+        "xcanaldefense"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "A cook from the Bug River",
+     "blocks": [
+      {
+       "p": "The war brought a Navy bandsman from Texas to the Zone. **Keith Dale Ryll**, Derek’s great-grandfather, enlisted in the Naval Reserve at Dallas on December 3, 1941, four days before Pearl Harbor, as a musician second class. The muster rolls keep him at Balboa and Coco Solo from June 1942 to September 1945. He and Barbara married in Los Angeles County in October 1944.",
+       "s": [
+        "rkeithmuster",
+        "rMarriage"
+       ]
+      },
+      {
+       "p": "His father had come much farther. **Andrew Carl Ryll**, Derek’s 2nd great-grandfather, gave his birthplace as “Domachews, Russia,” and his birth as August 1888. That is Domachevo, now in Belarus. He was probably the Andreas Ryl baptized that month at Neudorf, a Lutheran farming colony a few miles away on the Bug River, the first child of Karl Ryl and Susanna Rosin.",
+       "s": [
+        "nd17",
+        "owRyllBapt1888",
+        "owRyllMarr1887"
+       ]
+      },
+      {
+       "aside": "Neudorf’s people had German roots, prayed in Polish and spoke the local dialect at home, which may be why American records call Andrew all three by turns. No American record yet names his parents, so the Neudorf baptism is a likely match, not a proved one.",
+       "title": "Russian, Polish or German"
+      },
+      {
+       "p": "He reached America about 1905. In June 1917 he registered for the draft in Cavalier County, North Dakota, and on December 15 he enlisted. The Army made him a musician second class in the Headquarters Detachment of the 111th Engineers, 36th Division, the Texas and Oklahoma division, then training at Fort Worth.",
+       "s": [
+        "rcen1930ryll",
+        "owRyllDraftList1917",
+        "rryllheadstone",
+        "r111eng"
+       ]
+      },
+      {
+       "p": "The detachment sailed for France on July 30, 1918, and the regiment served as corps engineers at St. Mihiel and in the Meuse-Argonne, the two great American offensives of that autumn. Andrew’s papers give his rank and his dates, to June 18, 1919. His name has not been checked on the ship’s list, so no battle is placed beside it.",
+       "s": [
+        "rryllheadstone",
+        "rryllstone",
+        "r111eng"
+       ]
+      },
+      {
+       "pull": "Father and son held the same rating, musician second class, one war apart."
+      },
+      {
+       "p": "He stayed in Fort Worth as a café cook, and Keith was born there in 1922. The 1930 census found Andrew and his wife **Goldie**, born a Wyant in Missouri, cooking for a railroad camp of about ninety-five men at Normangee, Texas, with seven-year-old “Kieth.” By 1940 Andrew was divorced and ran his own restaurant in Denison, where he died in 1947.",
+       "s": [
+        "bcen1920ryll",
+        "rcen1930ryll",
+        "naraRyll1940",
+        "rryllstone"
+       ]
+      },
+      {
+       "photo": 56,
+       "caption": "A café doorway in Denison, Texas, in March 1940, a month before the census listed A. C. Ryll there as a restaurant owner. It is not his restaurant. Russell Lee · Library of Congress."
+      }
+     ]
+    },
+    {
+     "heading": "Santa Claus Lane",
+     "blocks": [
+      {
+       "p": "After the war Keith and Barbara went back to the Zone. The 1950 census found them at Cocoli, a town built for the workers on a third set of locks that the war left unfinished. Keith managed a government restaurant for the Clubhouse Division, and Barbara was a clerk-typist in Personnel. Their daughter **Sandra** is Derek’s grandmother.",
+       "s": [
+        "naraCocoli",
+        "thirdLocks"
+       ]
+      },
+      {
+       "p": "In Balboa, Craig and Clara Neville had Clara’s widowed mother, Charlotte, in the house. Every December the fourteen families of their street, Oleander Place, turned it into Santa Claus Lane. In 1951 the Canal’s newspaper listed the Nevilles among the neighbors repainting the reindeer.",
+       "s": [
+        "naraNeville",
+        "lane",
+        "photoLane"
+       ]
+      },
+      {
+       "photo": 20,
+       "caption": "Santa Claus Lane on Oleander Place, Balboa, in a later season than the one described. No single house is identified as the Nevilles’. The Panama Canal Review, January 1954."
+      },
+      {
+       "p": "Craig retired at the end of February 1955 and left for Phoenix. The Rylls moved to Arizona that year too. Keith, going by Dale, sold for a Phoenix liquor wholesaler from 1957 and won its sales award in 1968. He died in May 1969, at forty-seven, and Barbara in 1988.",
+       "s": [
+        "craig",
+        "rabj57",
+        "rabj68",
+        "ry"
+       ]
+      },
+      {
+       "p": "Clara left one piece of writing in her own voice. In January 1964 she was visiting her mother in the Zone when the flag riots began, and four days later she wrote down what she had seen. Her congressman had it printed in the Congressional Record. It is one side’s account of riots that left about two dozen dead.",
+       "s": [
+        "rcongrec64"
+       ]
+      },
+      {
+       "p": "Charlotte Wood left that year, after fifty-seven years on the Isthmus, and died in California in August 1967, aged ninety-one. The Zone itself was dissolved in 1979, and on the last day of 1999 Panama took over the canal. Sandra married **William B. Belfield Jr.**, the son of a wounded infantryman from Baltimore.",
+       "s": [
+        "rcanalrec1967",
+        "tree"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "drafted-from-baltimore",
+   "title": "Drafted from Baltimore",
+   "era": "1784–1993",
+   "place": "Baltimore, Italy and West Texas",
+   "teaser": "A raft master’s daughter from Bavaria and a stevedore from Hanover made a Baltimore family. In 1942 the Army drafted the Virginian who married into it, and nineteen months later he was carried off a hill in Italy.",
+   "cover": {
+    "photo": 1
+   },
+   "people": [
+    37,
+    74,
+    75,
+    148,
+    149,
+    150,
+    151,
+    300,
+    301,
+    302,
+    303,
+    36,
+    38,
+    39,
+    18,
+    19,
+    8,
+    9,
+    12,
+    13,
+    14,
+    30
+   ],
+   "sections": [
+    {
+     "heading": "One in the morning at Unterrodach",
+     "blocks": [
+      {
+       "photo": 59,
+       "caption": "St. Michael’s Lutheran church at Unterrodach, Bavaria, the parish where Margaretha Wich was baptized in 1847. A modern photograph of the setting. Störfix · Wikimedia Commons · CC BY-SA 3.0 DE."
+      },
+      {
+       "p": "The Lutheran register of Unterrodach, a village on the Rodach river in northern Bavaria, records a birth at one in the morning on July 25, 1847. The child was **Margaretha Wich**, fifth child of the raft master Johann Simon Wich, baptized a week later. She is Derek’s 3rd great-grandmother.",
+       "s": [
+        "runterrodach1847"
+       ]
+      },
+      {
+       "p": "Unterrodach lived on timber. Its men cut spruce and fir in the Franconian Forest, bound the trunks into rafts and floated them down the Rodach to the Main, a trade that could keep them away for months. A Floßherr, or raft master, owned the wood and hired the raftsmen.",
+       "s": [
+        "rkulturfloesserei"
+       ]
+      },
+      {
+       "p": "Margaretha’s father was a raft master, and so were both her grandfathers, Simon Wich and Georg Eber. So many families shared those two surnames that the pastor added bynames to tell them apart. Her father’s people were the Wich “Fähndrich,” her mother’s the Eber “Stumpf.”",
+       "s": [
+        "runterrodach1839",
+        "runterrodach1814",
+        "runterrodach1816"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Born",
+         "July 25, 1847, at 1 a.m."
+        ],
+        [
+         "Father and both grandfathers",
+         "Raft masters"
+        ],
+        [
+         "Line proved back to",
+         "Marriages of 1784 and 1791"
+        ]
+       ]
+      },
+      {
+       "p": "The registers carry her line back four generations. Her parents married on July 16, 1839. Her mother’s parents, the raftsman Georg Eber and Margaretha Trapper, married on February 15, 1816, eight months after Waterloo. Their own parents had married in the same village in 1784 and 1791.",
+       "s": [
+        "runterrodach1839",
+        "runterrodach1816m",
+        "runterrodach1784m",
+        "runterrodach1791m"
+       ]
+      },
+      {
+       "photo": 60,
+       "caption": "A raft master’s house of 1816 on the church square at Unterrodach, photographed in 2021. It shows the kind of household the village’s raft masters kept. No ancestor is known to have lived in it. Kronach Fotos · Wikimedia Commons · CC BY-SA 4.0."
+      }
+     ]
+    },
+    {
+     "heading": "Walker Street",
+     "blocks": [
+      {
+       "p": "In 1869, at about twenty-two, Margaretha left for Baltimore. Bremen steamers had begun running straight to the railroad piers at Locust Point the year before, and the city was becoming one of the country’s busiest immigrant ports. There she married **Johann Heinrich Brüning**, John H. Bruening in American records, Derek’s 3rd great-grandfather.",
+       "s": [
+        "rcen1900bru",
+        "bmsa1926marg"
+       ]
+      },
+      {
+       "p": "He was probably the boy born on January 22, 1838, at Armsen, a farming village near Verden in the Kingdom of Hanover. That boy’s father, a cottager, died suddenly when his son was thirteen.",
+       "s": [
+        "owOfbBruening",
+        "owOfbText"
+       ]
+      },
+      {
+       "p": "Baltimore directories list John from the 1870s as a laborer at 22 Walker Street and by 1890 as a stevedore, loading and unloading ships. By 1900 he was a citizen and owned his house on East Preston Street. Margaretha had borne ten children, nine of them living.",
+       "s": [
+        "owDirBalt",
+        "rcen1880bruning",
+        "rcen1900bru"
+       ]
+      },
+      {
+       "photo": 57,
+       "caption": "The immigrant depot at Locust Point, Baltimore, with a Bremen steamer alongside, in 1870, the year after Margaretha arrived. Her ship and landing place are not known. New York Public Library."
+      },
+      {
+       "aside": "The parish book of Verden has one Johann Heinrich Brüning born in those years. His birth month and year match the 1900 census, the censuses say Hanover, and the family tree names Armsen. No American record naming his parents has been found, so Armsen is probable. Margaretha’s case is firmer: her Baltimore death certificate gives the birth date in the Unterrodach register and names her parents.",
+       "title": "How we know"
+      },
+      {
+       "p": "A second German couple gave Derek his other Baltimore line. **Charles F. Lutz**, a shoemaker, had come in 1851 at seventeen, in the wave that left the German states after the failed revolutions of 1848. His wife **Fredericka** arrived in 1858 at fourteen. In 1900 he owned his house free of mortgage, and by 1912 she kept a grocery on North Port Street.",
+       "s": [
+        "rcen1900lutz",
+        "owDirBalt"
+       ]
+      },
+      {
+       "p": "The families joined in the next generation. John S. Bruening, the stevedore’s son, worked metal all his life, as blacksmith, ironworker, patternmaker and machinist. He married Nellie Lutz, the shoemaker’s daughter, who was sewing shirts at nineteen. Their daughter **Marguerite**, born about 1915, is Derek’s great-grandmother.",
+       "s": [
+        "rcen1900bru",
+        "rcen1900lutz",
+        "nellie49",
+        "marg"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Up the Chesapeake",
+     "blocks": [
+      {
+       "photo": 1,
+       "caption": "William Benjamin Belfield and Marguerite on the front steps, undated. Someone looks out from the doorway behind them. Family collection."
+      },
+      {
+       "p": "The man Marguerite married came up the bay from Virginia. **William Benjamin Belfield**, Derek’s great-grandfather, was born on June 14, 1916, in Lancaster County. His draft card names the place as Senora. He is the last Belfield in this history born on the Northern Neck, and his father died when he was seven.",
+       "s": [
+        "rwbdraft",
+        "wj",
+        "rcen1920belf"
+       ]
+      },
+      {
+       "p": "Lancaster County had long looked to Baltimore. Steamboats called at its landings until a great storm in August 1933 tore many of them away. Through the 1930s people from the rural Chesapeake moved to the city by the tens of thousands for work, and by 1940 William was one of them.",
+       "s": [
+        "baystudy",
+        "rwbdraft"
+       ]
+      },
+      {
+       "p": "His card is dated October 16, 1940, the first registration day of the country’s first peacetime draft. It has him working at Wagner’s Food Store, six feet one, wearing glasses, with his mother, Mrs. Cirdie Mildred Uhlhorn, as next of kin. On October 5, 1942, the Army took him. The enlistment record calls him married.",
+       "s": [
+        "rwbdraft",
+        "xenlist42"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Company I, Hills 66 and 69",
+     "blocks": [
+      {
+       "p": "The Army put him in a rifle company: private first class, Company I, 339th Infantry, 85th Division, one of the first divisions built from draftees. The company’s morning reports show him at Fort Dix, New Jersey, in October 1943.",
+       "s": [
+        "xwbva",
+        "xwbmr43"
+       ]
+      },
+      {
+       "p": "The reports give the company’s road to the front, though they do not name him along the way. It sailed from Newport News on Christmas Eve 1943, landed at Casablanca on January 2 and trained in Algeria. On March 14 it came ashore in Italy, and three days later it was in the line near Castelforte.",
+       "s": [
+        "rwbmr44jan",
+        "rwbmr44mar"
+       ]
+      },
+      {
+       "p": "The Allies had been stuck for months below Rome, in front of a belt of German defenses called the Gustav Line. On the night of May 11, 1944, they attacked along its whole length. Company I’s report for May 12 reads: “Attack started at 2300, 11 May 44.”",
+       "s": [
+        "rwbmr44may"
+       ]
+      },
+      {
+       "pull": "Engaged in heavy fighting with the enemy. Extent of casualties unknown. Morale good.",
+       "who": "Company I morning report, May 14, 1944"
+      },
+      {
+       "p": "The report of May 13 says the battalion took Hills 66 and 69, near Minturno, “but could not hold Hill 66, due to extremely heavy casualties.” The entry for May 14, quoted above, is three short sentences. That was the day William was hit.",
+       "s": [
+        "rwbmr44may",
+        "rwbmr44"
+       ]
+      },
+      {
+       "p": "Three days later, with the company pulled back to Scauri, the clerk entered one line for him: to the 56th Evacuation Hospital, seriously wounded in action as of May 14. His upper right arm was broken by a penetrating wound and his spine badly bruised. The line gave way that week, and Rome fell on June 4.",
+       "s": [
+        "rwbmr44",
+        "rwbhosp"
+       ]
+      },
+      {
+       "p": "On June 21 he was ordered aboard the hospital ship Acadia as a litter patient, a man who had to be carried. She landed him at Charleston on July 5. He spent five months at Ashford General Hospital in West Virginia, the Greenbrier resort turned Army hospital, and was discharged for disability on December 14, 1944.",
+       "s": [
+        "rwbhosp",
+        "army"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Unit",
+         "Company I, 339th Infantry"
+        ],
+        [
+         "Wounded",
+         "May 14, 1944, near Minturno"
+        ],
+        [
+         "Came home on",
+         "Hospital ship Acadia"
+        ],
+        [
+         "Served",
+         "2 years, 2 months, 9 days"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Texas in the same war",
+     "blocks": [
+      {
+       "photo": 3,
+       "caption": "Alton Ray McCollum in his Army uniform. The print carries his name across the top. Family collection."
+      },
+      {
+       "p": "**Alton Ray McCollum**, Derek’s great-grandfather on his mother’s side, was eighteen when he married on April 22, 1944. His bride was born Helen Ruth Brasher and was known to the family as Helen Jordan. Fifty-four days later he was in the Army.",
+       "s": [
+        "hel1944mar",
+        "raltonmr",
+        "raltondraft"
+       ]
+      },
+      {
+       "p": "It trained him as a cavalryman at Fort Riley, Kansas, and sent him to Troop E, 107th Cavalry Reconnaissance Squadron. On April 1, 1945, at Chateaubriant, France, he made private first class, in a week the troop recorded as “fulfilling combat mission.” By May 30 the troop was at Nesselwang, Germany. He came home in January 1946.",
+       "s": [
+        "raltonmr"
+       ]
+      },
+      {
+       "p": "**Prentice Brasher**, another great-grandfather, was inducted at Lubbock at eighteen in July 1944. On March 19, 1945, he joined the 475th Infantry at Kutkai, Burma, as a rifleman. The regiment had finished its fight to reopen the Burma Road weeks earlier. He went on with it to China and made private first class there.",
+       "s": [
+        "rprenticemr",
+        "rprenticedraft"
+       ]
+      },
+      {
+       "pull": "All four of Derek’s great-grandfathers were in uniform in the Second World War."
+      },
+      {
+       "p": "**Jack Weems Henderson**, Derek’s 2nd great-grandfather, was thirty-seven when he joined the 1107th Bombardier Training Squadron at Childress, Texas, in January 1943. His mother died that March, and the reports show him sent on furlough two days later. He went into hospital in April and was discharged for disability in August.",
+       "s": [
+        "rjackmr43",
+        "rtch43"
+       ]
+      },
+      {
+       "p": "Keith Ryll, as the last chapter told, spent the war in the Canal Zone as a Navy musician. The McMillans of Lynn County, the family of Derek’s 2nd great-grandmother Lillie Mae, had three children in uniform at once in November 1944: Sergeant John in the India-Burma theater, Sergeant Woodrow at Camp Hood, and Corporal Hattie of the Women’s Army Corps in California.",
+       "s": [
+        "rkeithmuster",
+        "tbar44"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "The repair bench",
+     "blocks": [
+      {
+       "photo": 0,
+       "caption": "William and Marguerite Belfield, dressed for an occasion the print does not name. Family collection."
+      },
+      {
+       "p": "William came home to Baltimore and Marguerite. The 1950 census found the family in the city and gave his trade: jewelry repairman in a retail jewelry store, forty hours a week. Six years after a wound that broke his right arm, he was doing close work with his hands.",
+       "s": [
+        "naraBalt19",
+        "naraBalt20",
+        "rwbhosp"
+       ]
+      },
+      {
+       "p": "Nellie Lutz Bruening died in February 1949, and her death notice names her married daughter, Marguerite Belfield. William and Marguerite’s son, **William B. Belfield Jr.**, is Derek’s grandfather.",
+       "s": [
+        "nellie49"
+       ]
+      },
+      {
+       "p": "Marguerite died in Maryland in 1985. William died in Phoenix on August 29, 1993, and was brought back for burial at Parkwood Cemetery in Baltimore. His father lies at Corrottoman Baptist Church in Virginia, down the same bay.",
+       "s": [
+        "marg85",
+        "wb",
+        "wj"
+       ]
+      },
+      {
+       "aside": "His Veterans Administration claim file, which the family can request, should hold the full account of his wound. The battalion journals of the 339th Infantry for May 11 to 14, 1944, at the National Archives, would place Company I on Hills 66 and 69 hour by hour.",
+       "title": "Still open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-airfields-stayed",
+   "title": "The Airfields Stayed",
+   "era": "1952–2020",
+   "place": "The Pacific, Japan and North Carolina",
+   "teaser": "A Navy supply run, a listening post near Russia and a Marine flight line on Okinawa. The family’s Cold War ends with a sergeant on Mount Suribachi, and the long view back from there.",
+   "cover": {
+    "photo": 15
+   },
+   "people": [
+    6,
+    7,
+    12,
+    13,
+    14,
+    28,
+    29
+   ],
+   "sections": [
+    {
+     "heading": "Two cargoes",
+     "blocks": [
+      {
+       "p": "The family remembers **Wayne Arthur Brasher**’s Navy years by what his ship carried. Going out, it hauled food for Americans serving overseas, and coming home it carried the dead. That is how his 2016 obituary tells it. The ship itself has not been identified.",
+       "s": [
+        "wayne"
+       ]
+      },
+      {
+       "p": "Wayne, Derek’s great-granduncle, was born at Spur, Texas, in 1934, a son of Malcolm and Edna Brasher and a younger brother of Derek’s great-grandfather Prentice. He served from 1952 to 1955, through the last year of the Korean War and the first years after it.",
+       "s": [
+        "wayne",
+        "edna"
+       ]
+      },
+      {
+       "p": "Those years mark a change. After 1945 American soldiers, sailors and airmen did not all come home. The Cold War, the long standoff with the Soviet Union, kept them at bases around Asia and Europe for more than forty years, and somebody had to feed them."
+      }
+     ]
+    },
+    {
+     "heading": "Listening north",
+     "blocks": [
+      {
+       "photo": 14,
+       "caption": "The antenna array at Misawa Air Base in 2014, decades after Jimmy’s service. It shows what a listening station looks like. His assignment to Misawa is not confirmed. U.S. Air Force · 141015-F-KR223-086."
+      },
+      {
+       "p": "**Jimmy Dale McCollum**, the son of Alton and Helen and Derek’s grandfather, was born at Rising Star, Texas, in 1948. His line at Dallas–Fort Worth National Cemetery gives the documented facts: sergeant, U.S. Air Force, Vietnam era. It does not say where he served.",
+       "s": [
+        "jim",
+        "rjimobit"
+       ]
+      },
+      {
+       "p": "His family’s memory does. Jimmy told them he worked in intelligence in northern Japan, listening to Soviet communications. No paper record found so far confirms the base, the unit or the job, which is common for work that was secret when it was done.",
+       "s": [
+        "a6",
+        "rjimobit"
+       ]
+      },
+      {
+       "p": "Northern Japan mattered because radio signals do not stop at borders. From the top of Japan the naval bases and airfields of the Soviet Far East were within earshot. A declassified National Security Agency history names two stations there: Misawa, in the north of the main island, and Wakkanai, at the tip of Hokkaido.",
+       "s": [
+        "nsa"
+       ]
+      },
+      {
+       "aside": "Jimmy’s discharge form, the DD-214, lists his specialty code and last unit. Next of kin can request it from the National Personnel Records Center. One page would confirm or correct the Japan story. Until then he is placed at no base and in no unit.",
+       "title": "How to find out"
+      },
+      {
+       "p": "In August 1968, a month past his twentieth birthday, Jimmy married **Meredith Jean Brasher** in Terry County, Texas. She was Prentice’s daughter and Wayne’s niece. Their daughter **Laura** is Derek’s mother, and she married **Robert Belfield**, whose family the last two chapters followed through the Canal Zone and Baltimore.",
+       "s": [
+        "press",
+        "taylor91"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "The island and the flight line",
+     "blocks": [
+      {
+       "p": "Far to the south of Japan’s main islands lies Okinawa. In the spring of 1945 it was the site of the last great battle of the Second World War. The United States governed it for twenty-seven years afterward and returned it to Japan on May 15, 1972.",
+       "s": [
+        "island",
+        "bases72"
+       ]
+      },
+      {
+       "pull": "In 1972 the government of Okinawa changed. The airfields stayed."
+      },
+      {
+       "p": "Okinawa is well under one percent of Japan’s land, yet it holds roughly seventy percent of the land set aside for the exclusive use of U.S. forces in the country. Futenma, the Marine Corps air station, sits in the middle of the city of Ginowan.",
+       "s": [
+        "bases72"
+       ]
+      },
+      {
+       "p": "**Derek Belfield** spent about eight years in Marine aviation. His work was aviation life support equipment, the survival gear aircrew depend on, and the planning of maintenance. He served on Okinawa and then at Cherry Point, North Carolina, an air station that opened in 1942, the year his great-grandfather was drafted.",
+       "s": [
+        "aviation"
+       ]
+      },
+      {
+       "photo": 15,
+       "caption": "A formation run on the flight line at Futenma, Okinawa, in 2019, during Derek’s years in Marine aviation. It is a scene from the island, not a picture of him. U.S. Marine Corps · 190528-M-KO203-008."
+      },
+      {
+       "p": "His own photographs date the middle of it. In July 2015 he was at sea aboard USS Bonhomme Richard, an amphibious assault ship, on his first deployment with a Marine Expeditionary Unit. That September he was among the sailors and Marines lining the flight deck as she came into an Australian port. By December he was on the flight line at Futenma, among MV-22 Ospreys.",
+       "s": [
+        "aviation"
+       ]
+      },
+      {
+       "p": "He was aboard the same ship on a second deployment when his promotion warrant was read on the hangar deck on February 1, 2016, making him a sergeant. That May he was attached to a detachment supporting the President’s visit to Japan. By July 2019, in North Carolina, he was a staff sergeant.",
+       "s": [
+        "aviation"
+       ]
+      },
+      {
+       "p": "The ship did not outlast his service by long. Bonhomme Richard burned at her pier in San Diego in July 2020 and was scrapped."
+      },
+      {
+       "facts": [
+        [
+         "Deployments aboard USS Bonhomme Richard",
+         "2"
+        ],
+        [
+         "Sergeant",
+         "February 1, 2016, at sea"
+        ],
+        [
+         "Staff sergeant",
+         "By July 2019"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Black sand",
+     "blocks": [
+      {
+       "p": "On July 9, 2016, Derek stood on the black sand beaches of Iwo Jima. He climbed Mount Suribachi the same day.",
+       "s": [
+        "aviation"
+       ]
+      },
+      {
+       "p": "In February 1945 some 70,000 Marines came ashore on those beaches to take an island of eight square miles. On the fifth day a patrol raised a flag on Suribachi, and the photograph became the best-known image of the war. The fighting went on for another month. Nearly 7,000 Americans died, and almost all of the Japanese garrison of about 20,000."
+      },
+      {
+       "p": "In the last week of that battle Prentice Brasher joined his regiment in Burma, and Alton McCollum’s troop was on its combat mission in France. Seventy-one years later their great-grandson climbed the mountain.",
+       "s": [
+        "rprenticemr",
+        "raltonmr",
+        "aviation"
+       ]
+      },
+      {
+       "photo": 16,
+       "caption": "Ordnance checks before takeoff at Cherry Point, North Carolina, in 2016. It shows the air station where Derek later served and a different specialty from his. U.S. Marine Corps · 160216-M-AI083-298."
+      }
+     ]
+    },
+    {
+     "heading": "The long view",
+     "blocks": [
+      {
+       "p": "Put the chapters end to end. The oldest names in this history are Yorkshire gentry of the 1500s, the Fairfaxes of Steeton, known from heralds’ pedigrees and a Victorian family history.",
+       "s": [
+        "owMarkham",
+        "owDugdaleClay2"
+       ]
+      },
+      {
+       "p": "The plainest are raftsmen on a Bavarian river. With them, probably, stand a cottager’s son from Hanover, a farmer’s son from a Lutheran colony on the Bug and a young schoolteacher in Reconstruction Natchez.",
+       "s": [
+        "runterrodach1847",
+        "owOfbBruening",
+        "owRyllBapt1888",
+        "rcen1880natchez"
+       ]
+      },
+      {
+       "facts": [
+        [
+         "Earliest names",
+         "Yorkshire, 1500s"
+        ],
+        [
+         "Most recent immigrant",
+         "Andrew Ryll, about 1905"
+        ],
+        [
+         "In uniform, 1941–1945",
+         "All four great-grandfathers"
+        ]
+       ]
+      },
+      {
+       "p": "Between them came Virginia planters whose wealth rested on the people they enslaved, and a 6th great-grandfather who signed a deed to free more than five hundred of them. After them came Texas farmers, oil-field hands, a Baltimore stevedore and a chief clerk in the Panama Canal’s pay office.",
+       "s": [
+        "revcarter3",
+        "rcen1900bru",
+        "xcanaldir13"
+       ]
+      },
+      {
+       "p": "One thread runs through all of it. A militia commission dated 1739, listed in a university finding aid. A captain of Richmond County militia, by his headstone, in the regiment that met British raiders in 1814. A private who left his Confederate regiment in 1862 and swore allegiance to the Union the next year.",
+       "s": [
+        "thomasCommission",
+        "r1812stones",
+        "rcsrgeorge"
+       ]
+      },
+      {
+       "p": "Then a bandsman in an engineer regiment in 1918, a rifleman carried off a hill in Italy, a cavalry trooper in France, a replacement in Burma, two Navy men, an airman and a Marine. All four of Derek’s great-grandfathers are in that list.",
+       "s": [
+        "rryllheadstone",
+        "rwbmr44",
+        "raltonmr",
+        "rprenticemr"
+       ]
+      },
+      {
+       "pull": "Most were privates and sergeants, and what survives of each is a line in a clerk’s report."
+      },
+      {
+       "p": "The paper trail is still growing. A death certificate in Texas, a marriage register in Virginia or a discharge form in St. Louis could turn a “probably” in these chapters into a fact, or into a different story. That has already happened more than once. For now the line runs from a hall in Tudor Yorkshire and a raft village on the Rodach to a Marine sergeant on Mount Suribachi in July 2016.",
+       "s": [
+        "owMarkham",
+        "runterrodach1847",
+        "rwithrow1864",
+        "aviation"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -122,6 +122,13 @@ const quests = [
     action: "Walk through it",
     cover: "/media/side-quests/perfect-house.jpg",
   },
+  {
+    href: "/side-quests/family-history/",
+    title: "Three centuries of an American family",
+    teaser: "I went looking for where my family came from. It goes back further than I expected, and somebody served in nearly every war.",
+    action: "Start the story",
+    cover: "/media/side-quests/family-history.jpg",
+  },
 ];
 
 /** What the dashed tiles say, in order, when the row under the newest essay is short. */

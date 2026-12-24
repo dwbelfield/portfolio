@@ -1,0 +1,697 @@
+{
+ "eras": [
+  {
+   "id": "tudor",
+   "war": "Wars of Tudor England",
+   "years": "1541–1588",
+   "note": "One line probably runs back to officers of Henry VIII and Elizabeth I. Every link this far back rests on printed pedigrees, so all of it is graded probable.",
+   "entries": [
+    {
+     "n": 16876,
+     "branch": "English army in Scotland",
+     "dates": "1541–1547",
+     "detail": "Sailed with the Emperor Charles V against Algiers in 1541, and was knighted on the field after the battle of Pinkie in 1547. Later Queen Elizabeth’s ambassador to Spain.",
+     "grade": "M",
+     "sources": [
+      "owDnbChaloner",
+      "owMarkham"
+     ]
+    },
+    {
+     "n": 67498,
+     "branch": "Lord Admiral of England",
+     "dates": "1552–1558",
+     "detail": "Governor of Calais in 1552 and 1553. Queen Mary made him Lord Admiral in 1554.",
+     "grade": "M",
+     "sources": [
+      "owDnbHoward",
+      "owDnbSheffield"
+     ]
+    },
+    {
+     "n": 16874,
+     "branch": "English fleet against the Armada",
+     "dates": "1588",
+     "detail": "Commanded a ship against the Spanish Armada under his uncle, the Lord Admiral.",
+     "grade": "M",
+     "sources": [
+      "owDnbSheffield",
+      "owMarkham"
+     ]
+    },
+    {
+     "name": "Charles Howard, 1st Earl of Nottingham",
+     "relation": "13th-great-granduncle",
+     "branch": "Lord High Admiral",
+     "dates": "1588",
+     "detail": "Commanded the whole English fleet against the Spanish Armada. He was a brother of Douglas Howard, a probable ancestor.",
+     "grade": "M",
+     "collateral": true,
+     "sources": [
+      "owDnbHoward"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pequot",
+   "war": "Pequot War and King Philip’s War",
+   "years": "1637–1676",
+   "note": "On my mother’s side, the Ives men of Connecticut married into families that had been in New England since the 1630s. The links down from these men are graded probable.",
+   "entries": [
+    {
+     "n": 12802,
+     "branch": "Connecticut colony forces",
+     "dates": "1637 and 1675–1676",
+     "detail": "Fought in the Pequot War of 1637 as a young man. Almost forty years later he was captain of the New Haven County dragoons in King Philip’s War, in which his eldest son was killed.",
+     "grade": "M",
+     "sources": [
+      "ow2JacobusMerriman",
+      "ow2Merriman1914"
+     ]
+    },
+    {
+     "n": 6404,
+     "branch": "Farmington militia, Connecticut",
+     "dates": "1678–1695",
+     "detail": "Made ensign of the town’s militia in 1678, lieutenant in 1693 and captain in 1695.",
+     "grade": "M",
+     "sources": [
+      "ow2Andrews1875",
+      "ow2Savage2"
+     ]
+    },
+    {
+     "n": 6406,
+     "branch": "Wallingford militia, Connecticut",
+     "dates": "after 1674",
+     "detail": "An ensign in the town’s militia, and by trade a carpenter, joiner and blacksmith.",
+     "grade": "M",
+     "sources": [
+      "ow2JacobusRoyce",
+      "ow2Savage3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ecw",
+   "war": "English Civil War",
+   "years": "1642–1651",
+   "note": "King against Parliament. The family had men on Parliament’s side, including one who did not come home.",
+   "entries": [
+    {
+     "n": 4218,
+     "branch": "Parliament’s army, colonel",
+     "dates": "1642–1644",
+     "detail": "Raised a regiment for Parliament. He commanded horse at Nantwich and a brigade of foot at Marston Moor, was wounded relieving Montgomery Castle on September 18, 1644, and died the next day.",
+     "grade": "M",
+     "sources": [
+      "owDnbFairfax",
+      "owMarkham"
+     ]
+    },
+    {
+     "name": "Thomas Fairfax, 3rd Lord Fairfax",
+     "relation": "First cousin of Sir William Fairfax",
+     "branch": "Parliament’s New Model Army",
+     "dates": "1642–1650",
+     "detail": "Commander-in-chief of Parliament’s army. His mother and Sir William’s mother were sisters.",
+     "grade": "M",
+     "collateral": true,
+     "sources": [
+      "owDnbFairfax",
+      "owMarkham"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colonial",
+   "war": "Colonial militia and offices",
+   "years": "1650–1775",
+   "note": "In colonial Virginia and Maryland the men who ran the county court usually commanded its militia too. These are offices and commissions, not campaigns.",
+   "entries": [
+    {
+     "n": 8202,
+     "branch": "Northumberland County, Virginia",
+     "dates": "by 1655",
+     "detail": "Held the rank of colonel at Chicacoan on the Potomac, the first English settlement on the Northern Neck.",
+     "grade": "M",
+     "sources": [
+      "owgrant2023"
+     ]
+    },
+    {
+     "n": 1040,
+     "branch": "Chesapeake guard sloop",
+     "dates": "1680s",
+     "detail": "Came to Virginia with the governor, Lord Culpeper, in 1680 and commanded a sloop that watched the Chesapeake for pirates and smugglers.",
+     "grade": "M",
+     "sources": [
+      "owjones1891",
+      "owlocjones"
+     ]
+    },
+    {
+     "name": "Robert “King” Carter",
+     "relation": "8th great-grandfather",
+     "branch": "Virginia militia and Council",
+     "dates": "1690–1732",
+     "detail": "Commander of the Lancaster and Northumberland militia, Speaker of the House of Burgesses, treasurer, and acting governor of Virginia in 1726–27.",
+     "grade": "H",
+     "sources": [
+      "revking"
+     ],
+     "n": 1048
+    },
+    {
+     "name": "Robert Carter III",
+     "relation": "6th great-grandfather",
+     "branch": "Virginia Council of State",
+     "dates": "1758–1776",
+     "detail": "Westmoreland County justice and Cople Parish vestryman from 1752, then a member of the Council of State until the Revolution.",
+     "grade": "H",
+     "sources": [
+      "revcarter3"
+     ],
+     "n": 262
+    },
+    {
+     "name": "Benjamin Tasker Sr.",
+     "relation": "7th great-grandfather",
+     "branch": "Maryland Council",
+     "dates": "1715–1768",
+     "detail": "Sheriff of Anne Arundel County, long-time president of Maryland’s Council, and the colony’s acting chief executive from May 1752 to August 1753.",
+     "grade": "H",
+     "sources": [
+      "rmsatasker"
+     ],
+     "n": 526
+    },
+    {
+     "name": "Dr. Joseph Belfield",
+     "relation": "8th great-grandfather",
+     "branch": "Richmond County, Virginia",
+     "dates": "1721–1728",
+     "detail": "A surgeon, by family tradition Devon-born and once of the Royal Navy, who became a justice of Richmond County in 1721 and its sheriff in 1726–28.",
+     "grade": "H",
+     "sources": [
+      "carterBio"
+     ],
+     "n": 1024
+    },
+    {
+     "name": "Thomas Wright Belfield",
+     "relation": "7th great-grandfather",
+     "branch": "Virginia militia",
+     "dates": "commissioned August 6, 1739",
+     "detail": "Styled captain. A militia commission dated 1739 is listed in a university finding aid; the paper itself has not been read.",
+     "grade": "M",
+     "sources": [
+      "thomasCommission"
+     ],
+     "n": 512
+    },
+    {
+     "name": "Capt. Thomas Tasker",
+     "relation": "8th great-grandfather",
+     "branch": "Calvert County, Maryland, militia",
+     "dates": "1689",
+     "detail": "A merchant, listed in the assembly records of 1689 as a captain of foot in Calvert County. This is a commission; no campaign is recorded.",
+     "grade": "M",
+     "sources": [
+      "btasker1689",
+      "btaskerWill"
+     ],
+     "n": 1052
+    }
+   ]
+  },
+  {
+   "id": "revolution",
+   "war": "The Revolution",
+   "years": "1775–1783",
+   "note": "John and Thomas Belfield signed the Leedstown Resolves against the Stamp Act in 1766. No direct ancestor is yet proved to have borne arms in the war; the cavalry officer was Thomas’s probable brother.",
+   "entries": [
+    {
+     "n": 128,
+     "branch": "Patriotic service, Virginia",
+     "dates": "1780s",
+     "detail": "Furnished 120 pounds of beef for the Continental Army and paid the 1783 supply tax. A lineage society lists him as a Richmond County militia captain, but no commission has been seen.",
+     "grade": "M",
+     "sources": [
+      "rsar",
+      "sar"
+     ]
+    },
+    {
+     "n": 130,
+     "branch": "Virginia (family tradition)",
+     "dates": "dates not yet found",
+     "detail": "Family tradition says he served, perhaps as a recruiting officer. The family’s own 1891 history withdrew its claim that he was a Continental major; by 1790 he held the militia title.",
+     "grade": "L",
+     "sources": [
+      "rjones1891",
+      "jones1891p63"
+     ]
+    },
+    {
+     "name": "Col. Thomas Jones",
+     "relation": "6th great-grandfather",
+     "branch": "Virginia (unit unknown)",
+     "dates": "dates not yet found",
+     "detail": "Clerk of Northumberland County. The Library of Virginia calls him a Revolutionary War veteran but names no unit.",
+     "grade": "M",
+     "sources": [
+      "rlvaskelton"
+     ],
+     "n": 260
+    },
+    {
+     "name": "Maj. John Belfield",
+     "relation": "5th great-granduncle (probable)",
+     "collateral": true,
+     "branch": "Continental Army, Light Dragoons",
+     "dates": "June 18, 1776 – November 9, 1782",
+     "detail": "Lieutenant of Virginia dragoons in 1776. Washington’s orders of March 31, 1777, made him a captain in the 1st Continental Light Dragoons; he retired a major. In 1780, as captain and paymaster of the regiment, he signed for $150,000 in Continental currency to supply it; an 1838 report to Congress reprints his receipt.",
+     "grade": "H",
+     "sources": [
+      "rheitman",
+      "rfounders",
+      "majorJohn",
+      "rhouse315"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1812",
+   "war": "War of 1812",
+   "years": "1812–1815",
+   "note": "Three Belfield brothers are credited to Richmond County’s 41st Regiment. In December 1814 British raiders crossed the Rappahannock and met the militia at North Farnham Church.",
+   "entries": [
+    {
+     "n": 64,
+     "branch": "Virginia militia",
+     "dates": "dates not yet found",
+     "detail": "Captain, 41st Regiment, Virginia Militia, the Richmond County regiment, as his government headstone reads. A library index to the Richmond Enquirer of December 22, 1848, also lists him as “Joseph Belfield, Capt.” His muster roll has not yet been read.",
+     "grade": "M",
+     "sources": [
+      "r1812stones",
+      "rpayrolls",
+      "capJoe",
+      "benquirer1848"
+     ]
+    },
+    {
+     "n": 232,
+     "branch": "Unit unknown",
+     "dates": "dates not yet found",
+     "detail": "A 1903 family history says he served for a time as a soldier in the War of 1812. No unit or roll has been found.",
+     "grade": "L",
+     "sources": [
+      "rpaxton1903"
+     ]
+    },
+    {
+     "name": "Maj. John W. Belfield",
+     "relation": "4th great-granduncle",
+     "collateral": true,
+     "branch": "Virginia militia",
+     "dates": "dates not yet found",
+     "detail": "Major on the field and staff of the 41st Virginia Militia. Family tradition says the British burned his house, Belle Mount, in December 1814.",
+     "grade": "M",
+     "sources": [
+      "r1812stones",
+      "rjones1891"
+     ]
+    },
+    {
+     "name": "Pvt. Thomas M. Belfield",
+     "relation": "4th great-granduncle",
+     "collateral": true,
+     "branch": "Virginia militia",
+     "dates": "dates not yet found",
+     "detail": "Private in Capt. Shackleford’s Company of the 41st Virginia Militia, the same regiment as his two brothers.",
+     "grade": "M",
+     "sources": [
+      "r1812stones"
+     ]
+    },
+    {
+     "name": "Thomas ap Catesby Jones",
+     "relation": "First cousin, six times removed",
+     "collateral": true,
+     "branch": "U.S. Navy",
+     "dates": "December 1814",
+     "detail": "Wounded commanding the American gunboats against the British on Lake Borgne, before New Orleans. He was a first cousin of Jane Skelton Jones.",
+     "grade": "H",
+     "sources": [
+      "rjones1891"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "texas",
+   "war": "Republic of Texas and the Texas frontier",
+   "years": "1836–1877",
+   "entries": [
+    {
+     "n": 200,
+     "branch": "Republic of Texas (service not stated)",
+     "dates": "paid September 23, 1836",
+     "detail": "Signed for $24 from the Republic at Velasco, five months after San Jacinto, “for services.” The certificate saying what kind of services is missing from the file.",
+     "grade": "L",
+     "sources": [
+      "rrepclaim977",
+      "rlavaca"
+     ]
+    },
+    {
+     "name": "James Washington “Wash” McCollum",
+     "relation": "4th great-granduncle",
+     "collateral": true,
+     "branch": "Texas Rangers, Frontier Battalion",
+     "dates": "May 25, 1874 – 1875 or later",
+     "detail": "Private in Company A, mustered at Comanche in May 1874, and in Company E from September 1875. His obituary called him the last Comanche survivor of Company A.",
+     "grade": "M",
+     "sources": [
+      "rranger13693",
+      "rranger13694",
+      "rfgwash"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "civil-war",
+   "war": "Civil War",
+   "years": "1861–1865",
+   "note": "Every man found so far served the Confederacy. John William McCollum of Georgia and William Henry Clark of Virginia were of age, but no record yet ties a soldier to either.",
+   "entries": [
+    {
+     "n": 32,
+     "branch": "Confederate States Army, then the Union lines",
+     "dates": "June 1861 – April 1862",
+     "detail": "Private, Company D, 47th Virginia Infantry. He enlisted at Warsaw for one year and is marked “Deserted April 25, 1862” on every later roll. In May 1863 he crossed to the Union army, gave his reason as “Sympathies with the North,” and took the oath of allegiance at Philadelphia on June 24. His file shows no battle.",
+     "grade": "H",
+     "sources": [
+      "rcsrgeorge"
+     ]
+    },
+    {
+     "n": 112,
+     "branch": "Confederate States Army",
+     "dates": "dates not yet found",
+     "detail": "Private, Company E, 29th Alabama Infantry, as his grave marker reads. His regiment fought at Resaca, Ezra Church, Franklin and Nashville; his own file has not been read, and several men named John Brasher lived in the county.",
+     "grade": "M",
+     "sources": [
+      "rfgbrasher",
+      "rnps29ala",
+      "r29thala"
+     ]
+    },
+    {
+     "n": 100,
+     "branch": "Confederate States Army",
+     "dates": "August 1861 – about 1863",
+     "detail": "Private, Company D, 27th Texas Cavalry, Whitfield’s Legion, raised at Hallettsville. In 1862 he lost his left leg above the knee in a train collision in Mississippi, “making my way to my command to be in the fight at Iuka.” A comrade saw him in the hospital. Texas pensioned him in 1920.",
+     "grade": "H",
+     "sources": [
+      "pensionIves",
+      "pensionMaryIves"
+     ]
+    },
+    {
+     "n": 98,
+     "branch": "Confederate States Army",
+     "dates": "February 1862 – 1865, by his widow’s account",
+     "detail": "Private, Company K, 9th (Nichols’) Texas Infantry, enlisted February 1, 1862, by War Department record. His widow and a witness say he then rode with Durant’s company in Phillips’s, later Madison’s, Texas cavalry west of the Mississippi; the War Department found “no later record of him.”",
+     "grade": "H",
+     "sources": [
+      "pensionWalker"
+     ]
+    },
+    {
+     "n": 68,
+     "branch": "Virginia militia (Confederate)",
+     "dates": "September – November 1861",
+     "detail": "Private, Company A, 41st Virginia Militia, enlisted at Farnham Church. Six weeks of service; the regiment disbanded on November 5, 1861. The name and parish match, but the card gives no age.",
+     "grade": "M",
+     "sources": [
+      "rcsrdodson"
+     ]
+    },
+    {
+     "n": 110,
+     "branch": "Confederate States Army",
+     "dates": "1861–1865, by his obituary",
+     "detail": "His 1926 obituary says he volunteered from Alabama in the first year of the war and served four years. It names no regiment, and no service record has been matched to him.",
+     "grade": "L",
+     "sources": [
+      "lackeyOb26"
+     ]
+    },
+    {
+     "name": "Catesby ap Roger Jones",
+     "relation": "Second cousin, five times removed",
+     "collateral": true,
+     "branch": "Confederate States Navy",
+     "dates": "March 9, 1862",
+     "detail": "Executive officer of the ironclad CSS Virginia, he commanded her in the fight with USS Monitor. He was a second cousin of George T. C. Belfield.",
+     "grade": "H",
+     "sources": [
+      "rjones1891"
+     ]
+    },
+    {
+     "name": "Lt. John Daingerfield Belfield",
+     "relation": "First cousin, five times removed (very likely)",
+     "collateral": true,
+     "branch": "Confederate States Army",
+     "dates": "enlisted August 22, 1861",
+     "detail": "Lieutenant in Company K, 9th Virginia Cavalry. A “J. D. Belfield,” very likely the same man, was second lieutenant of George’s Company D, 47th Virginia Infantry.",
+     "grade": "M",
+     "sources": [
+      "r9thva",
+      "rvacounties"
+     ]
+    },
+    {
+     "name": "William Franklin Paxton",
+     "relation": "4th great-granduncle",
+     "collateral": true,
+     "branch": "Confederate States Army",
+     "dates": "died 1862",
+     "detail": "A family history says he was captured at Fort Donelson, exchanged, and died in a military hospital at Jackson, Mississippi.",
+     "grade": "M",
+     "sources": [
+      "rpaxton1903"
+     ]
+    },
+    {
+     "name": "Henry C. and Samuel S. Brasher",
+     "relation": "4th great-granduncles (unproved)",
+     "collateral": true,
+     "branch": "Confederate States Army",
+     "dates": "dates not yet found",
+     "detail": "Both are on the rolls of the 29th Alabama Infantry beside J. W. Brasher. A contributed tree calls them his brothers; no record proves it.",
+     "grade": "L",
+     "sources": [
+      "rnpshenry",
+      "rnpssamuel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ww1",
+   "war": "World War I",
+   "years": "1917–1918",
+   "note": "One direct ancestor served: Andrew Ryll, a musician in an engineer regiment. Craig Neville’s 1950 census entry marks military service outside both World Wars, which is still unresolved.",
+   "entries": [
+    {
+     "n": 20,
+     "branch": "U.S. Army · 111th Engineers, 36th Division",
+     "dates": "December 15, 1917 – June 18, 1919",
+     "detail": "Musician second class, Headquarters Detachment. His detachment sailed for France on USS Antigone on July 30, 1918; the regiment served as corps engineers at St. Mihiel and in the Meuse-Argonne. His own name was not checked on the ship’s list.",
+     "grade": "H",
+     "sources": [
+      "rryllheadstone",
+      "rryllstone",
+      "r111eng"
+     ]
+    },
+    {
+     "name": "Garold A. Paxton",
+     "relation": "2nd great-granduncle",
+     "collateral": true,
+     "branch": "U.S. Navy",
+     "dates": "dates not yet found",
+     "detail": "Quartermaster first class, by his grave marker: “Texas QM1 US Navy World War I.” He was a brother of Edna Paxton Brasher.",
+     "grade": "M",
+     "sources": [
+      "rfggarold",
+      "rpaxton1903"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ww2",
+   "war": "World War II",
+   "years": "1941–1945",
+   "entries": [
+    {
+     "n": 8,
+     "branch": "U.S. Army · Company I, 339th Infantry, 85th Division",
+     "dates": "October 5, 1942 – December 14, 1944",
+     "detail": "Private first class. Seriously wounded on May 14, 1944, in the fight for Hills 66 and 69 near Minturno, Italy, the attack that broke the Gustav Line: a bullet or fragment through the upper right arm that broke the bone, and a bruised spine. Carried home on the hospital ship Acadia and discharged for disability.",
+     "grade": "H",
+     "photo": 1,
+     "sources": [
+      "rwbmr44",
+      "rwbhosp",
+      "rwbdraft",
+      "rwbmr44may"
+     ]
+    },
+    {
+     "n": 12,
+     "branch": "U.S. Army · Troop E, 107th Cavalry Reconnaissance Squadron",
+     "dates": "June 15, 1944 – January 17, 1946",
+     "detail": "Trained at Fort Riley and joined the squadron at Camp Hood in December 1944. Promoted private first class at Chateaubriant, France, on April 1, 1945, the week his troop recorded a combat mission, and was at Nesselwang, Germany, that May.",
+     "grade": "H",
+     "photo": 3,
+     "sources": [
+      "raltonmr",
+      "raltondraft"
+     ]
+    },
+    {
+     "n": 10,
+     "branch": "U.S. Naval Reserve",
+     "dates": "December 3, 1941 – September 1945",
+     "detail": "Enlisted at Dallas four days before Pearl Harbor. A musician second class, he spent the war in Navy bands at Balboa and Coco Solo in the Panama Canal Zone. In February 1944 he was accepted as an aviation cadet, and five weeks later was a musician again. His father held the same rating in the Army a war earlier.",
+     "grade": "H",
+     "sources": [
+      "rkeithmuster",
+      "rkeithcadet"
+     ]
+    },
+    {
+     "n": 14,
+     "branch": "U.S. Army · 475th Infantry, Burma and China",
+     "dates": "July 10, 1944 – after June 1945",
+     "detail": "Inducted at Lubbock at eighteen and trained at Fort Riley. A rifleman, he joined the 475th Infantry at Kutkai, Burma, on March 19, 1945, after its fighting on the Burma Road was over, went with it to China, and was promoted private first class that May.",
+     "grade": "H",
+     "sources": [
+      "rprenticemr",
+      "rprenticedraft"
+     ]
+    },
+    {
+     "n": 30,
+     "branch": "U.S. Army Air Forces",
+     "dates": "January 24 – August 9, 1943",
+     "detail": "Private, 1107th Bombardier Training Squadron, at the Army’s bombardier school at Childress, Texas. He joined at thirty-seven, was sent on furlough two days after his mother died that March, went into hospital in April, and was discharged for disability from Borden General Hospital in August.",
+     "grade": "H",
+     "sources": [
+      "rjackmr43",
+      "rtch43",
+      "rfghenderson"
+     ]
+    },
+    {
+     "name": "Sgt. John D. McMillan",
+     "relation": "2nd great-granduncle",
+     "collateral": true,
+     "branch": "U.S. Army",
+     "dates": "serving November 1944",
+     "detail": "A sergeant in the India–Burma theater, according to his hometown paper. He was a brother of Lillie Mae McMillan.",
+     "grade": "H",
+     "sources": [
+      "tbar44"
+     ]
+    },
+    {
+     "name": "Sgt. Woodrow McMillan",
+     "relation": "2nd great-granduncle",
+     "collateral": true,
+     "branch": "U.S. Army",
+     "dates": "serving November 1944",
+     "detail": "A sergeant stationed at Camp Hood, Texas, in the fall of 1944, while his brother was in Asia and his sister in California.",
+     "grade": "H",
+     "sources": [
+      "tbar44",
+      "woodie83"
+     ]
+    },
+    {
+     "name": "Cpl. Hattie McMillan",
+     "relation": "2nd great-grandaunt",
+     "collateral": true,
+     "branch": "Women’s Army Corps",
+     "dates": "serving November 1944",
+     "detail": "A corporal in the Women’s Army Corps, stationed in California. After the war she worked forty-two years as a beautician.",
+     "grade": "H",
+     "sources": [
+      "tbar44",
+      "hattie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cold-war",
+   "war": "Cold War",
+   "years": "1947–1991",
+   "entries": [
+    {
+     "n": 6,
+     "branch": "U.S. Air Force",
+     "dates": "Vietnam era; dates not yet found",
+     "detail": "A sergeant. He told his family he worked in intelligence in northern Japan, listening to Soviet communications; no record yet names his base, unit or specialty.",
+     "grade": "H",
+     "sources": [
+      "jim",
+      "rjimobit",
+      "nsa"
+     ]
+    },
+    {
+     "name": "Wayne Arthur Brasher",
+     "relation": "Great-granduncle",
+     "collateral": true,
+     "branch": "U.S. Navy",
+     "dates": "1952–1955",
+     "detail": "Served in the Korean War years. His family remembered a ship that carried provisions out and brought the war dead home; the ship has not been identified.",
+     "grade": "M",
+     "sources": [
+      "wayne"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "war": "After 2001",
+   "years": "2001–present",
+   "entries": [
+    {
+     "n": 1,
+     "branch": "U.S. Marine Corps",
+     "dates": "about 2012–2020",
+     "detail": "About eight years in Marine aviation, on aviation life support equipment and maintenance. Two deployments aboard USS Bonhomme Richard, sergeant in 2016, staff sergeant by 2019; Okinawa, then Cherry Point, North Carolina.",
+     "grade": "H",
+     "photo": 15,
+     "sources": [
+      "aviation"
+     ]
+    }
+   ]
+  }
+ ]
+}

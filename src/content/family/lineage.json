@@ -1,0 +1,696 @@
+{
+ "lines": [
+  {
+   "id": "belfield",
+   "title": "The Belfield name",
+   "intro": "Eleven generations of Belfield fathers and sons, from an English-born colonial doctor to a Marine. The family Bible, begun from “the old record” in 1836, carries the line from the 1680s to 1938.",
+   "steps": [
+    {
+     "name": "Derek Wayne Belfield",
+     "years": "born 1992",
+     "relation": "Himself",
+     "blurb": "About eight years in Marine aviation, on Okinawa and at Cherry Point, North Carolina; the line starts with him and runs back.",
+     "n": 1
+    },
+    {
+     "name": "Robert William Belfield",
+     "years": "",
+     "relation": "Father",
+     "grade": "H",
+     "blurb": "Derek’s father, the living link between him and three centuries of Belfields.",
+     "n": 2
+    },
+    {
+     "name": "William B. Belfield Jr.",
+     "years": "",
+     "relation": "Grandfather",
+     "grade": "M",
+     "blurb": "Derek’s grandfather, who carried his own father’s name; family testimony carries this link.",
+     "n": 4
+    },
+    {
+     "name": "William Benjamin Belfield Sr.",
+     "years": "1916–1993",
+     "relation": "Great-grandfather",
+     "grade": "H",
+     "blurb": "Born in Lancaster County, Virginia, drafted at Baltimore in 1942, and afterward a jewelry repairman: the generation that left Virginia.",
+     "n": 8
+    },
+    {
+     "name": "William Joseph Belfield",
+     "years": "1882–1923",
+     "relation": "2nd great-grandfather",
+     "grade": "H",
+     "blurb": "Fatherless at five, he died at forty-one and lies at Corrottoman Baptist Church; the 1920 census lists William as a son in his house.",
+     "n": 16
+    },
+    {
+     "name": "George Tasker Carter Belfield",
+     "years": "c. 1832–1888",
+     "relation": "3rd great-grandfather",
+     "grade": "H",
+     "blurb": "Named Tasker and Carter for his mother’s forebears he enlisted in the 47th Virginia Infantry and crossed to the Union lines in 1863; the family Bible names William Joseph as his son.",
+     "n": 32
+    },
+    {
+     "name": "Joseph Belfield",
+     "years": "1793–1848",
+     "relation": "4th great-grandfather",
+     "grade": "H",
+     "blurb": "A militia captain in the War of 1812 who married Jane Skelton Jones, great-great-granddaughter of the man who had dismissed his own great-great-grandfather.",
+     "n": 64
+    },
+    {
+     "name": "Thomas Belfield",
+     "years": "1745–1803",
+     "relation": "5th great-grandfather",
+     "grade": "H",
+     "blurb": "Signed the Leedstown Resolves against the Stamp Act at twenty-one and later supplied beef to the Continental Army.",
+     "n": 128
+    },
+    {
+     "name": "John Belfield",
+     "years": "1725–1801",
+     "relation": "6th great-grandfather",
+     "grade": "H",
+     "blurb": "Signed the Leedstown Resolves in 1766; the inventory of his estate, taken in 1802, lists the people he enslaved alongside his tobacco crop."
+    },
+    {
+     "name": "Thomas Wright Belfield",
+     "years": "1705–1743",
+     "relation": "7th great-grandfather",
+     "grade": "H",
+     "blurb": "Styled captain, with a militia commission of 1739 listed in a finding aid, he died at thirty-eight; an Act of Assembly the next year names John as his eldest son."
+    },
+    {
+     "name": "Dr. Joseph Belfield",
+     "years": "d. 1738",
+     "relation": "8th great-grandfather",
+     "grade": "M",
+     "blurb": "A surgeon, county justice and sheriff, by family tradition Devon-born and once in the navy, dismissed in 1729 by Robert “King” Carter, whose enslaved workers he had been treating."
+    }
+   ]
+  },
+  {
+   "id": "carter",
+   "title": "The Carter connection",
+   "intro": "Through Jane Skelton Jones the Belfields descend from the Carters of Nomini Hall and Corotoman. The family Bible states the link in its 1811 marriage entry.",
+   "steps": [
+    {
+     "name": "Derek Wayne Belfield",
+     "years": "born 1992",
+     "relation": "Himself",
+     "blurb": "About eight years in Marine aviation, on Okinawa and at Cherry Point, North Carolina; the line starts with him and runs back.",
+     "n": 1
+    },
+    {
+     "name": "Robert William Belfield",
+     "years": "",
+     "relation": "Father",
+     "grade": "H",
+     "blurb": "Derek’s father, the living link between him and three centuries of Belfields.",
+     "n": 2
+    },
+    {
+     "name": "William B. Belfield Jr.",
+     "years": "",
+     "relation": "Grandfather",
+     "grade": "M",
+     "blurb": "Derek’s grandfather, who carried his own father’s name; family testimony carries this link.",
+     "n": 4
+    },
+    {
+     "name": "William Benjamin Belfield Sr.",
+     "years": "1916–1993",
+     "relation": "Great-grandfather",
+     "grade": "H",
+     "blurb": "Born in Lancaster County, Virginia, drafted at Baltimore in 1942, and afterward a jewelry repairman: the generation that left Virginia.",
+     "n": 8
+    },
+    {
+     "name": "William Joseph Belfield",
+     "years": "1882–1923",
+     "relation": "2nd great-grandfather",
+     "grade": "H",
+     "blurb": "Fatherless at five, he died at forty-one and lies at Corrottoman Baptist Church; the 1920 census lists William as a son in his house.",
+     "n": 16
+    },
+    {
+     "name": "George Tasker Carter Belfield",
+     "years": "c. 1832–1888",
+     "relation": "3rd great-grandfather",
+     "grade": "H",
+     "blurb": "Named Tasker and Carter for his mother’s forebears he enlisted in the 47th Virginia Infantry and crossed to the Union lines in 1863; the family Bible names William Joseph as his son.",
+     "n": 32
+    },
+    {
+     "name": "Jane Skelton Jones",
+     "years": "1790–1847",
+     "relation": "4th great-grandmother",
+     "grade": "H",
+     "blurb": "Robert Carter III wrote her into his daybook as a granddaughter; she named her son George Tasker Carter Belfield.",
+     "n": 65
+    },
+    {
+     "name": "Frances Carter",
+     "years": "1764–1795",
+     "relation": "5th great-grandmother",
+     "grade": "H",
+     "blurb": "Born at Nomini Hall, the tutor’s “Flower in the Family,” she married Thomas Jones on New Year’s Day 1782.",
+     "n": 131
+    },
+    {
+     "name": "Robert Carter III",
+     "years": "1728–1804",
+     "relation": "6th great-grandfather",
+     "grade": "H",
+     "notable": true,
+     "blurb": "Councillor of Nomini Hall who married Frances Ann Tasker, daughter of Maryland’s Benjamin Tasker Sr., and in 1791 began freeing more than 500 people he held in slavery."
+    },
+    {
+     "name": "Robert Carter II",
+     "years": "1704–1732",
+     "relation": "7th great-grandfather",
+     "grade": "H",
+     "blurb": "King Carter’s son by his second wife, Elizabeth Landon Willis; he married Priscilla Churchill and died in 1732, the same year as his father."
+    },
+    {
+     "name": "Robert “King” Carter",
+     "years": "c. 1664–1732",
+     "relation": "8th great-grandfather",
+     "grade": "H",
+     "notable": true,
+     "blurb": "Speaker of the Burgesses, treasurer, acting governor and agent of the Northern Neck Proprietary; he enslaved the people Dr. Joseph Belfield was hired to treat."
+    },
+    {
+     "name": "John Carter",
+     "years": "c. 1613–1670",
+     "relation": "9th great-grandfather",
+     "grade": "H",
+     "notable": true,
+     "blurb": "The immigrant who began the Virginia Carters; he sat on the governor’s Council and was father, by Sarah Ludlow, of Robert “King” Carter."
+    }
+   ]
+  }
+ ],
+ "notables": [
+  {
+   "name": "Robert Carter III",
+   "years": "1728–1804",
+   "kind": "ancestor",
+   "record": "robert-carter-iii",
+   "grade": "H",
+   "known": "Virginia councillor and planter of Nomini Hall who enslaved more than 500 people and, by his 1791 Deed of Gift, set about freeing them.",
+   "how": "6th great-grandfather, through his daughter Frances Carter. The family Bible names the chain: Jane Skelton Jones was “the daughter of Major Thomas Jones and Frances Tasker Carter the daughter of Robert Carter of Nomini Hall.”",
+   "sources": [
+    "rbible",
+    "carterGift",
+    "revcarter3",
+    "carterDaybook"
+   ],
+   "n": 262
+  },
+  {
+   "name": "Robert “King” Carter",
+   "years": "c. 1664–1732",
+   "kind": "ancestor",
+   "grade": "H",
+   "known": "The most powerful Virginian of his day: Speaker, treasurer, acting governor and land agent of the Northern Neck, and an enslaver on a vast scale.",
+   "how": "8th great-grandfather, the grandfather of Robert Carter III.",
+   "sources": [
+    "revking",
+    "carterDoc"
+   ],
+   "n": 1048
+  },
+  {
+   "name": "John Belfield and Thomas Belfield",
+   "years": "1725–1801 and 1745–1803",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "Father and son who signed the Leedstown Resolves in February 1766, pledging to resist the Stamp Act; the Leedstown association is often counted among the Sons of Liberty.",
+   "how": "6th and 5th great-grandfathers on the Belfield name line. A John and a “Thos.” Belfield signed; that they are these two men is very probable.",
+   "sources": [
+    "leedstown",
+    "jones1891p183",
+    "rsar"
+   ]
+  },
+  {
+   "name": "Benjamin Tasker Sr.",
+   "years": "c. 1690–1768",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "President of Maryland’s Council for decades, acting head of the colony in 1752–53, mayor of Annapolis and a founding partner of the Baltimore Ironworks.",
+   "how": "7th great-grandfather: his daughter Frances Ann Tasker married Robert Carter III in 1754, and Carter’s daybook calls her the last child of Benjamin and Ann Tasker of Annapolis. His own father, Thomas Tasker, a Calvert County merchant, names him in a will proved in 1700.",
+   "sources": [
+    "rmsatasker",
+    "revcarter3",
+    "bcarterDaybook38",
+    "btaskerWill"
+   ],
+   "n": 526
+  },
+  {
+   "name": "Dr. Joseph Belfield",
+   "years": "d. 1738",
+   "kind": "ancestor",
+   "grade": "H",
+   "known": "Physician, justice and sheriff of Richmond County, Virginia, dismissed as plantation doctor by “King” Carter in 1729. Family tradition makes him a Devon-born former naval surgeon; no record yet proves it. His will was proved on June 5, 1738.",
+   "how": "8th great-grandfather, the first of the Belfield name in Virginia. The family Bible carries the line from him down to 1882.",
+   "sources": [
+    "rbible",
+    "rrichwb5",
+    "carterBio",
+    "carterDoc"
+   ],
+   "n": 1024
+  },
+  {
+   "name": "Capt. Joseph Belfield",
+   "years": "1793–1848",
+   "kind": "ancestor",
+   "grade": "H",
+   "n": 64,
+   "known": "Named as a captain of Richmond County’s 41st Virginia Militia in the War of 1812 on the government headstone placed for him in 2014, and styled “Capt.” in a library index to a Richmond Enquirer notice of December 1848. No muster roll has yet been found. British raiders crossed the Rappahannock into his county in that war.",
+   "how": "4th great-grandfather, stated generation by generation in the family Bible. His wife was Jane Skelton Jones, a granddaughter of Robert Carter III.",
+   "sources": [
+    "rbible",
+    "r1812stones",
+    "jones1891p63",
+    "benquirer1848"
+   ]
+  },
+  {
+   "name": "Maj. John Belfield",
+   "years": "1751–c. 1792",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Cavalry officer of the Revolution: Washington’s orders made him a captain in the 1st Continental Light Dragoons in 1777, and he retired a major in 1782.",
+   "how": "An uncle, not an ancestor: the younger brother of Thomas Belfield, Derek’s 5th great-grandfather.",
+   "sources": [
+    "rheitman",
+    "rfounders",
+    "majorJohn"
+   ]
+  },
+  {
+   "name": "Commodore Thomas ap Catesby Jones",
+   "years": "1790–1858",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "U.S. Navy officer wounded commanding the gunboats on Lake Borgne before New Orleans in 1814; in 1842 he seized Monterey, California.",
+   "how": "First cousin of Jane Skelton Jones, Derek’s 4th great-grandmother.",
+   "sources": [
+    "rjones1891"
+   ]
+  },
+  {
+   "name": "Catesby ap Roger Jones",
+   "years": "1821–1877",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Executive officer of the Confederate ironclad CSS Virginia, who commanded her against USS Monitor on March 9, 1862, the first battle between ironclads.",
+   "how": "Second cousin of George Tasker Carter Belfield, Derek’s 3rd great-grandfather.",
+   "sources": [
+    "rjones1891"
+   ]
+  },
+  {
+   "name": "Carter Braxton",
+   "years": "1736–1797",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Signer of the Declaration of Independence for Virginia.",
+   "how": "First cousin, eight times removed. His mother, Mary Carter, was a daughter of Robert “King” Carter, Derek’s 8th great-grandfather.",
+   "sources": [
+    "revcarter"
+   ]
+  },
+  {
+   "name": "Benjamin Harrison V and William Henry Harrison",
+   "years": "1726–1791 · 1773–1841",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "A signer of the Declaration and governor of Virginia, and his son, the ninth president.",
+   "how": "First cousin, eight times removed, and second cousin, seven times removed. The signer’s mother was Anne Carter, another daughter of “King” Carter.",
+   "sources": [
+    "revcarter"
+   ]
+  },
+  {
+   "name": "Robert E. Lee",
+   "years": "1807–1870",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Commander of the Confederate Army of Northern Virginia.",
+   "how": "Half third cousin, six times removed. Lee descends from “King” Carter’s first marriage and Derek from his second. His mother was Anne Hill Carter of Shirley.",
+   "sources": [
+    "revcarter"
+   ]
+  },
+  {
+   "name": "Mark Catesby",
+   "years": "1683–1749",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "English naturalist and artist whose Natural History of Carolina, Florida and the Bahama Islands gave Europe its first great pictures of American birds and plants.",
+   "how": "8th great-granduncle: the Jones family letters call him uncle of Elizabeth Cocke Pratt Jones, a 7th great-grandmother.",
+   "sources": [
+    "rjones1891"
+   ]
+  },
+  {
+   "name": "Meriwether Lewis",
+   "years": "1774–1809",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Jefferson’s secretary and co-captain of the Lewis and Clark expedition, which crossed the continent to the Pacific and back in 1804–06.",
+   "how": "Third cousin, seven times removed, through his father, and fourth cousin, six times removed, through his mother. The shared ancestor is Nicholas Meriwether, who died in 1678: Lewis descends from his son Nicholas, Derek from his son Francis.",
+   "sources": [
+    "rmontlewis",
+    "rtylermeriwether",
+    "jones1891p182"
+   ]
+  },
+  {
+   "name": "Bathurst Skelton",
+   "years": "1744–1768",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Virginia planter and the first husband of Martha Wayles, who as a young widow married Thomas Jefferson in 1772.",
+   "how": "6th great-granduncle: the brother of Sally Skelton Jones, a 6th great-grandmother, tied together by two family wills and two letters. It is where Jane Skelton Jones got her middle name. Jefferson himself is kin by marriage only.",
+   "sources": [
+    "rwmq12",
+    "rjones1891"
+   ]
+  },
+  {
+   "name": "Gov. John Page",
+   "years": "1743–1808",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Governor of Virginia from 1802 to 1805, congressman, and Jefferson’s closest friend from their college days.",
+   "how": "Half second cousin, seven times removed. His grandmother Judith Carter was a daughter of “King” Carter’s first marriage; Derek descends from the second.",
+   "sources": [
+    "revking",
+    "carterDoc"
+   ]
+  },
+  {
+   "name": "Landon Carter of Sabine Hall",
+   "years": "1710–1778",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Planter and pamphleteer whose diary is one of the fullest records of life in colonial Virginia.",
+   "how": "7th great-granduncle: a son of “King” Carter and brother of Robert Carter III’s father.",
+   "sources": [
+    "revking",
+    "carterDoc"
+   ]
+  },
+  {
+   "name": "Benjamin Tasker Jr.",
+   "years": "1720–1760",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Maryland delegate to the Albany Congress of 1754 and the man who imported the mare Selima, a founding dam of American racing.",
+   "how": "6th great-granduncle: the brother of Frances Tasker, wife of Robert Carter III.",
+   "sources": [
+    "rmsatasker"
+   ]
+  },
+  {
+   "name": "Gov. Thomas Bladen",
+   "years": "1698–1780",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Governor of Maryland from 1742 to 1747.",
+   "how": "7th great-granduncle: the brother of Ann Bladen, wife of Benjamin Tasker Sr.",
+   "sources": [
+    "rjones1891",
+    "rmsatasker",
+    "bmsabladen"
+   ]
+  },
+  {
+   "name": "Meriwether Smith",
+   "years": "1730–1790",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Virginia delegate to the Continental Congress and a member of the convention that ratified the Constitution.",
+   "how": "First cousin, eight times removed, on two lines: a grandson of Francis Meriwether and Mary Bathurst, who are Derek’s ancestors twice over.",
+   "sources": [
+    "rwmq12"
+   ]
+  },
+  {
+   "name": "Col. Theodorick Bland Jr.",
+   "years": "1742–1790",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Colonel of the 1st Continental Light Dragoons, the regiment in which Maj. John Belfield served, and later a member of the Continental Congress and the first U.S. House.",
+   "how": "Second cousin, seven times removed, on two lines: a great-grandson of Francis Meriwether and Mary Bathurst, Derek’s ancestors twice over.",
+   "sources": [
+    "revbland",
+    "rwmq12"
+   ]
+  },
+  {
+   "name": "John Randolph of Roanoke",
+   "years": "1773–1833",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Congressman and senator from Virginia, the sharpest tongue in the early Congress. He freed the people he enslaved by his will.",
+   "how": "Third cousin, six times removed, on two lines: his mother Frances Bland was a sister of Col. Theodorick Bland Jr.",
+   "sources": [
+    "revbland",
+    "rwmq12"
+   ]
+  },
+  {
+   "name": "Thomas Nelson Jr.",
+   "years": "1738–1789",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Signer of the Declaration of Independence, governor of Virginia, and commander of the state’s militia at Yorktown.",
+   "how": "Half second cousin, seven times removed. His mother Elizabeth Burwell was a granddaughter of “King” Carter by his first marriage; Derek descends from the second.",
+   "sources": [
+    "revking",
+    "carterDoc"
+   ]
+  },
+  {
+   "name": "Robert Carter Nicholas",
+   "years": "1728–1780",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Treasurer of colonial Virginia and a leader of the Revolutionary conventions.",
+   "how": "Half first cousin, eight times removed. “King” Carter’s will names “my Grandson Robert Carter Nicholas”.",
+   "sources": [
+    "revking",
+    "carterDoc"
+   ]
+  },
+  {
+   "name": "Gov. Benjamin Ogle",
+   "years": "1749–1809",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Governor of Maryland from 1798 to 1801.",
+   "how": "First cousin, seven times removed: his mother Anne Tasker was a sister of Frances Tasker, wife of Robert Carter III.",
+   "sources": [
+    "rmsaogle",
+    "rmsatasker"
+   ]
+  },
+  {
+   "name": "Rev. Caleb Smith Ives",
+   "years": "",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Vermont-born Episcopal missionary who founded Christ Church at Matagorda, the first Episcopal parish in Texas.",
+   "how": "Probably a 5th great-granduncle. An 1844 letter and an 1881 history call him the brother of David Ives, the Lavaca County surveyor who was very probably the father of James Ives, Derek’s 4th great-grandfather. Neither link is proved by an original record.",
+   "sources": [
+    "bdinsmore1844",
+    "bives1881",
+    "btshaIves",
+    "bcen1850ives"
+   ]
+  },
+  {
+   "name": "Ephraim Brasher",
+   "years": "b. 1744",
+   "kind": "legend",
+   "grade": "L",
+   "known": "New York goldsmith who struck the 1787 Brasher doubloon and stamped it with his initials, EB; one example sold for $2,415,000 in 2005.",
+   "how": "A family story; no record connects the two families. Derek’s Brashers trace to Alabama and South Carolina, the goldsmith’s to Dutch Reformed New York.",
+   "sources": [
+    "coinSmith",
+    "coinE",
+    "coinY"
+   ]
+  },
+  {
+   "name": "Sir William Fairfax of Steeton",
+   "years": "1609/10–1644",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "Parliamentarian colonel in the English Civil War; fought at Nantwich and Marston Moor and was killed relieving Montgomery Castle.",
+   "how": "Father of Isabella Fairfax, the mother of William Bladen of Annapolis. A 10th great-grandfather.",
+   "n": 4218,
+   "sources": [
+    "owDnbFairfax",
+    "owMarkham"
+   ]
+  },
+  {
+   "name": "Edmund Sheffield, 1st Earl of Mulgrave",
+   "years": "c. 1564–1646",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "Commanded a ship against the Spanish Armada; Knight of the Garter; Lord President of the North.",
+   "how": "Father of Frances Sheffield, the grandmother of Isabella Fairfax Bladen. A 12th great-grandfather.",
+   "n": 16874,
+   "sources": [
+    "owDnbSheffield",
+    "owMarkham"
+   ]
+  },
+  {
+   "name": "Sir Thomas Chaloner the younger",
+   "years": "1561–1615",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "Governor to Henry, Prince of Wales, and founder of the English alum industry at Guisborough.",
+   "how": "Father of Frances Chaloner, the mother of Isabella Fairfax Bladen. An 11th great-grandfather.",
+   "n": 8438,
+   "sources": [
+    "owDnbChaloner",
+    "owDugdaleClay2"
+   ]
+  },
+  {
+   "name": "Sir Thomas Chaloner the elder",
+   "years": "1521–1565",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "Tudor diplomat and poet; ambassador to Spain for Elizabeth I.",
+   "how": "Grandfather of Frances Chaloner, Lady Fairfax. A 12th great-grandfather.",
+   "n": 16876,
+   "sources": [
+    "owDnbChaloner"
+   ]
+  },
+  {
+   "name": "William Howard, 1st Baron Howard of Effingham",
+   "years": "c. 1510–1573",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "Lord Admiral of England under Mary I; Lord Chamberlain under Elizabeth I; a son of the Duke of Norfolk who won Flodden.",
+   "how": "Father of Douglas Howard, the mother of the 1st Earl of Mulgrave. A 14th great-grandfather.",
+   "n": 67498,
+   "sources": [
+    "owDnbHoward",
+    "owDnbSheffield"
+   ]
+  },
+  {
+   "name": "Sir Edward Bathurst, 1st Baronet",
+   "years": "c. 1613–1674",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "Royalist of Lechlade, Gloucestershire, made a baronet by Charles I in 1643.",
+   "how": "Father of Lancelot Bathurst of Virginia, whose daughter Mary married Francis Meriwether. A 10th great-grandfather, twice over.",
+   "n": 4188,
+   "sources": [
+    "owKingsleyBathurst",
+    "owStanard"
+   ]
+  },
+  {
+   "name": "Garrett Van Sweringen",
+   "years": "c. 1636–1698",
+   "kind": "ancestor",
+   "grade": "M",
+   "known": "Dutch sheriff and councillor at New Amstel on the Delaware, later innkeeper and alderman of St. Mary's City, Maryland.",
+   "how": "Father of Anne Van Sweringen, wife of William Bladen. A 9th great-grandfather.",
+   "n": 2110,
+   "sources": [
+    "owMdArch2",
+    "owPapenfuseBladen"
+   ]
+  },
+  {
+   "name": "Admiral Edward Hawke, 1st Baron Hawke",
+   "years": "1705–1781",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Royal Navy admiral who destroyed the French fleet at Quiberon Bay in 1759.",
+   "how": "Son of Elizabeth Bladen, sister of William Bladen of Annapolis; a first cousin of Anne Bladen Tasker. First cousin nine times removed.",
+   "sources": [
+    "owMarkham",
+    "owJohnston1910"
+   ]
+  },
+  {
+   "name": "Col. Martin Bladen",
+   "years": "1680–1746",
+   "kind": "cousin",
+   "grade": "H",
+   "known": "Member of Parliament and a Lord of Trade for twenty-nine years, with a large say in colonial policy.",
+   "how": "Younger brother of William Bladen of Annapolis. An 8th-great-granduncle.",
+   "sources": [
+    "owDnbBladen",
+    "owPapenfuseBladen"
+   ]
+  },
+  {
+   "name": "Thomas Fairfax, 3rd Lord Fairfax",
+   "years": "1612–1671",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Commander-in-chief of Parliament's New Model Army in the English Civil War.",
+   "how": "His mother Mary Sheffield and Frances Sheffield, mother of Sir William Fairfax of Steeton, were sisters. First cousin twelve times removed.",
+   "sources": [
+    "owDnbSheffield",
+    "owMarkham"
+   ]
+  },
+  {
+   "name": "Vice-Admiral Robert Fairfax",
+   "years": "1666–1725",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Royal Navy officer at the capture of Gibraltar; later Member of Parliament and Lord Mayor of York.",
+   "how": "Son of William Fairfax, brother of Isabella Fairfax Bladen; a first cousin of William Bladen. First cousin ten times removed.",
+   "sources": [
+    "owMarkham"
+   ]
+  },
+  {
+   "name": "Thomas Chaloner and James Chaloner",
+   "years": "1595–1661; 1602–1660",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Members of the Long Parliament who sat as judges at the trial of Charles I.",
+   "how": "Half-brothers of Frances Chaloner, Lady Fairfax, by their father's first marriage. Half 10th-great-granduncles.",
+   "sources": [
+    "owDnbFairfax",
+    "owDugdaleClay2"
+   ]
+  },
+  {
+   "name": "Charles Howard, 1st Earl of Nottingham",
+   "years": "1536–1624",
+   "kind": "cousin",
+   "grade": "M",
+   "known": "Lord High Admiral who commanded the English fleet against the Spanish Armada in 1588.",
+   "how": "Brother of Douglas Howard, Lady Sheffield. A 13th-great-granduncle.",
+   "sources": [
+    "owDnbHoward",
+    "owDnbSheffield"
+   ]
+  }
+ ]
+}
