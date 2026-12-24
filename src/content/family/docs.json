@@ -1,0 +1,837 @@
+{
+ "rcen1900belf": {
+  "full": "/media/side-quests/family/docs/rcen1900belf.jpg",
+  "w": 2195,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rcen1900belf-detail.jpg",
+  "dw": 1900,
+  "dh": 186,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1900bru": {
+  "full": "/media/side-quests/family/docs/rcen1900bru.jpg",
+  "w": 2200,
+  "h": 2112,
+  "detail": "/media/side-quests/family/docs/rcen1900bru-detail.jpg",
+  "dw": 1900,
+  "dh": 307,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1900lutz": {
+  "full": "/media/side-quests/family/docs/rcen1900lutz.jpg",
+  "w": 2200,
+  "h": 2065,
+  "detail": "/media/side-quests/family/docs/rcen1900lutz-detail.jpg",
+  "dw": 1900,
+  "dh": 203,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1900mcm": {
+  "full": "/media/side-quests/family/docs/rcen1900mcm.jpg",
+  "w": 2200,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rcen1900mcm-detail.jpg",
+  "dw": 1900,
+  "dh": 258,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1900stone": {
+  "full": "/media/side-quests/family/docs/rcen1900stone.jpg",
+  "w": 2195,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rcen1900stone-detail.jpg",
+  "dw": 1900,
+  "dh": 217,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1880mcm": {
+  "full": "/media/side-quests/family/docs/rcen1880mcm.jpg",
+  "w": 1584,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rcen1880mcm-detail.jpg",
+  "dw": 1900,
+  "dh": 301,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1880ives": {
+  "full": "/media/side-quests/family/docs/rcen1880ives.jpg",
+  "w": 1546,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rcen1880ives-detail.jpg",
+  "dw": 1900,
+  "dh": 270,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1880brasher": {
+  "full": "/media/side-quests/family/docs/rcen1880brasher.jpg",
+  "w": 1870,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rcen1880brasher-detail.jpg",
+  "dw": 1900,
+  "dh": 431,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1910mcc": {
+  "full": "/media/side-quests/family/docs/rcen1910mcc.jpg",
+  "w": 2200,
+  "h": 1506,
+  "detail": "/media/side-quests/family/docs/rcen1910mcc-detail.jpg",
+  "dw": 1900,
+  "dh": 148,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1910belf": {
+  "full": "/media/side-quests/family/docs/rcen1910belf.jpg",
+  "w": 2200,
+  "h": 1523,
+  "detail": "/media/side-quests/family/docs/rcen1910belf-detail.jpg",
+  "dw": 1900,
+  "dh": 144,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1920belf": {
+  "full": "/media/side-quests/family/docs/rcen1920belf.jpg",
+  "w": 2200,
+  "h": 1540,
+  "detail": "/media/side-quests/family/docs/rcen1920belf-detail.jpg",
+  "dw": 1900,
+  "dh": 224,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcen1930ryll": {
+  "full": "/media/side-quests/family/docs/rcen1930ryll.jpg",
+  "w": 2200,
+  "h": 1522,
+  "detail": "/media/side-quests/family/docs/rcen1930ryll-detail.jpg",
+  "dw": 1900,
+  "dh": 114,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "wood20": {
+  "full": "/media/side-quests/family/docs/wood20.jpg",
+  "w": 2200,
+  "h": 1518,
+  "detail": "/media/side-quests/family/docs/wood20-detail.jpg",
+  "dw": 1900,
+  "dh": 266,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "xcen1900mcm": {
+  "full": "/media/side-quests/family/docs/rcen1900mcm.jpg",
+  "w": 2200,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rcen1900mcm-detail.jpg",
+  "dw": 1900,
+  "dh": 258,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "bruenCensus00": {
+  "full": "/media/side-quests/family/docs/rcen1900bru.jpg",
+  "w": 2200,
+  "h": 2112,
+  "detail": "/media/side-quests/family/docs/rcen1900bru-detail.jpg",
+  "dw": 1900,
+  "dh": 307,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rbible": {
+  "full": "/media/side-quests/family/docs/rbible-p01.jpg",
+  "w": 1542,
+  "h": 2050,
+  "pages": [
+   "/media/side-quests/family/docs/rbible-p01.jpg",
+   "/media/side-quests/family/docs/rbible-p02.jpg",
+   "/media/side-quests/family/docs/rbible-p03.jpg",
+   "/media/side-quests/family/docs/rbible-p04.jpg",
+   "/media/side-quests/family/docs/rbible-p05.jpg",
+   "/media/side-quests/family/docs/rbible-p06.jpg",
+   "/media/side-quests/family/docs/rbible-p07.jpg",
+   "/media/side-quests/family/docs/rbible-p08.jpg",
+   "/media/side-quests/family/docs/rbible-p09.jpg",
+   "/media/side-quests/family/docs/rbible-p10.jpg",
+   "/media/side-quests/family/docs/rbible-p11.jpg"
+  ],
+  "holder": "Library of Virginia",
+  "rights": "Library of Virginia Bible-records photostat (27088); shown inverted from the negative",
+  "fetched": "2026-12-23"
+ },
+ "rcsrgeorge": {
+  "full": "/media/side-quests/family/docs/rcsrgeorge-p01.jpg",
+  "w": 1619,
+  "h": 1800,
+  "pages": [
+   "/media/side-quests/family/docs/rcsrgeorge-p01.jpg",
+   "/media/side-quests/family/docs/rcsrgeorge-p02.jpg",
+   "/media/side-quests/family/docs/rcsrgeorge-p03.jpg",
+   "/media/side-quests/family/docs/rcsrgeorge-p04.jpg",
+   "/media/side-quests/family/docs/rcsrgeorge-p05.jpg",
+   "/media/side-quests/family/docs/rcsrgeorge-p06.jpg",
+   "/media/side-quests/family/docs/rcsrgeorge-p07.jpg",
+   "/media/side-quests/family/docs/rcsrgeorge-p08.jpg",
+   "/media/side-quests/family/docs/rcsrgeorge-p09.jpg"
+  ],
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcsrdodson": {
+  "full": "/media/side-quests/family/docs/rcsrdodson-p01.jpg",
+  "w": 1610,
+  "h": 1800,
+  "pages": [
+   "/media/side-quests/family/docs/rcsrdodson-p01.jpg",
+   "/media/side-quests/family/docs/rcsrdodson-p02.jpg",
+   "/media/side-quests/family/docs/rcsrdodson-p03.jpg"
+  ],
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rryllheadstone": {
+  "full": "/media/side-quests/family/docs/rryllheadstone.jpg",
+  "w": 2200,
+  "h": 1445,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rwbdraft": {
+  "full": "/media/side-quests/family/docs/rwbdraft.jpg",
+  "w": 1806,
+  "h": 1190,
+  "pages": [
+   "/media/side-quests/family/docs/rwbdraft.jpg",
+   "/media/side-quests/family/docs/rwbdraft-p02.jpg"
+  ],
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "raltondraft": {
+  "full": "/media/side-quests/family/docs/raltondraft.jpg",
+  "w": 2200,
+  "h": 1329,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rprenticedraft": {
+  "full": "/media/side-quests/family/docs/rprenticedraft.jpg",
+  "w": 2200,
+  "h": 1320,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rwbmr44": {
+  "full": "/media/side-quests/family/docs/rwbmr44.jpg",
+  "w": 1116,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rwbmr44-detail.jpg",
+  "dw": 1204,
+  "dh": 994,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "redacted": "Military serial numbers covered",
+  "fetched": "2026-12-23"
+ },
+ "raltonmr": {
+  "full": "/media/side-quests/family/docs/raltonmr.jpg",
+  "w": 1081,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/raltonmr-detail.jpg",
+  "dw": 1646,
+  "dh": 1601,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "redacted": "Military serial numbers covered",
+  "fetched": "2026-12-23"
+ },
+ "rprenticemr": {
+  "full": "/media/side-quests/family/docs/rprenticemr.jpg",
+  "w": 1109,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rprenticemr-detail.jpg",
+  "dw": 1695,
+  "dh": 1755,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "redacted": "Military serial numbers covered",
+  "fetched": "2026-12-23"
+ },
+ "rkeithmuster": {
+  "full": "/media/side-quests/family/docs/rkeithmuster.jpg",
+  "w": 1428,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rkeithmuster-detail.jpg",
+  "dw": 1900,
+  "dh": 1663,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "redacted": "Navy service numbers covered",
+  "fetched": "2026-12-23"
+ },
+ "rkeithcadet": {
+  "full": "/media/side-quests/family/docs/rkeithcadet.jpg",
+  "w": 1486,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rkeithcadet-detail.jpg",
+  "dw": 1900,
+  "dh": 1598,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "redacted": "Navy service numbers covered",
+  "fetched": "2026-12-23"
+ },
+ "xwbmr43": {
+  "full": "/media/side-quests/family/docs/xwbmr43.jpg",
+  "w": 1178,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/xwbmr43-detail.jpg",
+  "dw": 1886,
+  "dh": 983,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "redacted": "Military serial numbers covered",
+  "fetched": "2026-12-23"
+ },
+ "xwbva": {
+  "full": "/media/side-quests/family/docs/xwbva.jpg",
+  "w": 2200,
+  "h": 634,
+  "detail": "/media/side-quests/family/docs/xwbva-detail.jpg",
+  "dw": 1047,
+  "dh": 636,
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "redacted": "Service number covered",
+  "fetched": "2026-12-23"
+ },
+ "rchanc1818": {
+  "full": "/media/side-quests/family/docs/rchanc1818-p02.jpg",
+  "w": 1254,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rchanc1818-detail.jpg",
+  "dw": 1900,
+  "dh": 1489,
+  "pages": [
+   "/media/side-quests/family/docs/rchanc1818-p01.jpg",
+   "/media/side-quests/family/docs/rchanc1818-p02.jpg",
+   "/media/side-quests/family/docs/rchanc1818-p03.jpg",
+   "/media/side-quests/family/docs/rchanc1818-p04.jpg",
+   "/media/side-quests/family/docs/rchanc1818-p05.jpg",
+   "/media/side-quests/family/docs/rchanc1818-p06.jpg"
+  ],
+  "holder": "Library of Virginia",
+  "rights": "Virginia state-archive record image; public record",
+  "fetched": "2026-12-23"
+ },
+ "rchanc1892": {
+  "full": "/media/side-quests/family/docs/rchanc1892-p01.jpg",
+  "w": 1482,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rchanc1892-detail.jpg",
+  "dw": 1900,
+  "dh": 951,
+  "pages": [
+   "/media/side-quests/family/docs/rchanc1892-p01.jpg",
+   "/media/side-quests/family/docs/rchanc1892-p02.jpg"
+  ],
+  "holder": "Library of Virginia",
+  "rights": "Virginia state-archive record image; public record",
+  "fetched": "2026-12-23"
+ },
+ "rranger13693": {
+  "full": "/media/side-quests/family/docs/rranger13693-p01.jpg",
+  "w": 1393,
+  "h": 1800,
+  "pages": [
+   "/media/side-quests/family/docs/rranger13693-p01.jpg",
+   "/media/side-quests/family/docs/rranger13693-p02.jpg"
+  ],
+  "holder": "Texas State Library and Archives Commission",
+  "rights": "Texas state-archive record image; public record",
+  "fetched": "2026-12-23"
+ },
+ "rranger13694": {
+  "full": "/media/side-quests/family/docs/rranger13694-p01.jpg",
+  "w": 1393,
+  "h": 1800,
+  "pages": [
+   "/media/side-quests/family/docs/rranger13694-p01.jpg",
+   "/media/side-quests/family/docs/rranger13694-p02.jpg",
+   "/media/side-quests/family/docs/rranger13694-p03.jpg",
+   "/media/side-quests/family/docs/rranger13694-p04.jpg",
+   "/media/side-quests/family/docs/rranger13694-p05.jpg",
+   "/media/side-quests/family/docs/rranger13694-p06.jpg",
+   "/media/side-quests/family/docs/rranger13694-p07.jpg",
+   "/media/side-quests/family/docs/rranger13694-p08.jpg",
+   "/media/side-quests/family/docs/rranger13694-p09.jpg",
+   "/media/side-quests/family/docs/rranger13694-p10.jpg"
+  ],
+  "holder": "Texas State Library and Archives Commission",
+  "rights": "Texas state-archive record image; public record",
+  "fetched": "2026-12-23"
+ },
+ "rrepclaim977": {
+  "full": "/media/side-quests/family/docs/rrepclaim977-p02.jpg",
+  "w": 2000,
+  "h": 1612,
+  "pages": [
+   "/media/side-quests/family/docs/rrepclaim977-p01.jpg",
+   "/media/side-quests/family/docs/rrepclaim977-p02.jpg",
+   "/media/side-quests/family/docs/rrepclaim977-p03.jpg",
+   "/media/side-quests/family/docs/rrepclaim977-p04.jpg"
+  ],
+  "holder": "Texas State Library and Archives Commission",
+  "rights": "Texas state-archive record image; public record",
+  "fetched": "2026-12-23"
+ },
+ "rheitman": {
+  "full": "/media/side-quests/family/docs/rheitman.jpg",
+  "w": 1296,
+  "h": 2000,
+  "detail": "/media/side-quests/family/docs/rheitman-detail.jpg",
+  "dw": 805,
+  "dh": 259,
+  "holder": "Cornell University Library, via Internet Archive",
+  "rights": "Published 1914; public domain in the United States",
+  "fetched": "2026-12-23"
+ },
+ "rjones1891": {
+  "full": "/media/side-quests/family/docs/rjones1891-p01.jpg",
+  "w": 975,
+  "h": 1440,
+  "pages": [
+   "/media/side-quests/family/docs/rjones1891-p01.jpg",
+   "/media/side-quests/family/docs/rjones1891-p02.jpg"
+  ],
+  "holder": "Internet Archive scan",
+  "rights": "Published 1891; public domain in the United States",
+  "fetched": "2026-12-23"
+ },
+ "rpaxton1903": {
+  "full": "/media/side-quests/family/docs/rpaxton1903-p01.jpg",
+  "w": 1041,
+  "h": 1800,
+  "pages": [
+   "/media/side-quests/family/docs/rpaxton1903-p01.jpg",
+   "/media/side-quests/family/docs/rpaxton1903-p02.jpg",
+   "/media/side-quests/family/docs/rpaxton1903-p03.jpg"
+  ],
+  "holder": "Internet Archive scan",
+  "rights": "Published 1903; public domain in the United States",
+  "fetched": "2026-12-23"
+ },
+ "rcanalmedal": {
+  "full": "/media/side-quests/family/docs/rcanalmedal.jpg",
+  "w": 1247,
+  "h": 1660,
+  "detail": "/media/side-quests/family/docs/rcanalmedal-detail.jpg",
+  "dw": 561,
+  "dh": 149,
+  "holder": "University of Florida libraries, via Internet Archive",
+  "rights": "U.S. government publication, 1910; public domain",
+  "fetched": "2026-12-23"
+ },
+ "xcanaldir13": {
+  "full": "/media/side-quests/family/docs/xcanaldir13.jpg",
+  "w": 1247,
+  "h": 1673,
+  "detail": "/media/side-quests/family/docs/xcanaldir13-detail.jpg",
+  "dw": 449,
+  "dh": 335,
+  "holder": "University of Florida libraries, via Internet Archive",
+  "rights": "U.S. government publication, 1913; public domain",
+  "fetched": "2026-12-23"
+ },
+ "xoffreg1907": {
+  "full": "/media/side-quests/family/docs/xoffreg1907.jpg",
+  "w": 1690,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/xoffreg1907-detail.jpg",
+  "dw": 1724,
+  "dh": 976,
+  "holder": "Internet Archive scan",
+  "rights": "U.S. government publication, 1907; public domain",
+  "fetched": "2026-12-23"
+ },
+ "rcongrec64": {
+  "full": "/media/side-quests/family/docs/rcongrec64.jpg",
+  "w": 1597,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/rcongrec64-detail.jpg",
+  "dw": 1900,
+  "dh": 3066,
+  "holder": "Internet Archive scan",
+  "rights": "Congressional Record, a U.S. government publication",
+  "fetched": "2026-12-23"
+ },
+ "xpensionjw": {
+  "full": "/media/side-quests/family/docs/xpensionjw-p01.jpg",
+  "w": 1800,
+  "h": 1241,
+  "pages": [
+   "/media/side-quests/family/docs/xpensionjw-p01.jpg",
+   "/media/side-quests/family/docs/xpensionjw-p02.jpg",
+   "/media/side-quests/family/docs/xpensionjw-p03.jpg",
+   "/media/side-quests/family/docs/xpensionjw-p04.jpg",
+   "/media/side-quests/family/docs/xpensionjw-p05.jpg"
+  ],
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "xpensiontm": {
+  "full": "/media/side-quests/family/docs/xpensiontm-p01.jpg",
+  "w": 1800,
+  "h": 1250,
+  "pages": [
+   "/media/side-quests/family/docs/xpensiontm-p01.jpg",
+   "/media/side-quests/family/docs/xpensiontm-p02.jpg",
+   "/media/side-quests/family/docs/xpensiontm-p03.jpg"
+  ],
+  "holder": "National Archives",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-23"
+ },
+ "warnerMap": {
+  "full": "/media/side-quests/family/docs/warnerMap.jpg",
+  "w": 2000,
+  "h": 1834,
+  "holder": "Library of Congress, Geography and Map Division",
+  "rights": "Free to use and reuse (Library of Congress)",
+  "fetched": "2026-12-23"
+ },
+ "bathurstPhoto": {
+  "full": "/media/side-quests/family/docs/bathurstPhoto.jpg",
+  "w": 1024,
+  "h": 737,
+  "holder": "Library of Congress, Historic American Buildings Survey",
+  "rights": "U.S. government photograph; no known restrictions",
+  "fetched": "2026-12-23"
+ },
+ "denisonDam44": {
+  "full": "/media/side-quests/family/docs/denisonDam44.jpg",
+  "w": 1024,
+  "h": 845,
+  "holder": "Library of Congress, Prints and Photographs Division",
+  "rights": "U.S. War Department photograph; no known restrictions on publication",
+  "fetched": "2026-12-23"
+ },
+ "jet68": {
+  "full": "/media/side-quests/family/docs/jet68.jpg",
+  "w": 600,
+  "h": 187,
+  "holder": "U.S. Air Force, via Wikimedia Commons",
+  "rights": "Public domain (U.S. Air Force)",
+  "fetched": "2026-12-23"
+ },
+ "jet78": {
+  "full": "/media/side-quests/family/docs/jet78.jpg",
+  "w": 2000,
+  "h": 1331,
+  "holder": "U.S. Air Force, via Wikimedia Commons",
+  "rights": "Public domain (U.S. Air Force)",
+  "fetched": "2026-12-23"
+ },
+ "eastWell": {
+  "full": "/media/side-quests/family/docs/eastWell.jpg",
+  "w": 1596,
+  "h": 2000,
+  "holder": "Texas State Archives, via Wikimedia Commons",
+  "rights": "No known copyright restrictions",
+  "fetched": "2026-12-23"
+ },
+ "ranger1919": {
+  "full": "/media/side-quests/family/docs/ranger1919.jpg",
+  "w": 2000,
+  "h": 346,
+  "holder": "Library of Congress, via Wikimedia Commons",
+  "rights": "Published 1919; public domain",
+  "fetched": "2026-12-23"
+ },
+ "pensionWalker": {
+  "full": "/media/side-quests/family/docs/pensionWalker-p04.jpg",
+  "w": 923,
+  "h": 1600,
+  "detail": "/media/side-quests/family/docs/pensionWalker-detail.jpg",
+  "dw": 823,
+  "dh": 1894,
+  "pages": [
+   "/media/side-quests/family/docs/pensionWalker-p01.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p02.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p03.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p04.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p05.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p06.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p07.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p08.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p09.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p10.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p11.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p12.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p13.jpg",
+   "/media/side-quests/family/docs/pensionWalker-p14.jpg"
+  ],
+  "holder": "Texas State Library and Archives Commission",
+  "rights": "Texas state record, 1910s-1920s; public domain",
+  "fetched": "2026-12-24"
+ },
+ "pensionIves": {
+  "full": "/media/side-quests/family/docs/pensionIves-p03.jpg",
+  "w": 1067,
+  "h": 1600,
+  "detail": "/media/side-quests/family/docs/pensionIves-detail.jpg",
+  "dw": 1181,
+  "dh": 237,
+  "pages": [
+   "/media/side-quests/family/docs/pensionIves-p01.jpg",
+   "/media/side-quests/family/docs/pensionIves-p02.jpg",
+   "/media/side-quests/family/docs/pensionIves-p03.jpg",
+   "/media/side-quests/family/docs/pensionIves-p04.jpg",
+   "/media/side-quests/family/docs/pensionIves-p05.jpg",
+   "/media/side-quests/family/docs/pensionIves-p06.jpg",
+   "/media/side-quests/family/docs/pensionIves-p07.jpg",
+   "/media/side-quests/family/docs/pensionIves-p08.jpg",
+   "/media/side-quests/family/docs/pensionIves-p09.jpg"
+  ],
+  "holder": "Texas State Library and Archives Commission",
+  "rights": "Texas state record, 1910s-1920s; public domain",
+  "fetched": "2026-12-24"
+ },
+ "pensionMaryIves": {
+  "full": "/media/side-quests/family/docs/pensionMaryIves-p03.jpg",
+  "w": 999,
+  "h": 1600,
+  "detail": "/media/side-quests/family/docs/pensionMaryIves-detail.jpg",
+  "dw": 1092,
+  "dh": 432,
+  "pages": [
+   "/media/side-quests/family/docs/pensionMaryIves-p01.jpg",
+   "/media/side-quests/family/docs/pensionMaryIves-p02.jpg",
+   "/media/side-quests/family/docs/pensionMaryIves-p03.jpg",
+   "/media/side-quests/family/docs/pensionMaryIves-p04.jpg",
+   "/media/side-quests/family/docs/pensionMaryIves-p05.jpg",
+   "/media/side-quests/family/docs/pensionMaryIves-p06.jpg",
+   "/media/side-quests/family/docs/pensionMaryIves-p07.jpg",
+   "/media/side-quests/family/docs/pensionMaryIves-p08.jpg"
+  ],
+  "holder": "Texas State Library and Archives Commission",
+  "rights": "Texas state record, 1910s-1920s; public domain",
+  "fetched": "2026-12-24"
+ },
+ "walker1880": {
+  "full": "/media/side-quests/family/docs/walker1880.jpg",
+  "w": 1622,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/walker1880-detail.jpg",
+  "dw": 1900,
+  "dh": 308,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-24"
+ },
+ "brasher1900Orig": {
+  "full": "/media/side-quests/family/docs/brasher1900Orig.jpg",
+  "w": 2181,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/brasher1900Orig-detail.jpg",
+  "dw": 1900,
+  "dh": 244,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-24"
+ },
+ "burch1850Orig": {
+  "full": "/media/side-quests/family/docs/burch1850Orig.jpg",
+  "w": 1941,
+  "h": 2200,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-24"
+ },
+ "goldie1920Orig": {
+  "full": "/media/side-quests/family/docs/goldie1920Orig.jpg",
+  "w": 2200,
+  "h": 1569,
+  "detail": "/media/side-quests/family/docs/goldie1920Orig-detail.jpg",
+  "dw": 1900,
+  "dh": 69,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-24"
+ },
+ "goldie1920Home": {
+  "full": "/media/side-quests/family/docs/goldie1920Home.jpg",
+  "w": 2200,
+  "h": 1569,
+  "detail": "/media/side-quests/family/docs/goldie1920Home-detail.jpg",
+  "dw": 1900,
+  "dh": 76,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-24"
+ },
+ "goldie1920Card": {
+  "full": "/media/side-quests/family/docs/goldie1920Card.jpg",
+  "w": 1803,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/goldie1920Card-detail.jpg",
+  "dw": 1553,
+  "dh": 1080,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-24"
+ },
+ "clutcherCard": {
+  "full": "/media/side-quests/family/docs/clutcherCard.jpg",
+  "w": 1767,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/clutcherCard-detail.jpg",
+  "dw": 1528,
+  "dh": 1041,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-24"
+ },
+ "lackey1880Orig": {
+  "full": "/media/side-quests/family/docs/lackey1880Orig.jpg",
+  "w": 1647,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/lackey1880Orig-detail.jpg",
+  "dw": 1900,
+  "dh": 275,
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-24"
+ },
+ "lackeyOb26": {
+  "full": "/media/side-quests/family/docs/lackeyOb26.jpg",
+  "w": 1686,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/lackeyOb26-detail.jpg",
+  "dw": 414,
+  "dh": 1701,
+  "holder": "Texas Tech University, Southwest Collection (Haskell Free Press digital archive)",
+  "rights": "Published 1920s; public domain",
+  "fetched": "2026-12-24"
+ },
+ "brockSally21": {
+  "full": "/media/side-quests/family/docs/brockSally21.jpg",
+  "w": 1461,
+  "h": 2200,
+  "detail": "/media/side-quests/family/docs/brockSally21-detail.jpg",
+  "dw": 418,
+  "dh": 339,
+  "holder": "Texas Tech University, Southwest Collection (Haskell Free Press digital archive)",
+  "rights": "Published 1920s; public domain",
+  "fetched": "2026-12-24"
+ },
+ "remma1923": {
+  "full": "/media/side-quests/family/docs/remma1923.jpg",
+  "w": 1462,
+  "h": 1402,
+  "detail": "/media/side-quests/family/docs/remma1923-detail.jpg",
+  "dw": 658,
+  "dh": 393,
+  "holder": "Missouri State Archives",
+  "rights": "Missouri state vital record, 1923; public record",
+  "fetched": "2026-12-24"
+ },
+ "rhouse315": {
+  "full": "/media/side-quests/family/docs/rhouse315-p09.jpg",
+  "w": 1400,
+  "h": 2346,
+  "pages": [
+   "/media/side-quests/family/docs/rhouse315-p01.jpg",
+   "/media/side-quests/family/docs/rhouse315-p02.jpg",
+   "/media/side-quests/family/docs/rhouse315-p03.jpg",
+   "/media/side-quests/family/docs/rhouse315-p04.jpg",
+   "/media/side-quests/family/docs/rhouse315-p05.jpg",
+   "/media/side-quests/family/docs/rhouse315-p06.jpg",
+   "/media/side-quests/family/docs/rhouse315-p07.jpg",
+   "/media/side-quests/family/docs/rhouse315-p08.jpg",
+   "/media/side-quests/family/docs/rhouse315-p09.jpg",
+   "/media/side-quests/family/docs/rhouse315-p10.jpg",
+   "/media/side-quests/family/docs/rhouse315-p11.jpg",
+   "/media/side-quests/family/docs/rhouse315-p12.jpg"
+  ]
+ },
+ "rboyd1894": {
+  "full": "/media/side-quests/family/docs/rboyd1894.jpg",
+  "w": 1600,
+  "h": 2676,
+  "detail": "/media/side-quests/family/docs/rboyd1894-detail.jpg",
+  "dw": 1244,
+  "dh": 221,
+  "holder": "University of Illinois Urbana-Champaign, via Internet Archive",
+  "rights": "Published 1890s; public domain",
+  "fetched": "2026-12-24"
+ },
+ "rboyd1898": {
+  "full": "/media/side-quests/family/docs/rboyd1898.jpg",
+  "w": 1600,
+  "h": 2616,
+  "detail": "/media/side-quests/family/docs/rboyd1898-detail.jpg",
+  "dw": 1256,
+  "dh": 219,
+  "holder": "University of Illinois Urbana-Champaign, via Internet Archive",
+  "rights": "Published 1890s; public domain",
+  "fetched": "2026-12-24"
+ },
+ "rofreg1883": {
+  "full": "/media/side-quests/family/docs/rofreg1883.jpg",
+  "w": 1600,
+  "h": 2499,
+  "holder": "Allen County Public Library, via Internet Archive",
+  "rights": "U.S. government publication; public domain",
+  "fetched": "2026-12-24"
+ },
+ "rofreg1889": {
+  "full": "/media/side-quests/family/docs/rofreg1889.jpg",
+  "w": 1600,
+  "h": 2485,
+  "holder": "Clemson University Libraries, via Internet Archive",
+  "rights": "U.S. government publication; public domain",
+  "fetched": "2026-12-24"
+ },
+ "rboyd1893": {
+  "full": "/media/side-quests/family/docs/rboyd1893.jpg",
+  "w": 1600,
+  "h": 2796,
+  "holder": "Internet Archive",
+  "rights": "Published 1893; public domain",
+  "fetched": "2026-12-24"
+ }
+}

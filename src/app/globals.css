@@ -612,3 +612,14 @@ html.lenis body {
     opacity: 0.35;
   }
 }
+
+/* ------------------------------------------------------------------
+   Family history: a serif for its titles, so the section reads as a
+   documentary inside the site and not as another product page.
+   ------------------------------------------------------------------ */
+.fam-serif {
+  font-family: var(--font-family-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
