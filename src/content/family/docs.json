@@ -442,16 +442,19 @@
  },
  "rpaxton1903": {
   "full": "/media/side-quests/family/docs/rpaxton1903-p01.jpg",
-  "w": 1041,
-  "h": 1800,
+  "w": 1400,
+  "h": 2421,
   "pages": [
    "/media/side-quests/family/docs/rpaxton1903-p01.jpg",
    "/media/side-quests/family/docs/rpaxton1903-p02.jpg",
    "/media/side-quests/family/docs/rpaxton1903-p03.jpg"
   ],
-  "holder": "Internet Archive scan",
-  "rights": "Published 1903; public domain in the United States",
-  "fetched": "2026-12-23"
+  "detail": "/media/side-quests/family/docs/rpaxton1903-detail.jpg",
+  "dw": 1300,
+  "dh": 427,
+  "holder": "Internet Archive",
+  "rights": "Published 1903; public domain",
+  "fetched": "2026-12-24"
  },
  "rcanalmedal": {
   "full": "/media/side-quests/family/docs/rcanalmedal.jpg",
@@ -833,5 +836,262 @@
   "holder": "Internet Archive",
   "rights": "Published 1893; public domain",
   "fetched": "2026-12-24"
+ },
+ "r1900dcWithrow": {
+  "full": "/media/side-quests/family/docs/r1900dcWithrow.jpg",
+  "w": 2000,
+  "h": 1972,
+  "detail": "/media/side-quests/family/docs/r1900dcWithrow-detail.jpg",
+  "dw": 1500,
+  "dh": 597,
+  "holder": "National Archives (T623, roll 162), via Internet Archive",
+  "rights": "U.S. census schedule; public domain",
+  "fetched": "2026-12-24"
+ },
+ "r1900dcWood": {
+  "full": "/media/side-quests/family/docs/r1900dcWood.jpg",
+  "w": 2000,
+  "h": 1960,
+  "detail": "/media/side-quests/family/docs/r1900dcWood-detail.jpg",
+  "dw": 1500,
+  "dh": 334,
+  "holder": "National Archives (T623, roll 161), via Internet Archive",
+  "rights": "U.S. census schedule; public domain",
+  "fetched": "2026-12-24"
+ },
+ "rofreg1907": {
+  "full": "/media/side-quests/family/docs/rofreg1907.jpg",
+  "w": 1600,
+  "h": 2076,
+  "detail": "/media/side-quests/family/docs/rofreg1907-detail.jpg",
+  "dw": 1300,
+  "dh": 115,
+  "holder": "Internet Archive",
+  "rights": "U.S. government publication; public domain",
+  "fetched": "2026-12-24"
+ },
+ "rcoweta1850": {
+  "full": "/media/side-quests/family/docs/rcoweta1850.jpg",
+  "w": 1800,
+  "h": 2062,
+  "detail": "/media/side-quests/family/docs/rcoweta1850-detail.jpg",
+  "dw": 1500,
+  "dh": 265,
+  "holder": "National Archives (M432, roll 54), via Internet Archive",
+  "rights": "U.S. census schedule; public domain",
+  "fetched": "2026-12-24"
+ },
+ "rnq1869": {
+  "full": "/media/side-quests/family/docs/rnq1869.jpg",
+  "w": 1500,
+  "h": 2080,
+  "detail": "/media/side-quests/family/docs/rnq1869-detail.jpg",
+  "dw": 1200,
+  "dh": 312,
+  "holder": "University of Toronto, via Internet Archive",
+  "rights": "Published 1869; public domain",
+  "fetched": "2026-12-24"
+ },
+ "rhotten1635": {
+  "full": "/media/side-quests/family/docs/rhotten1635.jpg",
+  "w": 1400,
+  "h": 2003,
+  "detail": "/media/side-quests/family/docs/rhotten1635-detail.jpg",
+  "dw": 1300,
+  "dh": 558,
+  "holder": "Cornell University Library, via Internet Archive",
+  "rights": "Published 1874; public domain",
+  "fetched": "2026-12-25"
+ },
+ "rcen1860brasher": {
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1860brasher.jpg",
+  "w": 2000,
+  "h": 2576,
+  "detail": "/media/side-quests/family/docs/rcen1860brasher-detail.jpg",
+  "dw": 1500,
+  "dh": 1556
+ },
+ "rcen1870brasher": {
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1870brasher.jpg",
+  "w": 2000,
+  "h": 2613,
+  "detail": "/media/side-quests/family/docs/rcen1870brasher-detail.jpg",
+  "dw": 1500,
+  "dh": 1066
+ },
+ "rchanc1860dodson": {
+  "holder": "Library of Virginia, Chancery Records Index",
+  "rights": "Local government court record, 1860; public domain. Courtesy of the Library of Virginia.",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rchanc1860dodson-p01.jpg",
+  "w": 2000,
+  "h": 3029,
+  "detail": "/media/side-quests/family/docs/rchanc1860dodson-detail.jpg",
+  "dw": 1450,
+  "dh": 1589,
+  "pages": [
+   "/media/side-quests/family/docs/rchanc1860dodson-p01.jpg",
+   "/media/side-quests/family/docs/rchanc1860dodson-p02.jpg",
+   "/media/side-quests/family/docs/rchanc1860dodson-p03.jpg",
+   "/media/side-quests/family/docs/rchanc1860dodson-p04.jpg",
+   "/media/side-quests/family/docs/rchanc1860dodson-p05.jpg"
+  ]
+ },
+ "rcen1920paxton": {
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1920paxton.jpg",
+  "w": 2000,
+  "h": 1383,
+  "detail": "/media/side-quests/family/docs/rcen1920paxton-detail.jpg",
+  "dw": 1500,
+  "dh": 613
+ },
+ "rcen1900shelby16": {
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1900shelby16.jpg",
+  "w": 2000,
+  "h": 1947,
+  "detail": "/media/side-quests/family/docs/rcen1900shelby16-detail.jpg",
+  "dw": 1500,
+  "dh": 832
+ },
+ "rofreg1899": {
+  "holder": "U.S. Government Printing Office (scan via Internet Archive)",
+  "rights": "U.S. government publication, 1899; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rofreg1899.jpg",
+  "w": 2000,
+  "h": 2623,
+  "detail": "/media/side-quests/family/docs/rofreg1899-detail.jpg",
+  "dw": 1500,
+  "dh": 852
+ },
+ "rlvapatent1658": {
+  "holder": "Library of Virginia",
+  "rights": "Colonial land office record, 1658; public domain. Courtesy of the Library of Virginia",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rlvapatent1658.jpg",
+  "w": 2000,
+  "h": 1901,
+  "detail": "/media/side-quests/family/docs/rlvapatent1658-detail.jpg",
+  "dw": 1500,
+  "dh": 1296
+ },
+ "rvmhb1905": {
+  "holder": "Allen County Public Library, via Internet Archive",
+  "rights": "Published 1905; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rvmhb1905.jpg",
+  "w": 1500,
+  "h": 2327,
+  "detail": "/media/side-quests/family/docs/rvmhb1905-detail.jpg",
+  "dw": 1400,
+  "dh": 833,
+  "pages": [
+   "/media/side-quests/family/docs/rvmhb1905-p01.jpg",
+   "/media/side-quests/family/docs/rvmhb1905-p02.jpg"
+  ]
+ },
+ "rwelch1852": {
+  "holder": "Harvard University Library, via Internet Archive",
+  "rights": "Published 1852; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rwelch1852.jpg",
+  "w": 1500,
+  "h": 2452,
+  "detail": "/media/side-quests/family/docs/rwelch1852-detail.jpg",
+  "dw": 1300,
+  "dh": 1449
+ },
+ "rkirby1888": {
+  "holder": "Duke University Libraries, via Internet Archive",
+  "rights": "Published 1888; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rkirby1888.jpg",
+  "w": 1500,
+  "h": 2564,
+  "detail": "/media/side-quests/family/docs/rkirby1888-detail.jpg",
+  "dw": 1400,
+  "dh": 744
+ },
+ "rfoster1891": {
+  "holder": "Internet Archive (Google scan)",
+  "rights": "Published 1891; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rfoster1891.jpg",
+  "w": 1600,
+  "h": 2419,
+  "detail": "/media/side-quests/family/docs/rfoster1891-detail.jpg",
+  "dw": 1400,
+  "dh": 363
+ },
+ "rblomefield1806": {
+  "holder": "University of California Libraries, via Internet Archive",
+  "rights": "Published 1806; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rblomefield1806.jpg",
+  "w": 1500,
+  "h": 2045,
+  "detail": "/media/side-quests/family/docs/rblomefield1806-detail.jpg",
+  "dw": 1360,
+  "dh": 703
+ },
+ "rtreaspay1882": {
+  "holder": "U.S. Government Publishing Office (GovInfo), Congressional Serial Set vol. 2076",
+  "rights": "U.S. government publication, 1883; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rtreaspay1882.jpg",
+  "w": 2000,
+  "h": 1264,
+  "detail": "/media/side-quests/family/docs/rtreaspay1882-detail.jpg",
+  "dw": 1500,
+  "dh": 445,
+  "pages": [
+   "/media/side-quests/family/docs/rtreaspay1882-p01.jpg",
+   "/media/side-quests/family/docs/rtreaspay1882-p02.jpg"
+  ]
+ },
+ "rofreg1885": {
+  "holder": "Clemson University Libraries, via Internet Archive",
+  "rights": "U.S. government publication; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rofreg1885.jpg",
+  "w": 2000,
+  "h": 3083,
+  "detail": "/media/side-quests/family/docs/rofreg1885-detail.jpg",
+  "dw": 1400,
+  "dh": 399
+ },
+ "rofreg1887": {
+  "holder": "Clemson University Libraries, via Internet Archive",
+  "rights": "U.S. government publication; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rofreg1887.jpg",
+  "w": 2000,
+  "h": 3113,
+  "detail": "/media/side-quests/family/docs/rofreg1887-detail.jpg",
+  "dw": 1400,
+  "dh": 395
+ },
+ "rcen1820belfield": {
+  "holder": "National Archives (M33, roll 133); Allen County Public Library, via Internet Archive",
+  "rights": "U.S. federal census; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1820belfield.jpg",
+  "w": 2000,
+  "h": 2196,
+  "detail": "/media/side-quests/family/docs/rcen1820belfield-detail.jpg",
+  "dw": 1400,
+  "dh": 1828
  }
 }

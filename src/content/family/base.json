@@ -2445,6 +2445,88 @@
     4218,
     4219
    ]
+  },
+  {
+   "id": 65,
+   "src": "/media/side-quests/family/photo-65.jpg",
+   "w": 1536,
+   "h": 1264,
+   "title": "The American section of Empire, Canal Zone, February 1907",
+   "date": "February 1907 · Empire, Canal Zone",
+   "note": "The town where Joseph Wood started work that same month. No house or person in it is identified. Setting only.",
+   "credit": "W. A. Fishbaugh, 1907 · Library of Congress · Public domain",
+   "url": "https://www.loc.gov/item/2002697780/",
+   "licence": "",
+   "people": [
+    46,
+    47
+   ]
+  },
+  {
+   "id": 66,
+   "src": "/media/side-quests/family/photo-66.jpg",
+   "w": 1600,
+   "h": 1203,
+   "title": "Canal Zone administration building, Ancon, about 1910",
+   "date": "c. 1910 · Ancon, Canal Zone",
+   "note": "The canal’s headquarters at Ancon in the construction years. Setting only.",
+   "credit": "Wellcome Collection · Public Domain Mark",
+   "url": "https://wellcomecollection.org/works?query=562023i",
+   "licence": "",
+   "people": [
+    46,
+    47,
+    23
+   ]
+  },
+  {
+   "id": 67,
+   "src": "/media/side-quests/family/photo-67.jpg",
+   "w": 1600,
+   "h": 1539,
+   "title": "Comanche County, Texas, land map, 1879",
+   "date": "1879 · Comanche County, Texas",
+   "note": "The county as surveyed a year before the census found two McCollum households side by side. No McCollum land is marked. Setting only.",
+   "credit": "Texas General Land Office, 1879 · Library of Congress, Geography and Map Division · Public domain",
+   "url": "https://www.loc.gov/resource/g4033c.la000934/",
+   "licence": "",
+   "people": [
+    96,
+    97,
+    192,
+    193
+   ]
+  },
+  {
+   "id": 68,
+   "src": "/media/side-quests/family/photo-68.jpg",
+   "w": 1024,
+   "h": 748,
+   "title": "H Street NW, Washington, about 1901",
+   "date": "About 1901 · Washington, D.C.",
+   "note": "Row houses and a corner grocery about a block and a half from 445 H Street, where Lottie Withrow was living in 1900. Not the house itself. Setting only.",
+   "credit": "D.C. Street Survey Collection · Library of Congress, Prints and Photographs Division · No known restrictions",
+   "url": "https://www.loc.gov/item/2016646899/",
+   "licence": "",
+   "people": [
+    47
+   ]
+  },
+  {
+   "id": 69,
+   "src": "/media/side-quests/family/photo-69.jpg",
+   "w": 1024,
+   "h": 733,
+   "title": "Richmond County Courthouse, Warsaw, Virginia",
+   "date": "After 1933 · Warsaw, Virginia",
+   "note": "The colonial courthouse where the county’s chancery suits were heard, photographed after its 1877 remodelling. Setting only.",
+   "credit": "Thomas T. Waterman, Historic American Buildings Survey · Library of Congress · Public domain",
+   "url": "https://www.loc.gov/item/va0887/",
+   "licence": "",
+   "people": [
+    136,
+    64
+   ]
   }
  ],
  "records": [
