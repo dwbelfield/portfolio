@@ -140,8 +140,8 @@
   "url": "https://www.findagrave.com/memorial/21265022/jack-weems-henderson"
  },
  "rpaxton1903": {
-  "title": "The Paxtons · family history (1903), printed pp. 157–159",
-  "url": "https://archive.org/details/paxtonstheirorig00paxt"
+  "title": "W. M. Paxton, The Paxtons (Platte City, Missouri, 1903), pp. 157–159: Rev. James Thompson Paxton, Amanda Judith Venable, and their son James Joseph",
+  "url": "https://archive.org/details/paxtonstheirorig00paxt/page/157/mode/1up"
  },
  "rranger13693": {
   "title": "Texas State Library · Ranger service record, J. W. McCollum, Frontier Battalion, Company A, 1874",
@@ -1246,5 +1246,153 @@
  "rpolk1908": {
   "title": "Baltimore City Directory, 1908, p. 410 · Internet Archive",
   "url": "https://archive.org/details/baltimorecitydir1908rlpo/page/410/mode/1up"
+ },
+ "r1900dcWithrow": {
+  "title": "1900 U.S. census, Washington, D.C., ED 88, sheet 1B, line 87: Lottie Withrow, 23, sister-in-law and barber, in the household of George and Mabel Plitt, 445 H Street NW",
+  "url": "https://archive.org/details/12thcensusofpopu162unit/page/n128/mode/1up"
+ },
+ "r1900dcWood": {
+  "title": "1900 U.S. census, Washington, D.C., ED 61, sheet 5A, lines 14–15: Joseph C. Wood, government clerk, and his wife Nellie, 918 Rhode Island Avenue",
+  "url": "https://archive.org/details/12thcensusofpopu161unit/page/n51/mode/1up"
+ },
+ "rofreg1907": {
+  "title": "Official Register of the United States, 1907, vol. I, p. 695: “Wood, Jos C, IsthCnlCom Acctnt $2000 Miss 7MissAdams EmpireCnlZ”",
+  "url": "https://archive.org/details/sim_united-states-official-register-of-the-united-states_1907_1/page/n698/mode/1up"
+ },
+ "rcoweta1850": {
+  "title": "1850 U.S. census, Coweta County, Georgia, 19th District, dwelling 132: John O. McCollum, 27, Hannah, 28, John W., 6, Amanda, 3, and Nancy, 2",
+  "url": "https://archive.org/details/7thcensus0054unit/page/n784/mode/1up"
+ },
+ "rnq1869": {
+  "title": "Notes and Queries, July 17, 1869, p. 50: John Pickford’s extracts from the Bolton Percy parish register, with the baptism of William Bladen",
+  "url": "https://archive.org/details/ser4notesqueries04londuoft/page/50/mode/1up"
+ },
+ "rmdarch5": {
+  "title": "Archives of Maryland, vol. 5 (1887), pp. 413–416: Garrett Van Sweringen’s account of the Dutch on the Delaware, May 1684",
+  "url": "https://msa.maryland.gov/megafile/msa/speccol/sc2900/sc2908/000001/000005/html/am5--413.html"
+ },
+ "rmdarch8": {
+  "title": "Archives of Maryland, vol. 8 (1890), pp. 511–512: deposition of Garret Vansweeringen, aged about 57, April 1, 1693",
+  "url": "https://msa.maryland.gov/megafile/msa/speccol/sc2900/sc2908/000001/000008/html/am8--511.html"
+ },
+ "rcsp1701": {
+  "title": "Calendar of State Papers, Colonial Series, America and West Indies, 1701 (1910), pp. 159–160: Governor Blakiston recommends William Bladen, April 15, 1701",
+  "url": "https://archive.org/details/calendarofstate_1701grea/page/160/mode/1up"
+ },
+ "rinner1673": {
+  "title": "A Calendar of the Inner Temple Records, vol. III (1901), pp. 93–94: Nathaniel Bladen called to the bar, November 23, 1673",
+  "url": "https://archive.org/details/calendarofinnert03inne/page/93/mode/2up"
+ },
+ "rgreenwood1890": {
+  "title": "Isaac J. Greenwood, “Allertons of New England and Virginia,” New England Historical and Genealogical Register 44 (1890), p. 295: abstract of Willoughby Allerton’s will, 1759",
+  "url": "https://archive.org/details/newenglandhistor44wate/page/295/mode/1up"
+ },
+ "rpolk1905": {
+  "title": "R. L. Polk & Co., Baltimore City Directory, 1905, p. 298 · Internet Archive",
+  "url": "https://archive.org/details/baltimorecitydir1905rlpo/page/n292/mode/1up"
+ },
+ "rwoodbridge1906": {
+  "title": "J. L. Woodbridge, History of the Presbyterian Church in Saline County, Missouri (1906), pp. 15–16",
+  "url": "https://media.confessional.org/archives/woodbridge-1906-history-of-the-presbyterian-church-in-saline-county-missouri.pdf"
+ },
+ "rofreg1909": {
+  "title": "Official Register of the United States, 1909, vol. I, p. 84: Isthmian Canal Commission, Disbursing Office",
+  "url": "https://archive.org/details/officialregister1909directory/page/n89/mode/1up"
+ },
+ "rcomanche1880": {
+  "title": "1880 U.S. census, Comanche County, Texas, ED 28, p. 4, dwellings 31 and 32: John McCollum, 36, and John McCollum Sr., 65",
+  "url": "https://archive.org/details/10thcensus1297unit/page/n495/mode/1up"
+ },
+ "rhotten1635": {
+  "title": "Passenger list of the Safety, bound for Virginia, August 10, 1635: “Jo. Carter, 22”, as printed in J. C. Hotten, Original Lists of Persons of Quality (1874), p. 121",
+  "url": "https://archive.org/details/cu31924096785278/page/n128/mode/1up"
+ },
+ "rnycol2": {
+  "title": "Documents Relative to the Colonial History of the State of New York, vol. II, pp. 108–109: Gerrit van Sweringen’s letter of December 8, 1659",
+  "url": "https://archive.org/details/documentsrelativ02brod"
+ },
+ "rcen1860brasher": {
+  "title": "1860 U.S. census, Shelby County, Alabama, Columbiana post office, dwelling 917, lines 11–16 · John W. and Francis Brasher household (NARA M653 roll 23)",
+  "url": "https://archive.org/details/populationschedu023unit/page/n377/mode/1up"
+ },
+ "rcen1870brasher": {
+  "title": "1870 U.S. census, Shelby County, Alabama, Beat 12, Hillsboro post office, page 3, dwelling 17, lines 7–14 · J. W. and F. D. Brasher household (NARA M593 roll 39)",
+  "url": "https://archive.org/details/populationschedu0039unit/page/n456/mode/1up"
+ },
+ "rchanc1860dodson": {
+  "title": "Richmond County chancery cause 1860-014, Edward Norman and wife v. Ruben Dodson and others · bill, answer, deposition and decree (Library of Virginia)",
+  "url": "https://old.lva.virginia.gov/chancery/case_detail.asp?CFN=159-1860-014"
+ },
+ "rcen1920paxton": {
+  "title": "1920 U.S. census, Wood Township (Long voting precinct), Wright County, Missouri, district 158, sheet 11A, lines 3–7 · James J. and Emma Paxton with James, Roy and Beatrice; enumerator James J. Paxton",
+  "url": "https://archive.org/details/14thcensusofpopu966unit/page/n557/mode/1up"
+ },
+ "rcen1900shelby16": {
+  "title": "1900 U.S. census, Yellow Leaf precinct, Shelby County, Alabama, district 128, sheet 16A, lines 45–48 · John W. Brasher, born December 1832, with Lucinda, Lena F. and Willard H.",
+  "url": "https://archive.org/details/12thcensusofpopu0039unit/page/n324/mode/1up"
+ },
+ "rofreg1899": {
+  "title": "Official Register of the United States, July 1, 1899, vol. II, p. 875 · George P. Plitt, railway postal clerk, Washington, D.C., and Hinton, W. Va.",
+  "url": "https://archive.org/details/sim_united-states-official-register-of-the-united-states_1899-07-01_2/page/n882/mode/1up"
+ },
+ "rbeeckman1660": {
+  "title": "Willem Beeckman to Petrus Stuyvesant, Altena, September 4, 1660 · New York State Archives, Dutch colonial council minutes A1878, vol. 18, no. 94",
+  "url": "https://encyclopedia.nahc-mapping.org/document/letter-william-beeckman-director-stuyvesant-19"
+ },
+ "rbeeckman1662": {
+  "title": "Willem Beeckman to Petrus Stuyvesant, February 7, 1662 · New York State Archives, A1878, vol. 19, no. 21",
+  "url": "https://encyclopedia.nahc-mapping.org/document/letter-william-beeckman-director-stuyvesant-36"
+ },
+ "bmsa1905marr": {
+  "title": "Baltimore City Court of Common Pleas, Record of Marriages, 1905, folio 17: John S. Bruening and Nella L. Lutz, August 30, 1905 · Maryland State Archives CM206-25",
+  "url": "https://guide.msa.maryland.gov/pages/item.aspx?ID=CM206-25"
+ },
+ "rlvapatent1658": {
+  "title": "Virginia Land Office Patents No. 4 (1655–1662), p. 210: Richard Wright, 2,200 acres, Westmoreland County, October 7, 1658 · Library of Virginia",
+  "url": "https://image.lva.virginia.gov/LONN/LO-1/003-1/003_0214.tif"
+ },
+ "rvmhb1905": {
+  "title": "“Virginia Gleanings in England,” Virginia Magazine of History and Biography 13 (October 1905), pp. 201–202: will of Mottram Wright, 1700, and note on the Wright family · Internet Archive",
+  "url": "https://archive.org/details/virginiamagazine13bruc/page/201/mode/1up"
+ },
+ "rwelch1852": {
+  "title": "Joseph Welch, The List of the Queen’s Scholars of St. Peter’s College, Westminster (1852), p. 157: scholars admitted 1663 · Internet Archive",
+  "url": "https://archive.org/details/listqueensschol00welcgoog/page/n178/mode/1up"
+ },
+ "rnysa1658": {
+  "title": "Jacob Alrichs to Petrus Stuyvesant, New Amstel, November 18, 1658 · New York State Archives, A1878, Delaware Papers 18:48",
+  "url": "https://encyclopedia.nahc-mapping.org/document/letter-jacob-alrichs-director-stuyvesant-18"
+ },
+ "rnysa1660": {
+  "title": "Willem Beeckman to Petrus Stuyvesant, Altena, December 24, 1660 · New York State Archives, A1878, Delaware Papers 18:100",
+  "url": "https://encyclopedia.nahc-mapping.org/document/letter-william-beeckman-director-stuyvesant-21"
+ },
+ "rkirby1888": {
+  "title": "T. F. Kirby, Winchester Scholars (1888), p. 165: John Merryweather, 1611 · Internet Archive",
+  "url": "https://archive.org/details/winchesterschola01winc/page/165/mode/1up"
+ },
+ "rfoster1891": {
+  "title": "Joseph Foster, Alumni Oxonienses 1500–1714, vol. III (1891), p. 1003: John Mer(r)ywether · Internet Archive",
+  "url": "https://archive.org/details/alumnioxoniensi01oxfogoog/page/n156/mode/1up"
+ },
+ "rblomefield1806": {
+  "title": "Francis Blomefield, An Essay towards a Topographical History of the County of Norfolk, vol. V (1806), p. 202: rectors of Stratton · Internet Archive",
+  "url": "https://archive.org/details/essaytopographic05blom/page/202/mode/1up"
+ },
+ "rtreaspay1882": {
+  "title": "Senate Ex. Doc. 80, 47th Congress, 2d session (1883): officers and employés of the Treasury Department during 1882, pp. 78–79, Office of the Second Auditor",
+  "url": "https://www.govinfo.gov/content/pkg/SERIALSET-02076_00_00-048-0080-0000/pdf/SERIALSET-02076_00_00-048-0080-0000.pdf#page=79"
+ },
+ "rofreg1885": {
+  "title": "Official Register of the United States, July 1, 1885, vol. I, p. 70: Treasury Department, Second Auditor’s Office",
+  "url": "https://archive.org/details/officialregister1885ames/page/n86/mode/1up"
+ },
+ "rofreg1887": {
+  "title": "Official Register of the United States, July 1, 1887, vol. I, p. 71: Treasury Department, Second Auditor’s Office",
+  "url": "https://archive.org/details/officialregister1887ames/page/n83/mode/1up"
+ },
+ "rcen1820belfield": {
+  "title": "1820 U.S. Census, Richmond County, Virginia, pp. 86–87: Joseph Belfield (NARA M33, roll 133)",
+  "url": "https://archive.org/details/populationsc18200133unit/page/n258/mode/1up"
  }
 }

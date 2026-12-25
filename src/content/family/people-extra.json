@@ -373,6 +373,10 @@
    [
     "Trade",
     "Blacksmith to machinist"
+   ],
+   [
+    "Married",
+    "Baltimore, August 30, 1905"
    ]
   ],
   "why": "His wife’s 1949 death notice names him and their married daughter, Marguerite Belfield, and a shared memorial names Marguerite as their daughter.",
@@ -383,14 +387,17 @@
    "bmsa1926john",
    "bmsa1926idxJohn",
    "rpolk1901",
-   "rpolk1908"
+   "rpolk1908",
+   "rpolk1905",
+   "bmsa1905marr"
   ],
   "bio": [
    "John S. Bruening was born in Baltimore on October 13, 1870, the son of German-born John and Margaret Bruening. He was the husband of Nellie Louise Lutz and the father of Marguerite.",
    "In 1900 he was twenty-nine, single, and a stevedore, living in his father’s house on East Preston Street. Baltimore city directories then follow him to 1920 as a blacksmith, plumber, ironworker, fitter, patternmaker and machinist. About 1906 he moved two streets over to Mura Street, where two of his brothers, a barber and a carpenter, lived on the same block.",
    "The family lived at 2113 Mura Street in Baltimore through the censuses of 1910, 1920 and 1930, by which time Nellie was a widow. In 1940 she and Marguerite, still single, were at 3707 Ridgecroft Road.",
    "He died in Baltimore on March 23, 1926, at fifty-five, and was buried at St. Matthews Cemetery three days later. Nellie gave the details for his death certificate, which appears to give his work as laying out blueprints.",
-   "The directories follow him from his father’s house on East Preston Street in 1901, where he is a blacksmith, to 2113 Mura Street in 1908, where he is a fitter."
+   "The directories follow him from his father’s house on East Preston Street in 1901, where he is a blacksmith, to 2113 Mura Street in 1908, where he is a fitter.",
+   "He married Nella L. Lutz in Baltimore on August 30, 1905. The city’s marriage ledger gives him as thirty-four and single and her as twenty-four and single, both of Baltimore. The licence was issued the same day, the minister was J. F. Mueller, and the return was filed on September 2. The ledger names no parents."
   ]
  },
  "19": {
@@ -399,6 +406,10 @@
    [
     "Died",
     "Maryland, February 1949"
+   ],
+   [
+    "Married",
+    "Baltimore, August 30, 1905"
    ]
   ],
   "why": "Her 1949 death notice names a married daughter, Marguerite Belfield, at the address where the 1950 census found the family.",
@@ -406,11 +417,13 @@
    "nellie49",
    "nellieDeath",
    "brueningMem",
-   "rcen1900lutz"
+   "rcen1900lutz",
+   "bmsa1905marr"
   ],
   "bio": [
    "Nellie Louise Lutz was born about 1881 and married John S. Bruening of Baltimore. Their daughter Marguerite grew up to marry William Belfield.",
-   "A memorial puts her husband’s death in 1926. Nellie died in February 1949, and her death notice named her married daughter, Marguerite Belfield."
+   "A memorial puts her husband’s death in 1926. Nellie died in February 1949, and her death notice named her married daughter, Marguerite Belfield.",
+   "She married John S. Bruening in Baltimore on August 30, 1905. The marriage ledger writes her name as “Nella L.” Lutz, twenty-four and single, of Baltimore, which puts her birth in 1880 or 1881. It does not name her parents."
   ]
  },
  "20": {
@@ -508,7 +521,8 @@
    "Craig Sidney Neville was born in Kentucky about 1898. By the early 1920s he was working for the Panama Canal, and in February 1922 he married Clara Wood, a Balboa High School graduate.",
    "He spent thirty-two years in the Canal’s accounting offices and rose to chief of the section that tracked the commissary’s inventory. He was master of Chagres Lodge in 1929. In 1950 he and Clara were living in Balboa with her widowed mother, and in 1951 the family was among the neighbors who turned Oleander Place into Santa Claus Lane for Christmas.",
    "He retired at the end of February 1955 and left for Phoenix, Arizona. He died in Orange County, California, on June 8, 1976. The California death index gives his birth as April 4, 1898, in Arizona; every earlier record says Kentucky, and the conflict is not yet resolved.",
-   "The 1930 census of Ancon lists him as an accountant, born in Kentucky to a Pennsylvania-born father and a Kentucky-born mother. It is the first record to say anything about his parents, and it still does not name them."
+   "The 1930 census of Ancon lists him as an accountant, born in Kentucky to a Pennsylvania-born father and a Kentucky-born mother. It is the first record to say anything about his parents, and it still does not name them.",
+   "When he retired, the Canal’s magazine counted thirty-five years of government service for him but only thirty-two years and ten days with the Canal, so about three years of federal service came before the Canal, from about February 1920. The 1950 census has him answering no to service in either world war and yes to service in the armed forces at some other time. The branch and the dates are not known."
   ]
  },
  "23": {
@@ -935,7 +949,8 @@
    "owDirBalt",
    "rcen1880bruning",
    "bmsa1926john",
-   "rpolk1901"
+   "rpolk1901",
+   "rpolk1905"
   ],
   "born": "January 1838",
   "origin": "Armsen near Verden, Kingdom of Hanover"
@@ -1111,6 +1126,10 @@
    [
     "Died",
     "Gorgas Hospital, March 25, 1929"
+   ],
+   [
+    "Treasury",
+    "First on the Second Auditor’s payroll December 22, 1882"
    ]
   ],
   "why": "The 1920 Canal Zone census lists Clara E. Wood, seventeen, as a daughter in the household of Joseph C. and Lottie J. Wood. His 1929 obituary names a daughter, Mrs. C. S. Neville.",
@@ -1124,14 +1143,23 @@
    "rboyd1898",
    "rofreg1883",
    "rofreg1889",
-   "rcen1880natchez"
+   "rcen1880natchez",
+   "r1900dcWood",
+   "rofreg1907",
+   "rofreg1909",
+   "rtreaspay1882",
+   "rofreg1885",
+   "rofreg1887"
   ],
   "bio": [
    "Joseph C. Wood was born at Natchez, Mississippi, on December 16, 1859, by his obituary. Later censuses make him two to four years younger. He went to work for the Treasury Department in Washington on August 19, 1882. The government’s Official Register lists him in the Second Auditor’s office in 1883 and again in 1889, a Mississippi man on $1,200 a year. Washington directories list him as a clerk in the Second Auditor’s office at 1206 M Street NW in 1893, at 1752 M Street NW in 1894, and as a Treasury clerk at 403 M Street NW in 1898.",
    "The 1880 census of Natchez lists a Joseph C. Wood, twenty, teaching school and living with his mother Martha, two younger brothers and his grandmother Clara Gordon. The census taker recorded the family as mulatto and the grandmother as Black. He is probably the same man: the name, the middle initial, the town and the age all match, and the Treasury later listed its clerk as appointed from Mississippi. From 1900 on, in Washington and in the Canal Zone, the records list Joseph as white.",
+   "In June 1900 the census found him renting 918 Rhode Island Avenue in Washington, a government clerk of 38 with a wife named Nellie, born in West Virginia. They had been married ten years and had no children. That page gives his birth as May 1862 and says both his parents were born in Mississippi. What became of Nellie is not known.",
    "In July 1901 he married Charlotte Withrow of Millboro, Virginia. Their daughter Clara was born in Washington, D.C., in 1902.",
    "In January 1907 he transferred to the Isthmian Canal Commission, and on February 3 he started work in the Panama Canal Zone as a clerk in the Disbursing Office at Empire, the town on the edge of Culebra Cut. By 1913 he was the office’s chief clerk. He earned the Canal Medal, given for two years’ service during construction.",
-   "In 1920 he and Lottie were raising eight children at Ancon. He died at Gorgas Hospital on March 25, 1929, and was buried at Corozal cemetery. The Panama American carried his obituary on its front page the next day."
+   "The government’s Official Register for 1907 lists him as an accountant with the Isthmian Canal Commission at Empire on $2,000 a year, appointed from Adams County, Mississippi, the county of Natchez. The 1909 volume has him in the Disbursing Office at $200 a month.",
+   "In 1920 he and Lottie were raising eight children at Ancon. He died at Gorgas Hospital on March 25, 1929, and was buried at Corozal cemetery. The Panama American carried his obituary on its front page the next day.",
+   "The Treasury’s own payroll for 1882, sent to the Senate the following March, first shows Joseph C. Wood in the Second Auditor’s office on December 22, 1882. He was a first-class clerk at $1,200 a year and drew $32.61 for the last ten days of the year. His obituary dates his start to August 19; the payroll does not show him before December. The Official Registers of July 1885 and July 1887 list him in the same office, born in Mississippi and appointed from Mississippi, as those of 1883 and 1889 do."
   ],
   "born": "1859",
   "died": "1929"
@@ -1142,7 +1170,7 @@
   "facts": [
    [
     "Born",
-    "Virginia, about 1876"
+    "Virginia, August 1876, by the 1900 census"
    ],
    [
     "Married",
@@ -1162,14 +1190,17 @@
    "rcen1900withrow",
    "bpanam1929",
    "bcen1930wood",
-   "rcanalrec1967"
+   "rcanalrec1967",
+   "r1900dcWithrow",
+   "rofreg1899"
   ],
   "bio": [
    "Charlotte J. Wood, called Lottie, was born in Virginia. The censuses of 1920 and 1930 put her birth about 1875; the 1950 census makes her ten years younger. Her husband’s obituary gives her maiden name: Charlotte Withrow of Millboro, Virginia.",
    "She married Joseph C. Wood in July 1901, and their daughter Clara was born in Washington, D.C., in 1902. The family then moved to the Panama Canal Zone, where five more of her eight children were born; in 1920 they were living at Ancon.",
    "Joseph died in March 1929. A year later the census found her at Ancon, a widow of fifty-five, in the house of her son Robert, a signal maintainer on the Panama Railroad, with three younger children. By 1950 she was living in Balboa in the home of her daughter Clara and son-in-law Craig Neville.",
    "Her obituary in the Canal Zone retirees’ journal says she brought three children to Panama in 1907 to join Joseph, and made only one trip back to the States, in 1939, before moving to California in 1964. She died at Los Altos in August 1967, aged ninety-one; the notice says the 22nd, the state index the 15th.",
-   "She was very probably the Lottie Jane Withrow whom the 1880 census lists at three in Bath County, Virginia, the eighth of ten children of a lumberman at Millboro. In June 1900 she was single and living with her married sister Mabel on H Street in Washington, the city where Joseph Wood was a government clerk. She named a son Joseph Withrow Wood. No record yet says in so many words that Lottie Jane and Mrs. Wood were one woman, and the marriage record has not been seen."
+   "She was very probably the Lottie Jane Withrow whom the 1880 census lists at three in Bath County, Virginia, the eighth of ten children of a lumberman at Millboro. In June 1900 she was single and living at 445 H Street in Washington with her married sister Mabel and Mabel’s husband George Plitt, a German-born postal clerk. The census taker wrote her occupation as barber. Washington was the city where Joseph Wood was a government clerk. She named a son Joseph Withrow Wood. No record yet says in so many words that Lottie Jane and Mrs. Wood were one woman, and the marriage record has not been seen.",
+   "The federal Official Register of July 1, 1899, lists a George P. Plitt, born in Prussia and appointed from Henrico County, Virginia, as a railway postal clerk on the run between Washington and Hinton, West Virginia, at $1,300 a year. He was probably the brother-in-law in whose house Lottie was living a year later."
   ],
   "born": "1876",
   "died": "1967"
@@ -1428,18 +1459,25 @@
    [
     "Buried",
     "Steel Hill Cemetery"
+   ],
+   [
+    "In 1920",
+    "Farmer, Long precinct, Wood Township, Wright County, Missouri"
    ]
   ],
   "why": "The Texas Spur of April 7, 1938, reports that he died at the home of his daughter, Mrs. M. H. Brasher; Edna’s own obituary gives her husband’s matching name.",
   "sources": [
    "paxton38",
    "paxtonEdna",
-   "rpaxton1903"
+   "rpaxton1903",
+   "rcen1920paxton"
   ],
   "bio": [
    "James Joseph Paxton was born in Missouri on March 1, 1858, the son of a travelling Presbyterian minister, the Rev. James Thompson Paxton, and Amanda Venable.",
    "He married Mary Thomason in 1881; she died in 1888 in Wright County, Missouri. On August 4, 1889, by the family history, he married Emma Johnson. He raised four sons and four daughters, among them Flora, Edna and Beatrice, and by the end they were scattered from South Carolina to California.",
-   "In old age he went to West Texas, where his daughter Edna and her husband Malcolm Brasher farmed in the Steel Hill community near Spur. He died at their home on April 4, 1938, aged eighty, and was buried the next day at Steel Hill Cemetery."
+   "The census of 1900 found him renting a farm in Wood Township, Wright County, Missouri, with Emma and eight children at home. By 1910 he owned a farm there, with a mortgage, and his older sons were working it.",
+   "In old age he went to West Texas, where his daughter Edna and her husband Malcolm Brasher farmed in the Steel Hill community near Spur. He died at their home on April 4, 1938, aged eighty, and was buried the next day at Steel Hill Cemetery.",
+   "The census of 1920 found him still in Wood Township, aged sixty-one, a general farmer who now owned his farm free of mortgage. Emma was with him, and three children were at home and in school: James, about fifteen, Roy, twelve, and Beatrice, nine. The sheet, dated February 18, 1920, is signed by the enumerator, James J. Paxton, so he was probably the census taker for his own precinct and wrote down his own household."
   ]
  },
  "59": {
@@ -1464,12 +1502,14 @@
    "rcen1910paxton",
    "remma1923",
    "rpaxton1903",
-   "edna"
+   "edna",
+   "rcen1920paxton"
   ],
   "bio": [
    "Emma May Johnson was born on November 22, 1870, at Sandoval, a railroad town in southern Illinois. Her death certificate says both her parents, Amos Johnson and Louisa Johnston, came from Catlin Center in upstate New York, so hers is the one line in this half of the family that runs back to the North.",
    "On August 4, 1889, at eighteen, she became the second wife of James Joseph Paxton in Missouri. They raised their family in Wood Township, Wright County, near Mountain Grove; by 1910 she had borne thirteen children, nine of them living. Her daughter Edna, five that year, married there in January 1922.",
-   "Emma died of kidney disease on December 7, 1923, aged fifty-three, and was buried the next day at Mountain Valley Cemetery. Her husband gave the details for the certificate."
+   "Emma died of kidney disease on December 7, 1923, aged fifty-three, and was buried the next day at Mountain Valley Cemetery. Her husband gave the details for the certificate.",
+   "In February 1920 she was at home on the farm in Wood Township with James and their three youngest children. The census again gave her birthplace as Illinois and her parents’ as New York."
   ],
   "born": "1870",
   "died": "1923"
@@ -1618,12 +1658,14 @@
    "jones1891p63",
    "r1812stones",
    "rchanc1818",
-   "benquirer1848"
+   "benquirer1848",
+   "rcen1820belfield"
   ],
   "bio": [
    "Joseph Belfield was born on May 2, 1793, by the family Bible, in Richmond County, Virginia, the son of Thomas Belfield and Ann Harwar Beale. His grandfather’s will named him when he was a small boy.",
    "His government headstone, placed in 2014, names him a captain in the county’s 41st Regiment of militia in the War of 1812, and an index to an 1848 newspaper notice styles him “Capt.” No muster roll naming him has been read. Two of his brothers are credited to the same regiment. British raiders reached Richmond County in December 1814.",
-   "On January 10, 1811, he married Jane Skelton Jones, a granddaughter of Robert Carter III. The family Bible lists ten children born to them at Mild View between 1811 and about 1832, George Tasker last. Joseph died on October 11, 1848, and is remembered on a stone in the family cemetery. A library index to the Richmond Enquirer lists a notice of December 22, 1848, for Capt. Joseph Belfield of Richmond County; the page itself has not been read."
+   "On January 10, 1811, he married Jane Skelton Jones, a granddaughter of Robert Carter III. The family Bible lists ten children born to them at Mild View between 1811 and about 1832, George Tasker last. Joseph died on October 11, 1848, and is remembered on a stone in the family cemetery. A library index to the Richmond Enquirer lists a notice of December 22, 1848, for Capt. Joseph Belfield of Richmond County; the page itself has not been read.",
+   "The 1820 census of Richmond County lists a Joseph Belfield, probably the captain, as head of a household of nine free people: a man and a woman between 26 and 45, a younger woman, four boys under ten and two girls under ten. Four people in the household worked in agriculture. Seven people were enslaved there, two men, two young women and three girls under fourteen. The census did not record their names."
   ],
   "born": "1793"
  },
@@ -1965,10 +2007,13 @@
    "rcen1880mccollum",
    "long",
    "john",
-   "rfgjohnmccollum"
+   "rfgjohnmccollum",
+   "rcoweta1850",
+   "rcomanche1880"
   ],
   "bio": [
    "John William McCollum was born in Georgia on December 12, 1843, to John O. McCollum and Hannah Garner. By 1853 the family lived in Floyd County, in the northwest of the state. He was seventeen when the Civil War began; whether he served is not known.",
+   "The earliest record of him is the 1850 census of Coweta County, Georgia, where he is John W., six years old and at school, in his parents’ house.",
    "He married Anna Jordan, and their children were born in Georgia through the 1870s. About 1876 or 1877 the family followed his younger brother Wash to Texas, first to Comanche County and later to a farm near Carbon in Eastland County.",
    "He died on July 6, 1898, and is buried at Long Branch Cemetery.",
    "In August 1870 he was newly married and working on a farm outside Rome, Georgia, with his parents a few pages away in the same district. By June 1880 he had a farm in Comanche County, Texas, with “John McCollum Sr.”, 65 and South Carolina-born, in the next house, and his younger brother Wash, the Texas Ranger, a few doors off. The family had followed Wash west about 1876."
@@ -2192,34 +2237,46 @@
  },
  "112": {
   "grade": "H",
-  "blurb": "A Shelby County, Alabama, man whose grave marker says he was a private in the 29th Alabama Infantry; his service file has not been read. He moved to Texas after 1900 and is buried at Mount Pisgah Cemetery in Canton.",
+  "blurb": "A Shelby County, Alabama, farmer who appears in every census from 1860 to 1900. His grave marker says he was a private in the 29th Alabama Infantry; his service file has not been read. He is buried at Mount Pisgah Cemetery in Canton, Texas.",
   "facts": [
    [
-    "Served",
-    "29th Alabama Infantry, Co. E (by his grave marker)"
+    "Born",
+    "Alabama, December 1832, by the 1900 census"
    ],
    [
     "Married",
-    "Shelby County, 1855"
+    "Frances Kendrick, Shelby County, 1855; Lucinda Moore, 1885"
+   ],
+   [
+    "Served",
+    "29th Alabama Infantry, Co. E (by his grave marker)"
    ],
    [
     "Buried",
     "Mount Pisgah, Canton, Texas"
    ]
   ],
-  "why": "The 1880 census lists William L., aged fourteen, as a son in his household in Shelby County, Alabama.",
+  "why": "The 1880 census page lists William L., fourteen, as “Son” in his household in Shelby County, Alabama. The 1870 page has the same family with a Willie of six.",
   "sources": [
    "rcen1880brasher",
    "rfgbrasher",
    "rnps29ala",
    "al",
-   "rwikitreebrasher"
+   "rwikitreebrasher",
+   "rcen1860brasher",
+   "rcen1870brasher",
+   "rcen1900shelby16"
   ],
   "bio": [
-   "John W. Brasher was born in the early 1830s and grew up in Shelby County, Alabama. In 1850 a John Brasher of fourteen, probably him, was living with a neighbor family there.",
-   "On January 14, 1855, he married Frances Kendrick, who had grown up a few houses away. His grave marker gives Company E of the 29th Alabama Infantry, a regiment that fought around Atlanta and at Franklin and Nashville. Several men named John Brasher lived in the county, and his own file has not been read.",
-   "Frances died in the early 1880s, and he married Lucinda Moore in 1885. After 1900 he moved to Texas. He died at Canton on April 11, 1905, and is buried at Mount Pisgah Cemetery."
-  ]
+   "John W. Brasher was born in Alabama and lived most of his life in Shelby County. The 1900 census gives his birth as December 1832; earlier censuses make him two to seven years younger. In 1850 a John Brasher of fourteen, possibly him, was living with a neighbor family there.",
+   "On January 14, 1855, he married Frances Kendrick, who had grown up a few houses away. In July 1860 the census taker at Columbiana post office listed “Jno. W.” Brasher, a farmer with $40 of property and no land, with Francis, 23, and three small children: James L., 4, Martha A., 2, and Mary E., 1. This is probably his household, though the page gives his age as 21.",
+   "His grave marker gives Company E of the 29th Alabama Infantry, a regiment that fought around Atlanta and at Franklin and Nashville. Several men named John Brasher lived in the county, and his own file has not been read.",
+   "In July 1870 the family was in Beat 12, at the Hillsboro post office: J. W., 35, a farmer, with F. D., 35, keeping house, and six children, among them Willie, 6. Ten years later John W., 48, and Frances, 45, had ten children at home, from James L., 24, down to Luther L., 2. William L., 14, is entered as a son. The 1880 page gives John’s father’s birthplace as South Carolina.",
+   "Frances died in the early 1880s, and he married Lucinda Moore in 1885. The census of June 19, 1900, found him in Yellow Leaf precinct, sixty-seven, a farmer who owned his farm and could not read or write, with Lucinda, married sixteen years, and their children Lena F., fourteen, and Willard H., ten. His son Luther lived in the next house.",
+   "Two other John Brashers lived close by in those years and are different men: one born in 1830 with a wife Mary L., and one born in Georgia in 1844 with a wife Altha.",
+   "He died on April 11, 1905, and is buried at Mount Pisgah Cemetery in Canton, Texas. No record seen so far shows the move from Alabama."
+  ],
+  "born": "December 1832"
  },
  "113": {
   "born": "c. 1836",
@@ -2232,16 +2289,20 @@
     "Shelby County, Jan. 14, 1855"
    ]
   ],
-  "why": "The indexed 1880 census puts William L., fourteen, in her household with John W. The census image would confirm the relationship.",
+  "why": "The 1880 census page lists Frances, 45, in the household of John W. Brasher with William L., fourteen, who is entered as a son of the head. The 1870 page lists F. D., 35, with J. W. and a Willie of six. Neither page names her as William’s mother outright, and the 1855 marriage is known only from an index.",
   "sources": [
    "al",
    "rcensus1850shelby",
-   "rwikitreebrasher"
+   "rwikitreebrasher",
+   "rcen1860brasher",
+   "rcen1870brasher",
+   "rcen1880brasher"
   ],
   "bio": [
    "Frances D. Kendrick was born about 1835 to 1837 and grew up in Shelby County, Alabama, in the household of Abel Kendrick.",
-   "On January 14, 1855, she married John W. Brasher. Her husband’s grave marker says he served in the 29th Alabama Infantry, and their son William Logan was born in 1866, the year after it ended.",
-   "She was still living in June 1880 and had died by January 1885, when John remarried."
+   "On January 14, 1855, she married John W. Brasher. The 1860 census of Columbiana post office probably shows her as “Francis,” 23, keeping house for him with James L., 4, Martha A., 2, and Mary E., 1.",
+   "Her husband’s grave marker says he served in the 29th Alabama Infantry, and their son William Logan was born in 1866, the year after the war ended. In 1870 she appears only by her initials, F. D., aged 35, in Beat 12 of Shelby County.",
+   "She was still living in June 1880, aged 45, with ten children at home, and had died by January 1885, when John remarried."
   ]
  },
  "114": {
@@ -2286,7 +2347,8 @@
   ],
   "why": "A 1903 Paxton family history, whose author corresponded with the family, gives James Joseph’s birth date, marriages and children. An 1860 or 1870 census would confirm it.",
   "sources": [
-   "rpaxton1903"
+   "rpaxton1903",
+   "rwoodbridge1906"
   ],
   "bio": [
    "James Thompson Paxton was born in 1814 near Fancy Hill in Rockbridge County, Virginia, the son of Joseph Paxton and Sarah Edmondson. He graduated from Washington College in 1840 and studied at Union Theological Seminary.",
@@ -2302,16 +2364,32 @@
    [
     "Father",
     "Dr. Hampden Sidney Venable"
+   ],
+   [
+    "Born",
+    "August 31, 1826"
+   ],
+   [
+    "Married",
+    "Rev. James T. Paxton, May 2, 1850"
+   ],
+   [
+    "Died",
+    "January 15, 1877"
    ]
   ],
-  "why": "The 1903 Paxton family history names her as the minister’s wife and gives the children. An 1860 or 1870 Missouri census would confirm it.",
+  "why": "The 1903 Paxton family history names her as the minister’s wife, the daughter of Hampden Sidney Venable and Amelia Goggin, and lists James Joseph as their fourth child. A 1906 church history agrees on her father. No census or marriage record has been read yet.",
   "sources": [
-   "rpaxton1903"
+   "rpaxton1903",
+   "rwoodbridge1906"
   ],
   "bio": [
    "Amanda Judith Venable was the daughter of Dr. Hampden Sidney Venable of Richmond, Kentucky. She married the Rev. James Thompson Paxton, a Presbyterian minister whose work kept the family moving.",
-   "They named their eldest son Hampden Sidney Paxton for her father. Another son, James Joseph, was born in Missouri in 1858."
-  ]
+   "They named their eldest son Hampden Sidney Paxton for her father. Another son, James Joseph, was born in Missouri in 1858.",
+   "The 1903 family history gives her dates: born August 31, 1826, married on May 2, 1850, died January 15, 1877. Its author, who knew her husband, wrote that “she was beloved by her neighbors, and her children called her blessed.” A 1906 history of the Presbyterian church in Saline County, Missouri, also names her as Dr. Venable’s daughter."
+  ],
+  "born": "August 31, 1826",
+  "died": "January 15, 1877"
  },
  "118": {
   "name": "Amos Johnson",
@@ -2616,13 +2694,15 @@
    "farm50",
    "thad",
    "bcen1850reubin",
-   "bcen1860reubin"
+   "bcen1860reubin",
+   "rchanc1860dodson"
   ],
   "bio": [
    "Reubin Booth Dodson farmed in Farnham Parish, Richmond County, Virginia. On December 22, 1832, he took out a bond to marry Lucy Elmore, with Henry Elmore as surety.",
    "In 1850 his household included Thadeus, fourteen, Lutitia, seven, and a woman of forty named Mary. His daughter Letitia married George Belfield in 1874.",
    "In August 1860 he was still farming near Stony Hill, with Mary and the younger children at home. The next house on the census page was that of a Henry Elmore, 54, a laborer, who bears the name of the surety on the 1832 bond.",
-   "He died in 1868."
+   "He died in 1868.",
+   "A chancery suit of 1860 in Richmond County names a Ruben Dodson as one of four children of Charles Dodson, who died without a will in 1848 owning “four or five acres.” The others were Ellie, Sydnor, who had died leaving a daughter Lucy, wife of Edward Norman, and Harriett, who married Henry Elmore and had died leaving two children under age, Henry and Betsy. Ruben and Ellie told the court they had no objection, and the land was ordered sold. This Ruben is probably Reubin: the county, the year and the Elmore tie all fit, and a Henry Elmore lived next door to him in 1860. The suit does not give Ruben a middle name or a wife, so Charles is not yet proved to be his father."
   ]
  },
  "137": {
@@ -2638,12 +2718,14 @@
    "bond32",
    "luc32",
    "geo74",
-   "bcen1860reubin"
+   "bcen1860reubin",
+   "rchanc1860dodson"
   ],
   "bio": [
    "Lucy Elmore married Reubin B. Dodson in Richmond County, Virginia, under a bond dated December 22, 1832. Henry Elmore stood surety.",
    "She is named as the mother of Letitia Dodson and is thought to be the mother of Thadius, born in 1836. By 1850 a woman named Mary was in the household instead, so Lucy may have died in the 1840s.",
-   "In 1860 a Henry Elmore, 54, lived next door to Reubin and Mary Dodson. Whether he was Lucy’s kin, and who Mary was, is not yet known."
+   "In 1860 a Henry Elmore, 54, lived next door to Reubin and Mary Dodson. Whether he was Lucy’s kin, and who Mary was, is not yet known.",
+   "The Dodson and Elmore families were tied more than once. An 1860 chancery suit says Harriett Dodson, a sister of a Ruben Dodson who is probably Lucy’s husband, married a Henry Elmore and left two children, Henry and Betsy. The suit does not mention Lucy Elmore. The Lucy it does name, wife of Edward Norman, was a Dodson by birth and a different woman."
   ]
  },
  "144": {
@@ -2959,16 +3041,19 @@
   ]
  },
  "192": {
-  "name": "John McCollum Sr.",
+  "name": "John O. McCollum",
   "born": "c. 1815–18",
   "grade": "M",
   "blurb": "A South Carolina-born farmer who followed his sons from Georgia to Comanche County, Texas.",
-  "why": "The 1880 census taker wrote “Sr.” beside him, in the house next to John McCollum, 36. No record states the relationship outright.",
+  "why": "The 1850 census of Coweta County, Georgia, lists John W., 6, in the house of John O. and Hannah McCollum. The 1880 census taker wrote “Sr.” beside him, in the house next to John McCollum, 36. No record states the relationship outright.",
   "bio": [
+   "In August 1850 the census of Coweta County, Georgia, lists John O. McCollum, a farmer of 27 born in Carolina, with Hannah, 28, and three children: John W., 6, Amanda, 3, and Nancy, 2. The ages do not sit well with the 65 he gave in Texas thirty years later, but the names and the boy’s age fit.",
    "He was a farm worker outside Rome, Georgia, in 1870, with his son James Washington, 16, still at school. Ten years later he was farming in Comanche County, Texas, beside his eldest son."
   ],
   "sources": [
-   "rcen1880mccollum"
+   "rcen1880mccollum",
+   "rcoweta1850",
+   "rcomanche1880"
   ]
  },
  "193": {
@@ -2978,10 +3063,13 @@
   "blurb": "Born in Georgia to Virginia-born parents; wife of John McCollum Sr.",
   "why": "Listed as his wife in 1870 and 1880. Her maiden name is not known.",
   "bio": [
+   "In 1850 she was 28, born in Georgia, keeping house in Coweta County with three small children.",
    "The censuses of 1870 and 1880 list her keeping house, first near Rome, Georgia, and then in Comanche County, Texas."
   ],
   "sources": [
-   "rcen1880mccollum"
+   "rcen1880mccollum",
+   "rcoweta1850",
+   "rcomanche1880"
   ]
  },
  "200": {
@@ -3464,11 +3552,13 @@
    "rbible",
    "bbealeCurrie1764",
    "bkelsick",
-   "bmontague"
+   "bmontague",
+   "rgreenwood1890"
   ],
   "bio": [
    "Jane Currie grew up in Lancaster County, Virginia, where her father, the Rev. David Currie, was rector of Christ Church. Printed abstracts of the county’s marriage bonds date her bond with Thomas Beale of Richmond County to July 10, 1764.",
-   "Her granddaughter, born on October 6, 1781, was named Jane Currie Belfield. When Jane herself died is not recorded in anything yet read."
+   "Her granddaughter, born on October 6, 1781, was named Jane Currie Belfield. When Jane herself died is not recorded in anything yet read.",
+   "In 1759 Willoughby Allerton of Westmoreland County left two thirds of his estate to Jane and Alice Currie, whom the printed abstract of his will calls daughters of David Currie, and named their father an executor."
   ]
  },
  "260": {
@@ -4071,7 +4161,8 @@
    "bmontague",
    "bbealeCurrie1764",
    "rbell1973",
-   "rmeade112"
+   "rmeade112",
+   "rgreenwood1890"
   ],
   "bio": [
    "David Currie was a Scot. He had lived in Virginia as a tutor to the Lee family before he went to London, where the Bishop of London ordained him in December 1742.",
@@ -5160,7 +5251,7 @@
   "facts": [
    [
     "Baptised",
-    "Steeton Chapel, March 21, 1672/3"
+    "Steeton Chapel, March 2, 1672/3"
    ],
    [
     "Married",
@@ -5182,11 +5273,14 @@
    "rmsatasker",
    "bmsabladen",
    "rjones1891",
-   "rjohnston1913"
+   "rjohnston1913",
+   "rnq1869",
+   "rcsp1701"
   ],
   "bio": [
    "William Bladen was the eldest son of Nathaniel Bladen, a barrister of Hemsworth, Yorkshire, and Isabella Fairfax of Steeton. He entered the Inner Temple in 1687 and was in Maryland by the summer of 1692.",
-   "He became clerk of the Council, the colony's first public printer, and attorney general from 1704 until his death. Early in 1696 he married Anne Van Sweringen. The claim that he first married a Letitia Loftus has been disproved."
+   "He became clerk of the Council, the colony's first public printer, and attorney general from 1704 until his death. Early in 1696 he married Anne Van Sweringen. The claim that he first married a Letitia Loftus has been disproved.",
+   "The Bolton Percy parish register, as a vicar copied it out in 1869, reads: “William, the sonn of Nathaniell Bladen, Esquier, was Born at Steton the 27th of Ffebruary, and was Baptised in Steton Chapple the 2nd day of March.” A later Fairfax family history gives the baptism as March 21. In April 1701 the governor of Maryland wrote to London that Bladen had served the province for about ten years as clerk of the Assembly, clerk of the Council and in the customs."
   ],
   "origin": "Steeton, Yorkshire, England"
  },
@@ -5293,14 +5387,17 @@
     "October 8, 1700, London"
    ]
   ],
-  "why": "His will, proved in London on October 10, 1700, and again in Lancaster County in 1701, names 'my Daughter Frances Wright'. His father's 1663 will names a son Mottrom.",
+  "why": "His will, made at Mile End on October 8, 1700, and proved in London two days later, leaves £100 and 700 acres to “my daughter Frances Wright”. It was recorded again in Lancaster County in July 1701. His father’s 1663 will names a son Mottram.",
   "sources": [
    "owgrant2023",
-   "owbible"
+   "owbible",
+   "rvmhb1905"
   ],
   "bio": [
    "Mottrom Wright was a younger son of Richard Wright of Chicacoan in Northumberland County, Virginia, whose 1663 will left him land in Maryland. He married Ruth Griggs, and their daughter Frances was born in 1686.",
-   "By 1700 he was living as a merchant at Mile End in the parish of Stepney, just east of London. He made his will there on October 8, 1700, and it was proved two days later. It gave Frances one hundred pounds and 700 acres on Rappahannock Creek."
+   "By 1700 he was living as a merchant at Mile End in the parish of Stepney, just east of London. He made his will there on October 8, 1700, and it was proved two days later. It gave Frances one hundred pounds and 700 acres on Rappahannock Creek.",
+   "An abstract of his will was printed in 1905. Besides the legacy to Frances, it left his son Mottrom £600 and the rest of his Virginia land, asked that the boy “be brought up in the Church of England”, and gave twenty shillings “and noe more” to each of his wife Ruth’s other children. Six enslaved people were part of what he left his son.",
+   "The editors added what the county records show of his marriage. Ruth Griggs was the widow of his mother’s brother, John Mottrom the younger. A bond recorded in Lancaster County on October 12, 1694, calls the marriage “incestious and unlawful”, says Ruth had left him, and binds him to let her live apart and to pay her an allowance. His son Mottrom died without children, and most of the estate passed to Frances."
   ],
   "origin": "Yorkshire, England"
  },
@@ -5326,11 +5423,13 @@
   "sources": [
    "owbible",
    "owgrant2023",
-   "owjones1891"
+   "owjones1891",
+   "rvmhb1905"
   ],
   "bio": [
    "Ruth Griggs was the daughter of Robert Griggs of Lancaster County, Virginia. The Belfield family Bible records her marriage to Mottrom Wright, and the births of their daughter Frances in 1686 and their son Mottrom in 1690.",
-   "Her husband's will, made in London in 1700, names her as his wife and leaves small sums to her other children. A published list of Virginia marriages says she had been married before and married again after his death."
+   "Her husband's will, made in London in 1700, names her as his wife and leaves small sums to her other children. A published list of Virginia marriages says she had been married before and married again after his death.",
+   "A 1905 account from the county records says she was first the wife of John Mottrom the younger, who was Mottrom Wright’s uncle, and had married Wright before March 12, 1684. By a bond of October 12, 1694, in Lancaster County, the couple agreed to live apart. It says she chose “rather to lead her life in banishment from her friends, country and estate” than stay in the marriage. He was to pay her an allowance and to put their daughter to school. On December 11, 1701, as Wright’s widow, she made a marriage contract with Robert Gibson."
   ]
  },
  "2064": {
@@ -5586,11 +5685,13 @@
    "owKingsleyBathurst",
    "owRoberts600",
    "owJones1891",
-   "rcrozier1908"
+   "rcrozier1908",
+   "rwelch1852"
   ],
   "bio": [
    "Lancelot Bathurst was the second son of Sir Edward Bathurst by his second wife, Susan Rich. He was practising law in Virginia by 1680 and patented 1,200 acres in New Kent County in April 1683.",
-   "He served as clerk to committees of the House of Burgesses and was high sheriff of New Kent in 1698. His wife's name is unknown. He left a son, Lawrence, and three daughters."
+   "He served as clerk to committees of the House of Burgesses and was high sheriff of New Kent in 1698. His wife's name is unknown. He left a son, Lawrence, and three daughters.",
+   "A Lancelot Bathurst was admitted a King’s Scholar at Westminster School in 1663. The printed list marks him “abiit”, meaning he left without being elected to Oxford or Cambridge. The list gives a bare name and no parents, so it does not by itself show he was the Virginia settler."
   ],
   "origin": "Lechlade, Gloucestershire, England"
  },
@@ -5618,11 +5719,13 @@
   "sources": [
    "owdvbjcarter",
    "owdvbkcarter",
-   "owmeade"
+   "owmeade",
+   "rhotten1635"
   ],
   "bio": [
    "John Carter was born about 1613 into a London family with ties to the Virginia Company. He was probably the son of a London vintner of the same name. He gave his age as 22 when he boarded the Safety for Virginia on August 10, 1635.",
-   "He traded in tobacco, served as a burgess and councillor, and built up Corotoman on the Rappahannock River. He married five times. His fourth wife, Sarah Ludlow, was the mother of Robert. He died in 1670 and is buried at Christ Church, where his tomb names his wives."
+   "He traded in tobacco, served as a burgess and councillor, and built up Corotoman on the Rappahannock River. He married five times. His fourth wife, Sarah Ludlow, was the mother of Robert. He died in 1670 and is buried at Christ Church, where his tomb names his wives.",
+   "The list of those “to be transported to Virginea, imbarqued in the Safety” on August 10, 1635, as printed in 1874, has him as “Jo. Carter, 22”. The handwritten original is in the National Archives in London."
   ],
   "origin": "London, England"
  },
@@ -5877,11 +5980,14 @@
    "owMarkham",
    "owJohnston1913",
    "owBirkheadWill",
-   "rjohnston1913"
+   "rjohnston1913",
+   "rnq1869",
+   "rinner1673"
   ],
   "bio": [
    "Nathaniel Bladen came of a Hemsworth family of lawyers. As a boy he inherited the manors of Harden and Haworth from his grandfather Nathaniel Birkhead. He became a barrister of Lincoln's Inn.",
-   "He married Isabella Fairfax of Steeton and had two sons and four daughters. He was alive in June 1702. Older books wrongly make him the son of an Irish dean."
+   "He married Isabella Fairfax of Steeton and had two sons and four daughters. He was alive in June 1702. Older books wrongly make him the son of an Irish dean.",
+   "The parish register names him as father at William’s baptism in 1673. The Inner Temple’s records show a Nathaniel Bladen called to the bar on November 23 that year."
   ]
  },
  "2109": {
@@ -5948,12 +6054,23 @@
    "owSweringenReg",
    "owMdWills2",
    "owPapenfuseBladen",
-   "rnycd12"
+   "rnycd12",
+   "rmdarch5",
+   "rmdarch8",
+   "rnycol2",
+   "rbeeckman1660",
+   "rbeeckman1662",
+   "rnysa1658",
+   "rnysa1660"
   ],
   "bio": [
    "Gerrit van Sweringen sailed from Amsterdam in 1656 as supercargo of a ship that was wrecked off Long Island. At New Amstel on the Delaware he became clerk, sheriff and councillor.",
    "The English seized the colony and his goods in 1664. He moved to St. Mary's City, was naturalised in 1669, kept an inn and served as alderman and county sheriff. His birthplace is often given as Beemster; the record says \"Reensterdwan.\"",
-   "On April 16, 1657, the Dutch West India Company released him from its service after the shipwreck, at his own request, so that he could make his own living on the Delaware."
+   "On April 16, 1657, the Dutch West India Company released him from its service after the shipwreck, at his own request, so that he could make his own living on the Delaware.",
+   "He told the story himself in 1684. The ship was the Prince Maurice, which left Texel on December 25, 1656. After the wreck the survivors hired a vessel in New York, the Beaver, and reached the Delaware on April 25, 1657. By 1659 he was a councillor and commissary for the city of Amsterdam at New Amstel, and he was later sent back to Holland for a year to plead the colony’s case. A deposition of April 1693 gives his age as about 57.",
+   "A letter he wrote from the Delaware in December 1659 mentions goods sent by a brother, whom it does not name, and shows he was married by then.",
+   "Two letters from Willem Beeckman at Altena to Director Stuyvesant date his trip home. On September 4, 1660, Beeckman reported that the ship De Groene Arent had sailed on August 30 and that Director d’Hinojossa had allowed Gerrit van Sweringen and his wife to go to the fatherland. On February 7, 1662, he wrote that the ship Purmerlander Kerck had arrived on the 3rd with the schout Gerrit van Sweringen, and that he had not yet seen a list of its passengers or cargo.",
+   "Two letters in the New York State Archives mention him. On November 18, 1658, Jacob Alrichs wrote from New Amstel that the former commissary Abraham van Rijnvelt had died on the 28th of the month before and had left his goods there, by will, to G. van Sweringen. On December 24, 1660, Willem Beeckman reported from Altena that the city of Amsterdam had resolved to keep the colony, with d’Hinojossa as director and Johan Crato and Van Sweringen as his assistants."
   ],
   "origin": "Holland, the Netherlands"
  },
@@ -6120,15 +6237,23 @@
    [
     "Wife",
     "Ann Mottrom"
+   ],
+   [
+    "Land",
+    "2,200 acres, Westmoreland County, patent of October 7, 1658"
    ]
   ],
   "why": "His 1663 will names his son Mottrom. A London apprenticeship entry of 1649 for Richard, son of Francis Wright of Bolton in Yorkshire, fits him closely, but the match is one researcher's finding.",
   "sources": [
-   "owgrant2023"
+   "owgrant2023",
+   "rlvapatent1658",
+   "rvmhb1905"
   ],
   "bio": [
    "Richard Wright was a merchant and planter at Chicacoan in Northumberland County, Virginia. In 1655 he sued there as attorney for William Allen, a London merchant. He married Ann, daughter of Col. John Mottrom.",
-   "A London record of July 3, 1649, binds Richard, son of Francis Wright of Bolton in Yorkshire, gentleman, as apprentice to a vintner named William Allen. His will, made on August 16, 1663, names a cousin, Matthew Merriton, merchant of London, and leaves land to his sons Francis and Mottrom and his daughter Anne."
+   "A London record of July 3, 1649, binds Richard, son of Francis Wright of Bolton in Yorkshire, gentleman, as apprentice to a vintner named William Allen. His will, made on August 16, 1663, names a cousin, Matthew Merriton, merchant of London, and leaves land to his sons Francis and Mottrom and his daughter Anne.",
+   "On October 7, 1658, Governor Samuel Mathews granted him 2,200 acres on the south-west side of the Potomac in Westmoreland County. The patent explains the acreage: 963 acres first granted to Col. John Mottrom in 1650 and due to Wright “as marrieinge Ann the daughter” of the colonel; 500 acres he had by assignment; and 737 acres for bringing fifteen people into the colony. A “Rich Wright” is among the fifteen names. The patent was renewed to him in 1662.",
+   "The Virginia Magazine printed an abstract of his will in 1905. It was made on August 16, 1663, and proved in Northumberland County on December 10. It left his wife Anne half his land between the Machodoc and the Potomac and gave his son Mottram his land on Elk Run in Maryland. His estate was appraised at 23,334 pounds of tobacco. The same account calls him Richard Wright of London, a merchant or shipmaster who carried tobacco to Holland in 1653, and a justice of Northumberland in 1659. His will divided the people he held in servitude and slavery among his wife and children."
   ],
   "origin": "Yorkshire, England"
  },
@@ -6150,13 +6275,16 @@
     "Chicacoan, Northumberland County"
    ]
   ],
-  "why": "A deed by Richard Wright and his wife calls her the 'natural and lawfull daughter of Colo John Mottram late of Chickacone'. Richard's will names their son Mottrom.",
+  "why": "A land patent of October 7, 1658, grants Richard Wright 963 acres as marrying “Ann the daughter” of Col. John Mottrom. A deed by the couple calls her the ‘natural and lawfull daughter of Colo John Mottram late of Chickacone’. Richard’s will names their son Mottrom.",
   "sources": [
-   "owgrant2023"
+   "owgrant2023",
+   "rlvapatent1658",
+   "rvmhb1905"
   ],
   "bio": [
    "Ann Mottrom grew up at Chicacoan in Northumberland County, Virginia, where her father, Col. John Mottrom, had settled. She married Richard Wright, a merchant from England.",
-   "When the couple sold 900 acres in Westmoreland County, the deed named her as Mottrom's lawful daughter. Her husband's will of 1663 left her half of his land on the Potomac for life and named their three children, Francis, Mottrom and Anne."
+   "When the couple sold 900 acres in Westmoreland County, the deed named her as Mottrom's lawful daughter. Her husband's will of 1663 left her half of his land on the Potomac for life and named their three children, Francis, Mottrom and Anne.",
+   "She was married to Richard Wright by October 7, 1658. On that day the governor granted Wright 2,200 acres in Westmoreland County, of which 963 acres had been her father’s and came to Wright as her husband. A 1905 account in the Virginia Magazine says she later married David Fox."
   ]
  },
  "4102": {
@@ -6337,7 +6465,7 @@
   "facts": [
    [
     "School",
-    "Winchester College, 1611 to 1618"
+    "Winchester College, admitted 1611 aged 11"
    ],
    [
     "Degree",
@@ -6346,15 +6474,24 @@
    [
     "Living",
     "Stratton St Michael, Norfolk, 1629"
+   ],
+   [
+    "Oxford",
+    "New College, matriculated October 23, 1618, aged 19; B.C.L. April 20, 1626"
    ]
   ],
   "why": "The Meriwether Society's 2020 article cites a 1667 note on the rectors of Stratton St Michael saying he died at sea going to Virginia and has a son in Virginia. The note was not seen.",
   "sources": [
-   "owMeriwether2020"
+   "owMeriwether2020",
+   "rkirby1888",
+   "rfoster1891",
+   "rblomefield1806"
   ],
   "bio": [
    "John Merywether was a mercer's son from Oxfordshire. He went to Winchester College, became a fellow of New College, Oxford, and took a law degree in 1626. In 1629 he became rector of Stratton St Michael, Norfolk.",
-   "He married Joane Browne in 1630. He speculated in land, was sued in Chancery and was imprisoned for debt. He died at sea before 1660."
+   "He married Joane Browne in 1630. He speculated in land, was sued in Chancery and was imprisoned for debt. He died at sea before 1660.",
+   "The printed registers bear this out. Winchester lists “Merryweather, John (11), Barford, Oxon” among the scholars of 1611, later a scholar and fellow of New College from 1620 to 1629 and rector of Stratton St. Michael. Oxford’s register has him matriculating at New College on October 23, 1618, aged nineteen, a commoner’s son from Oxfordshire, and taking the degree of bachelor of civil law on April 20, 1626.",
+   "Blomefield’s history of Norfolk says he took the living in 1629 and held it with Tasburgh until Parliament’s committee ejected him. A preacher named Cooke was put in, and “Mrs. Merewether had a fifth part of the profits to maintain herself and six children.” He died before the Restoration in 1660."
   ],
   "origin": "Oxfordshire and Norfolk, England"
  },
@@ -6375,11 +6512,13 @@
   ],
   "why": "The Meriwether Society's 2020 article gives her baptism, her marriage and the baptisms of six children, citing Norfolk parish registers that were not seen here.",
   "sources": [
-   "owMeriwether2020"
+   "owMeriwether2020",
+   "rblomefield1806"
   ],
   "bio": [
    "Joane Browne was baptised at Little Walsingham, Norfolk, on July 16, 1609, a daughter of Nicholas Browne and Fayth Cobb. She married John Merywether at Bawdeswell on May 27, 1630.",
-   "Her first child, Nicholas, was baptised in her home parish in August 1631 and seems to have been named for her father. Five more children followed."
+   "Her first child, Nicholas, was baptised in her home parish in August 1631 and seems to have been named for her father. Five more children followed.",
+   "When her husband was turned out of his living in the 1640s, the rector’s wife was allowed a fifth of its income “to maintain herself and six children”. The county history that says so does not give her first name."
   ]
  },
  "4188": {
@@ -7030,7 +7169,7 @@
  "8202": {
   "name": "Col. John Mottrom",
   "died": "about 1655",
-  "grade": "M",
+  "grade": "H",
   "blurb": "A colonel at Chicacoan in Northumberland County, Virginia, who died in 1655. His daughter Ann married Richard Wright.",
   "facts": [
    [
@@ -7044,15 +7183,21 @@
    [
     "English origin",
     "Not traced"
+   ],
+   [
+    "Land",
+    "963 acres on the Potomac, patented August 13, 1650"
    ]
   ],
-  "why": "A deed by his daughter and her husband names her as the lawful daughter of 'Colo John Mottram late of Chickacone'. His English home was not researched.",
+  "why": "A Virginia land patent of October 7, 1658, to Richard Wright says 963 of its acres were “formerly granted unto Coll John Mottrom” in 1650 and were now due to Wright as marrying “Ann the daughter” of the said Colonel Mottrom. A deed by the couple also names her as the lawful daughter of ‘Colo John Mottram late of Chickacone’. His English home was not researched.",
   "sources": [
-   "owgrant2023"
+   "owgrant2023",
+   "rlvapatent1658"
   ],
   "bio": [
    "John Mottrom lived at Chicacoan in Northumberland County, on the Virginia shore of the Potomac, and held the rank of colonel. A standard list of Northern Neck marriages says he died there in 1655.",
-   "He was dead by the time his daughter Ann and her husband Richard Wright sold land in Westmoreland County. Richard's will of 1663 names 'my brother Mr John Mottrom', Ann's brother, as an overseer."
+   "He was dead by the time his daughter Ann and her husband Richard Wright sold land in Westmoreland County. Richard's will of 1663 names 'my brother Mr John Mottrom', Ann's brother, as an overseer.",
+   "He patented 963 acres on the south-west side of the Potomac on August 13, 1650. The land passed to his daughter Ann, and in 1658 the colony granted it again to her husband, Richard Wright."
   ],
   "origin": "England"
  },
