@@ -2527,6 +2527,38 @@
     136,
     64
    ]
+  },
+  {
+   "id": 70,
+   "src": "/media/side-quests/family/photo-70.jpg",
+   "w": 952,
+   "h": 660,
+   "title": "St. Mary’s Whitechapel Church, Lancaster County, Virginia",
+   "date": "1936 · Lancaster County, Virginia",
+   "note": "The colonial church of the White Chapel district, where George Belfield’s 41½ acres lay and where William Joseph was living in 1920. No record ties the family to the church itself. Setting only.",
+   "credit": "Historic American Buildings Survey · Library of Congress · Public domain",
+   "url": "https://www.loc.gov/pictures/item/va0693/",
+   "licence": "",
+   "people": [
+    32,
+    16
+   ]
+  },
+  {
+   "id": 71,
+   "src": "/media/side-quests/family/photo-71.jpg",
+   "w": 1600,
+   "h": 1965,
+   "title": "Lottsburg and Farnham, Virginia, on the 1944 survey map",
+   "date": "1944 · Northumberland and Richmond counties, Virginia",
+   "note": "Lottsburg, where the Dodson household was counted in 1870, and Farnham, across the county line, on one sheet. Made seventy years later; it shows no family property. Setting only.",
+   "credit": "U.S. Army Corps of Engineers · U.S. Geological Survey Historical Topographic Map Collection · Public domain",
+   "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/VA/31680/VA_Lottsburg_187469_1944_31680_geo.pdf",
+   "licence": "",
+   "people": [
+    136,
+    137
+   ]
   }
  ],
  "records": [
