@@ -1093,5 +1093,1256 @@
   "detail": "/media/side-quests/family/docs/rcen1820belfield-detail.jpg",
   "dw": 1400,
   "dh": 1828
+ },
+ "rsoundex1900lutz": {
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rsoundex1900lutz.jpg",
+  "w": 2000,
+  "h": 1424,
+  "detail": "/media/side-quests/family/docs/rsoundex1900lutz-detail.jpg",
+  "dw": 1400,
+  "dh": 937
+ },
+ "rpolk1901lutz": {
+  "holder": "Internet Archive",
+  "rights": "Published 1901; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rpolk1901lutz.jpg",
+  "w": 2000,
+  "h": 3361,
+  "detail": "/media/side-quests/family/docs/rpolk1901lutz-detail.jpg",
+  "dw": 1400,
+  "dh": 941
+ },
+ "rpolk1903lutz": {
+  "holder": "Internet Archive",
+  "rights": "Published 1903; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rpolk1903lutz-p01.jpg",
+  "w": 2000,
+  "h": 3462,
+  "detail": "/media/side-quests/family/docs/rpolk1903lutz-detail.jpg",
+  "dw": 1400,
+  "dh": 1807,
+  "pages": [
+   "/media/side-quests/family/docs/rpolk1903lutz-p01.jpg",
+   "/media/side-quests/family/docs/rpolk1903lutz-p02.jpg"
+  ]
+ },
+ "rlvabathurst1683": {
+  "holder": "Library of Virginia",
+  "rights": "Colonial land office record, 1683–1687; public domain. Courtesy of the Library of Virginia",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rlvabathurst1683-p01.jpg",
+  "w": 2000,
+  "h": 2443,
+  "detail": "/media/side-quests/family/docs/rlvabathurst1683-detail.jpg",
+  "dw": 1500,
+  "dh": 1121,
+  "pages": [
+   "/media/side-quests/family/docs/rlvabathurst1683-p01.jpg",
+   "/media/side-quests/family/docs/rlvabathurst1683-p02.jpg",
+   "/media/side-quests/family/docs/rlvabathurst1683-p03.jpg"
+  ]
+ },
+ "rwmq1909sydnor": {
+  "holder": "Internet Archive",
+  "rights": "Published 1909; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rwmq1909sydnor-p01.jpg",
+  "w": 2000,
+  "h": 3437,
+  "detail": "/media/side-quests/family/docs/rwmq1909sydnor-detail.jpg",
+  "dw": 1400,
+  "dh": 1021,
+  "pages": [
+   "/media/side-quests/family/docs/rwmq1909sydnor-p01.jpg",
+   "/media/side-quests/family/docs/rwmq1909sydnor-p02.jpg"
+  ]
+ },
+ "rtyler1922sydnor": {
+  "holder": "Internet Archive",
+  "rights": "Published 1922; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rtyler1922sydnor-p01.jpg",
+  "w": 1991,
+  "h": 3082,
+  "detail": "/media/side-quests/family/docs/rtyler1922sydnor-detail.jpg",
+  "dw": 1400,
+  "dh": 871,
+  "pages": [
+   "/media/side-quests/family/docs/rtyler1922sydnor-p01.jpg",
+   "/media/side-quests/family/docs/rtyler1922sydnor-p02.jpg"
+  ]
+ },
+ "rvmhb1922sydnor": {
+  "holder": "Internet Archive",
+  "rights": "Published 1922; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rvmhb1922sydnor.jpg",
+  "w": 2000,
+  "h": 3143,
+  "detail": "/media/side-quests/family/docs/rvmhb1922sydnor-detail.jpg",
+  "dw": 1400,
+  "dh": 1760
+ },
+ "rgraysinn1598": {
+  "holder": "Internet Archive",
+  "rights": "Published 1889; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rgraysinn1598.jpg",
+  "w": 1853,
+  "h": 2788,
+  "detail": "/media/side-quests/family/docs/rgraysinn1598-detail.jpg",
+  "dw": 1400,
+  "dh": 490
+ },
+ "rcen1860paxton": {
+  "holder": "National Archives (M653, roll 645); Allen County Public Library, via Internet Archive",
+  "rights": "U.S. federal census; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1860paxton.jpg",
+  "w": 2000,
+  "h": 2557,
+  "detail": "/media/side-quests/family/docs/rcen1860paxton-detail.jpg",
+  "dw": 1450,
+  "dh": 1290
+ },
+ "runion1884": {
+  "holder": "Internet Archive",
+  "rights": "Published 1884; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/runion1884.jpg",
+  "w": 1994,
+  "h": 3351,
+  "detail": "/media/side-quests/family/docs/runion1884-detail.jpg",
+  "dw": 1400,
+  "dh": 345
+ },
+ "runion1908": {
+  "holder": "Internet Archive",
+  "rights": "Published 1908; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/runion1908.jpg",
+  "w": 1987,
+  "h": 3198,
+  "detail": "/media/side-quests/family/docs/runion1908-detail.jpg",
+  "dw": 1400,
+  "dh": 405
+ },
+ "rwlu1888": {
+  "holder": "Internet Archive",
+  "rights": "Published 1888; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rwlu1888.jpg",
+  "w": 2000,
+  "h": 3412,
+  "detail": "/media/side-quests/family/docs/rwlu1888-detail.jpg",
+  "dw": 1400,
+  "dh": 514,
+  "pages": [
+   "/media/side-quests/family/docs/rwlu1888-p01.jpg",
+   "/media/side-quests/family/docs/rwlu1888-p02.jpg"
+  ]
+ },
+ "rnngrant1729": {
+  "holder": "Courtesy of the Library of Virginia (Northern Neck Grants, reel 290)",
+  "rights": "Colonial land record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rnngrant1729.jpg",
+  "w": 2000,
+  "h": 1893,
+  "detail": "/media/side-quests/family/docs/rnngrant1729-detail.jpg",
+  "dw": 1450,
+  "dh": 1581
+ },
+ "rdir1880lutz": {
+  "holder": "University of Maryland copy, digitized by the Internet Archive",
+  "rights": "Published 1880; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdir1880lutz.jpg",
+  "w": 2000,
+  "h": 3285,
+  "detail": "/media/side-quests/family/docs/rdir1880lutz-detail.jpg",
+  "dw": 1400,
+  "dh": 551
+ },
+ "rburg1682bath": {
+  "holder": "Internet Archive",
+  "rights": "Published 1914; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rburg1682bath-p02.jpg",
+  "w": 2000,
+  "h": 3336,
+  "detail": "/media/side-quests/family/docs/rburg1682bath-detail.jpg",
+  "dw": 1400,
+  "dh": 587,
+  "pages": [
+   "/media/side-quests/family/docs/rburg1682bath-p01.jpg",
+   "/media/side-quests/family/docs/rburg1682bath-p02.jpg"
+  ]
+ },
+ "rburg1684bath": {
+  "holder": "Internet Archive",
+  "rights": "Published 1914; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rburg1684bath-p02.jpg",
+  "w": 2000,
+  "h": 3336,
+  "detail": "/media/side-quests/family/docs/rburg1684bath-detail.jpg",
+  "dw": 1400,
+  "dh": 637,
+  "pages": [
+   "/media/side-quests/family/docs/rburg1684bath-p01.jpg",
+   "/media/side-quests/family/docs/rburg1684bath-p02.jpg"
+  ]
+ },
+ "rstpeter1688bath": {
+  "holder": "Internet Archive",
+  "rights": "Published 1905; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rstpeter1688bath.jpg",
+  "w": 2000,
+  "h": 3605,
+  "detail": "/media/side-quests/family/docs/rstpeter1688bath-detail.jpg",
+  "dw": 1400,
+  "dh": 928
+ },
+ "rstpeter1697bath": {
+  "holder": "Internet Archive",
+  "rights": "Published 1905; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rstpeter1697bath-p02.jpg",
+  "w": 2000,
+  "h": 3605,
+  "detail": "/media/side-quests/family/docs/rstpeter1697bath-detail.jpg",
+  "dw": 1400,
+  "dh": 1100,
+  "pages": [
+   "/media/side-quests/family/docs/rstpeter1697bath-p01.jpg",
+   "/media/side-quests/family/docs/rstpeter1697bath-p02.jpg",
+   "/media/side-quests/family/docs/rstpeter1697bath-p03.jpg"
+  ]
+ },
+ "rwmq1909lane": {
+  "holder": "Internet Archive",
+  "rights": "Published 1909; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rwmq1909lane-p01.jpg",
+  "w": 2000,
+  "h": 3137,
+  "detail": "/media/side-quests/family/docs/rwmq1909lane-detail.jpg",
+  "dw": 1400,
+  "dh": 1166,
+  "pages": [
+   "/media/side-quests/family/docs/rwmq1909lane-p01.jpg",
+   "/media/side-quests/family/docs/rwmq1909lane-p02.jpg"
+  ]
+ },
+ "rlonlic1690bath": {
+  "holder": "Internet Archive",
+  "rights": "Published 1887; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rlonlic1690bath.jpg",
+  "w": 2000,
+  "h": 3080,
+  "detail": "/media/side-quests/family/docs/rlonlic1690bath-detail.jpg",
+  "dw": 1400,
+  "dh": 1005
+ },
+ "rlonlic1679lane": {
+  "holder": "Internet Archive",
+  "rights": "Published 1887; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rlonlic1679lane.jpg",
+  "w": 2000,
+  "h": 3080,
+  "detail": "/media/side-quests/family/docs/rlonlic1679lane-detail.jpg",
+  "dw": 1400,
+  "dh": 492
+ },
+ "rpcusminutes": {
+  "holder": "Princeton Theological Seminary Library, Theological Commons (scan via Internet Archive)",
+  "rights": "Printed 1882–1889; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rpcusminutes-p01.jpg",
+  "w": 2000,
+  "h": 1197,
+  "detail": "/media/side-quests/family/docs/rpcusminutes-detail.jpg",
+  "dw": 1500,
+  "dh": 1247,
+  "pages": [
+   "/media/side-quests/family/docs/rpcusminutes-p01.jpg",
+   "/media/side-quests/family/docs/rpcusminutes-p02.jpg",
+   "/media/side-quests/family/docs/rpcusminutes-p03.jpg",
+   "/media/side-quests/family/docs/rpcusminutes-p04.jpg",
+   "/media/side-quests/family/docs/rpcusminutes-p05.jpg",
+   "/media/side-quests/family/docs/rpcusminutes-p06.jpg"
+  ]
+ },
+ "rcen1900brock": {
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1900brock.jpg",
+  "w": 2000,
+  "h": 2030,
+  "detail": "/media/side-quests/family/docs/rcen1900brock-detail.jpg",
+  "dw": 1500,
+  "dh": 1216
+ },
+ "rcen1910brock": {
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1910brock.jpg",
+  "w": 2000,
+  "h": 1359,
+  "detail": "/media/side-quests/family/docs/rcen1910brock-detail.jpg",
+  "dw": 1500,
+  "dh": 558
+ },
+ "rcen1870dodson": {
+  "holder": "National Archives (microfilm scan via Internet Archive)",
+  "rights": "U.S. federal record; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1870dodson.jpg",
+  "w": 2000,
+  "h": 2587,
+  "detail": "/media/side-quests/family/docs/rcen1870dodson-detail.jpg",
+  "dw": 1500,
+  "dh": 1289
+ },
+ "rrandolph1702": {
+  "holder": "Google Books",
+  "rights": "Published 1894; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rrandolph1702.jpg",
+  "w": 575,
+  "h": 952,
+  "detail": "/media/side-quests/family/docs/rrandolph1702-detail.jpg",
+  "dw": 1300,
+  "dh": 1059
+ },
+ "rlacy1664": {
+  "holder": "University of Toronto, Robarts Library, via Internet Archive",
+  "rights": "Published 1872; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rlacy1664.jpg",
+  "w": 2000,
+  "h": 2779,
+  "detail": "/media/side-quests/family/docs/rlacy1664-detail.jpg",
+  "dw": 1400,
+  "dh": 665
+ },
+ "rwatson1666": {
+  "holder": "Getty Research Institute, via Internet Archive",
+  "rights": "Published 1917; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rwatson1666.jpg",
+  "w": 1939,
+  "h": 3188,
+  "detail": "/media/side-quests/family/docs/rwatson1666-detail.jpg",
+  "dw": 1400,
+  "dh": 560
+ },
+ "rbingley1651": {
+  "holder": "Google Books",
+  "rights": "Published 1901; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rbingley1651.jpg",
+  "w": 575,
+  "h": 916,
+  "detail": "/media/side-quests/family/docs/rbingley1651-detail.jpg",
+  "dw": 1300,
+  "dh": 494
+ },
+ "rdenisonpress1940": {
+  "holder": "The Portal to Texas History, University of North Texas Libraries; Grayson County Frontier Village",
+  "rights": "Published 1940; no copyright renewal found. Believed public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdenisonpress1940.jpg",
+  "w": 1500,
+  "h": 1957,
+  "detail": "/media/side-quests/family/docs/rdenisonpress1940-detail.jpg",
+  "dw": 1100,
+  "dh": 2432
+ },
+ "rdenisonpress1939": {
+  "holder": "The Portal to Texas History, University of North Texas Libraries; Grayson County Frontier Village",
+  "rights": "Published 1939; no copyright renewal found. Believed public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdenisonpress1939.jpg",
+  "w": 1500,
+  "h": 1933,
+  "detail": "/media/side-quests/family/docs/rdenisonpress1939-detail.jpg",
+  "dw": 1100,
+  "dh": 2066
+ },
+ "rdenisonpress1940band": {
+  "holder": "The Portal to Texas History, University of North Texas Libraries; Grayson County Frontier Village",
+  "rights": "Published 1940; no copyright renewal found. Believed public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdenisonpress1940band.jpg",
+  "w": 1500,
+  "h": 1944,
+  "detail": "/media/side-quests/family/docs/rdenisonpress1940band-detail.jpg",
+  "dw": 1100,
+  "dh": 2078
+ },
+ "rdenisonpress1939banquet": {
+  "holder": "The Portal to Texas History, University of North Texas Libraries; Grayson County Frontier Village",
+  "rights": "Published 1939; no copyright renewal found. Believed public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdenisonpress1939banquet.jpg",
+  "w": 1500,
+  "h": 1950,
+  "detail": "/media/side-quests/family/docs/rdenisonpress1939banquet-detail.jpg",
+  "dw": 1100,
+  "dh": 2075
+ },
+ "rdenisonpress1941awards": {
+  "holder": "The Portal to Texas History, University of North Texas Libraries; Grayson County Frontier Village",
+  "rights": "Published 1941; no copyright renewal found. Believed public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdenisonpress1941awards.jpg",
+  "w": 1444,
+  "h": 2000,
+  "detail": "/media/side-quests/family/docs/rdenisonpress1941awards-detail.jpg",
+  "dw": 1100,
+  "dh": 1925
+ },
+ "rdenisonpress1939trio": {
+  "holder": "The Portal to Texas History, University of North Texas Libraries; Grayson County Frontier Village",
+  "rights": "Published 1939; no copyright renewal found. Believed public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdenisonpress1939trio.jpg",
+  "w": 1500,
+  "h": 1913,
+  "detail": "/media/side-quests/family/docs/rdenisonpress1939trio-detail.jpg",
+  "dw": 1100,
+  "dh": 2052
+ },
+ "rwhitewright1948": {
+  "holder": "The Portal to Texas History, University of North Texas Libraries",
+  "rights": "Published 1948; a court’s legal notice. Believed public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rwhitewright1948.jpg",
+  "w": 1396,
+  "h": 2000,
+  "detail": "/media/side-quests/family/docs/rwhitewright1948-detail.jpg",
+  "dw": 1100,
+  "dh": 3090
+ },
+ "rdraft1945ryll": {
+  "holder": "National Archives at St. Louis; Records of the Selective Service System (Record Group 147)",
+  "rights": "U.S. government record. Public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdraft1945ryll.jpg",
+  "w": 2000,
+  "h": 1262,
+  "detail": "/media/side-quests/family/docs/rdraft1945ryll-detail.jpg",
+  "dw": 1400,
+  "dh": 925
+ },
+ "rcristobal1948": {
+  "holder": "National Archives; Records of the Immigration and Naturalization Service (Record Group 85), passenger lists of vessels arriving at New York",
+  "rights": "U.S. government record. Public domain. One line, for a living person, is covered",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcristobal1948.jpg",
+  "w": 2000,
+  "h": 1896,
+  "detail": "/media/side-quests/family/docs/rcristobal1948-detail.jpg",
+  "dw": 1900,
+  "dh": 481
+ },
+ "runterrodach1792": {
+  "holder": "Landeskirchliches Archiv der Evangelisch-Lutherischen Kirche in Bayern",
+  "rights": "Typed register index of a public-domain church register of 1792; image from Archion",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/runterrodach1792.jpg",
+  "w": 2000,
+  "h": 2505,
+  "detail": "/media/side-quests/family/docs/runterrodach1792-detail.jpg",
+  "dw": 1400,
+  "dh": 335
+ },
+ "runterrodach1816m": {
+  "holder": "Landeskirchliches Archiv der Evangelisch-Lutherischen Kirche in Bayern",
+  "rights": "Public-domain church register, 1816; image from Archion",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/runterrodach1816m.jpg",
+  "w": 2000,
+  "h": 1316,
+  "detail": "/media/side-quests/family/docs/runterrodach1816m-detail.jpg",
+  "dw": 1400,
+  "dh": 1226
+ },
+ "runterrodach1829": {
+  "holder": "Landeskirchliches Archiv der Evangelisch-Lutherischen Kirche in Bayern",
+  "rights": "Public-domain church register, 1829; image from Archion",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/runterrodach1829.jpg",
+  "w": 2000,
+  "h": 860,
+  "detail": "/media/side-quests/family/docs/runterrodach1829-detail.jpg",
+  "dw": 1400,
+  "dh": 396
+ },
+ "runterrodach1839": {
+  "holder": "Landeskirchliches Archiv der Evangelisch-Lutherischen Kirche in Bayern",
+  "rights": "Public-domain church register, 1839; image from Archion",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/runterrodach1839.jpg",
+  "w": 2000,
+  "h": 913,
+  "detail": "/media/side-quests/family/docs/runterrodach1839-detail.jpg",
+  "dw": 1400,
+  "dh": 1342
+ },
+ "runterrodach1847": {
+  "holder": "Landeskirchliches Archiv der Evangelisch-Lutherischen Kirche in Bayern",
+  "rights": "Public-domain church register, 1847; image from Archion",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/runterrodach1847.jpg",
+  "w": 2000,
+  "h": 1557,
+  "detail": "/media/side-quests/family/docs/runterrodach1847-detail.jpg",
+  "dw": 1400,
+  "dh": 276
+ },
+ "rmsa1876lutz": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1876; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmsa1876lutz.jpg",
+  "w": 2000,
+  "h": 1375,
+  "detail": "/media/side-quests/family/docs/rmsa1876lutz-detail.jpg",
+  "dw": 1400,
+  "dh": 560
+ },
+ "rmsa1881lotz": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1881; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmsa1881lotz.jpg",
+  "w": 2000,
+  "h": 1397,
+  "detail": "/media/side-quests/family/docs/rmsa1881lotz-detail.jpg",
+  "dw": 1400,
+  "dh": 614
+ },
+ "rmsa1883lotz": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1883; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmsa1883lotz.jpg",
+  "w": 2000,
+  "h": 1323,
+  "detail": "/media/side-quests/family/docs/rmsa1883lotz-detail.jpg",
+  "dw": 1400,
+  "dh": 627
+ },
+ "rmsabirth1878lutz": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1878; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmsabirth1878lutz.jpg",
+  "w": 2000,
+  "h": 1378,
+  "detail": "/media/side-quests/family/docs/rmsabirth1878lutz-detail.jpg",
+  "dw": 1400,
+  "dh": 739
+ },
+ "rmsadeath1878lutz": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1878; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmsadeath1878lutz.jpg",
+  "w": 1244,
+  "h": 1389,
+  "detail": "/media/side-quests/family/docs/rmsadeath1878lutz-detail.jpg",
+  "dw": 1400,
+  "dh": 688
+ },
+ "bmsa1905marr": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1905; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/bmsa1905marr.jpg",
+  "w": 2000,
+  "h": 1202,
+  "detail": "/media/side-quests/family/docs/bmsa1905marr-detail.jpg",
+  "dw": 1400,
+  "dh": 382
+ },
+ "rmdcouncil1697": {
+  "holder": "Maryland State Archives (Archives of Maryland, vol. 23, published 1903)",
+  "rights": "Published 1903; public domain. Image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmdcouncil1697-p02.jpg",
+  "w": 1188,
+  "h": 1938,
+  "detail": "/media/side-quests/family/docs/rmdcouncil1697-detail.jpg",
+  "dw": 1300,
+  "dh": 471,
+  "pages": [
+   "/media/side-quests/family/docs/rmdcouncil1697-p01.jpg",
+   "/media/side-quests/family/docs/rmdcouncil1697-p02.jpg"
+  ]
+ },
+ "rvanswill1713": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1713; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rvanswill1713-p02.jpg",
+  "w": 1355,
+  "h": 2062,
+  "detail": "/media/side-quests/family/docs/rvanswill1713-detail.jpg",
+  "dw": 1400,
+  "dh": 422,
+  "pages": [
+   "/media/side-quests/family/docs/rvanswill1713-p01.jpg",
+   "/media/side-quests/family/docs/rvanswill1713-p02.jpg"
+  ]
+ },
+ "rmdnat1669": {
+  "holder": "Maryland State Archives (Archives of Maryland, vol. 2, published 1884)",
+  "rights": "Published 1884; public domain. Image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmdnat1669-p01.jpg",
+  "w": 1172,
+  "h": 1907,
+  "detail": "/media/side-quests/family/docs/rmdnat1669-detail.jpg",
+  "dw": 1300,
+  "dh": 619,
+  "pages": [
+   "/media/side-quests/family/docs/rmdnat1669-p01.jpg",
+   "/media/side-quests/family/docs/rmdnat1669-p02.jpg"
+  ]
+ },
+ "rmddep1684": {
+  "holder": "Maryland State Archives (Archives of Maryland, vol. 5, published 1887)",
+  "rights": "Published 1887; public domain. Image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmddep1684.jpg",
+  "w": 1135,
+  "h": 1943,
+  "detail": "/media/side-quests/family/docs/rmddep1684-detail.jpg",
+  "dw": 1300,
+  "dh": 787
+ },
+ "rmdcouncil1696": {
+  "holder": "Maryland State Archives (Archives of Maryland, vol. 20, published 1900)",
+  "rights": "Published 1900; public domain. Image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmdcouncil1696-p01.jpg",
+  "w": 1154,
+  "h": 1903,
+  "detail": "/media/side-quests/family/docs/rmdcouncil1696-detail.jpg",
+  "dw": 1300,
+  "dh": 1179,
+  "pages": [
+   "/media/side-quests/family/docs/rmdcouncil1696-p01.jpg",
+   "/media/side-quests/family/docs/rmdcouncil1696-p02.jpg",
+   "/media/side-quests/family/docs/rmdcouncil1696-p03.jpg"
+  ]
+ },
+ "rmdtest1699": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1699; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmdtest1699.jpg",
+  "w": 2000,
+  "h": 1622,
+  "detail": "/media/side-quests/family/docs/rmdtest1699-detail.jpg",
+  "dw": 1400,
+  "dh": 421
+ },
+ "rmdjudg1727": {
+  "holder": "Maryland State Archives",
+  "rights": "Maryland public record, 1727; image from the Maryland State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmdjudg1727-p01.jpg",
+  "w": 2000,
+  "h": 1668,
+  "detail": "/media/side-quests/family/docs/rmdjudg1727-detail.jpg",
+  "dw": 1400,
+  "dh": 507,
+  "pages": [
+   "/media/side-quests/family/docs/rmdjudg1727-p01.jpg",
+   "/media/side-quests/family/docs/rmdjudg1727-p02.jpg"
+  ]
+ },
+ "rcen1940neville": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. federal census, 1940; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1940neville.jpg",
+  "w": 2000,
+  "h": 2175,
+  "detail": "/media/side-quests/family/docs/rcen1940neville-detail.jpg",
+  "dw": 1400,
+  "dh": 1168
+ },
+ "naraRyll1940": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. federal census, 1940; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/naraRyll1940.jpg",
+  "w": 2000,
+  "h": 1582,
+  "detail": "/media/side-quests/family/docs/naraRyll1940-detail.jpg",
+  "dw": 1400,
+  "dh": 1504
+ },
+ "naraHelen3A": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. federal census, 1940; public domain. One row covered (a child who may be living)",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/naraHelen3A.jpg",
+  "w": 2000,
+  "h": 1553,
+  "detail": "/media/side-quests/family/docs/naraHelen3A-detail.jpg",
+  "dw": 1400,
+  "dh": 765
+ },
+ "naraNeville": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. federal census, 1950; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/naraNeville.jpg",
+  "w": 2000,
+  "h": 1503,
+  "detail": "/media/side-quests/family/docs/naraNeville-detail.jpg",
+  "dw": 1400,
+  "dh": 1122
+ },
+ "naraCocoli": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. federal census, 1950; public domain. One row covered (a living person)",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/naraCocoli.jpg",
+  "w": 2000,
+  "h": 1530,
+  "detail": "/media/side-quests/family/docs/naraCocoli-detail.jpg",
+  "dw": 1400,
+  "dh": 1013
+ },
+ "naraBalt19": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. federal census, 1950; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/naraBalt19.jpg",
+  "w": 2000,
+  "h": 2394,
+  "detail": "/media/side-quests/family/docs/naraBalt19-detail.jpg",
+  "dw": 1400,
+  "dh": 1123
+ },
+ "naraBalt20": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. federal census, 1950; public domain. Two rows and one sample line covered (living people)",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/naraBalt20.jpg",
+  "w": 2000,
+  "h": 2430,
+  "detail": "/media/side-quests/family/docs/naraBalt20-detail.jpg",
+  "dw": 1400,
+  "dh": 1050
+ },
+ "naraWinkler": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. federal census, 1950; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/naraWinkler.jpg",
+  "w": 2000,
+  "h": 2404,
+  "detail": "/media/side-quests/family/docs/naraWinkler-detail.jpg",
+  "dw": 1400,
+  "dh": 1200
+ },
+ "rblackie1975": {
+  "holder": "University of North Texas Libraries, The Portal to Texas History (Winkler County News)",
+  "rights": "Published 1975; in copyright. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rblackie1975.jpg",
+  "w": 530,
+  "h": 298,
+  "detail": "/media/side-quests/family/docs/rblackie1975-detail.jpg",
+  "dw": 1060,
+  "dh": 560
+ },
+ "rcanalrec1967": {
+  "holder": "University of Florida Digital Collections (Panama Canal Society of Florida)",
+  "rights": "Published 1967; copyright status not checked. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcanalrec1967.jpg",
+  "w": 1558,
+  "h": 2492,
+  "detail": "/media/side-quests/family/docs/rcanalrec1967-detail.jpg",
+  "dw": 1400,
+  "dh": 871
+ },
+ "bpanam1929": {
+  "holder": "University of Florida Digital Collections",
+  "rights": "Published in Panama, 1929; believed public domain. Image from the University of Florida",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/bpanam1929.jpg",
+  "w": 2000,
+  "h": 2663,
+  "detail": "/media/side-quests/family/docs/bpanam1929-detail.jpg",
+  "dw": 1500,
+  "dh": 959
+ },
+ "rlcn1943": {
+  "holder": "Texas Tech University, Southwest Collection",
+  "rights": "Published 1943; renewal not checked. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rlcn1943.jpg",
+  "w": 2000,
+  "h": 2947,
+  "detail": "/media/side-quests/family/docs/rlcn1943-detail.jpg",
+  "dw": 1400,
+  "dh": 751
+ },
+ "rtch43": {
+  "holder": "Texas Tech University, Southwest Collection",
+  "rights": "Published 1943; renewal not checked. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rtch43.jpg",
+  "w": 2000,
+  "h": 2610,
+  "detail": "/media/side-quests/family/docs/rtch43-detail.jpg",
+  "dw": 1400,
+  "dh": 600
+ },
+ "rplains68": {
+  "holder": "Texas Tech University, Southwest Collection",
+  "rights": "Published 1968; in copyright unless published without notice. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rplains68.jpg",
+  "w": 2000,
+  "h": 2830,
+  "detail": "/media/side-quests/family/docs/rplains68-detail.jpg",
+  "dw": 1400,
+  "dh": 827
+ },
+ "rodi32": {
+  "holder": "Texas Tech University, Southwest Collection",
+  "rights": "Published 1932; renewal not checked. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rodi32.jpg",
+  "w": 2000,
+  "h": 3011,
+  "detail": "/media/side-quests/family/docs/rodi32-detail.jpg",
+  "dw": 1400,
+  "dh": 1109
+ },
+ "rscurry32": {
+  "holder": "Texas Tech University, Southwest Collection",
+  "rights": "Published 1932; renewal not checked. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rscurry32.jpg",
+  "w": 2000,
+  "h": 2553,
+  "detail": "/media/side-quests/family/docs/rscurry32-detail.jpg",
+  "dw": 1100,
+  "dh": 697
+ },
+ "rabj57": {
+  "holder": "Arizona State Library, Archives and Public Records (Arizona Memory Project)",
+  "rights": "Published 1957; renewal not checked. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rabj57.jpg",
+  "w": 2000,
+  "h": 2632,
+  "detail": "/media/side-quests/family/docs/rabj57-detail.jpg",
+  "dw": 1400,
+  "dh": 882
+ },
+ "rabj68": {
+  "holder": "Arizona State Library, Archives and Public Records (Arizona Memory Project)",
+  "rights": "Published 1968; in copyright unless published without notice. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rabj68.jpg",
+  "w": 2000,
+  "h": 2722,
+  "detail": "/media/side-quests/family/docs/rabj68-detail.jpg",
+  "dw": 1100,
+  "dh": 1821
+ },
+ "lane": {
+  "holder": "U.S. Government Publishing Office (govinfo); Panama Canal Company",
+  "rights": "U.S. government publication, 1951; public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/lane.jpg",
+  "w": 2000,
+  "h": 3295,
+  "detail": "/media/side-quests/family/docs/lane-detail.jpg",
+  "dw": 1100,
+  "dh": 1028
+ },
+ "craig": {
+  "holder": "University of Florida Digital Collections; Panama Canal Company",
+  "rights": "U.S. government publication, 1955; public domain. Image from the University of Florida",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/craig-p01.jpg",
+  "w": 2000,
+  "h": 3299,
+  "detail": "/media/side-quests/family/docs/craig-detail.jpg",
+  "dw": 1100,
+  "dh": 2123,
+  "pages": [
+   "/media/side-quests/family/docs/craig-p01.jpg",
+   "/media/side-quests/family/docs/craig-p02.jpg",
+   "/media/side-quests/family/docs/craig-p03.jpg"
+  ]
+ },
+ "panama1954": {
+  "holder": "University of Florida Digital Collections; Panama Canal Company",
+  "rights": "U.S. government publication, 1954; public domain. Image from the University of Florida",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/panama1954.jpg",
+  "w": 2000,
+  "h": 3133,
+  "detail": "/media/side-quests/family/docs/panama1954-detail.jpg",
+  "dw": 1400,
+  "dh": 616
+ },
+ "photoLane": {
+  "holder": "University of Florida Digital Collections; Panama Canal Company",
+  "rights": "U.S. government publication, 1954; public domain. Image from the University of Florida",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/panama1954.jpg",
+  "w": 2000,
+  "h": 3133,
+  "detail": "/media/side-quests/family/docs/panama1954-detail.jpg",
+  "dw": 1400,
+  "dh": 616
+ },
+ "rlyman1960": {
+  "holder": "Internet Archive (contributing library copy)",
+  "rights": "Privately issued typescript, 1960; renewal not checked. Shown as fair use for family-history documentation",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rlyman1960.jpg",
+  "w": 2000,
+  "h": 2777,
+  "detail": "/media/side-quests/family/docs/rlyman1960-detail.jpg",
+  "dw": 1400,
+  "dh": 546
+ },
+ "rwbhosp": {
+  "holder": "U.S. National Archives",
+  "rights": "U.S. Army record, 1944; public domain. One line only; serial number covered",
+  "fetched": "2026-12-25",
+  "detail": "/media/side-quests/family/docs/rwbhosp-detail.jpg",
+  "dw": 1500,
+  "dh": 212,
+  "full": "/media/side-quests/family/docs/rwbhosp-detail.jpg",
+  "w": 1500,
+  "h": 212
+ },
+ "rbeeckman1660": {
+  "holder": "New York State Archives",
+  "rights": "Public-domain manuscript, 1660; image from the New York State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rbeeckman1660-p01.jpg",
+  "w": 2000,
+  "h": 3021,
+  "detail": "/media/side-quests/family/docs/rbeeckman1660-detail.jpg",
+  "dw": 1400,
+  "dh": 398,
+  "pages": [
+   "/media/side-quests/family/docs/rbeeckman1660-p01.jpg",
+   "/media/side-quests/family/docs/rbeeckman1660-p02.jpg"
+  ]
+ },
+ "rbeeckman1662": {
+  "holder": "New York State Archives",
+  "rights": "Public-domain manuscript, 1662; image from the New York State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rbeeckman1662.jpg",
+  "w": 2000,
+  "h": 2997,
+  "detail": "/media/side-quests/family/docs/rbeeckman1662-detail.jpg",
+  "dw": 1400,
+  "dh": 429
+ },
+ "rnysa1658": {
+  "holder": "New York State Archives",
+  "rights": "Public-domain manuscript, 1658; image from the New York State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rnysa1658.jpg",
+  "w": 2000,
+  "h": 2398,
+  "detail": "/media/side-quests/family/docs/rnysa1658-detail.jpg",
+  "dw": 1400,
+  "dh": 701
+ },
+ "rnysa1660": {
+  "holder": "New York State Archives",
+  "rights": "Public-domain manuscript, 1660; image from the New York State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rnysa1660-p01.jpg",
+  "w": 2000,
+  "h": 2972,
+  "detail": "/media/side-quests/family/docs/rnysa1660-detail.jpg",
+  "dw": 1400,
+  "dh": 392,
+  "pages": [
+   "/media/side-quests/family/docs/rnysa1660-p01.jpg",
+   "/media/side-quests/family/docs/rnysa1660-p02.jpg"
+  ]
+ },
+ "rnysa1659": {
+  "holder": "New York State Archives",
+  "rights": "Public-domain manuscript, 1659; image from the New York State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rnysa1659-p01.jpg",
+  "w": 2000,
+  "h": 3072,
+  "detail": "/media/side-quests/family/docs/rnysa1659-detail.jpg",
+  "dw": 1400,
+  "dh": 380,
+  "pages": [
+   "/media/side-quests/family/docs/rnysa1659-p01.jpg",
+   "/media/side-quests/family/docs/rnysa1659-p02.jpg"
+  ]
+ },
+ "rnysa1662": {
+  "holder": "New York State Archives",
+  "rights": "Public-domain manuscript, 1662; image from the New York State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rnysa1662.jpg",
+  "w": 2000,
+  "h": 2936,
+  "detail": "/media/side-quests/family/docs/rnysa1662-detail.jpg",
+  "dw": 1400,
+  "dh": 304
+ },
+ "rnysa1663a": {
+  "holder": "New York State Archives",
+  "rights": "Public-domain manuscript, 1663; image from the New York State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rnysa1663a.jpg",
+  "w": 2000,
+  "h": 3056,
+  "detail": "/media/side-quests/family/docs/rnysa1663a-detail.jpg",
+  "dw": 1400,
+  "dh": 486
+ },
+ "rnysa1663b": {
+  "holder": "New York State Archives",
+  "rights": "Public-domain manuscript, 1663; image from the New York State Archives",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rnysa1663b-p01.jpg",
+  "w": 2000,
+  "h": 3101,
+  "detail": "/media/side-quests/family/docs/rnysa1663b-detail.jpg",
+  "dw": 1400,
+  "dh": 455,
+  "pages": [
+   "/media/side-quests/family/docs/rnysa1663b-p01.jpg",
+   "/media/side-quests/family/docs/rnysa1663b-p02.jpg"
+  ]
+ },
+ "owRyllBapt1888": {
+  "holder": "Archiwum Glowne Akt Dawnych (AGAD), Warsaw",
+  "rights": "Public-domain church register, 1888; image from AGAD",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/owRyllBapt1888.jpg",
+  "w": 1660,
+  "h": 1352,
+  "detail": "/media/side-quests/family/docs/owRyllBapt1888-detail.jpg",
+  "dw": 1200,
+  "dh": 706
+ },
+ "agadRyll69": {
+  "holder": "Archiwum Glowne Akt Dawnych (AGAD), Warsaw",
+  "rights": "Public-domain church register, 1888; image from AGAD",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/owRyllBapt1888.jpg",
+  "w": 1660,
+  "h": 1352,
+  "detail": "/media/side-quests/family/docs/owRyllBapt1888-detail.jpg",
+  "dw": 1200,
+  "dh": 706
+ },
+ "agadRyllIndex": {
+  "holder": "Archiwum Glowne Akt Dawnych (AGAD), Warsaw",
+  "rights": "Public-domain church register index; image from AGAD",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/agadRyllIndex.jpg",
+  "w": 1660,
+  "h": 1360,
+  "detail": "/media/side-quests/family/docs/agadRyllIndex-detail.jpg",
+  "dw": 1300,
+  "dh": 387
+ },
+ "agadOtherRyl": {
+  "holder": "Archiwum Glowne Akt Dawnych (AGAD), Warsaw",
+  "rights": "Public-domain church register, 1888; image from AGAD",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/agadOtherRyl.jpg",
+  "w": 1660,
+  "h": 1360,
+  "detail": "/media/side-quests/family/docs/agadOtherRyl-detail.jpg",
+  "dw": 1200,
+  "dh": 1116
+ },
+ "rpanam1929funeral": {
+  "holder": "University of Florida Digital Collections",
+  "rights": "Published in Panama, 1929; believed public domain. Image from the University of Florida",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rpanam1929funeral.jpg",
+  "w": 2000,
+  "h": 2554,
+  "detail": "/media/side-quests/family/docs/rpanam1929funeral-detail.jpg",
+  "dw": 1000,
+  "dh": 1334
+ },
+ "rgibbins1952": {
+  "holder": "National Archives; Records of the Immigration and Naturalization Service (Record Group 85), passenger lists of vessels arriving at New York",
+  "rights": "U.S. government record. Public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rgibbins1952.jpg",
+  "w": 1390,
+  "h": 2000,
+  "detail": "/media/side-quests/family/docs/rgibbins1952-detail.jpg",
+  "dw": 1400,
+  "dh": 489
+ },
+ "rwbobit1993": {
+  "holder": "Obituary index card; clipping from The Arizona Republic",
+  "rights": "Published 1993; in copyright (The Arizona Republic). A short death notice, shown for family history",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rwbobit1993.jpg",
+  "w": 1882,
+  "h": 1169
+ },
+ "rmarr1944ryll": {
+  "holder": "County of Los Angeles, Registrar-Recorder; California Department of Public Health",
+  "rights": "California public record, 1944",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmarr1944ryll.jpg",
+  "w": 1600,
+  "h": 1702,
+  "detail": "/media/side-quests/family/docs/rmarr1944ryll-detail.jpg",
+  "dw": 1900,
+  "dh": 1725
+ },
+ "shelby89": {
+  "holder": "Shelby County, Alabama, Probate Court; marriage record book 6",
+  "rights": "Alabama county record, 1889. Public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/shelby89.jpg",
+  "w": 2000,
+  "h": 1384,
+  "detail": "/media/side-quests/family/docs/shelby89-detail.jpg",
+  "dw": 1700,
+  "dh": 1258
+ },
+ "rbirth1893brasher": {
+  "holder": "Van Zandt County, Texas, County Clerk; Texas Department of Health, Bureau of Vital Statistics",
+  "rights": "Texas county record, filed 1942. Public record",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rbirth1893brasher.jpg",
+  "w": 1351,
+  "h": 2000,
+  "detail": "/media/side-quests/family/docs/rbirth1893brasher-detail.jpg",
+  "dw": 1500,
+  "dh": 1147
+ },
+ "rbirth1899brasher": {
+  "holder": "Van Zandt County, Texas, County Clerk; Texas Department of Health, Bureau of Vital Statistics",
+  "rights": "Texas county record, filed 1948. Public record",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rbirth1899brasher.jpg",
+  "w": 1422,
+  "h": 2000,
+  "detail": "/media/side-quests/family/docs/rbirth1899brasher-detail.jpg",
+  "dw": 1600,
+  "dh": 1045
+ },
+ "rdeath1942exa": {
+  "holder": "Texas Department of Health, Bureau of Vital Statistics",
+  "rights": "Texas death certificate, 1942. Public record",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdeath1942exa.jpg",
+  "w": 1815,
+  "h": 1534,
+  "detail": "/media/side-quests/family/docs/rdeath1942exa-detail.jpg",
+  "dw": 1300,
+  "dh": 1792
+ },
+ "rdeath1947ryll": {
+  "holder": "Texas Department of Health, Bureau of Vital Statistics",
+  "rights": "Texas death certificate, 1947. Public record",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdeath1947ryll.jpg",
+  "w": 1700,
+  "h": 1370,
+  "detail": "/media/side-quests/family/docs/rdeath1947ryll-detail.jpg",
+  "dw": 1300,
+  "dh": 1831
+ },
+ "rdeath1923belfield": {
+  "holder": "Commonwealth of Virginia, Bureau of Vital Statistics",
+  "rights": "Virginia death certificate, 1923. Public record",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdeath1923belfield.jpg",
+  "w": 2000,
+  "h": 1755,
+  "detail": "/media/side-quests/family/docs/rdeath1923belfield-detail.jpg",
+  "dw": 1300,
+  "dh": 2150
+ },
+ "rdraft1942neville": {
+  "holder": "National Archives (Selective Service System records)",
+  "rights": "U.S. government record. Public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rdraft1942neville.jpg",
+  "w": 2000,
+  "h": 1206,
+  "detail": "/media/side-quests/family/docs/rdraft1942neville-detail.jpg",
+  "dw": 1500,
+  "dh": 996
+ },
+ "rarmytransportneville": {
+  "holder": "National Archives (Records of the Office of the Quartermaster General, Army Transport Service passenger lists)",
+  "rights": "U.S. government record. Public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rarmytransportneville.jpg",
+  "w": 823,
+  "h": 1046,
+  "detail": "/media/side-quests/family/docs/rarmytransportneville-detail.jpg",
+  "dw": 1400,
+  "dh": 175
+ },
+ "rmarr1867baca": {
+  "holder": "Archdiocese of Santa Fe, parish of Nuestra Señora de Belén, marriage register (FamilySearch film 008124850)",
+  "rights": "Church register of 1867. Public domain; image from FamilySearch",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rmarr1867baca.jpg",
+  "w": 1130,
+  "h": 850,
+  "detail": "/media/side-quests/family/docs/rmarr1867baca-detail.jpg",
+  "dw": 1400,
+  "dh": 1028
+ },
+ "rcen1880baca": {
+  "holder": "National Archives, 1880 U.S. census (image from FamilySearch)",
+  "rights": "U.S. government record of 1880. Public domain",
+  "fetched": "2026-12-25",
+  "full": "/media/side-quests/family/docs/rcen1880baca.jpg",
+  "w": 1330,
+  "h": 1880,
+  "detail": "/media/side-quests/family/docs/rcen1880baca-detail.jpg",
+  "dw": 1800,
+  "dh": 300
  }
 }
